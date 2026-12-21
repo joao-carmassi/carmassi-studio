@@ -23,11 +23,11 @@ const headingId = `${id}-title`;
 
 <section id={id} aria-labelledby={headingId} class="stage stage-bleed section-y relative overflow-clip" data-svc-stage>
   <div data-svc-head>
-    <SectionHeader as="h2" size="display" id={headingId} title={title} eyebrow={eyebrow} intro={intro}>
+    <SectionHeader as="h2" size="display" width="bleed" id={headingId} title={title} eyebrow={eyebrow} intro={intro}>
       <Fragment slot="title">{title}<sup class="type-sub ml-1 align-top text-muted-foreground tabular-nums">({rows.length})</sup></Fragment>
     </SectionHeader>
   </div>
-  <div class="site-container">
+  <div class="bleed-container">
     <ServiceRows client:visible rows={rows} labels={labels} cta={cta} />
   </div>
 </section>

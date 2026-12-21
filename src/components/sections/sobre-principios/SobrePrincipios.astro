@@ -18,9 +18,9 @@ const c = principlesCopy[lang];
 
 <section id="sobre-principios" aria-labelledby="sobre-principios-title" class="stage stage-bleed section-y relative overflow-clip" data-pr-stage>
   <div data-pr-head>
-    <SectionHeader as="h2" id="sobre-principios-title" title={c.title} eyebrow={c.eyebrow} />
+    <SectionHeader as="h2" width="bleed" id="sobre-principios-title" title={c.title} eyebrow={c.eyebrow} />
   </div>
-  <div class="site-container">
+  <div class="bleed-container">
     <PrincipleRows client:visible items={c.items} cta={{ label: c.cta, href: contactAnchor }} />
   </div>
 </section>

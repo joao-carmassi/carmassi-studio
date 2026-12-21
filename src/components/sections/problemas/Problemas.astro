@@ -48,7 +48,7 @@ const rails: Rail[] = await Promise.all(
     <p aria-hidden="true" data-ghost={c.ghost} data-drift="word" class="ghost-word absolute bottom-[2%] left-0"></p>
   </div>
 
-  <SectionHeader id="problemas-title" title={c.title} intro={c.intro} />
+  <SectionHeader width="bleed" id="problemas-title" title={c.title} intro={c.intro} />
 
   <ProblemRails client:visible rails={rails} linkLabel={c.link} />
 </section>

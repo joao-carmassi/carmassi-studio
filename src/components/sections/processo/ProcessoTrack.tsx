@@ -155,7 +155,7 @@ export default function ProcessoTrack({ steps, ctaLabel, ctaHref, receiveTitle, 
         )}
       </svg>
 
-      <ol className="site-container relative z-10 flex flex-col">
+      <ol className="bleed-container relative z-10 flex flex-col">
         {steps.map((step, k) => (
           <li
             key={step.name}
@@ -171,7 +171,7 @@ export default function ProcessoTrack({ steps, ctaLabel, ctaHref, receiveTitle, 
         ))}
       </ol>
 
-      <div className="site-container relative z-10 grid gap-10 pt-(--gap-intro-body) max-md:pl-[calc(var(--gutter)+2.5rem)] md:grid-cols-2 md:items-end">
+      <div className="bleed-container relative z-10 grid gap-10 pt-(--gap-intro-body) max-md:pl-[calc(var(--gutter)+2.5rem)] md:grid-cols-2 md:items-end">
         {receive?.length ? (
           <div>
             {receiveTitle && <h3 className="type-sub">{receiveTitle}</h3>}

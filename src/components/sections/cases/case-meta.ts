@@ -12,6 +12,9 @@ export const casesCopy = {
   es: { title: 'Problemas reales, sitios en línea', label: 'Casos', prev: 'Caso anterior', next: 'Siguiente caso', of: 'de' },
 } satisfies Record<Lang, Record<string, string>>;
 
+/** Slide wrapper of every CasesCarousel (home, svc-cases, case-telas): 3 whole slides + 2 cut at the edges, like the Morphin demo. */
+export const slideClass = 'min-w-0 shrink-0 grow-0 basis-[72vw] px-[3vw] md:basis-[28vw] md:px-[1.5vw]';
+
 /** Cases of one locale in `order`; `home` drops the index-only ones (home carousel). */
 export const getCases = async (lang: Lang, { home = false } = {}): Promise<Case[]> =>
   (await getLocalized('cases', lang)).filter((c) => !(home && c.data.indexOnly)).sort((a, b) => a.data.order - b.data.order);

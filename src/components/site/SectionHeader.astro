@@ -1,5 +1,7 @@
 ---
-// Title + intro of every section, on site-container, with the rhythm gaps (title -> intro, intro -> body).
+// Title + intro of every section, with the rhythm gaps (title -> intro, intro -> body).
+// On site-container by default; `width="bleed"` for sections whose reference runs edge to edge, so the title
+// sits on the same edge as that section's body.
 // Section titles use type-section; `size="display"` only where the blueprint approves it
 // (servicos/svc-entregaveis "Serviços.", processo) or for a page H1 (`as="h1"`).
 interface Props {
@@ -10,18 +12,20 @@ interface Props {
   as?: 'h1' | 'h2';
   size?: 'section' | 'display';
   align?: 'start' | 'center';
+  width?: 'site' | 'bleed';
   /** id for the heading, so the section can use aria-labelledby. */
   id?: string;
   class?: string;
 }
 
-const { title, intro, eyebrow, as: Tag = 'h2', size = Tag === 'h1' ? 'display' : 'section', align = 'start', id, class: className } = Astro.props;
+const { title, intro, eyebrow, as: Tag = 'h2', size = Tag === 'h1' ? 'display' : 'section', align = 'start', width = 'site', id, class: className } = Astro.props;
 const hasAside = Astro.slots.has('aside');
 ---
 
 <div
   class:list={[
-    'site-container mb-(--gap-intro-body) flex flex-col gap-(--gap-title-intro)',
+    width === 'bleed' ? 'bleed-container' : 'site-container',
+    'mb-(--gap-intro-body) flex flex-col gap-(--gap-title-intro)',
     hasAside && 'md:flex-row md:items-end md:justify-between md:gap-8',
     align === 'center' && 'items-center text-center',
     className,

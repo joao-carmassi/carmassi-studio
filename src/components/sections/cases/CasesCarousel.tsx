@@ -5,6 +5,7 @@ import { Carousel, CarouselContent, type CarouselApi } from '@/components/ui/car
 import { GlassBadge, GlassButtonGroup, GlassButtonGroupItem } from '@/components/liquid-glass';
 import { ArrowRight } from '@/components/animate-ui/icons/arrow-right';
 import { AnimateIcon } from '@animate-ui/react/icons';
+import { startLens } from './CasesLens';
 
 export type CaseSlideInfo = { client: string; kicker: string; line: string; href: string; model: boolean };
 
@@ -22,7 +23,7 @@ const INTRO_TRAVEL = 3; // slides (ref: 42% of the strip)
 const REDUCED_DURATION = 9; // ~ 0.45 s
 const DIM = 0.5; // side brightness
 const DIM_REACH = 0.75; // of half the viewport
-const MIN_SCALE = 0.86; // blueprint: in-stack stand-in for the WebGL edge bend
+const MIN_SCALE = 0.86; // DOM fallback only (no WebGL2): stand-in for the lens edge bend
 const DASH = { idle: 12, active: 36 };
 
 const smoothstep = (x: number) => {
@@ -41,6 +42,8 @@ export default function CasesCarousel({ items, labels, children }: Props) {
   const dashes = useRef<HTMLDivElement>(null);
   const prev = useRef<number | null>(null);
   const dragStart = useRef(0);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [gl, setGl] = useState(false);
   const n = items.length;
 
   useEffect(() => {
@@ -55,6 +58,14 @@ export default function CasesCarousel({ items, labels, children }: Props) {
   const paint = useCallback(
     (api: CarouselApi) => {
       if (!api) return;
+      if (gl) {
+        // The lens dims the slides itself.
+        api.slideNodes().forEach((slide) => {
+          const inner = slide.firstElementChild as HTMLElement | null;
+          if (inner) inner.style.opacity = inner.style.transform = '';
+        });
+        return;
+      }
       const view = api.rootNode().getBoundingClientRect();
       const centre = view.left + view.width / 2;
       const reach = (view.width / 2) * DIM_REACH;
@@ -67,8 +78,27 @@ export default function CasesCarousel({ items, labels, children }: Props) {
         inner.style.transform = reduced ? '' : `scale(${1 - (1 - MIN_SCALE) * k})`;
       });
     },
-    [reduced],
+    [reduced, gl],
   );
+
+  // WebGL lens over the strip (bends the slides at the viewport edges); without WebGL2 the DOM strip stays.
+  useEffect(() => {
+    if (!api || !canvas.current) return;
+    const engine = api.internalEngine();
+    const stop = startLens(
+      canvas.current,
+      api.rootNode(),
+      () => api.slideNodes().map((s) => s.querySelector('img')).filter((i): i is HTMLImageElement => !!i),
+      () => engine.scrollBody.velocity(),
+      reduced,
+      () => setGl(false),
+    );
+    setGl(!!stop);
+    return () => {
+      stop?.();
+      setGl(false);
+    };
+  }, [api, reduced]);
 
   useEffect(() => {
     if (!api) return;
@@ -149,18 +179,19 @@ export default function CasesCarousel({ items, labels, children }: Props) {
   };
 
   return (
-    <div ref={root} className="group/cases flex flex-col gap-8 lg:gap-10">
+    <div ref={root} data-gl={gl ? '' : undefined} className="group/cases flex flex-col gap-8 lg:gap-10 data-gl:[&_[data-slide]_img]:opacity-0">
       <Carousel
         setApi={setApi}
         opts={{ loop: true, align: 'center', slides: '[data-slide]', duration: reduced ? REDUCED_DURATION : SNAP_DURATION, dragThreshold: 4 }}
         aria-label={labels.region}
-        className="cursor-grab outline-none group-data-dragging/cases:cursor-grabbing"
+        className="my-[12vw] cursor-grab outline-none group-data-dragging/cases:cursor-grabbing md:my-[5vw]"
         onClickCapture={onClick}
       >
         {/* astro-slot is a wrapper element: display contents keeps the slides direct flex items. */}
         <CarouselContent className="ml-0 [&>astro-slot]:contents">{children}</CarouselContent>
+        <canvas ref={canvas} aria-hidden="true" className={`pointer-events-none absolute inset-x-0 w-full ${gl ? '' : 'hidden'}`} />
         {/* Arrows sit over the bottom of the strip, so the glass bends the covers behind it. */}
-        <div className="site-container pointer-events-none absolute inset-x-0 bottom-3 flex justify-end">
+        <div className="bleed-container pointer-events-none absolute inset-x-0 bottom-3 flex justify-end">
           <GlassButtonGroup size="md" aria-label={labels.region} className="pointer-events-auto cursor-auto bg-primary text-primary-foreground">
             <GlassButtonGroupItem aria-label={labels.prev} className="px-0" onClick={() => api?.scrollPrev()}>
               <ChevronLeft aria-hidden="true" />
@@ -172,7 +203,7 @@ export default function CasesCarousel({ items, labels, children }: Props) {
         </div>
       </Carousel>
 
-      <div className="site-container flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <div className="bleed-container flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div data-titles ref={titles} className="grid min-w-0">
           {items.map((it, i) => (
             <div key={it.href} aria-hidden={i !== index} className={`col-start-1 row-start-1 flex flex-col items-start gap-3 ${i === index ? '' : 'invisible'}`}>

@@ -57,7 +57,7 @@ const linkClass = 'type-body text-foreground/80 transition-colors hover:text-pri
   <section
     id="contato"
     aria-labelledby="contato-title"
-    class:list={['pt-(--section-y) pb-(--gap-intro-body) site-container grid grid-cols-1 gap-x-10 gap-y-16 lg:grid-cols-12', isPage && 'pt-[calc(var(--nav-h)+var(--nav-top)+var(--section-y))]!']}
+    class:list={['pt-(--section-y) pb-(--gap-intro-body) bleed-container grid grid-cols-1 gap-x-10 gap-y-16 lg:grid-cols-12', isPage && 'pt-[calc(var(--nav-h)+var(--nav-top)+var(--section-y))]!']}
   >
     <div class="flex flex-col gap-(--gap-title-intro) lg:col-span-5">
       <Heading id="contato-title" class:list={[isPage ? 'type-display' : 'type-section']}>{c.title}</Heading>
@@ -114,7 +114,7 @@ const linkClass = 'type-body text-foreground/80 transition-colors hover:text-pri
     </div>
   </section>
 
-  <footer class="site-container pb-10">
+  <footer class="bleed-container pb-10">
     <div class="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-border pt-12 lg:grid-cols-12">
       <div class="col-span-2 flex flex-col gap-4 lg:col-span-4">
         <a href={path('home', lang)} aria-label={t.a11y.home} class="self-start">

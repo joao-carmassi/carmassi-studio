@@ -200,6 +200,12 @@
   width: 100%;
 }
 
+/* Content of sections whose reference runs edge to edge (hyaline, Metalab, Morphin, skiper19): viewport width, gutter only. */
+@utility bleed-container {
+  width: 100%;
+  padding-inline: var(--gutter);
+}
+
 @utility text-column {
   width: 100%;
   max-width: calc(68ch + 2 * var(--gutter));
