@@ -97,6 +97,6 @@ const languageAlternates = [
     <Navbar client:load {...navbar} />
     {/* Pages render <main id="main"> (skip link target). */}
     <slot />
-    {contact && <Contato lang={lang} variant="section" service={contactService} />}
+    {contact && <Contato lang={lang} variant="section" service={contactService} alternates={alternates} />}
   </body>
 </html>
