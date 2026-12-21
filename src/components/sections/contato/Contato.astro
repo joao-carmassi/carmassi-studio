@@ -51,7 +51,7 @@ const linkClass = 'type-body text-foreground/80 transition-colors hover:text-pri
       class="absolute -top-[10%] -left-[15%] size-[min(110vw,900px)] rounded-full bg-[radial-gradient(closest-side,#8cb31d_0%,#4e6a0bcc_35%,#2d3f0e80_60%,transparent_100%)] opacity-70"
     >
     </div>
-    <p class="ghost-word absolute top-[2%] right-[-2vw] text-foreground">{c.ghost}</p>
+    <p aria-hidden="true" data-ghost={c.ghost} class="ghost-word absolute top-[2%] right-[-2vw] text-foreground"></p>
   </div>
 
   <section

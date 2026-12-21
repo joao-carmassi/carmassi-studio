@@ -1,0 +1,4 @@
+﻿"Address","Content Type","Status Code","Status","Indexability","Indexability Status","Inlinks","Response Time","Redirect URL","Redirect Type"
+"https://wa.me/5512996661778?text=Olá!%20Vim%20pelo%20site%20da%20Carmassi%20Studio.","text/html; charset=""utf-8""","302","Found","Non-Indexable","Redirected","80","0,165","https://api.whatsapp.com/send/?phone=5512996661778&text=Olá!+Vim+pelo+site+da+Carmassi+Studio.&type=phone_number&app_absent=0","HTTP Redirect"
+"https://github.com/joao-carmassi/prisma-ui","text/html; charset=utf-8","301","Moved Permanently","Non-Indexable","Redirected","1","0,235","https://github.com/joao-carmassi-studies/prisma-ui","HTTP Redirect"
+"https://www.quotationfactory.com/","text/html","307","Temporary Redirect","Non-Indexable","Redirected","9","0,101","https://www.quotationfactory.com/en","HTTP Redirect"

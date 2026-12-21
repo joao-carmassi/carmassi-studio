@@ -31,7 +31,7 @@ const blobs =
 ---
 
 <section id={id} aria-labelledby={`${id}-title`} class="section-y relative overflow-hidden" style={blobs}>
-  {ghost && <p aria-hidden="true" class="ghost-word absolute bottom-[8%] left-1/2 -translate-x-1/2">{ghost}</p>}
+  {ghost && <p aria-hidden="true" data-ghost={ghost} class="ghost-word absolute bottom-[8%] left-1/2 -translate-x-1/2"></p>}
   <SectionHeader id={`${id}-title`} title={lines.join(' ')} size="display" align="center" class="relative z-10">
     <Fragment slot="title">{lines.map((line, k) => (k < lines.length - 1 ? <>{line}<br /></> : line))}</Fragment>
   </SectionHeader>

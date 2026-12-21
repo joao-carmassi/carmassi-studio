@@ -45,7 +45,7 @@ const rails: Rail[] = await Promise.all(
       class="absolute top-[20%] left-1/2 aspect-square w-[min(80vw,1000px)] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,--alpha(var(--color-lime)/40%),--alpha(var(--color-lime)/12%)_55%,transparent)] dark:bg-[radial-gradient(closest-side,--alpha(var(--color-moss)/95%),--alpha(var(--color-moss)/30%)_60%,transparent)]"
     >
     </div>
-    <p data-drift="word" class="ghost-word absolute bottom-[2%] left-0">{c.ghost}</p>
+    <p aria-hidden="true" data-ghost={c.ghost} data-drift="word" class="ghost-word absolute bottom-[2%] left-0"></p>
   </div>
 
   <SectionHeader id="problemas-title" title={c.title} intro={c.intro} />

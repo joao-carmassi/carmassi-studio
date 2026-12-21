@@ -27,3 +27,7 @@ graphify-out/
 .reanimate/
 astro.dev.mjs
 astro.wt.config.mjs
+
+# ylp-audit heavy output
+.ylp/audit/unlighthouse-*/
+.ylp/audit/ul-*.log

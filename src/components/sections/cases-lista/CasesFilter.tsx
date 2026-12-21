@@ -22,5 +22,5 @@ export default function CasesFilter({ options, label, target }: Props) {
     if (state) Flip.from(state, { duration: 0.5, ease: 'power3.out', absolute: false, onEnter: (els) => gsap.fromTo(els, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45 }), onLeave: () => undefined });
   };
 
-  return <GlassTabs aria-label={label} value={value} onValueChange={select} options={options} size="lg" highlightClassName="bg-primary text-primary-foreground dark:bg-primary" />;
+  return <GlassTabs aria-label={label} value={value} onValueChange={select} options={options} size="lg" className="[&_[aria-checked=true]]:!text-primary-foreground" highlightClassName="bg-primary text-primary-foreground dark:bg-primary" />;
 }
