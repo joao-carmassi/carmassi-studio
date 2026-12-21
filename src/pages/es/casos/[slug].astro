@@ -1,0 +1,9 @@
+---
+import CasePage from '@/views/CasePage.astro';
+import { localizedPaths } from '@/lib/content';
+
+export const getStaticPaths = () => localizedPaths('cases', 'es');
+const { entry } = Astro.props;
+---
+
+<CasePage lang="es" entry={entry} />

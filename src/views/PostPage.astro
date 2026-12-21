@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import PostHeader from '@/components/sections/post-header/PostHeader.astro';
+import PostCorpo from '@/components/sections/post-corpo/PostCorpo.astro';
+import PostRelacionados from '@/components/sections/post-relacionados/PostRelacionados.astro';
+import type { Lang } from '@/i18n/routes';
+import { entrySlug, path } from '@/i18n/utils';
+import { entryAlternates } from '@/lib/content';
+import { pageSeo } from '@/lib/seo';
+
+interface Props {
+  lang: Lang;
+  entry: CollectionEntry<'blog'>;
+}
+const { lang, entry } = Astro.props;
+const { title, description, service } = entry.data;
+---
+
+<Layout
+  lang={lang}
+  nav="blog"
+  contactService={service}
+  alternates={await entryAlternates('blog', entry, 'post')}
+  {...pageSeo(title, description, path('post', lang, entrySlug(entry.id)))}
+>
+  <main id="main">
+    <PostHeader lang={lang} entry={entry} />
+    <PostCorpo lang={lang} entry={entry} />
+    <PostRelacionados lang={lang} entry={entry} />
+  </main>
+</Layout>

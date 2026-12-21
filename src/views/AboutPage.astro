@@ -1,0 +1,23 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import SobreHero from '@/components/sections/sobre-hero/SobreHero.astro';
+import SobreHistoria from '@/components/sections/sobre-historia/SobreHistoria.astro';
+import SobrePrincipios from '@/components/sections/sobre-principios/SobrePrincipios.astro';
+import type { Lang } from '@/i18n/routes';
+import { alternates, path, useTranslations } from '@/i18n/utils';
+import { pageSeo } from '@/lib/seo';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { title, description } = useTranslations(lang).pages.about;
+---
+
+<Layout lang={lang} nav="about" alternates={alternates('about')} {...pageSeo(title, description, path('about', lang))}>
+  <main id="main">
+    <SobreHero lang={lang} />
+    <SobreHistoria lang={lang} />
+    <SobrePrincipios lang={lang} />
+  </main>
+</Layout>

@@ -1,0 +1,19 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import CasesLista from '@/components/sections/cases-lista/CasesLista.astro';
+import type { Lang } from '@/i18n/routes';
+import { alternates, path, useTranslations } from '@/i18n/utils';
+import { pageSeo } from '@/lib/seo';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { title, description } = useTranslations(lang).pages.cases;
+---
+
+<Layout lang={lang} nav="cases" alternates={alternates('cases')} {...pageSeo(title, description, path('cases', lang))}>
+  <main id="main">
+    <CasesLista lang={lang} />
+  </main>
+</Layout>

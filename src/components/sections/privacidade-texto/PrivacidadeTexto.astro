@@ -1,0 +1,15 @@
+---
+// MOUNT POINT (placeholder from the base agent). Owned by the "privacidade-texto" section agent: replace this file's body.
+// Spec: .ylp/blueprint.html, section "privacidade-texto".
+import type { Lang } from '@/i18n/routes';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<section id="privacidade-texto" data-placeholder class="section-y site-container">
+  <p class="type-small text-muted-foreground">[privacidade-texto] {[lang].filter(Boolean).join(' · ')}</p>
+</section>

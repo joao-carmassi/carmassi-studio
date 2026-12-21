@@ -1,0 +1,19 @@
+---
+// MOUNT POINT (placeholder from the base agent). Owned by the "contato" section agent: replace this file's body.
+// Spec: .ylp/blueprint.html, section "contato".
+import type { Lang, ServiceKey } from '@/i18n/routes';
+
+interface Props {
+  lang: Lang;
+  /** section: closes every page (mounted by Layout.astro). page: /contato, title becomes the H1. */
+  variant: 'section' | 'page';
+  /** Pre-selects "Qual é o problema?" (service pages, ?servico= on /contato). */
+  service?: ServiceKey;
+}
+
+const { lang, variant, service } = Astro.props;
+---
+
+<section id="contato" data-placeholder class="section-y site-container">
+  <p class="type-small text-muted-foreground">[contato] {[lang, variant, service].filter(Boolean).join(' · ')}</p>
+</section>

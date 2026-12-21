@@ -1,0 +1,15 @@
+---
+// MOUNT POINT (placeholder from the base agent). Owned by the "sobre-principios" section agent: replace this file's body.
+// Spec: .ylp/blueprint.html, section "sobre-principios".
+import type { Lang } from '@/i18n/routes';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<section id="sobre-principios" data-placeholder class="section-y site-container">
+  <p class="type-small text-muted-foreground">[sobre-principios] {[lang].filter(Boolean).join(' · ')}</p>
+</section>

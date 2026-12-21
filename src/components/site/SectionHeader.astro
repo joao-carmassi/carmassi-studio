@@ -1,0 +1,38 @@
+---
+// Title + intro of every section, on site-container, with the rhythm gaps (title -> intro, intro -> body).
+// Section titles use type-section; `size="display"` only where the blueprint approves it
+// (servicos/svc-entregaveis "Serviços.", processo) or for a page H1 (`as="h1"`).
+interface Props {
+  title: string;
+  intro?: string;
+  /** Small label above the title (type-small), e.g. "O que fazemos". */
+  eyebrow?: string;
+  as?: 'h1' | 'h2';
+  size?: 'section' | 'display';
+  align?: 'start' | 'center';
+  /** id for the heading, so the section can use aria-labelledby. */
+  id?: string;
+  class?: string;
+}
+
+const { title, intro, eyebrow, as: Tag = 'h2', size = Tag === 'h1' ? 'display' : 'section', align = 'start', id, class: className } = Astro.props;
+const hasAside = Astro.slots.has('aside');
+---
+
+<div
+  class:list={[
+    'site-container mb-(--gap-intro-body) flex flex-col gap-(--gap-title-intro)',
+    hasAside && 'md:flex-row md:items-end md:justify-between md:gap-8',
+    align === 'center' && 'items-center text-center',
+    className,
+  ]}
+>
+  <div class:list={['flex flex-col gap-(--gap-title-intro)', align === 'center' && 'items-center']}>
+    {eyebrow && <p class="type-small text-muted-foreground">{eyebrow}</p>}
+    <Tag id={id} class:list={[size === 'display' ? 'type-display' : 'type-section']}>
+      <slot name="title">{title}</slot>
+    </Tag>
+    {intro && <p class="type-lead">{intro}</p>}
+  </div>
+  {hasAside && <div class="shrink-0"><slot name="aside" /></div>}
+</div>

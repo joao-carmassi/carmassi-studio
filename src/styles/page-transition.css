@@ -1,0 +1,39 @@
+/*
+  Cross-document page transition: Animate UI "wipe" ported to clip-path.
+  Left to right, 0.6s, easeInOutCubic baked into 17 frames, linear timing.
+  `types: page` keeps it apart from the theme toggler's same-document view transition.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+    types: page;
+  }
+
+  html:active-view-transition-type(page)::view-transition-old(root) {
+    animation: none;
+  }
+
+  html:active-view-transition-type(page)::view-transition-new(root) {
+    animation: page-wipe 0.6s linear both;
+  }
+}
+
+@keyframes page-wipe {
+  0% { clip-path: inset(0 100% 0 0); }
+  6.25% { clip-path: inset(0 99.9% 0 0); }
+  12.5% { clip-path: inset(0 99.22% 0 0); }
+  18.75% { clip-path: inset(0 97.36% 0 0); }
+  25% { clip-path: inset(0 93.75% 0 0); }
+  31.25% { clip-path: inset(0 87.79% 0 0); }
+  37.5% { clip-path: inset(0 78.91% 0 0); }
+  43.75% { clip-path: inset(0 66.5% 0 0); }
+  50% { clip-path: inset(0 50% 0 0); }
+  56.25% { clip-path: inset(0 33.5% 0 0); }
+  62.5% { clip-path: inset(0 21.09% 0 0); }
+  68.75% { clip-path: inset(0 12.21% 0 0); }
+  75% { clip-path: inset(0 6.25% 0 0); }
+  81.25% { clip-path: inset(0 2.64% 0 0); }
+  87.5% { clip-path: inset(0 0.78% 0 0); }
+  93.75% { clip-path: inset(0 0.1% 0 0); }
+  100% { clip-path: inset(0 0% 0 0); }
+}

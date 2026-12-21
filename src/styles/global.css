@@ -1,0 +1,287 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "./page-transition.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-heading: var(--font-bricolage), sans-serif;
+  --font-sans: var(--font-inter), sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+}
+
+/* Brand palette "Lima sobre grafite": fixed colours for backdrops (blobs, stages, accents). */
+@theme {
+  --color-graphite: #0a0c09;
+  --color-graphite-2: #1b1f1a;
+  --color-moss: #2d3f0e;
+  --color-lime: #8cb31d;
+  --color-lime-deep: #4e6a0b;
+  --color-mist: #dfe8c4;
+  --color-mist-2: #b9d36a;
+  --color-paper: #f1f5ea;
+  --color-page: #f6f8f1;
+  --container-site: 1200px;
+  --radius-stage: 28px;
+  --radius-panel: 24px;
+}
+
+/* Brand book tokens (.ylp/brand-book.html, Tokens). */
+:root {
+  --background: #f6f8f1;
+  --foreground: #0a0c09;
+  --card: #ffffff;
+  --card-foreground: #0a0c09;
+  --popover: #ffffff;
+  --popover-foreground: #0a0c09;
+  --primary: #4e6a0b;
+  --primary-foreground: #ffffff;
+  --secondary: #dfe8c4;
+  --secondary-foreground: #0a0c09;
+  --muted: #dfe8c4;
+  --muted-foreground: #5a6355;
+  --accent: #dfe8c4;
+  --accent-foreground: #0a0c09;
+  --destructive: #b42318;
+  --border: #0a0c0914;
+  --input: #0a0c0914;
+  --ring: #4e6a0b;
+  --radius: 1.5rem;
+  /* Rhythm and gutter (blueprint: Tipografia e larguras). */
+  --gutter: 20px;
+  --section-y: clamp(4.5rem, 3.004rem + 6.385vw, 8.75rem); /* 72px @375 -> 140px @1440 */
+  --gap-title-intro: clamp(1rem, 0.912rem + 0.376vw, 1.25rem); /* 16 -> 20 */
+  --gap-intro-body: clamp(2.5rem, 1.972rem + 2.254vw, 4rem); /* 40 -> 64 */
+  --stage-inset: 12px;
+  --nav-h: 56px;
+  --nav-top: 12px;
+}
+
+@media (width >= 64rem) {
+  :root {
+    --gutter: 40px;
+    --stage-inset: 16px;
+  }
+}
+
+.dark {
+  --background: #0a0c09;
+  --foreground: #f1f5ea;
+  --card: #1b1f1a;
+  --card-foreground: #f1f5ea;
+  --popover: #1b1f1a;
+  --popover-foreground: #f1f5ea;
+  --primary: #8cb31d;
+  --primary-foreground: #0a0c09;
+  --secondary: #2d3f0e;
+  --secondary-foreground: #f1f5ea;
+  --muted: #2d3f0e;
+  --muted-foreground: #a3ad9c;
+  --accent: #2d3f0e;
+  --accent-foreground: #f1f5ea;
+  --destructive: #f97066;
+  --border: #ffffff1c;
+  --input: #ffffff1c;
+  --ring: #8cb31d;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    color-scheme: light;
+    scroll-padding-top: calc(var(--nav-h) + var(--nav-top) * 2);
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+/* ---------- Type scale: one utility per role, fluid between 375 and 1440 px ---------- */
+
+@utility type-display {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(2.75rem, 1.606rem + 4.883vw, 6rem); /* 44 -> 96 */
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  @media (width >= 64rem) {
+    line-height: 0.95;
+  }
+}
+
+@utility type-section {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(2.125rem, 1.465rem + 2.817vw, 4rem); /* 34 -> 64 */
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  @media (width >= 64rem) {
+    line-height: 1;
+  }
+}
+
+@utility type-sub {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 1.118rem + 0.563vw, 1.625rem); /* 20 -> 26 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+@utility type-lead {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(1.0625rem, 0.997rem + 0.282vw, 1.25rem); /* 17 -> 20 */
+  line-height: 1.5;
+  max-width: 56ch;
+  color: var(--muted-foreground);
+  text-wrap: pretty;
+}
+
+@utility type-body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(1rem, 0.978rem + 0.094vw, 1.0625rem); /* 16 -> 17 */
+  line-height: 1.65;
+}
+
+@utility type-small {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.8125rem; /* 13 */
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Widths ---------- */
+
+@utility site-container {
+  width: 100%;
+  max-width: calc(var(--container-site) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Bodies the reference runs edge to edge; text inside keeps the gutter with px-(--gutter). */
+@utility full-bleed {
+  width: 100%;
+}
+
+@utility text-column {
+  width: 100%;
+  max-width: calc(68ch + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Vertical rhythm: the one section padding of the site. */
+@utility section-y {
+  padding-block: var(--section-y);
+}
+
+/* ---------- Stages ("palcos"): always graphite, in both themes ---------- */
+
+/* Re-declares the dark tokens locally, so text-foreground, text-primary etc. read right on graphite. */
+@utility stage {
+  --background: #0a0c09;
+  --foreground: #f1f5ea;
+  --card: #1b1f1a;
+  --card-foreground: #f1f5ea;
+  --popover: #1b1f1a;
+  --popover-foreground: #f1f5ea;
+  --primary: #8cb31d;
+  --primary-foreground: #0a0c09;
+  --secondary: #2d3f0e;
+  --secondary-foreground: #f1f5ea;
+  --muted: #2d3f0e;
+  --muted-foreground: #a3ad9c;
+  --accent: #2d3f0e;
+  --accent-foreground: #f1f5ea;
+  --border: #ffffff1c;
+  --input: #ffffff1c;
+  --ring: #8cb31d;
+  color-scheme: dark;
+  background-color: #0a0c09;
+  color: #f1f5ea;
+  &:where(.dark, .dark *) {
+    background-color: #1b1f1a;
+  }
+}
+
+/* Contained stage (hero, contato): viewport minus 12 px (mobile) / 16 px (>=1024) per side, radius 28 px. */
+@utility stage-contained {
+  margin-inline: var(--stage-inset);
+  border-radius: var(--radius-stage);
+  overflow: clip;
+  &:where(.dark, .dark *) {
+    outline: 1px solid #ffffff1c;
+    outline-offset: -1px;
+  }
+}
+
+/* Full-bleed stage (servicos, cases): edge to edge, no radius; hairlines in the dark theme. */
+@utility stage-bleed {
+  width: 100%;
+  &:where(.dark, .dark *) {
+    border-block: 1px solid #ffffff1c;
+  }
+}
+
+/* Giant decorative backdrop word (aria-hidden): 22vw, 4-6% opacity, outside the type scale. */
+@utility ghost-word {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 22vw;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  opacity: 0.05;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Logo swap by theme. */
+@utility logo-light {
+  &:where(.dark, .dark *) {
+    display: none;
+  }
+}
+@utility logo-dark {
+  display: none;
+  &:where(.dark, .dark *) {
+    display: block;
+  }
+}

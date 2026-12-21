@@ -1,0 +1,19 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PrivacidadeTexto from '@/components/sections/privacidade-texto/PrivacidadeTexto.astro';
+import type { Lang } from '@/i18n/routes';
+import { alternates, path, useTranslations } from '@/i18n/utils';
+import { pageSeo } from '@/lib/seo';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { title, description } = useTranslations(lang).pages.privacy;
+---
+
+<Layout lang={lang} alternates={alternates('privacy')} {...pageSeo(title, description, path('privacy', lang))}>
+  <main id="main">
+    <PrivacidadeTexto lang={lang} />
+  </main>
+</Layout>

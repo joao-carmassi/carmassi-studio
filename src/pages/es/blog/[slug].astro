@@ -1,0 +1,9 @@
+---
+import PostPage from '@/views/PostPage.astro';
+import { localizedPaths } from '@/lib/content';
+
+export const getStaticPaths = () => localizedPaths('blog', 'es');
+const { entry } = Astro.props;
+---
+
+<PostPage lang="es" entry={entry} />

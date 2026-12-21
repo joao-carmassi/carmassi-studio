@@ -1,0 +1,26 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import BlogLista from '@/components/sections/blog-lista/BlogLista.astro';
+import type { BlogCategory, Lang } from '@/i18n/routes';
+import { blogCategories, locales } from '@/i18n/routes';
+import { alternates, blogCategoryPath, path, useTranslations } from '@/i18n/utils';
+import { pageSeo } from '@/lib/seo';
+
+interface Props {
+  lang: Lang;
+  category?: BlogCategory;
+}
+const { lang, category } = Astro.props;
+const t = useTranslations(lang);
+const name = category ? t.blogCategories[category] : '';
+const meta = category ? t.pages.blogCategory : t.pages.blog;
+const title = meta.title.replace('{category}', name);
+const description = meta.description.replace('{category}', name);
+const alt = category ? alternates('blogCategory', Object.fromEntries(locales.map((l) => [l, blogCategories[category][l]]))) : alternates('blog');
+---
+
+<Layout lang={lang} nav="blog" alternates={alt} {...pageSeo(title, description, category ? blogCategoryPath(category, lang) : path('blog', lang))}>
+  <main id="main">
+    <BlogLista lang={lang} category={category} />
+  </main>
+</Layout>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Carmassi Studio"><title>Carmassi Studio</title>
+<defs>
+<linearGradient id="c3g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A3127"/><stop offset=".55" stop-color="#141813"/><stop offset="1" stop-color="#0A0C09"/></linearGradient>
+<linearGradient id="c3l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B4D84A"/><stop offset="1" stop-color="#8CB31D"/></linearGradient>
+</defs>
+<path d="M128 10A118 118 0 1 1 128 246A118 118 0 1 1 128 10Z" fill="url(#c3g)"/>
+<path d="M53 128A66 66 0 0 1 168.05 83.84L145.75 103.91A36 36 0 0 0 83 128Z" fill="url(#c3l)"/>
+<path d="M67 128A66 66 0 0 0 182.05 172.16L159.75 152.09A36 36 0 0 1 97 128Z" fill="#8CB31D"/>
+<path d="M29.8 92.26A104.5 104.5 0 0 1 92.26 29.8A4.5 4.5 0 0 1 95.34 38.26A95.5 95.5 0 0 0 38.26 95.34A4.5 4.5 0 0 1 29.8 92.26Z" fill="#F6F8F1" fill-opacity=".55"/>
+<path d="M128 10A118 118 0 1 1 128 246A118 118 0 1 1 128 10ZM128 13A115 115 0 1 0 128 243A115 115 0 1 0 128 13Z" fill="#FFFFFF" fill-opacity=".14" fill-rule="evenodd"/>
+</svg>

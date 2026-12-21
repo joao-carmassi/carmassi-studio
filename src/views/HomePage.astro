@@ -1,0 +1,31 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Hero from '@/components/sections/hero/Hero.astro';
+import Problemas from '@/components/sections/problemas/Problemas.astro';
+import Servicos from '@/components/sections/servicos/Servicos.astro';
+import Cases from '@/components/sections/cases/Cases.astro';
+import Processo from '@/components/sections/processo/Processo.astro';
+import Faq from '@/components/sections/faq/Faq.astro';
+import Blog from '@/components/sections/blog/Blog.astro';
+import type { Lang } from '@/i18n/routes';
+import { alternates, path, useTranslations } from '@/i18n/utils';
+import { pageSeo } from '@/lib/seo';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { title, description } = useTranslations(lang).pages.home;
+---
+
+<Layout lang={lang} alternates={alternates('home')} {...pageSeo(title, description, path('home', lang))}>
+  <main id="main">
+    <Hero lang={lang} />
+    <Problemas lang={lang} />
+    <Servicos lang={lang} />
+    <Cases lang={lang} />
+    <Processo lang={lang} />
+    <Faq lang={lang} />
+    <Blog lang={lang} />
+  </main>
+</Layout>

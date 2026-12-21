@@ -1,0 +1,17 @@
+---
+// MOUNT POINT (placeholder from the base agent). Owned by the "blog-lista" section agent: replace this file's body.
+// Spec: .ylp/blueprint.html, section "blog-lista".
+import type { BlogCategory, Lang } from '@/i18n/routes';
+
+interface Props {
+  lang: Lang;
+  /** Set on /blog/categoria/[slug]; undefined on /blog. */
+  category?: BlogCategory;
+}
+
+const { lang, category } = Astro.props;
+---
+
+<section id="blog-lista" data-placeholder class="section-y site-container">
+  <p class="type-small text-muted-foreground">[blog-lista] {[lang, category].filter(Boolean).join(' · ')}</p>
+</section>

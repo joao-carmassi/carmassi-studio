@@ -1,0 +1,24 @@
+---
+// 404 (no blueprint section): text + link home + WhatsApp, one per locale.
+import Layout from '@/layouts/Layout.astro';
+import type { Lang } from '@/i18n/routes';
+import { path, useTranslations, whatsappUrl } from '@/i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<Layout lang={lang} title={t.pages.notFound.title} description={t.pages.notFound.description} noindex>
+  <main id="main" class="section-y site-container flex min-h-[70svh] flex-col justify-center gap-(--gap-title-intro) pt-32">
+    <p class="type-small text-muted-foreground">404</p>
+    <h1 class="type-display">{t.notFound.title}</h1>
+    <p class="type-lead">{t.notFound.text}</p>
+    <p class="type-body mt-6 flex flex-wrap gap-6">
+      <a class="underline underline-offset-4" href={path('home', lang)}>{t.notFound.home}</a>
+      <a class="underline underline-offset-4" href={whatsappUrl(lang)} target="_blank" rel="noopener">{t.whatsapp.label}</a>
+    </p>
+  </main>
+</Layout>

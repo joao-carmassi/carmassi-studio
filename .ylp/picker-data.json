@@ -1,0 +1,548 @@
+{
+  "project": "Carmassi Studio",
+  "ui": {
+    "title": "Carmassi Studio — escolha as referências",
+    "intro": [
+      "Escolha <strong>1 principal</strong> por seção e, se quiser, outros como <strong>detalhe</strong> para pegar algo específico. Use a nota de cada card para dizer o que quer daquele.",
+      "O comentário no fim da seção serve para quando nenhum serve ou você viu algo em outro site (cole o link).",
+      "No fim, clique em <strong>Copiar escolhas</strong> e cole no chat. Avisos ⚠ marcam seções com pouco liquid glass real."
+    ],
+    "keep": "Manter",
+    "kept": "Mantido",
+    "primary": "Principal",
+    "detail": "Detalhe",
+    "notePlaceholder": "O que você quer deste",
+    "freeTitle": "Outro / comentário",
+    "freeHint": "Nenhum serve, ou você viu em outro site? Descreva o que quer, com o link.",
+    "freePlaceholder": "Ex.: como o candidato 2, mas com o botão de https://…",
+    "commentWord": "comentário",
+    "open": "Abrir o site ao vivo ↗",
+    "zoom": "Ampliar captura de tela de",
+    "shotAlt": "Captura da seção em",
+    "layout": "Layout",
+    "motion": "Movimento",
+    "why": "Por quê",
+    "build": "Construir a partir de",
+    "none": "Nenhuma escolha ainda",
+    "progress": "{n} de {t} seções escolhidas",
+    "copy": "Copiar escolhas",
+    "copied": "Copiado",
+    "copyFail": "Selecione e copie",
+    "close": "Fechar",
+    "header": "Escolhas de referências",
+    "noPick": "(sem escolha)",
+    "primaryWord": "principal",
+    "detailWord": "detalhe"
+  },
+  "sections": [
+    {
+      "id": "style",
+      "title": "Estilo geral (página inteira)",
+      "desc": "O estilo liquid glass da página toda: fundo desenhado antes do vidro, vidro só em nav, botões, abas e um destaque (lente ou faixa de borda), temas claro e escuro em grafite + lima.",
+      "cands": [
+        {
+          "n": 1, "site": "Halo (template Liquid do 21st.dev)", "thumb": "screenshots/style-1.png",
+          "url": "https://liquid-liquid-glass-landing-page-with-real-refract-v1.21st.app/",
+          "layout": "Nav flutuante em pílula, lente arrastável no hero, palavras fantasmas gigantes e blobs de gradiente atrás; uma ideia por viewport, ~6400 px.",
+          "motion": "Blobs e palavras fantasmas à deriva; nav refrata o conteúdo que passa; lente arrastável; controles incham no hover; 6 temas (4 claros, 2 escuros).",
+          "why": "8,5 — encaixe 8 · acabamento 9 · movimento 9 · build 8 · +0 — Liquid glass real (35 filtros SVG, só Chromium). Fundo de palavras fantasmas e blobs, nav, lente e CTA de vidro mapeiam direto para grafite + lima; só trocar a paleta.",
+          "build": "Reanimate para layout e scroll; vidro com Liquid Glass UI (GlassButton, GlassTabs, GlassCard)."
+        },
+        {
+          "n": 4, "site": "Moneta Liquid Glass (Framer)", "thumb": "screenshots/style-4.png",
+          "url": "https://moneta-liquid-glass.framer.website",
+          "layout": "Editorial preto e branco; faixas de lente de borda a borda no topo e na base, tipografia condensada gigante, sem raio nas bordas.",
+          "motion": "Texto e fotos que passam pelas faixas de vidro são entortados com franjas cromáticas azul/laranja; marquee de logos; alternância claro/escuro.",
+          "why": "7,8 — encaixe 6 · acabamento 9 · movimento 8 · build 6 · +0,5 — Liquid glass real, a refração mais forte do conjunto. Tipografia extrema serve mais a portfólio que a estúdio que resolve problemas, e a biblioteca pode não suportar a faixa larga.",
+          "build": "Reanimate para layout e scroll; vidro com Liquid Glass UI (faixa larga e fina, a verificar)."
+        },
+        {
+          "n": 3, "site": "liquidGL demo (NaughtyDuk)", "thumb": "screenshots/style-3.png",
+          "url": "https://liquidgl.naughtyduk.com",
+          "layout": "Página cinza clara com \"palcos\" escuros arredondados que guardam o vidro (cartão de player, tab bar inferior); raio ~24 px.",
+          "motion": "Tab bar de vidro fixa sobre o conteúdo; cartão acompanha o palco; inchaço no hover nas demos.",
+          "why": "7,3 — encaixe 6 · acabamento 7 · movimento 7 · build 7 · +0,5 — Liquid glass real, lente suave. Palcos escuros com vidro dentro de página clara dão um bom padrão para o tema claro; a página parece documentação de biblioteca.",
+          "build": "Reanimate para o ritmo de palcos e seções; vidro com Liquid Glass UI."
+        },
+        {
+          "n": 2, "site": "Liquid Glass UI docs", "thumb": "screenshots/style-2.png",
+          "url": "https://liquidglass.onemorethink.dev",
+          "layout": "Fundo preto chapado com grade de linhas finas e marcas de corte; nav em pílula, controle slide-to-confirm, marquee no topo; sem acento de cor.",
+          "motion": "Marquee no topo, arrastar o slider, borda do vidro acende ao pressionar; WebGL para quando parado.",
+          "why": "7,0 — encaixe 4 · acabamento 7 · movimento 5 · build 10 · +0,5 — Liquid glass real, mas sobre fundo chapado parece igual sem o vidro. Paleta grafite e grade fina estão certas como dica; usar com fundo mais rico.",
+          "build": "Reanimate para grade, marcas de corte e marquee; vidro com Liquid Glass UI."
+        }
+      ]
+    },
+    {
+      "id": "navbar",
+      "title": "Navbar",
+      "desc": "Pílula flutuante de vidro com logo, itens, menu Serviços com 3 cards, botão de idioma, alternância de tema e CTA de WhatsApp; menu mobile.",
+      "cands": [
+        {
+          "n": 1, "site": "Framer \"Navbar Liquid Glass\" (demo Lumen)", "thumb": "screenshots/navbar-1.png",
+          "url": "https://www.framer.com/marketplace/components/navbar-liquid-glass/",
+          "layout": "Pílula centralizada de ~870 px: logo, 4 itens (2 com seta), botão primário na ponta. Dropdown em painel com título, texto, CTA e 3 cards de imagem.",
+          "motion": "Barra fixa com o fundo passando por baixo; item ativo ganha pílula mais clara; clique abre o painel e vira a seta. Opções: layout, vidro, tema claro/escuro.",
+          "why": "8,0 — encaixe 9 · acabamento 8 · movimento 7 · build 8 · +0 — Liquid glass real (filtro SVG). Pílula com dropdown de 3 cards é o menu Serviços, com claro e escuro embutidos. Faltam botões de idioma e tema e o menu mobile.",
+          "build": "Reanimate do layout e timing do dropdown; vidro com Liquid Glass UI (GlassTabs, GlassMenu/GlassPopover, GlassButton)."
+        },
+        {
+          "n": 3, "site": "Halo", "thumb": "screenshots/navbar-3.png",
+          "url": "https://liquid-liquid-glass-landing-page-with-real-refract-v1.21st.app/#root",
+          "layout": "Header fixo a 16 px do topo, pílula de ~700 px com logo, 4 links e CTA preto. Abaixo de md só logo e CTA, sem hambúrguer.",
+          "motion": "Pílula fixa, conteúdo passa por baixo e entorta na borda; link ganha destaque claro no hover; palavras fantasmas à deriva atrás.",
+          "why": "8,0 — encaixe 7 · acabamento 9 · movimento 8 · build 8 · +0 — Liquid glass real (Chromium, fallback fosco). É a pílula do estilo escolhido, refratando o conteúdo ao rolar. Sem dropdown, sem idioma, sem menu mobile.",
+          "build": "Reanimate do espaçamento e do destaque no hover; vidro com Liquid Glass UI (GlassTabs)."
+        },
+        {
+          "n": 4, "site": "Liquid Glass UI docs", "thumb": "screenshots/navbar-4.png",
+          "url": "https://liquidglass.onemorethink.dev/",
+          "layout": "Header sticky de 65 px com linha fina embaixo: logo, pílula central com 4 itens (Docs com dropdown), contador do GitHub, botão de tema e botão Menu (mobile). Dropdown com 5 itens e descrição.",
+          "motion": "Dropdown abre no hover; header sticky com conteúdo passando por baixo; marquee no topo; WebGL parado quando ocioso.",
+          "why": "7,3 — encaixe 4 · acabamento 7 · movimento 6 · build 10 · +0,5 — Liquid glass real (a própria biblioteca), mas sobre fundo preto lê como pílula cinza. Tem logo, dropdown com descrição, tema e Menu mobile já resolvidos.",
+          "build": "Reanimate do layout e timing; vidro com Liquid Glass UI (GlassMenu/GlassDropdownMenu, GlassTabs, GlassButton para o tema)."
+        },
+        {
+          "n": 2, "site": "Framer \"Refractive Glass Nav\" (demo Node)", "thumb": "screenshots/navbar-2.png",
+          "url": "https://www.framer.com/marketplace/components/refractive-glass-nav/",
+          "layout": "Pílula desktop de ~800 px (logo, links centrais, CTA escuro); versão mobile menor com hambúrguer que abre uma gaveta de links abaixo.",
+          "motion": "Link ativo ganha pílula clara; toque no hambúrguer desce a gaveta de vidro (mola fluida segundo a listagem).",
+          "why": "7,0 — encaixe 6 · acabamento 8 · movimento 7 · build 7 · +0 — Liquid glass real (deslocamento forte com dispersão cromática, a gaveta também refrata). Único com menu mobile de vidro; sem dropdown nem controles. Mesma ideia de pílula simples do Halo. Pago (US$ 15), só referência.",
+          "build": "Reanimate da abertura/fechamento da gaveta; vidro com Liquid Glass UI (GlassMenu)."
+        },
+        {
+          "n": 5, "site": "Skiper UI Apple Navbar (skiper38)", "thumb": "screenshots/navbar-5.png",
+          "url": "https://skiper-ui.com/v1/skiper38",
+          "layout": "Barra de 44 px de borda a borda com itens centralizados e ícones de busca e sacola; no hover cai um mega painel branco de 3 colunas e a página abaixo escurece e desfoca.",
+          "motion": "Hover abre o painel e troca o conteúdo com cross-fade entre itens; página atrás desfoca.",
+          "why": "7,0 — encaixe 4 · acabamento 8 · movimento 8 · build 8 · +0 — Sem vidro: barra branca chapada; o vidro entraria na pílula flutuante e no painel (GlassPopover com 3 serviços). Melhor coreografia de mega menu, com o fundo escurecendo.",
+          "build": "Seção premium Skiper UI (skiper38, componente Pro via CLI `pnpm dlx shadcn add @skiper-ui/skiper38`) ou reanimate da demo."
+        }
+      ]
+    },
+    {
+      "id": "hero",
+      "title": "Hero da home",
+      "desc": "Promessa de resultado em uma frase, subtítulo para o público, CTA \"Conte seu problema\" + WhatsApp e um elemento de prova, sobre um fundo vivo que o vidro consiga entortar.",
+      "cands": [
+        {
+          "n": 2, "site": "hyaline (template Framer de estúdio)", "thumb": "screenshots/hero-9.png",
+          "url": "https://hyaline.framer.website/#top",
+          "layout": "Tela cheia de 1 viewport sobre foto escura com canvas WebGL; linha com grade fina (declaração | serviços | cartão \"Booking Q1 2027\" com \"Let's talk\"); wordmark de vidro gigante ocupa o terço inferior.",
+          "motion": "Wordmark e foto renderizam em WebGL; o ponteiro arrasta as letras de vidro; links tingem no hover; foto brilha devagar.",
+          "why": "8,8 — encaixe 7 · acabamento 10 · movimento 9 · build 5 · +1,0 — Liquid glass real. Hero de estúdio web/SEO em que o vidro é o objeto da marca sobre foto, com cartão de CTA. Riscos: o wordmark é WebGL customizado, fora da biblioteca, e o título de resultado precisa crescer.",
+          "build": "Reanimate do layout e do canvas; o wordmark de vidro pode exigir shader próprio (checar a biblioteca antes), senão GlassCard grande sobre imagem."
+        },
+        {
+          "n": 1, "site": "Halo", "thumb": "screenshots/hero-4.png",
+          "url": "https://liquid-liquid-glass-landing-page-with-real-refract-v1.21st.app/#top",
+          "layout": "Tela cheia de 1 viewport, coluna central: selo, título de 152 px em 2 linhas, subtítulo, 2 CTAs (sólido + vidro), dock de temas; nav flutuante no topo.",
+          "motion": "Blobs e palavras fantasmas já em movimento; lente \"drag me\" arrastável que entorta as letras; CTAs incham no hover; dock troca a paleta toda; nav refrata ao rolar.",
+          "why": "8,5 — encaixe 8 · acabamento 9 · movimento 9 · build 8 · +0 — Liquid glass real (36 filtros SVG). Selo, título gigante, subtítulo e par de CTAs sólido + vidro encaixam em \"Conte seu problema\" + WhatsApp; a lente é o detalhe. Falta elemento de prova: adicionar um GlassCard pequeno.",
+          "build": "Reanimate para blobs, palavras fantasmas e arrasto da lente; vidro com Liquid Glass UI (GlassButton, GlassBadge, GlassCard, nav GlassMenu)."
+        },
+        {
+          "n": 3, "site": "Moneta Liquid Glass", "thumb": "screenshots/hero-3.png",
+          "url": "https://moneta-liquid-glass.framer.website/#hero",
+          "layout": "Tela cheia dividida: foto P&B de arquitetura à esquerda, off-white com wordmark condensado gigante à direita; faixas de vidro nas bordas superior e inferior; toggle de tema embaixo.",
+          "motion": "Faixas já entortam a foto com franja azul/laranja; foto e texto gigante são esmagados ao passar pelas faixas; grão por cima.",
+          "why": "7,5 — encaixe 5 · acabamento 9 · movimento 8 · build 6 · +0,5 — Liquid glass real (faixas de lente nas bordas). Entorta tudo ao rolar, mas não há espaço para subtítulo e prova, e o tom é de portfólio.",
+          "build": "Reanimate do layout dividido e do scroll; faixa larga e fina com Liquid Glass UI (verificar suporte)."
+        },
+        {
+          "n": 5, "site": "Morphin Shaders Hero", "thumb": "screenshots/hero-1.png",
+          "url": "https://morphin.dev/components/shaders-hero-section",
+          "layout": "1 viewport com fundo shader em tela cheia; nav no topo; embaixo à esquerda: selo, título serifado + sans, subtítulo de 2 linhas, 2 CTAs (contorno + sólido).",
+          "motion": "Shader fluindo desde o load, reage ao ponteiro; hovers nos CTAs e links.",
+          "why": "7,3 — encaixe 6 · acabamento 7 · movimento 7 · build 9 · +0 — Sem vidro: a pilha de conteúdo é idêntica à nossa e o shader é fundo pronto; o vidro entraria na nav, nos 2 CTAs e no selo. Hero genérico de SaaS.",
+          "build": "Seção premium Morphin (shadcn CLI / Get code); fundo com Paper Shaders https://shaders.paper.design."
+        },
+        {
+          "n": 4, "site": "Skiper UI CrazyHero (skiper12)", "thumb": "screenshots/hero-2.png",
+          "url": "https://skiper-ui.com/v1/skiper12",
+          "layout": "Tela cheia preta; objeto líquido WebGL no centro, título de 3 linhas embaixo à esquerda, linha de metadados e CTA branco no canto.",
+          "motion": "Fluido se forma e assenta; o cursor mexe no fluido (ondas e brilhos seguem o ponteiro); simulação contínua.",
+          "why": "7,0 — encaixe 5 · acabamento 8 · movimento 9 · build 6 · +0 — Sem vidro: objeto líquido WebGL, não um controle refratando; o vidro entraria em nav, CTA e WhatsApp sobre o fluido. Layout de evento, pouco espaço de conteúdo; componente Pro.",
+          "build": "Seção premium Skiper UI (`@skiper-ui/skiper12`, Pro) ou reanimate da demo."
+        }
+      ]
+    },
+    {
+      "id": "problems",
+      "title": "Problemas que resolvemos",
+      "desc": "4 a 6 problemas do cliente nas palavras dele, cada um com uma linha de resposta e link para o serviço. ⚠ só 1 exemplo real de liquid glass encontrado; melhor nota 8,3.",
+      "cands": [
+        {
+          "n": 1, "site": "Halo #features", "thumb": "screenshots/problems-1.png",
+          "url": "https://liquid-liquid-glass-landing-page-with-real-refract-v1.21st.app/#features",
+          "layout": "Contido (~970 px), grade 3 x 2 de cards de ~380 x 220 px, raio 30 px; eyebrow, título de 2 linhas e subtítulo acima. ~1,3 viewport.",
+          "motion": "Palavras fantasmas, blobs e formas flutuam atrás dos cards; card sobe 4 px no hover em 500 ms.",
+          "why": "8,3 — encaixe 8 · acabamento 9 · movimento 7 · build 9 · +0 — Liquid glass real (backdrop-filter com filtro SVG, ~35 filtros). 6 cards de vidro sobre palavras fantasmas = 4 a 6 problemas, cada um com linha e link; fácil de construir com GlassCard.",
+          "build": "Reanimate da grade e da deriva do fundo; vidro com Liquid Glass UI GlassCard (`live` só se o fundo se mexer)."
+        },
+        {
+          "n": 4, "site": "Single Grain \"Built for How Buyers Find You Now\"", "thumb": "screenshots/problems-5.png",
+          "url": "https://www.singlegrain.com/#:~:text=Built%20for%20How%20Buyers%20Find%20You%20Now",
+          "layout": "Contido (~940 px), grade 3 x 2 de cards brancos de ~300 x 385 px sobre cinza claro, eyebrow em pílula e título com palavra-chave em negrito.",
+          "motion": "Nenhum movimento visto; sem mudança visível no hover.",
+          "why": "7,0 — encaixe 4 · acabamento 6 · movimento 4 · build 10 · +1,0 — Sem vidro: cards brancos que ficariam iguais com botões de vidro. Padrão de texto mais próximo do nosso setor (card = frase do comprador + o que fazemos + link), mas a mesma grade 3 x 2 do Halo.",
+          "build": "shadcn/ui Card + Button; revelação ao rolar com componente animado pequeno (Animate UI), se quiser."
+        },
+        {
+          "n": 3, "site": "Skiper UI Hover expand (skiper35)", "thumb": "screenshots/problems-3.png",
+          "url": "https://skiper-ui.com/v1/skiper35",
+          "layout": "Tela cheia, ~15 trilhos verticais com linhas finas; cada um com ~52 px e texto girado, o trilho sob o ponteiro cresce para ~290 px com foto.",
+          "motion": "Hover expande o trilho, os vizinhos se comprimem e a foto aparece; o trilho expandido segue o cursor.",
+          "why": "7,0 — encaixe 4 · acabamento 8 · movimento 8 · build 8 · +0 — Sem vidro: fundo escuro chapado; o vidro entraria no cartão do trilho expandido e no CTA dentro dele. Revelação ousada, mas feita para muitos itens com foto e precisa de versão mobile (acordeão vertical).",
+          "build": "Seção premium Skiper UI (`pnpm dlx shadcn add @skiper-ui/skiper35`); mobile vira acordeão."
+        },
+        {
+          "n": 5, "site": "Liquid Glass UI docs, chips + grade com linhas", "thumb": "screenshots/problems-2.png",
+          "url": "https://liquidglass.onemorethink.dev/#:~:text=The%20components.",
+          "layout": "Contido (~1080 px) entre marcas de corte: frase central, fileira de chips e faixa de 5 células de ~216 px com linhas finas. ~530 px de altura.",
+          "motion": "Nada visto na seção; só a nav de vidro da página permanece sobre o conteúdo.",
+          "why": "6,3 — encaixe 4 · acabamento 7 · movimento 4 · build 8 · +0,5 — Sem vidro nesta seção (fundo preto chapado). Ideia boa: chips com as frases do cliente trocando o painel de resposta (GlassTabs), vidro no chip ativo; a interação não foi inspecionada.",
+          "build": "shadcn/ui + Liquid Glass UI GlassTabs para os chips; grade e marcas de corte por reanimate."
+        },
+        {
+          "n": 2, "site": "Morphin Expandable Card Stack", "thumb": "screenshots/problems-4.png",
+          "url": "https://morphin.dev/components/animated-expandable-card-stack",
+          "layout": "Coluna única contida, linhas de ~395 x 75 px com raio ~14 px (miniatura + rótulo + título + seta); pilha aberta com ~580 px.",
+          "motion": "Pilha fechada se desdobra em lista com stagger ao clicar; linha ganha borda clara no hover; linha expande com a resposta.",
+          "why": "6,0 — encaixe 4 · acabamento 7 · movimento 7 · build 6 · +0 — Sem vidro: cards escuros chapados; o vidro entraria nas linhas (GlassCard/GlassAccordion), o que quebra a regra de painéis simples. Padrão diferente de grade, mas o código é Pro.",
+          "build": "Seção premium Morphin (código no plano Pro) ou reanimate da demo."
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "title": "Serviços",
+      "desc": "Exatamente 3 serviços, cada um com problema, resultado, 3 a 4 entregas e link.",
+      "cands": [
+        {
+          "n": 1, "site": "Terradactyl (agência de QA)", "thumb": "screenshots/services-9.png",
+          "url": "https://terradactyl.xyz/#services",
+          "layout": "Tela cheia com pin: título gigante (~120 px) atrás e baralho de 5 cards de vidro em arco 3D; 3 visíveis por vez; blobs de gradiente verde, azul e amarelo preenchem a tela.",
+          "motion": "Ao rolar, o título desfoca e entra, o baralho sobe e abre em leque 3D com o card ativo centralizado; o título fica fixo atrás, visto através do vidro; cursor personalizado.",
+          "why": "9,0 — encaixe 8 · acabamento 9 · movimento 9 · build 6 · +1,0 — Liquid glass real (cards desenhados em WebGL, 5 canvas). Um card por serviço sobre título gigante e blobs, já perto da nossa lima. O baralho fixo precisa de versão empilhada para mobile e reduced-motion.",
+          "build": "Reanimate do baralho fixo e da revelação com desfoque; vidro com Liquid Glass UI GlassCard (`live`), entregas em texto e link em GlassButton asChild."
+        },
+        {
+          "n": 2, "site": "Halo #features", "thumb": "screenshots/services-1.png",
+          "url": "https://liquid-liquid-glass-landing-page-with-real-refract-v1.21st.app/#features",
+          "layout": "Contido (~1200 px), grade 3 x 2 de cards de 380 px com título e introdução centralizados; palavras fantasmas e formas coloridas atrás. ~1 viewport.",
+          "motion": "Palavras fantasmas e blobs em parallax atrás; card sobe 4 px no hover (500 ms); nav de vidro refrata ao passar.",
+          "why": "8,0 — encaixe 7 · acabamento 9 · movimento 7 · build 9 · +0 — Liquid glass real (filtro SVG, raio 30 px). Grade de vidro fácil de reduzir a uma fileira de 3; é preciso adicionar a lista de entregas e trocar o pastel por grafite + lima.",
+          "build": "Reanimate do fundo de palavras fantasmas e do hover; vidro com Liquid Glass UI (GlassCard por serviço, GlassButton no link)."
+        },
+        {
+          "n": 3, "site": "liquidGL features (acordeão + palco de vidro)", "thumb": "screenshots/services-8.png",
+          "url": "https://liquidgl.naughtyduk.com/#:~:text=Tuned%20for%20realism",
+          "layout": "Página cinza clara, conteúdo ~1290 px em 2 colunas: acordeão à esquerda (número, título, tag, +/x) e palco arredondado grande (~55%) à direita com foto e demo de vidro.",
+          "motion": "Clicar numa linha abre ela e fecha as outras, troca o fundo do palco e o vidro reage (lente estica, aberração, tinta); o vidro segue o cursor com viscosidade.",
+          "why": "8,0 — encaixe 7 · acabamento 8 · movimento 8 · build 7 · +0,5 — Liquid glass real (lente WebGPU/WebGL sobre fotos). 3 serviços em lista simples com um palco de vidro sobre foto por serviço: poucas superfícies de vidro e muito legível.",
+          "build": "Reanimate do acordeão + troca de palco (shadcn Accordion para a lista); vidro com Liquid Glass UI (GlassCard ou GlassTabs sobre foto de case)."
+        },
+        {
+          "n": 4, "site": "hyaline Services", "thumb": "screenshots/services-7.png",
+          "url": "https://hyaline.framer.website/#services",
+          "layout": "Tela cheia escura em 2 colunas: imagem alta à esquerda (troca por linha) e lista numerada (001 a 004) com +/- e linhas finas à direita; título \"Services.\" gigante com contagem.",
+          "motion": "Clicar numa linha abre um resultado de uma linha e chips de entregas, e a imagem faz cross-fade.",
+          "why": "8,0 — encaixe 4 · acabamento 9 · movimento 7 · build 8 · +1,0 — Sem vidro: o vidro seriam só chips e botão. Melhor estrutura de resultado + tags de entregas de um estúdio; mesmo padrão lista + troca de mídia do liquidGL (aproveitar só os chips como detalhe).",
+          "build": "Reanimate da expansão de linha e troca de imagem; shadcn Accordion + Animate UI."
+        },
+        {
+          "n": 5, "site": "Linear, linha \"shared foundation\"", "thumb": "screenshots/services-6.png",
+          "url": "https://linear.app/#:~:text=Build%20on%20a%20shared%20foundation",
+          "layout": "Contido (~1100 px) escuro: diagrama de fluxo e linha de 3 células com divisórias finas, cada uma com ilustração, palavra de destaque + frase e botão circular com seta.",
+          "motion": "Ilustrações surgem ao rolar; seta preenche de branco no hover e a ilustração clareia.",
+          "why": "6,8 — encaixe 4 · acabamento 9 · movimento 6 · build 8 · +0 — Sem vidro: seção comum com seta; o vidro entraria na seta (GlassButton) e as ilustrações sobre blobs. Padrão de 3 células limpo, ecoa as marcas de corte; falta lista de entregas.",
+          "build": "shadcn/ui Card + hover de seta (Animate UI); reanimate só no clareamento da ilustração e no preenchimento da seta."
+        }
+      ]
+    },
+    {
+      "id": "cases",
+      "title": "Cases",
+      "desc": "3 cases em destaque na home (problema, solução, resultado) e padrão para o índice de Cases. ⚠ só 1 exemplo real de liquid glass encontrado (parcial); melhor nota 8,5.",
+      "cands": [
+        {
+          "n": 3, "site": "basement.studio Featured Projects", "thumb": "screenshots/cases-3.png",
+          "url": "https://basement.studio/#:~:text=Featured%20Projects",
+          "layout": "Tela cheia com margens de 12 px e linhas finas; cada linha tem mídia (~58%, 790 px de altura) e coluna com pitch, nome do cliente e tags de serviço; 1 coluna no mobile.",
+          "motion": "Linhas sticky, a próxima desliza por cima; ponteiro vira rótulo \"[View Project]\" e a mídia troca para frame de vídeo; cursor personalizado; dither em loop.",
+          "why": "8,5 — encaixe 5 · acabamento 10 · movimento 9 · build 6 · +1,0 — Sem vidro: ele entraria no rótulo do cursor e nas tags sobre a mídia. Cliente + pitch + tags por linha encaixa em problema/solução/resultado; precisa de vídeo ou prints reais dos cases.",
+          "build": "Reanimate (linhas sticky, rótulo do cursor, troca de mídia); imagens e vídeo com prints reais dos cases."
+        },
+        {
+          "n": 4, "site": "Locomotive Featured work", "thumb": "screenshots/cases-4.png",
+          "url": "https://www.locomotive.ca/en#:~:text=Featured%20work",
+          "layout": "Lista de texto em tela cheia: cada cliente em serifa condensada de ~110 px, linhas de ~160 px com divisória fina; coluna única.",
+          "motion": "No hover uma imagem pequena abre dentro do título e empurra as palavras; a linha esmaece.",
+          "why": "8,0 — encaixe 4 · acabamento 9 · movimento 7 · build 8 · +1,0 — Sem vidro: ele entraria só nas abas (GlassTabs de segmento). Lista filtrável elegante para o índice de Cases, mas sem linha de problema/resultado (adicionar).",
+          "build": "Reanimate da imagem dentro do título; lista estática com shadcn."
+        },
+        {
+          "n": 5, "site": "Morphin Liquid Glass Carousel", "thumb": "screenshots/cases-5.png",
+          "url": "https://morphin.dev/components/liquid-glass-carousel-gsap-react",
+          "layout": "Palco de 100vw x 100vh escuro: 3 imagens visíveis e 2 cortadas nas bordas, título embaixo à esquerda, contador \"04 / 07\" embaixo à direita.",
+          "motion": "Arrastar move a faixa e as imagens curvam como lente nas bordas, títulos mudam.",
+          "why": "7,5 — encaixe 7 · acabamento 8 · movimento 8 · build 7 · +0 — Liquid glass real, parcial (distorção WebGL nas bordas, não é a biblioteca). Único com vidro de verdade: capas de case entortando nas bordas; um case por slide.",
+          "build": "shadcn/ui Carousel (só ele); tempos, easing e tamanhos da demo via reanimate; contador e setas em GlassButton/GlassTabs. Código Morphin é Pro."
+        },
+        {
+          "n": 1, "site": "Morphin Stacked Scroll Cards (tilt 3D)", "thumb": "screenshots/cases-1.png",
+          "url": "https://morphin.dev/components/stacked-scroll-cards-with-3d-tilt-animation-react-gsap",
+          "layout": "Contido (cards de 1180 px, ~1 viewport de altura), pilha de 5; cada card com título, pitch de uma linha e mockup de navegador com o site real; 1 coluna.",
+          "motion": "Cada card fica sticky e o anterior recua com tilt 3D e escurece; pílula \"Discuss the project\" ganha anel azul no hover.",
+          "why": "7,0 — encaixe 6 · acabamento 8 · movimento 8 · build 6 · +0 — Sem vidro: o vidro entraria na pílula de CTA e num chip de resultado sobre o print. Mockups de sites reais em pilha de 3 funcionam bem; código Pro.",
+          "build": "Seção premium Morphin (Pro) ou reanimate da demo (sticky + transform, sem GSAP global)."
+        },
+        {
+          "n": 6, "site": "Skiper UI Hover expand (skiper35)", "thumb": "screenshots/cases-6.png",
+          "url": "https://skiper-ui.com/v1/skiper35",
+          "layout": "17 colunas verticais com nomes girados e uma expandida (~200 px) com imagem e ano; linhas finas entre colunas; no mobile precisa de versão horizontal.",
+          "motion": "Hover alarga a coluna e revela a imagem, as outras deslizam com mola; rótulo continua girado.",
+          "why": "7,0 — encaixe 4 · acabamento 8 · movimento 8 · build 8 · +0 — Sem vidro: um GlassCard com problema/solução/resultado entraria sobre a imagem da coluna expandida. Serve a muitos itens, não a 3 cases; fraco no mobile.",
+          "build": "Seção premium Skiper UI (`pnpm dlx shadcn add @skiper-ui/skiper35`) ou reanimate."
+        }
+      ]
+    },
+    {
+      "id": "process",
+      "title": "Como funciona",
+      "desc": "4 etapas (Conversa, Plano, Construção, Lançamento e medição) e o que o cliente recebe, com prazo. ⚠ só 1 exemplo real de liquid glass encontrado; melhor nota 8,0.",
+      "cands": [
+        {
+          "n": 1, "site": "Halo, 3 cards sobre palavra fantasma", "thumb": "screenshots/process-3.png",
+          "url": "https://liquid-liquid-glass-landing-page-with-real-refract-v1.21st.app/#pricing",
+          "layout": "Contido, 3 cards de vidro iguais (~366 x 168 px, raio 30 px, vão de 16 px) numa fileira de ~930 px sobre palavra fantasma gigante; seção de 360 px. Seção sem id: use #pricing e role uma tela acima.",
+          "motion": "Palavras fantasmas e blobs derivam atrás dos cards, então o vidro refrata conteúdo que muda; lente arrastável e dock de temas na página.",
+          "why": "8,0 — encaixe 7 · acabamento 9 · movimento 7 · build 9 · +0 — Liquid glass real (filtro SVG, Chromium). 3 cards = Conversa / Plano / Construção com o prazo como número grande; é preciso um 4º card ou grade 2 x 2.",
+          "build": "Reanimate da deriva do fundo e da fileira de cards; vidro com Liquid Glass UI GlassCard (`live` só se o fundo se mexer)."
+        },
+        {
+          "n": 3, "site": "Skiper UI SVG follow scroll (skiper19)", "thumb": "screenshots/process-2.png",
+          "url": "https://skiper-ui.com/v1/skiper19",
+          "layout": "Tela cheia off-white com título gigante (~100 px, 3 linhas) e um traço grosso de lima (~18 px) que o contorna; ~3,9 viewports de rolagem.",
+          "motion": "O traço se desenha sozinho conforme a rolagem (linha de progresso).",
+          "why": "8,0 — encaixe 7 · acabamento 8 · movimento 9 · build 8 · +0 — Sem vidro: o traço já é a lima da marca e passa atrás de badges de etapa onde o vidro entortaria a linha. Componente gratuito via CLI.",
+          "build": "Seção premium Skiper UI (`@skiper-ui/skiper19`, gratuito) com caminho SVG próprio pelas 4 etapas; movimento por reanimate se a demo diferir."
+        },
+        {
+          "n": 5, "site": "UpSites \"Como contratar seu novo site\"", "thumb": "screenshots/process-6.png",
+          "url": "https://upsites.digital/#como-funciona",
+          "layout": "Contido (~930 px), 3 cards brancos em fileira (ícone, título, 3 linhas, raio ~14 px) entre faixa clara e escura; abaixo \"Como funciona nosso processo\" e \"O que sua empresa recebe\".",
+          "motion": "Cards parecem estáticos; decoração de estrelas na faixa escura.",
+          "why": "6,8 — encaixe 4 · acabamento 5 · movimento 4 · build 10 · +1,0 — Sem vidro: cards brancos estáticos; o vidro entraria como GlassCard sobre blobs lima e grafite e no CTA. Padrão do mercado brasileiro em português: 3 passos e um bloco \"o que você recebe\".",
+          "build": "Estático: shadcn Card; movimento com componente pequeno do Animate UI (ou scroll-craft se nenhum servir)."
+        },
+        {
+          "n": 2, "site": "Morphin Stacked Scroll Cards", "thumb": "screenshots/process-4.png",
+          "url": "https://morphin.dev/components/stacked-scroll-cards-with-3d-tilt-animation-react-gsap",
+          "layout": "Contido, coluna de cards largos (~925 px, raio ~20 px) com título, descrição de uma linha e imagem de navegador; os anteriores recuam e inclinam.",
+          "motion": "Cada card fixa e o próximo desliza por cima; os antigos diminuem e inclinam em 3D (GSAP ScrollTrigger); pílula com brilho azul orbitando.",
+          "why": "6,8 — encaixe 5 · acabamento 8 · movimento 8 · build 6 · +0 — Sem vidro: cards escuros chapados; o vidro iria só no CTA e no badge do número da etapa. Um card empilhado por etapa dá noção de progresso; código Pro.",
+          "build": "Seção premium Morphin (plano pago) ou reanimate da demo."
+        },
+        {
+          "n": 4, "site": "Linear Intake – Plan – Build – Review", "thumb": "screenshots/process-7.png",
+          "url": "https://linear.app/#:~:text=Structured%20context%20for%20your%20software%20factory",
+          "layout": "Contido (~1100 px): 4 caixas com contorno ligadas por setas e linhas em L que descem para uma grade de 3 cards \"o que você recebe\". ~1 viewport.",
+          "motion": "Visuais dos cards surgem ao rolar; animação ambiente discreta dentro dos visuais; hover não verificado.",
+          "why": "6,5 — encaixe 5 · acabamento 9 · movimento 5 · build 7 · +0 — Sem vidro: o vidro seriam só os chips de etapa (GlassTabs). Fluxo de 4 etapas mais claro do conjunto, com a linha \"o que você recebe\" logo abaixo; grade fina combina com o estúdio.",
+          "build": "Reanimate dos conectores e dos visuais dos cards; shadcn Card/Tabs para a estrutura."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "FAQ",
+      "desc": "6 a 8 perguntas (preço, prazo, domínio, SEO, manutenção) em acordeão, com espaço para o CTA de WhatsApp. ⚠ só 2 exemplos reais de liquid glass encontrados; melhor nota 8,8.",
+      "cands": [
+        {
+          "n": 1, "site": "Halo #faq", "thumb": "screenshots/faq-1.png",
+          "url": "https://liquid-liquid-glass-landing-page-with-real-refract-v1.21st.app/#faq",
+          "layout": "Contido e centralizado: eyebrow \"FAQ\" e título de 2 linhas, pilha de 4 pílulas de vidro (máx. 800 px, vão de 12 px); ~896 px de altura; coluna única em qualquer largura.",
+          "motion": "Palavras fantasmas e blobs derivam atrás das pílulas; clique abre a linha (cresce de 72 px) e gira o \"+\". O hash do link não rola sozinho: role até a seção.",
+          "why": "8,8 — encaixe 9 · acabamento 9 · movimento 7 · build 10 · +0 — Liquid glass real (refração SVG, as letras fantasmas entortam na borda). Pílulas de vidro sobre palavras fantasmas, direto com GlassAccordion keepMounted; passa de 4 para 6–8 perguntas sem mudar o padrão.",
+          "build": "GlassAccordion (keepMounted) do Liquid Glass UI nas pílulas; reanimate do fundo (blobs + palavras fantasmas) e do espaçamento."
+        },
+        {
+          "n": 6, "site": "Liquid Glass UI docs, Accordion", "thumb": "screenshots/faq-6.png",
+          "url": "https://liquidglass.onemorethink.dev/docs/accordion",
+          "layout": "Painel de demonstração contido na grade da documentação: pílulas em coluna sobre grade fina preta; o item aberto vira um cartão largo e os vizinhos abrem espaço; botões de subir/descer.",
+          "motion": "Hover levanta e clareia a pílula; clique faz a pílula crescer em largura e altura até virar cartão; variantes de vários abertos e de tiles.",
+          "why": "7,8 — encaixe 4 · acabamento 7 · movimento 8 · build 10 · +0,5 — Liquid glass real (WebGL2). É o próprio componente que usaremos e o reveal pílula-vira-cartão é bom, mas sobre fundo preto chapado parece igual sem vidro. Usar como especificação do componente, com o fundo do Halo.",
+          "build": "GlassAccordion do Liquid Glass UI (https://liquidglass.onemorethink.dev/docs/accordion.md), `keepMounted`."
+        },
+        {
+          "n": 3, "site": "Vercel pricing FAQ", "thumb": "screenshots/faq-3.png",
+          "url": "https://vercel.com/pricing#pricing-faq-heading",
+          "layout": "Grade de 12 colunas: título à esquerda (cols 1–5) e lista à direita (cols 6–12); linhas numeradas 01 a 14 com divisórias finas e seta; 1 coluna abaixo de md; ~1,3 viewport.",
+          "motion": "Sem movimento no load ou scroll; clique abre `<details>` e empurra a lista, seta vira.",
+          "why": "6,8 — encaixe 4 · acabamento 8 · movimento 4 · build 9 · +0,5 — Sem vidro: seção comum; o vidro iria nas linhas (GlassAccordion), no botão de WhatsApp sob o título, sobre blobs. Divisão título/CTA à esquerda + acordeão à direita deixa espaço para o WhatsApp; números 01 dão ritmo editorial.",
+          "build": "Layout shadcn/ui Accordion estático trocado por GlassAccordion keepMounted; grade de 2 colunas do CSS vivo."
+        },
+        {
+          "n": 5, "site": "Squarespace pt-BR, FAQ de preços", "thumb": "screenshots/faq-5.png",
+          "url": "https://pt.squarespace.com/precos#faq",
+          "layout": "Faixa preta de borda a borda: título \"Perguntas frequentes\" à esquerda (~25%) e acordeão à direita (~55%); 12 perguntas com linhas finas e \"+\"; perguntas longas quebram em 2 linhas.",
+          "motion": "Sem movimento; clique alterna `aria-expanded` e expande a resposta.",
+          "why": "6,3 — encaixe 4 · acabamento 6 · movimento 4 · build 9 · +0,5 — Sem vidro: seção comum, o vidro seria o mesmo do Vercel. As mesmas perguntas que vamos responder (plano grátis, domínio, cancelar), em português; layout igual ao do Vercel.",
+          "build": "Layout shadcn/ui Accordion; GlassAccordion keepMounted."
+        },
+        {
+          "n": 7, "site": "Webflow, FAQ por categorias", "thumb": "screenshots/faq-7.png",
+          "url": "https://webflow.com/pricing#:~:text=Frequently%20asked%20questions",
+          "layout": "Contido em 2 colunas: grupos com rótulo de categoria à esquerda e acordeão à direita; ~2190 px (3 viewports); divisórias finas e ícones +/- azuis.",
+          "motion": "Cor do texto da pergunta transiciona no hover; clique abre `<details>` (15 na página).",
+          "why": "6,0 — encaixe 3 · acabamento 7 · movimento 4 · build 8 · +0,5 — Sem vidro: fundo preto chapado; o vidro iria nas linhas (GlassAccordion) e nas categorias (GlassTabs). Só vale se passarmos de 8 perguntas (Preço / Prazo / SEO / Manutenção); com 6 a 8 o agrupamento pesa.",
+          "build": "shadcn/ui Tabs ou GlassTabs + GlassAccordion; layout do CSS vivo."
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "Contato / CTA final",
+      "desc": "Formulário curto (nome, e-mail, problema, mensagem) com WhatsApp e o que acontece depois, que convide a descrever o problema. ⚠ só 2 exemplos reais de liquid glass encontrados; melhor nota 8,3.",
+      "cands": [
+        {
+          "n": 3, "site": "Metalab \"Say hey.\"", "thumb": "screenshots/contact-6.png",
+          "url": "https://www.metalab.com/contact",
+          "layout": "Tela cheia de 1 viewport em 2 colunas: título serifado \"Say hey.\" (~80 px) + 3 parágrafos + e-mail à esquerda; formulário 2 x 2 (nome, e-mail, como nos conheceu, estágio) + mensagem + botão Submit à direita, campos só com linha embaixo.",
+          "motion": "Submit ganha brilho fino na borda no hover; cursor de ponto branco; relógio de hora local e toggle de tema no header.",
+          "why": "8,3 — encaixe 6 · acabamento 9 · movimento 6 · build 8 · +1,0 — Sem vidro: fundo preto e linhas finas; o vidro iria no Submit (GlassActionButton), no select e no WhatsApp sobre um blob lima. Melhor divisão do conjunto: pitch humano à esquerda, formulário leve à direita, mapeia direto para nome, e-mail, problema e mensagem.",
+          "build": "Reanimate do cursor de ponto e do brilho do Submit; layout com shadcn Form/Input/Select; vidro com Liquid Glass UI."
+        },
+        {
+          "n": 5, "site": "Liquid Glass UI docs, Input", "thumb": "screenshots/contact-8.png",
+          "url": "https://liquidglass.onemorethink.dev/docs/input",
+          "layout": "Página de docs: cartão de prévia de ~608 px com campo em pílula de ~260 px e botão azul; fundo de grade fina; 3 colunas (menu, conteúdo, índice).",
+          "motion": "Ao digitar, um botão de limpar se solta do campo como gota e derrete ao limpar; valor inválido sacode o campo e a mensagem sobe; botão incha ao pressionar.",
+          "why": "7,8 — encaixe 4 · acabamento 7 · movimento 8 · build 10 · +0,5 — Liquid glass real (WebGL2). Prova do que fazem GlassInput, GlassSelect e GlassActionButton, mas é uma demo de componente sobre fundo chapado, não uma seção; serve como especificação dos campos.",
+          "build": "Biblioteca Liquid Glass UI (https://liquidglass.onemorethink.dev/docs/input.md: GlassInput, GlassSelect, GlassActionButton, GlassDateReel para o prazo)."
+        },
+        {
+          "n": 1, "site": "Halo, painel de CTA final", "thumb": "screenshots/contact-1.png",
+          "url": "https://liquid-liquid-glass-landing-page-with-real-refract-v1.21st.app/#:~:text=Make%20room%20to%20think",
+          "layout": "Seção de borda a borda com painel centralizado de ~970 px (raio ~36 px, ~716 px de altura), coluna única; rodapé logo abaixo.",
+          "motion": "Painel estático; palavras fantasmas e blobs passam atrás e a nav refrata acima; dock troca a paleta.",
+          "why": "7,5 — encaixe 6 · acabamento 9 · movimento 7 · build 8 · +0 — Liquid glass real (SVG, Chromium). Vidro sobre fundo vivo, mas sem formulário, e um painel grande de vidro como seção quebra a regra de que GlassCard é pequeno.",
+          "build": "Reanimate do layout e da deriva do fundo; vidro com Liquid Glass UI (GlassCard, GlassButton, GlassActionButton para enviar)."
+        },
+        {
+          "n": 4, "site": "Framer \"Your next idea starts here\"", "thumb": "screenshots/contact-9.png",
+          "url": "https://www.framer.com/#:~:text=Your%20next%20idea%20starts%20here",
+          "layout": "Contido, coluna central de ~480 px: título de ~44 px, cartão de textarea de ~120 px com seta de enviar, 4 chips de sugestão e link \"Start without AI\"; ~0,8 viewport sobre preto.",
+          "motion": "Chips mudam o preenchimento no hover; clicar num chip reescreve o placeholder, que também troca sozinho em ciclo.",
+          "why": "7,5 — encaixe 6 · acabamento 8 · movimento 7 · build 7 · +0,5 — Sem vidro: cartão escuro chapado; o vidro iria na seta, nos chips (GlassButtonGroup) e no cartão sobre brilho lima. Caixa única \"descreva seu problema\" com chips (site novo / SEO / app) é um primeiro passo convidativo.",
+          "build": "Reanimate do placeholder em ciclo e dos chips; layout com shadcn Textarea + Badge/Button."
+        },
+        {
+          "n": 2, "site": "UpSites, modal de briefing em etapas", "thumb": "screenshots/contact-2.png",
+          "url": "https://upsites.digital/",
+          "layout": "Modal de ~755 x 515 px em 2 colunas sobre página escurecida: pitch azul-marinho com 3 bullets de confiança à esquerda e formulário branco com trilho de 4 etapas à direita. Abra um botão \"Peça um Orçamento\".",
+          "motion": "Abre com fade/escala e a página atrás desfoca; \"Continuar\" é pílula verde; a transição entre etapas não foi confirmada.",
+          "why": "7,0 — encaixe 6 · acabamento 6 · movimento 5 · build 7 · +1,0 — Sem vidro: cartão branco sólido; o vidro iria nas etapas, no botão (GlassActionButton) e nas opções como chips, com o modal liso. Campos e etapas exatos (nome, WhatsApp, tipo de projeto, prazo) e bullets de confiança do mercado brasileiro; acabamento datado.",
+          "build": "Reanimate do modal e das transições; shadcn Dialog + form, controles de vidro do Liquid Glass UI (GlassDialog, GlassInput, GlassTabs, GlassActionButton)."
+        }
+      ]
+    },
+    {
+      "id": "footer",
+      "title": "Rodapé",
+      "desc": "Logo + promessa, 6 grupos de links (Serviços x3, Cases, Sobre, Blog, Contato), seletor de idioma, contato e linha legal; o vidro fica só na pílula de idioma e nos chips. ⚠ vidro real em só 3 candidatos, todos abaixo de 8; melhor nota 8,5.",
+      "cands": [
+        {
+          "n": 4, "site": "Locomotive", "thumb": "screenshots/footer-4.png",
+          "url": "https://locomotive.ca/en",
+          "layout": "Tela cheia branca (~1 viewport): linha com wordmark, nav e \"Let's talk\"; 4 colunas com títulos sublinhados; endereço, telefone e e-mail em serifa gigante com ícones; copyright embaixo. No mobile só o bloco de contato.",
+          "motion": "Sublinhado nos links no hover; sem outro movimento.",
+          "why": "8,5 — encaixe 7 · acabamento 9 · movimento 5 · build 9 · +1,0 — Sem vidro: ele entraria no \"Let's talk\", na pílula de idioma e no WhatsApp flutuante sobre um blob lima. Colunas + bloco de contato gigante (e-mail, WhatsApp, cidade) + link de idioma batem com o rodapé do briefing.",
+          "build": "Layout estático shadcn (grade) + sublinhado de link do Animate UI."
+        },
+        {
+          "n": 2, "site": "Moneta \"Thank you.\"", "thumb": "screenshots/footer-2.png",
+          "url": "https://moneta-liquid-glass.framer.website/#:~:text=Thank%20you",
+          "layout": "Tela cheia: wordmark condensado gigante (~1400 px) preto sobre off-white, só toggle de tema, nav e selo; ~1,5 viewport; sem colunas nem legal (é um fecho, não um rodapé completo).",
+          "motion": "O texto passa pelas faixas de vidro no topo e na base e é entortado com franjas azul/laranja; grão e toggle claro/escuro.",
+          "why": "7,8 — encaixe 6 · acabamento 9 · movimento 8 · build 6 · +0,5 — Liquid glass real (faixas de lente com dispersão cromática). Wordmark gigante atravessando uma lente é a melhor ideia de \"vidro entorta o texto\": uma faixa \"CARMASSI\" sob as colunas. A faixa não foi verificada na biblioteca.",
+          "build": "Reanimate do scroll e do texto; faixa de vidro com Liquid Glass UI (checar forma larga e fina) sobre texto real."
+        },
+        {
+          "n": 3, "site": "Liquid Glass UI docs, rodapé", "thumb": "screenshots/footer-3.png",
+          "url": "https://liquidglass.onemorethink.dev/",
+          "layout": "Contido numa grade com marcas de corte: 4 colunas (marca + promessa + versão | Docs | Componentes | Recursos); barra inferior com licença, pílula de idioma de vidro e tags. Grafite sem acento; ~1 viewport.",
+          "motion": "Links clareiam no hover; a pílula de idioma é vidro WebGL que acende a borda ao pressionar.",
+          "why": "7,5 — encaixe 8 · acabamento 7 · movimento 4 · build 9 · +0,5 — Liquid glass real (só o seletor de idioma e a nav; o resto é chapado, como a direção pede). Estrutura exata: logo + promessa, colunas, idioma como único controle de vidro, barra legal. Dar um brilho lima atrás da pílula.",
+          "build": "Layout shadcn (grade e links); seletor de idioma com GlassTabs do Liquid Glass UI; linhas e marcas de corte por reanimate."
+        },
+        {
+          "n": 1, "site": "Halo, painel final + rodapé de uma linha", "thumb": "screenshots/footer-1.png",
+          "url": "https://liquid-liquid-glass-landing-page-with-real-refract-v1.21st.app/#:~:text=Make%20room%20to%20think.",
+          "layout": "Painel grande de vidro (~1180 px, raio ~28 px) com logo, frase, subtítulo e CTA sólido; embaixo um rodapé de 24 px (logo, 4 links, copyright). ~1,1 viewport; linha quebra no mobile.",
+          "motion": "Palavras fantasmas e blobs seguem à deriva e o painel entorta na borda; nav de vidro no topo e dock de temas na base.",
+          "why": "7,3 — encaixe 5 · acabamento 9 · movimento 7 · build 8 · +0 — Liquid glass real (SVG, Chromium). Painel de vidro sobre fundo de palavras fantasmas, mas fino demais para 6 grupos de links; precisa de um bloco de colunas ao lado.",
+          "build": "Reanimate do layout e do fundo; vidro com Liquid Glass UI (GlassCard/GlassButton)."
+        },
+        {
+          "n": 5, "site": "Resend", "thumb": "screenshots/footer-5.png",
+          "url": "https://resend.com/",
+          "layout": "Preto de borda a borda: wordmark \"Resend\" fantasma gigante com linha de brilho, e abaixo bloco de ~1000 px com endereço, ícones sociais, pílula de status e 5 colunas; ~1,2 viewport.",
+          "motion": "Ponto de status pulsa; resto não verificado.",
+          "why": "7,0 — encaixe 7 · acabamento 8 · movimento 4 · build 9 · +0 — Sem vidro: o vidro iria na pílula de status e nos ícones sociais; wordmark fantasma e linha de brilho são bom fundo para a lente. Mostra wordmark gigante convivendo com 5+ colunas em tema escuro; mesma ideia do Moneta, sem vidro.",
+          "build": "Estático com shadcn/ui; wordmark em SVG inline para o vidro enxergar, fade com máscara CSS."
+        }
+      ]
+    },
+    {
+      "id": "blog",
+      "title": "Blog",
+      "desc": "Post em destaque + 3 recentes na home e índice com chips de categoria (Sites / SEO / Landing pages) e tempo de leitura. ⚠ nenhum blog com liquid glass real encontrado; melhor nota 7,5.",
+      "cands": [
+        {
+          "n": 2, "site": "Framer blog", "thumb": "screenshots/blog-3.png",
+          "url": "https://www.framer.com/blog/#:~:text=News%2C%20stories%2C%20and%20resources",
+          "layout": "Contido (~985 px): título com chips de categoria à direita; 2 colunas: card de destaque grande à esquerda (capa, categoria, data, título, resumo) e pilha de cards compactos com autor e \"6 min\" à direita. Chips são rotas reais; 1 coluna no mobile.",
+          "motion": "Card da lista escurece no hover; capa do destaque é vídeo/animação em loop.",
+          "why": "7,5 — encaixe 6 · acabamento 8 · movimento 5 · build 9 · +0,5 — Sem vidro: seção comum; o vidro iria nos chips (GlassTabs) e no tempo de leitura (GlassBadge) sobre a capa. Único com tempo de leitura e destaque + lista compacta, que equivale a \"destaque + 3 recentes\" na home.",
+          "build": "Layout shadcn/Animate UI; hover com `group-hover` do Tailwind; coleção de conteúdo Astro para as rotas de categoria."
+        },
+        {
+          "n": 1, "site": "Resend blog", "thumb": "screenshots/blog-1.png",
+          "url": "https://resend.com/blog#:~:text=Featured",
+          "layout": "Contido (~1010 px): título \"Blog\" à esquerda e Busca + Assinar à direita; linha de chips; 2 cards de destaque e abaixo grade de 3 colunas; 1 coluna no mobile.",
+          "motion": "Header sticky; chip ganha leve elevação no hover e o ativo é pílula branca; capas 3D estáticas.",
+          "why": "7,0 — encaixe 6 · acabamento 9 · movimento 4 · build 9 · +0 — Sem vidro: o vidro iria nos chips (GlassTabs) e em Busca/Assinar; as capas escuras dão algo para o vidro entortar. Destaque + chips de categoria + cards é o mais próximo do briefing.",
+          "build": "Layout estático shadcn/Animate UI (grade + Card); chips com GlassTabs do Liquid Glass UI."
+        },
+        {
+          "n": 5, "site": "Refract Journal (Framer)", "thumb": "screenshots/blog-9.png",
+          "url": "https://many-triceratops-833657.framer.app/journal#:~:text=Notes%20on%20working%20alone",
+          "layout": "Contido (~930 px): título \"Journal.\" gigante à esquerda e introdução à direita; linha de destaque com imagem de 558 px e lista em formato de tabela (data, título + resumo, categoria + tempo de leitura à direita).",
+          "motion": "Barra sticky com blur; hover nas linhas não testado.",
+          "why": "7,0 — encaixe 6 · acabamento 8 · movimento 3 · build 9 · +0,5 — Sem vidro: só nav fosca; o vidro iria na nav e no toggle de tema, e chips poderiam ser adicionados. Lista editorial com tempo de leitura à direita, boa para uma faixa compacta na home; tom sério; opção de tema mais claro.",
+          "build": "Layout estático shadcn; linhas da lista como `Link` com `border-b`."
+        },
+        {
+          "n": 3, "site": "Linear Now", "thumb": "screenshots/blog-5.png",
+          "url": "https://linear.app/now#:~:text=Product%20launches",
+          "layout": "Contido (~1050 px): título + chips à esquerda e busca/RSS à direita; grade de 3 colunas com divisórias verticais finas, cada card com ilustração em moldura, título, resumo e autor · data.",
+          "motion": "Hover mostra uma seta após a data; chip clareia o texto; sem outro movimento.",
+          "why": "6,8 — encaixe 5 · acabamento 9 · movimento 4 · build 9 · +0 — Sem vidro: o vidro iria em busca/RSS (GlassButton) e nos chips (GlassTabs). Grade limpa de linhas finas que combina com a direção das marcas de corte; chips + grade = mesmo padrão do Resend.",
+          "build": "Layout shadcn (grade, `divide-x`), GlassTabs; seta do hover só com CSS."
+        },
+        {
+          "n": 4, "site": "Notion blog \"Tools & Craft\"", "thumb": "screenshots/blog-7.png",
+          "url": "https://www.notion.com/blog#:~:text=Tools",
+          "layout": "Contido (~1300 px): barra lateral de ~190 px com título e lista vertical de categorias; grade de 2 colunas com capas coloridas 16:9, tag, título, resumo e autor. No mobile a lateral vira seletor no topo.",
+          "motion": "Sem mudança visível nos cards; nada de movimento.",
+          "why": "6,0 — encaixe 5 · acabamento 7 · movimento 3 · build 9 · +0 — Sem vidro: o vidro iria na lista lateral (GlassTabs vertical) e num selo de tempo de leitura sobre a capa. Único em tema claro e com filtro lateral; capas coloridas que não teríamos.",
+          "build": "Layout shadcn estático; barra lateral como GlassTabs/menu."
+        }
+      ]
+    }
+  ]
+}

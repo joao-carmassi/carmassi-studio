@@ -1,0 +1,17 @@
+---
+// MOUNT POINT (placeholder from the base agent). Owned by the "case-hero" section agent: replace this file's body.
+// Spec: .ylp/blueprint.html, section "case-hero".
+import type { CollectionEntry } from 'astro:content';
+import type { Lang } from '@/i18n/routes';
+
+interface Props {
+  lang: Lang;
+  entry: CollectionEntry<'cases'>;
+}
+
+const { lang, entry } = Astro.props;
+---
+
+<section id="case-hero" data-placeholder class="section-y site-container">
+  <p class="type-small text-muted-foreground">[case-hero] {[lang, entry.id].filter(Boolean).join(' · ')}</p>
+</section>

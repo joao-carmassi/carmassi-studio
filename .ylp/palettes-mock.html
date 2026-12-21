@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carmassi Studio — prévia das opções 1 e 5</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Raleway:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#d9d9dc;font-family:Inter,sans-serif}
+.label{max-width:1280px;margin:48px auto 12px;padding:0 24px;font:600 14px Inter;letter-spacing:.06em;text-transform:uppercase;color:#333}
+.label b{font-size:22px;text-transform:none;letter-spacing:0;display:block;color:#111}
+.site{max-width:1280px;margin:0 auto 24px;border-radius:24px;overflow:hidden;position:relative;isolation:isolate;background:var(--bg);color:var(--fg);font-family:var(--body)}
+.bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.bg i{position:absolute;border-radius:50%;filter:blur(70px)}
+.glass{background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);box-shadow:inset 0 1px 0 var(--hl),inset 0 -1px 0 #0000000d,0 20px 50px var(--shadow)}
+nav{margin:20px 24px 0;border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 24px}
+.logo{font-family:var(--head);font-size:20px;font-weight:var(--hw)}
+nav ul{display:flex;gap:28px;list-style:none;font-size:14px;color:var(--muted)}
+.lang{font-size:13px;color:var(--muted);margin-right:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;font-weight:600;font-size:14px;text-decoration:none}
+.btn.p{background:var(--primary);color:var(--on-primary)}
+.btn.g{color:var(--fg)}
+.hero{padding:110px 64px 120px;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
+.eyebrow{display:inline-block;border-radius:999px;padding:6px 14px;font-size:13px;margin-bottom:24px;color:var(--accent-text)}
+h1{font-family:var(--head);font-weight:var(--hw);font-size:64px;line-height:1.02;letter-spacing:var(--ls)}
+h1 em{font-style:var(--em);color:var(--accent-text)}
+.lead{font-size:18px;color:var(--muted);margin:24px 0 32px;max-width:48ch;line-height:1.55}
+.cta{display:flex;gap:12px}
+.panel{border-radius:28px;padding:28px}
+.panel h4{font-size:13px;color:var(--muted);font-weight:500;margin-bottom:16px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--glass-border)}
+.metric:last-child{border:0}
+.metric span{color:var(--muted);font-size:14px}
+.metric strong{font-family:var(--head);font-size:30px;font-weight:var(--hw)}
+.metric strong small{font-size:14px;color:var(--accent-text);font-family:var(--body);margin-left:6px}
+.services{padding:20px 64px 100px}
+.services h2{font-family:var(--head);font-weight:var(--hw);font-size:44px;letter-spacing:var(--ls);max-width:20ch;margin-bottom:12px}
+.services>p{color:var(--muted);max-width:56ch;margin-bottom:40px;font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{border-radius:24px;padding:28px}
+.ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--primary);color:var(--on-primary);font-weight:700;margin-bottom:22px}
+.prob{font-size:13px;color:var(--muted);margin-bottom:6px}
+.card h3{font-family:var(--head);font-weight:var(--hw);font-size:24px;margin-bottom:10px}
+.card p{color:var(--muted);font-size:15px;line-height:1.55}
+.card a{display:inline-block;margin-top:18px;color:var(--accent-text);font-weight:600;font-size:14px;text-decoration:none}
+
+/* option 1 — monocromo */
+.o1{--head:'DM Serif Display',serif;--body:Raleway,sans-serif;--hw:400;--ls:-.01em;--em:italic}
+.o1.light{--bg:#F7F7F7;--fg:#171717;--muted:#6B6B6B;--primary:#262626;--on-primary:#FAFAFA;--accent-text:#171717;--glass:#ffffff8c;--glass-border:#ffffffd0;--hl:#ffffff;--shadow:#0000001a}
+.o1.dark{--bg:#0F0F0F;--fg:#F2F2F2;--muted:#A8A8A8;--primary:#EBEBEB;--on-primary:#171717;--accent-text:#F2F2F2;--glass:#ffffff0f;--glass-border:#ffffff1f;--hl:#ffffff26;--shadow:#00000066}
+.o1.light .bg i:nth-child(1){width:520px;height:520px;background:#c4c4c4;top:-120px;right:-80px}
+.o1.light .bg i:nth-child(2){width:420px;height:420px;background:#e2e2e2;top:420px;left:-120px}
+.o1.light .bg i:nth-child(3){width:360px;height:360px;background:#cfcfcf;bottom:-80px;right:30%}
+.o1.dark .bg i:nth-child(1){width:520px;height:520px;background:#4a4a4a;top:-120px;right:-80px}
+.o1.dark .bg i:nth-child(2){width:420px;height:420px;background:#2a2a2a;top:420px;left:-120px}
+.o1.dark .bg i:nth-child(3){width:360px;height:360px;background:#3a3a3a;bottom:-80px;right:30%}
+
+/* option 5 — lima sobre grafite */
+.o5{--head:'Bricolage Grotesque',sans-serif;--body:Inter,sans-serif;--hw:800;--ls:-.03em;--em:normal}
+.o5.light{--bg:#F6F8F1;--fg:#0A0C09;--muted:#5A6355;--primary:#4E6A0B;--on-primary:#FFFFFF;--accent-text:#4E6A0B;--glass:#ffffff80;--glass-border:#ffffffd0;--hl:#ffffff;--shadow:#2d3f0e1f}
+.o5.dark{--bg:#0A0C09;--fg:#F1F5EA;--muted:#A3AD9C;--primary:#8CB31D;--on-primary:#0A0C09;--accent-text:#8CB31D;--glass:#1b1f1a73;--glass-border:#ffffff1c;--hl:#ffffff1f;--shadow:#00000080}
+.o5.light .bg i:nth-child(1){width:520px;height:520px;background:#b9d36a;top:-140px;right:-80px;opacity:.8}
+.o5.light .bg i:nth-child(2){width:420px;height:420px;background:#dfe8c4;top:420px;left:-120px}
+.o5.light .bg i:nth-child(3){width:360px;height:360px;background:#cddf95;bottom:-80px;right:30%;opacity:.7}
+.o5.dark .bg i:nth-child(1){width:520px;height:520px;background:#8CB31D;top:-160px;right:-100px;opacity:.35}
+.o5.dark .bg i:nth-child(2){width:420px;height:420px;background:#2D3F0E;top:420px;left:-120px;opacity:.9}
+.o5.dark .bg i:nth-child(3){width:360px;height:360px;background:#4b6612;bottom:-80px;right:30%;opacity:.5}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding:64px 24px}.services{padding:20px 24px 64px}.cards{grid-template-columns:1fr}h1{font-size:44px}nav ul{display:none}}
+</style>
+</head>
+<body>
+<template id="t">
+  <div class="bg"><i></i><i></i><i></i></div>
+  <nav class="glass">
+    <span class="logo">Carmassi Studio</span>
+    <ul><li>Serviços</li><li>Cases</li><li>Sobre</li><li>Blog</li></ul>
+    <div><span class="lang">PT · EN · ES</span><a class="btn p">Falar no WhatsApp</a></div>
+  </nav>
+  <section class="hero">
+    <div>
+      <span class="eyebrow glass">Desenvolvimento web · SEO · Apps front-end</span>
+      <h1>Seu site deveria <em>trazer clientes</em>, não só existir.</h1>
+      <p class="lead">Criamos sites rápidos, fáceis de achar no Google e pensados para virar reserva, pedido ou orçamento — para restaurantes, pousadas, profissionais e startups.</p>
+      <div class="cta"><a class="btn p">Pedir orçamento</a><a class="btn g glass">Ver cases</a></div>
+    </div>
+    <div class="panel glass">
+      <h4>Resultado típico depois do novo site</h4>
+      <div class="metric"><span>Nota de desempenho</span><strong>98<small>/100</small></strong></div>
+      <div class="metric"><span>Tempo de carregamento</span><strong>0,9s<small>−70%</small></strong></div>
+      <div class="metric"><span>Contatos pelo site</span><strong>+2,4×<small>em 3 meses</small></strong></div>
+    </div>
+  </section>
+  <section class="services">
+    <h2>Começamos pelo problema, não pelo layout.</h2>
+    <p>Cada serviço resolve uma dor concreta do seu negócio.</p>
+    <div class="cards">
+      <article class="card glass"><div class="ic">01</div><p class="prob">"Meu site é lento e antigo"</p><h3>Desenvolvimento web</h3><p>Site novo, rápido e bonito no celular, com textos que explicam o que você faz e levam ao contato.</p><a>Ver serviço →</a></article>
+      <article class="card glass"><div class="ic">02</div><p class="prob">"Ninguém me acha no Google"</p><h3>SEO</h3><p>Pesquisa de palavras-chave, SEO técnico e conteúdo para você aparecer quando o cliente procura.</p><a>Ver serviço →</a></article>
+      <article class="card glass"><div class="ic">03</div><p class="prob">"Preciso de uma ferramenta online"</p><h3>Apps front-end</h3><p>Cardápios, simuladores, painéis e mapas interativos que rodam no navegador, sem servidor caro.</p><a>Ver serviço →</a></article>
+    </div>
+  </section>
+</template>
+
+<p class="label">Opção 1 · Monocromo <b>Tema claro</b></p><div class="site o1 light"></div>
+<p class="label">Opção 1 · Monocromo <b>Tema escuro</b></p><div class="site o1 dark"></div>
+<p class="label">Opção 5 · Lima sobre grafite <b>Tema claro</b></p><div class="site o5 light"></div>
+<p class="label">Opção 5 · Lima sobre grafite <b>Tema escuro</b></p><div class="site o5 dark"></div>
+<script>document.querySelectorAll('.site').forEach(s=>s.append(document.getElementById('t').content.cloneNode(true)))</script>
+</body>
+</html>

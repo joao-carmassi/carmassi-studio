@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carmassi Studio — Blueprint do site</title>
+<link rel="icon" href="logo/favicon/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F8F1;--fg:#0A0C09;--card:#FFFFFF;--primary:#4E6A0B;--muted:#5A6355;--soft:#DFE8C4;--line:#0A0C0914;--line2:#0A0C0926;--d:#8a6a00;--dbg:#fff4cc;--c:#9a2d00;--cbg:#ffe3d6;--o:#5b2a86;--obg:#efe3fb}
+@media (prefers-color-scheme:dark){:root{--bg:#0A0C09;--fg:#F1F5EA;--card:#1B1F1A;--primary:#8CB31D;--muted:#A3AD9C;--soft:#2D3F0E;--line:#FFFFFF1C;--line2:#FFFFFF2E;--d:#ffd866;--dbg:#3a3000;--c:#ffb59a;--cbg:#3d1a0c;--o:#d9b8ff;--obg:#2a1640}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3,h4{font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,60px)}h2{font-size:clamp(26px,3.4vw,40px);margin-top:0}h3{font-size:22px;font-weight:500;letter-spacing:-.02em}h4{font-size:16px;font-weight:500;letter-spacing:-.01em;margin-top:1.2em}
+a{color:var(--primary)}
+code{font:13px/1.4 ui-monospace,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:6px}
+.wrap{display:grid;grid-template-columns:250px 1fr;gap:40px;max-width:1440px;margin:0 auto;padding:24px}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}nav.idx{position:static!important;max-height:none!important}}
+nav.idx{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;border:1px solid var(--line2);border-radius:20px;padding:16px;background:var(--card);font-size:13px}
+nav.idx b{display:block;margin:12px 0 4px;font-family:'Bricolage Grotesque';font-size:14px}
+nav.idx a{display:block;color:var(--fg);text-decoration:none;padding:2px 0 2px 10px;border-left:2px solid transparent}
+nav.idx a:hover{border-color:var(--primary);color:var(--primary)}
+main{min-width:0}
+.page{border-top:1px solid var(--line2);padding-top:40px;margin-top:56px}
+.sec{background:var(--card);border:1px solid var(--line2);border-radius:24px;padding:24px 28px;margin:20px 0}
+.sec>header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}
+.sec>header h3{margin:0}
+.id{font:600 12px ui-monospace,Consolas,monospace;background:var(--fg);color:var(--bg);padding:3px 9px;border-radius:999px}
+.goal{font-size:12px;font-weight:600;border:1px solid var(--primary);color:var(--primary);padding:2px 9px;border-radius:999px}
+dl{display:grid;grid-template-columns:150px 1fr;gap:8px 18px;margin:0}
+dt{font-weight:600;color:var(--muted);font-size:13px;padding-top:2px}
+dd{margin:0}
+dd ul,dd ol{margin:0;padding-left:18px}
+@media (max-width:640px){dl{grid-template-columns:1fr}dt{padding-top:10px}}
+.ref{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:18px;align-items:start}
+.ref img{width:100%;border-radius:12px;border:1px solid var(--line2);display:block}
+@media (max-width:760px){.ref{grid-template-columns:1fr}}
+mark{border-radius:6px;padding:0 5px;font-weight:600;font-size:.92em}
+mark.d{background:var(--dbg);color:var(--d)}
+mark.c{background:var(--cbg);color:var(--c)}
+mark.o{background:var(--obg);color:var(--o)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}
+th,td{text-align:left;border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px}
+.approval{border:2px dashed var(--primary);border-radius:20px;padding:18px 22px;margin:0 0 28px;background:var(--card)}
+.approval p{margin:.2em 0}
+.lead{color:var(--muted);max-width:75ch}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line2);border-radius:999px;padding:1px 9px;margin:2px 2px 2px 0}
+.glass{color:var(--primary);font-weight:600}
+.box{border:1px solid var(--line2);border-radius:16px;padding:14px 18px;margin:12px 0}
+.small{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="idx" aria-label="Índice">
+  <b>Topo</b>
+  <a href="#aprovacao">Aprovação</a>
+  <a href="#legenda">Legenda e decisões</a>
+  <b>Global</b>
+  <a href="#g-sitemap">Sitemap + idiomas</a>
+  <a href="#g-estilo">Direção liquid glass</a>
+  <a href="#g-tipo">Tipografia e larguras</a>
+  <a href="#g-navbar">Navbar</a>
+  <a href="#g-footer">Contato = footer</a>
+  <a href="#g-comp">Componentes do site</a>
+  <a href="#g-conteudo">Coleções de conteúdo</a>
+  <a href="#g-capas">Estilo das capas do blog</a>
+  <b>Home <span class="small">/</span></b>
+  <a href="#home-hero">hero</a>
+  <a href="#home-problemas">problemas</a>
+  <a href="#home-servicos">servicos</a>
+  <a href="#home-cases">cases</a>
+  <a href="#home-processo">processo</a>
+  <a href="#home-faq">faq</a>
+  <a href="#home-blog">blog</a>
+  <a href="#home-contato">contato</a>
+  <b>Serviços (×3)</b>
+  <a href="#svc-conteudo">Conteúdo por serviço</a>
+  <a href="#svc-hero">svc-hero</a>
+  <a href="#svc-sintomas">svc-sintomas</a>
+  <a href="#svc-entregaveis">svc-entregaveis</a>
+  <a href="#svc-processo">svc-processo</a>
+  <a href="#svc-cases">svc-cases</a>
+  <a href="#svc-faq">svc-faq</a>
+  <a href="#svc-posts">svc-posts</a>
+  <b>Cases</b>
+  <a href="#cases-dados">Os cases (dados reais)</a>
+  <a href="#cases-lista">cases-lista</a>
+  <a href="#case-hero">case-hero</a>
+  <a href="#case-historia">case-historia</a>
+  <a href="#case-telas">case-telas</a>
+  <a href="#case-proximo">case-proximo</a>
+  <b>Sobre</b>
+  <a href="#sobre-hero">sobre-hero</a>
+  <a href="#sobre-historia">sobre-historia</a>
+  <a href="#sobre-principios">sobre-principios</a>
+  <b>Contato</b>
+  <a href="#contato-pagina">contato (página)</a>
+  <b>Blog</b>
+  <a href="#blog-lista">blog-lista</a>
+  <a href="#post-header">post-header</a>
+  <a href="#post-corpo">post-corpo</a>
+  <a href="#post-relacionados">post-relacionados</a>
+  <a href="#blog-posts">5 primeiros posts</a>
+  <b>Privacidade</b>
+  <a href="#privacidade">privacidade-texto</a>
+  <b>Fim</b>
+  <a href="#pendencias">Pendências</a>
+</nav>
+
+<main>
+
+<section id="aprovacao" class="approval">
+  <h2 style="font-size:22px">Aprovação</h2>
+  <p><b>Data:</b> 2026-12-21</p>
+  <p><b>Aprovado por:</b> dono (aprovado no chat)</p>
+  <p><b>Mudanças pedidas:</b> nenhuma. Campos do formulário usam GlassInput (regra da Liquid Glass UI); linhas de serviço seguem planas. Itens "confirmar com o cliente" seguem como placeholders.</p>
+  <p class="small">Nenhum código é escrito antes desta caixa ser preenchida.</p>
+</section>
+
+<h1>Carmassi Studio — blueprint do site</h1>
+<p class="lead">Contrato da fase de build. Cada agente de seção recebe só esta página + <code>brand.md</code>. Estrutura, não design final. Escrito em 2026-12-21 a partir de <code>brief.md</code>, <code>brand.md</code>, <code>brand-book.html</code>, <code>references.md</code>, <code>references-industry.md</code> e do portfólio em <code>D:\vs-programs\carmassi\portifolio</code>.</p>
+
+<div id="legenda" class="box">
+  <h3>Legenda</h3>
+  <p><mark class="d">draft</mark> texto escrito por nós, a revisar. <mark class="c">draft — confirmar com o cliente</mark> fato ou número que só o dono sabe: nunca publicar sem confirmar. <mark class="o">outside the stack</mark> fora de <code>stack.md</code>, precisa de aprovação. <span class="glass">Glass:</span> elementos feitos com Liquid Glass UI.</p>
+  <h4>Decisões já tomadas</h4>
+  <ul>
+    <li>Astro + ilhas React + shadcn/ui + Tailwind v4. Vidro <b>só</b> de Liquid Glass UI (<code>npx shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/liquid-glass.json</code>, instalado pelo agente base), sempre em ilhas React (<code>client:load</code> acima da dobra, <code>client:visible</code> abaixo). Nunca <code>backdrop-filter</code> feito à mão.</li>
+    <li>i18n nativo do Astro: <code>pt</code> padrão sem prefixo, <code>/en/</code>, <code>/es/</code>. Conteúdo deste blueprint em pt-BR; EN/ES são traduções do mesmo conteúdo.</li>
+    <li>Temas claro + escuro. Paleta "Lima sobre grafite".</li>
+    <li>Não existe footer separado: a seção de contato (referência Metalab "Say hey.") <b>é</b> o footer, em todas as páginas.</li>
+    <li>Formulário = Web3Forms + botão WhatsApp.</li>
+    <li>Capas do blog desenhadas no estilo Linear Now (spec em <a href="#g-capas">Estilo das capas</a>).</li>
+    <li>Sem página índice de Serviços: <code>/servicos</code> redireciona para <code>/#servicos</code> (redirect em <code>astro.config</code>). Os 3 serviços ficam no dropdown da navbar e na seção da home.</li>
+    <li>Sem seção de números/resultados na home: nenhum número verificável ainda. Volta quando os clientes confirmarem resultados.</li>
+    <li>Loja do VRF fica <b>fora</b> dos cases (é e-commerce, que o estúdio não oferece). Prisma UI vai para a página Sobre (projeto próprio, não cliente). <mark class="c">draft — confirmar com o cliente</mark></li>
+  </ul>
+</div>
+
+<!-- ================= GLOBAL ================= -->
+<div class="page" id="global">
+<h2>Global</h2>
+
+<div class="sec" id="g-sitemap">
+<header><h3>Sitemap com idiomas</h3></header>
+<table>
+<tr><th>Página</th><th>pt (padrão)</th><th>en</th><th>es</th><th>Seções</th></tr>
+<tr><td>Home</td><td><code>/</code></td><td><code>/en/</code></td><td><code>/es/</code></td><td>8</td></tr>
+<tr><td>Desenvolvimento web</td><td><code>/servicos/desenvolvimento-web</code></td><td><code>/en/services/web-development</code></td><td><code>/es/servicios/desarrollo-web</code></td><td>8</td></tr>
+<tr><td>SEO</td><td><code>/servicos/seo</code></td><td><code>/en/services/seo</code></td><td><code>/es/servicios/seo</code></td><td>8</td></tr>
+<tr><td>Apps front-end</td><td><code>/servicos/apps-front-end</code></td><td><code>/en/services/front-end-apps</code></td><td><code>/es/servicios/apps-front-end</code></td><td>8</td></tr>
+<tr><td>Cases (índice)</td><td><code>/cases</code></td><td><code>/en/cases</code></td><td><code>/es/casos</code></td><td>2</td></tr>
+<tr><td>Case (modelo)</td><td><code>/cases/[slug]</code></td><td><code>/en/cases/[slug]</code></td><td><code>/es/casos/[slug]</code></td><td>5</td></tr>
+<tr><td>Sobre</td><td><code>/sobre</code></td><td><code>/en/about</code></td><td><code>/es/sobre</code></td><td>4</td></tr>
+<tr><td>Contato</td><td><code>/contato</code></td><td><code>/en/contact</code></td><td><code>/es/contacto</code></td><td>1</td></tr>
+<tr><td>Blog (índice)</td><td><code>/blog</code></td><td><code>/en/blog</code></td><td><code>/es/blog</code></td><td>2</td></tr>
+<tr><td>Post (modelo)</td><td><code>/blog/[slug]</code></td><td><code>/en/blog/[slug]</code></td><td><code>/es/blog/[slug]</code></td><td>4</td></tr>
+<tr><td>Privacidade (LGPD, o form coleta dados)</td><td><code>/privacidade</code></td><td><code>/en/privacy</code></td><td><code>/es/privacidad</code></td><td>2</td></tr>
+<tr><td>404</td><td colspan="3">uma por idioma, texto + link para home e WhatsApp</td><td>—</td></tr>
+</table>
+<ul class="small">
+  <li>Slugs traduzidos. Um mapa de rotas (<code>src/i18n/routes.ts</code>: chave da página → slug por idioma) alimenta o seletor de idioma e o <code>hreflang</code> (<code>pt-BR</code>, <code>en</code>, <code>es</code>, <code>x-default</code> → pt).</li>
+  <li><code>/servicos</code>, <code>/en/services</code>, <code>/es/servicios</code> → redirect 301 para a âncora <code>#servicos</code> da home do idioma.</li>
+  <li>Slugs dos cases e posts: listados em <a href="#cases-dados">Cases</a> e <a href="#blog-posts">Posts</a>; EN/ES usam o mesmo slug do case (nome do cliente) e slug traduzido para os posts.</li>
+  <li>Sitemap XML, robots, JSON-LD e meta ficam para a fase <code>ylp-seo</code>; o build já deixa <code>title</code>/<code>description</code> por página no frontmatter.</li>
+</ul>
+</div>
+
+<div class="sec" id="g-estilo">
+<header><h3>Direção liquid glass (style)</h3><span class="goal">todas as seções</span></header>
+<div class="ref">
+  <div><img src="screenshots/style-3.png" alt="liquidGL demo: palco escuro com barra de abas de vidro"><br><img src="screenshots/style-3b.png" alt="liquidGL demo: card de vidro sobre gradiente"></div>
+  <dl>
+    <dt>Referência</dt><dd>liquidGL demo (NaughtyDuk) — <a href="https://liquidgl.naughtyduk.com">https://liquidgl.naughtyduk.com</a> — seletor: os "stages" escuros arredondados.</dd>
+    <dt>Layout</dt><dd>Página clara com grandes "palcos" escuros contidos (raio ~24 px) com gradiente fluido; o vidro vive só dentro dos palcos. Palcos grandes e espaçados.</dd>
+    <dt>Motion</dt><dd>load: nenhum · scroll: barra de abas de vidro sticky sobre conteúdo rolando, card desloca levemente com o palco · hover: swell do vidro · cursor: nenhum.</dd>
+  </dl>
+</div>
+<h4>Regra de palco (aplica a todas as seções)</h4>
+<ul>
+  <li><b>Seções-palco</b> (sempre grafite, nos dois temas): <code>hero</code> (todas as variantes), <code>servicos</code>/<code>svc-entregaveis</code>/<code>case-historia</code>/<code>sobre-principios</code>, <code>cases</code>/<code>case-telas</code>, <code>contato</code>. Fundo <code>#0A0C09</code> no tema claro; <code>#1B1F1A</code> com borda <code>#FFFFFF1C</code> no tema escuro para se separar da página. Texto sobre elas: <code>#F1F5EA</code>; acento <code>#8CB31D</code>.</li>
+  <li>Palco contido (hero, contato): largura da viewport menos 12 px (375) / 16 px (1440) de cada lado, raio 28 px. Palco full-bleed (servicos, cases): de borda a borda, sem raio, quando a referência da seção é full-bleed.</li>
+  <li><b>Seções de página</b> (seguem o tema): <code>problemas</code>, <code>processo</code>, <code>faq</code>, <code>blog</code> e as de texto. Fundo <code>background</code> do tema + blobs (gradientes radiais) lima/verde profundo + uma palavra-fantasma gigante em Bricolage 800 a 4–6% de opacidade.</li>
+  <li>Backdrop só com o que o vidro enxerga: cores, gradientes lineares/radiais, imagens servidas pelo próprio site, vídeo, texto, SVG inline. Nunca sombra, <code>::before/::after</code>, gradiente cônico, rotação ou filtro CSS atrás do vidro.</li>
+  <li>Vidro nos controles (nav, CTAs, abas, badge, WhatsApp, card pequeno sobre imagem, FAQ). Nunca em títulos, textos, listas de serviço, caixas de formulário ou blocos de layout. 2–4 superfícies de vidro por viewport, 8 px+ entre botões de vidro, um <code>size</code> por linha de controles.</li>
+  <li>Raio: pílula cheia nos controles, 24–28 px em painéis. Densidade: uma ideia por viewport.</li>
+  <li>Motion geral: blobs e palavras-fantasma derivam devagar; conteúdo passa sob a nav de vidro (nav <code>live</code>); vidro incha/estica no hover e press (da biblioteca). Tudo respeita <code>prefers-reduced-motion</code>.</li>
+</ul>
+</div>
+
+<div class="sec" id="g-tipo">
+<header><h3>Tipografia e larguras (único conjunto do site)</h3></header>
+<p class="small">Medido das referências principais (capturas a ~1568 px e notas de <code>references/*.md</code>) e harmonizado em Bricolage Grotesque (títulos) + Inter (texto). Medidas de origem: Morphin hero ~56 px; Metalab "Say hey." ~80 px; skiper19 ~100 px; hyaline "Services." ~150 px; Linear "Now" H1 ~44 px, títulos de card ~17 px, texto 14–15 px; Metalab corpo ~17 px; Morphin cases título ~48 px; brand book H2 60 px. 375 px não foi medido nas referências: valores mobile decididos aqui.</p>
+<table>
+<tr><th>Role (utility)</th><th>Uso</th><th>375</th><th>1440</th><th>Peso / line-height / tracking</th></tr>
+<tr><td><code>type-display</code></td><td>H1 de toda página (hero incluso)</td><td>44 px</td><td>96 px</td><td>Bricolage 800 · 1.0 (375) / 0.95 (1440) · -0.03em · <code>text-wrap: balance</code></td></tr>
+<tr><td><code>type-section</code></td><td>todo H2 de seção, títulos de CTA</td><td>34 px</td><td>64 px</td><td>Bricolage 800 · 1.05 / 1.0 · -0.03em · balance</td></tr>
+<tr><td><code>type-sub</code></td><td>H3, títulos de card, linha, item, case</td><td>20 px</td><td>26 px</td><td>Bricolage 500 · 1.2 · -0.02em</td></tr>
+<tr><td><code>type-lead</code></td><td>intro abaixo do título da seção</td><td>17 px</td><td>20 px</td><td>Inter 400 · 1.5 · max 56ch · cor <code>muted-foreground</code></td></tr>
+<tr><td><code>type-body</code></td><td>texto corrido</td><td>16 px</td><td>17 px</td><td>Inter 400 · 1.65</td></tr>
+<tr><td><code>type-small</code></td><td>meta, legendas, labels, numeração (001)</td><td>13 px</td><td>13 px</td><td>Inter 500 · 1.4 · 0.01em · caixa normal</td></tr>
+</table>
+<table>
+<tr><th>Largura</th><th>Uso</th><th>Valor</th></tr>
+<tr><td><code>site-container</code></td><td>todo título + intro de seção e corpos contidos</td><td>max 1200 px de conteúdo + gutter 20 px (375) / 40 px (≥1024)</td></tr>
+<tr><td>full bleed</td><td>corpos que a referência leva de borda a borda (problemas, servicos, cases, processo, contato)</td><td>100vw; mídia encosta na borda; texto dentro respeita o gutter do site</td></tr>
+<tr><td>text column</td><td>post, sobre-historia, privacidade, respostas longas</td><td>max 68ch (~700 px em 17 px)</td></tr>
+<tr><td>palco contido</td><td>hero, contato</td><td>100vw − 24 px (375) / − 32 px (1440), raio 28 px</td></tr>
+</table>
+<p><b>Ritmo vertical:</b> padding de seção 72 px (375) / 140 px (1440), topo e base. Título → intro: 16 px / 20 px. Intro → corpo: 40 px / 64 px. Um componente <code>SectionHeader</code> (título + intro em <code>site-container</code>) usado por todas as seções.</p>
+<p><b>Exceções aprovadas com este blueprint</b> (o resto é bug):</p>
+<ul>
+  <li><code>servicos</code>: a palavra gigante "Serviços." usa <code>type-display</code> como H2 (a referência tem o título enorme). Igual em <code>svc-entregaveis</code>.</li>
+  <li><code>processo</code>: o título gigante de 3 linhas do skiper19 usa <code>type-display</code> como H2.</li>
+  <li>Palavras-fantasma do backdrop: decorativas, <code>aria-hidden</code>, 22vw, fora da escala.</li>
+  <li>Número do contador do carrossel (<code>04 / 07</code>): <code>type-small</code> tabular-nums.</li>
+</ul>
+</div>
+
+<div class="sec" id="g-navbar">
+<header><span class="id">navbar</span><h3>Navbar (todas as páginas)</h3><span class="goal">informar + converter</span></header>
+<div class="ref">
+  <img src="screenshots/navbar-1.png" alt="Framer Navbar Liquid Glass com dropdown aberto">
+  <dl>
+    <dt>Referência</dt><dd>Framer "Navbar Liquid Glass" (demo "Lumen Shelf") — <a href="https://giving-pluto-663390.framer.app/">https://giving-pluto-663390.framer.app/</a> (marketplace: <a href="https://www.framer.com/marketplace/components/navbar-liquid-glass/">framer.com/marketplace/components/navbar-liquid-glass/</a>) — seletor: primeiro DIV fixo, 870×47.</dd>
+    <dt>Layout da ref.</dt><dd>Pílula flutuante centralizada ~870 px em 1440+, logo à esquerda, 4 itens (2 com chevron), botão sólido primário no fim da pílula. Dropdown = painel grande sob a pílula: título + texto + CTA à esquerda, 3 cards com imagem à direita.</dd>
+    <dt>Motion da ref.</dt><dd>load: nenhum · scroll: barra fixa, conteúdo passa por baixo · hover: item ativo ganha pílula mais clara · clique (não hover) abre o painel, chevron vira · cursor: nenhum.</dd>
+  </dl>
+</div>
+<dl>
+  <dt>Layout</dt><dd>Fixa, topo 12 px, centralizada, <code>min(870px, 100% − 24px)</code>, altura 56 px. Esquerda: logo (lockup-light no tema claro, lockup-dark no escuro; abaixo de 32 px <code>mark-small</code>). Centro: Serviços ▾ · Cases · Sobre · Blog. Direita: idioma (PT/EN/ES) · tema · CTA "Conte seu problema". Dropdown Serviços = painel da largura da pílula: à esquerda "Três jeitos de resolver" + uma linha + link "Fale no WhatsApp"; à direita 3 cards (Desenvolvimento web, SEO, Apps front-end) com capa desenhada no estilo das capas do blog + 1 linha de resultado.<br><b>375:</b> pílula com logo · CTA ícone WhatsApp · botão menu; o menu abre um painel de vidro com os links, os 3 serviços, idioma e tema.</dd>
+  <dt>Backdrop</dt><dd>O próprio conteúdo da página rolando por baixo (texto, imagens, palcos). O painel do dropdown cobre conteúdo: legível nos dois temas porque o painel usa <code>material</code> regular com tint.</dd>
+  <dt>Glass</dt><dd><span class="glass">GlassTabs</span> para os itens (seleção da página atual) · <span class="glass">GlassPopover</span> para o dropdown Serviços (desktop) · <span class="glass">GlassMenu</span> para o menu mobile · <span class="glass">GlassDropdownMenu</span> para o idioma · <span class="glass">GlassButton</span> (<code>material="tinted"</code> <code>bg-primary</code>, <code>asChild</code> → <code>&lt;a href="#contato"&gt;</code>) para o CTA. A pílula da nav é fixa e <code>live</code> (conteúdo se move atrás). Tudo na <b>mesma ilha</b> <code>client:load</code>. <code>aria-label</code> em todo botão só de ícone.</dd>
+  <dt>Build from</dt><dd>reverse-engineer (reanimate) layout e timing do dropdown a partir do demo; vidro do Liquid Glass UI.</dd>
+  <dt>Conteúdo</dt><dd>Links: Serviços (Desenvolvimento web · SEO · Apps front-end) · Cases · Sobre · Blog. CTA: "Conte seu problema" <mark class="d">draft</mark>. Linha do dropdown: "Escolha pelo problema que você quer resolver." <mark class="d">draft</mark>. Linhas dos cards: "Site rápido que traz cliente" · "Aparecer no Google" · "Seu produto no navegador" <mark class="d">draft</mark>.</dd>
+  <dt>Motion</dt><dd>
+    <ul>
+      <li>Barra fixa, conteúdo passa por baixo — <b>clone</b> (reanimate do demo; <code>live</code> na pílula).</li>
+      <li>Hover: pílula mais clara no item — <b>clone</b> via indicador do GlassTabs (da biblioteca).</li>
+      <li>Clique abre painel, chevron gira 180° — <b>clone</b> (reanimate mede duração/easing do demo; chevron = ícone animado Animate UI <code>chevron-down</code>).</li>
+      <li>Swell do vidro no hover/press — da biblioteca.</li>
+    </ul></dd>
+  <dt>Dados</dt><dd>estático (rotas do mapa i18n).</dd>
+</dl>
+</div>
+
+<div class="sec" id="g-footer">
+<header><span class="id">contato</span><h3>Contato = footer (todas as páginas)</h3><span class="goal">converter</span></header>
+<p>Comentário da pessoa: <i>"gostei disso ser um form e um footer"</i>. Não há footer separado: a seção <code>contato</code> fecha toda página e leva os links do footer. Spec completa em <a href="#home-contato">Home → contato</a>; a página <code>/contato</code> usa a variante <code>page</code> (<a href="#contato-pagina">ver</a>).</p>
+<p class="small">Links do footer (na base da seção): Serviços (3) · Cases · Sobre · Blog · Contato · Privacidade · idioma PT/EN/ES · GitHub · LinkedIn · Instagram · e-mail · WhatsApp · "© 2026 Carmassi Studio".</p>
+</div>
+
+<div class="sec" id="g-comp">
+<header><h3>Componentes do site</h3></header>
+<dl>
+  <dt>Theme toggler</dt><dd>Animate UI Theme Toggler (<code>@animate-ui/react/primitives/effects/theme-toggler</code>, <code>npm i @animate-ui/react motion</code>): ilha React que lê/escreve a classe <code>dark</code> no <code>&lt;html&gt;</code> e salva em localStorage; script inline no <code>&lt;head&gt;</code> aplica a classe antes do paint (padrão = sistema). <code>@custom-variant dark (&amp;:where(.dark, .dark *));</code> no CSS global. O botão é um <span class="glass">GlassButton</span> só de ícone (sun/moon animados), <code>aria-label="Mudar tema"</code>. Fica na navbar.</dd>
+  <dt>Page transition</dt><dd>View transitions cross-document em CSS (<code>src/styles/page-transition.css</code>, padrão de <code>page-transition-astro.md</code>, <code>types: page</code> para não colidir com o theme toggler). Efeito: <b>wipe</b> da Animate UI portado para <code>clip-path</code> (da esquerda para a direita, 0.6 s, easeInOutCubic assado em ~17 frames). Desligado com reduced motion. Sem a onda do Liquid Glass entre páginas (não pedida).</dd>
+  <dt>Ícones animados</dt><dd>Animate UI (Lucide animados, via shadcn CLI): <code>arrow-right</code> (CTAs e links de card), <code>arrow-up-right</code> (link externo do case), <code>chevron-down</code> (dropdown, selects), <code>plus</code>/<code>minus</code> (linhas de serviço), <code>sun</code>/<code>moon</code> (tema), <code>languages</code> (idioma), <code>send</code> (enviar form), <code>check</code> (sucesso), <code>menu</code>/<code>x</code> (menu mobile). Sem versão animada → <code>lucide-react</code>. Logo do WhatsApp: SVG inline do Simple Icons (CC0), não há em Lucide.</dd>
+  <dt>Botão WhatsApp</dt><dd><span class="glass">GlassButton</span> <code>asChild</code> → <code>https://wa.me/5512996661778?text=Olá!%20Vim%20pelo%20site%20da%20Carmassi%20Studio.</code> (texto por idioma). Número tirado do portfólio <mark class="c">draft — confirmar com o cliente</mark> (é o número do estúdio?). Aparece no hero, no contato e no menu mobile. Sem botão flutuante fixo (vidro fixo custa scroll; a nav já tem o CTA).</dd>
+  <dt>Cursor</dt><dd>Ponto customizado só sobre o formulário de contato (clone da Metalab, ver <code>contato</code>). Sem cursor global.</dd>
+  <dt>SectionHeader</dt><dd>Título + intro em <code>site-container</code> com os gaps do ritmo. Toda seção usa.</dd>
+  <dt>Skeletons</dt><dd>Nenhum: todo dado é estático (build time). Boneyard não entra.</dd>
+</dl>
+</div>
+
+<div class="sec" id="g-conteudo">
+<header><h3>Coleções de conteúdo (Astro, <code>src/content.config.ts</code>)</h3></header>
+<pre style="white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;margin:0">src/content/
+  blog/{pt,en,es}/&lt;slug&gt;.md      title, description, date, updated?, cover (svg), coverAlt, tags, category, translationKey, service (rota do serviço ligado), faq? [{q,a}]
+  cases/{pt,en,es}/&lt;slug&gt;.md     client, segment, services[], kind ("cliente" | "projeto-modelo"), url, cover (webp), coverAlt, screens[], problem, solution, result, resultConfirmed (bool), tags[], order, translationKey
+  faq/{pt,en,es}.json             [{category, items:[{q,a}]}] — home; páginas de serviço têm a própria lista no arquivo do serviço
+  services/{pt,en,es}/&lt;slug&gt;.md  name, h1, lead, symptoms[], deliverables[], segments[], steps[], faq[], relatedCases[], relatedPosts[]
+src/i18n/ui.{pt,en,es}.json      textos de interface (nav, form, footer, botões)
+src/i18n/routes.ts               chave da página → slug por idioma</pre>
+<p class="small">Imagens dos cases: copiar <code>D:\vs-programs\carmassi\portifolio\src\assets\clients\*.webp</code> para <code>src/assets/cases/</code> (servidas pelo próprio site, então o vidro as enxerga). Telas extras (2–3 por case) capturadas dos sites ao vivo no build.</p>
+</div>
+
+<div class="sec" id="g-capas">
+<header><h3>Estilo das capas do blog (desenhadas, estilo Linear Now)</h3></header>
+<div class="ref">
+  <img src="screenshots/blog-5.png" alt="Linear Now: capas desenhadas em traço fino">
+  <dl>
+    <dt>Pedido</dt><dd><i>"gostei bastante do estilo das imgs desenhadas e quero isso tbm"</i> — toda capa é ilustração, nunca foto ou stock.</dd>
+    <dt>Formato</dt><dd>SVG inline, <code>viewBox="0 0 1200 900"</code> (4:3), um arquivo por post em <code>src/assets/blog/&lt;translationKey&gt;.svg</code>, o mesmo para os 3 idiomas. Moldura: fundo <code>card</code> do tema, borda 1 px <code>border</code>, raio 12 px (a moldura é CSS, não o SVG).</dd>
+    <dt>Traço</dt><dd>Linha única, <code>stroke-width="1"</code> + <code>vector-effect="non-scaling-stroke"</code> (1 px real em qualquer tamanho), <code>fill="none"</code>, pontas e junções redondas. Cor <code>currentColor</code> a 55% (linhas principais) e 14% (linhas de construção). Nada de texto, pessoas, sombras ou gradientes.</dd>
+    <dt>Linguagem de formas</dt><dd>Geometria construída: círculos, elipses, retângulos arredondados, grades de pontos/cruzes estilo ASCII (<code>· + −</code>), árvores de nós, molduras de navegador. Sempre sobre uma grade de construção visível de 12 colunas e eixos centrais (14%). Composição única, centralizada, ocupando ~60% da largura, margem livre ao redor.</dd>
+    <dt>Acento</dt><dd>Exatamente <b>um</b> elemento em lima por capa: traço 1.5 px ou hachura a <b>45°</b> (espaço 8 px) — o mesmo ângulo do "joelho" do logo. Lima <code>#8CB31D</code> no escuro, <code>#4E6A0B</code> no claro (via CSS var). No máximo um ponto sólido pequeno.</dd>
+    <dt>Tema</dt><dd>Inline para seguir o tema (cores por <code>currentColor</code> e var). Para Open Graph, exportar PNG 1200×630 da versão escura (fase SEO).</dd>
+    <dt>Quem desenha</dt><dd>O agente do blog escreve os SVGs à mão seguindo esta spec; os conceitos por post estão em <a href="#blog-posts">5 primeiros posts</a>. As capas dos 3 serviços (dropdown da navbar) seguem a mesma spec.</dd>
+  </dl>
+</div>
+</div>
+</div>
+
+<!-- ================= HOME ================= -->
+<div class="page" id="home">
+<h2>Home <code>/</code></h2>
+<p class="small">Ordem: navbar (global) · hero · problemas · servicos · cases · processo · faq · blog · contato. 8 seções. H1 humano; palavras-chave nos H2 e no FAQ.</p>
+
+<div class="sec" id="home-hero">
+<header><span class="id">hero</span><h3>Hero</h3><span class="goal">informar + converter</span></header>
+<div class="ref">
+  <img src="screenshots/hero-1.png" alt="Morphin Shaders Hero">
+  <dl>
+    <dt>Referência</dt><dd>Morphin "Shaders Hero Section" — <a href="https://morphin.dev/components/shaders-hero-section">https://morphin.dev/components/shaders-hero-section</a> — seletor: o frame de preview do componente. <b>PRO</b>: código pago, não usar CLI/"Get code".</dd>
+    <dt>Layout da ref.</dt><dd>Contido no frame, 1 viewport; shader de fundo ocupando o frame; nav no topo; pilha no canto inferior esquerdo: badge pílula, título (itálico + sans, 2 linhas), subtítulo de 2 linhas, 2 CTAs (pílula contorno + pílula sólida).</dd>
+    <dt>Motion da ref.</dt><dd>load: shader já fluindo (ondas tipo mesh gradient) · scroll: nenhum · hover: pílulas dos CTAs, links da nav · cursor/ambiente: shader reage ao ponteiro; loop lento.</dd>
+  </dl>
+</div>
+<dl>
+  <dt>Layout</dt><dd>Palco contido (ver regra), altura <code>min(100svh − 24px, 900px)</code>, raio 28 px. A nav da referência é substituída pela navbar global flutuando sobre o topo do palco. Pilha no canto inferior esquerdo, alinhada ao <code>site-container</code>: badge → H1 (<code>type-display</code>, máx ~14ch, palavra-chave de ênfase em lima no lugar do itálico) → subtítulo (<code>type-lead</code>, cor clara) → CTAs (gap 12 px) → linha de prova (<code>type-small</code>: "Pousadas, restaurantes, médicos e startups já atendidos" <mark class="d">draft</mark>). 375: mesma pilha, CTAs empilhados largura total.</dd>
+  <dt>Backdrop</dt><dd>Vídeo em loop (webm + mp4, ~8 s, 1920×1080 e 960×540, sem áudio, <code>poster</code> jpg) gerado de um mesh gradient Paper Shaders nas cores <code>#0A0C09 · #1B1F1A · #2D3F0E · #8CB31D</code> — vídeo porque o vidro enxerga vídeo e <b>não</b> enxerga canvas WebGL. Por cima, um gradiente radial lima (~40vw, 35% opacidade) que segue o ponteiro (é a reação ao cursor, visível para o vidro).</dd>
+  <dt>Glass</dt><dd><span class="glass">GlassBadge</span> (uma palavra) · <span class="glass">GlassButton</span> CTA principal <code>material="tinted"</code> <code>bg-primary text-primary-foreground</code> <code>asChild</code> → <code>#contato</code> · <span class="glass">GlassButton</span> WhatsApp (clear). Mesmo <code>size="lg"</code>, gap ≥ 12 px. 3 superfícies + a nav. Uma ilha <code>client:load</code> para badge+CTAs.</dd>
+  <dt>Build from</dt><dd>reverse-engineer (reanimate) a partir de <a href="https://morphin.dev/components/shaders-hero-section">morphin.dev/components/shaders-hero-section</a> (proporções, posição da pilha, timing). Backdrop: <a href="https://shaders.paper.design">Paper Shaders</a> MeshGradient renderizado offline para vídeo <mark class="o">outside the stack</mark> (ferramenta só de produção do asset; nada de Paper Shaders no bundle).</dd>
+  <dt>Títulos (H1)</dt><dd><ol>
+    <li>"Sites que resolvem o problema do seu negócio." <mark class="d">draft</mark></li>
+    <li>"Seu cliente procura no Google. Seu site precisa estar lá." <mark class="d">draft</mark></li>
+    <li>"Site rápido, achado no Google e com reserva no WhatsApp." <mark class="d">draft</mark></li></ol></dd>
+  <dt>Conteúdo</dt><dd><ul>
+    <li>Badge: "Aberto" (agenda aberta) <mark class="d">draft</mark></li>
+    <li>Subtítulo: "Criação de sites, SEO e apps front-end para pousadas, restaurantes, profissionais, agências e startups. Você conta o problema; a gente entrega o resultado." <mark class="d">draft</mark></li>
+    <li>CTA 1: "Conte seu problema" → <code>#contato</code>. CTA 2: "Chamar no WhatsApp".</li></ul></dd>
+  <dt>Motion</dt><dd><ul>
+    <li>Shader fluindo no load, loop lento — <b>clone</b> (reanimate lê velocidade/escala do demo; vira o vídeo).</li>
+    <li>Shader reage ao ponteiro — <b>clone</b> como gradiente radial que segue o ponteiro (GSAP <code>quickTo</code>, 0.6 s; só <code>pointer: fine</code>).</li>
+    <li>Hover nas pílulas dos CTAs — <b>clone</b> via swell do vidro (biblioteca).</li>
+    <li>Entrada da pilha (badge → H1 → sub → CTAs, fade + 16 px, stagger 0.08 s) — <b>add</b>, GSAP timeline.</li>
+    <li>Reduced motion: vídeo pausado no poster, gradiente fixo, sem entrada.</li></ul></dd>
+  <dt>Dados</dt><dd>estático.</dd>
+</dl>
+</div>
+
+<div class="sec" id="home-problemas">
+<header><span class="id">problemas</span><h3>Problemas que resolvemos</h3><span class="goal">informar (espelha os serviços)</span></header>
+<div class="ref">
+  <img src="screenshots/problems-3.png" alt="Skiper UI skiper35 hover expand">
+  <dl>
+    <dt>Referência</dt><dd>Skiper UI "Hover expand" (skiper35) — <a href="https://skiper-ui.com/v1/skiper35">https://skiper-ui.com/v1/skiper35</a> — seletor: a lista de trilhos de viewport inteira.</dd>
+    <dt>Layout da ref.</dt><dd>Full-bleed, 1 viewport; ~15 trilhos verticais separados por linhas finas. Em repouso cada trilho ~52 px com texto girado; o trilho sob o ponteiro cresce para ~290 px com foto e ano girado.</dd>
+    <dt>Motion da ref.</dt><dd>load: nenhum · scroll: nenhum · hover: trilho expande, vizinhos encolhem, foto aparece; o expandido segue o ponteiro de trilho em trilho · cursor: nenhum.</dd>
+  </dl>
+</div>
+<dl>
+  <dt>Layout</dt><dd>Título + intro em <code>site-container</code>. Corpo full-bleed, altura ~80svh, <b>7 trilhos</b> (menos que a ref., porque são 7 problemas; cada trilho fica mais largo em repouso: ~ (100vw − 420 px) / 6). Trilho em repouso: número (001) + rótulo curto girado (<code>type-sub</code>). Trilho aberto (~420 px em 1440): imagem do case ligado no topo (aspect 4:3), por cima dela um card de vidro com a frase do cliente entre aspas (<code>type-sub</code>), a solução em 1 linha (<code>type-body</code>) e o link do serviço. O primeiro trilho começa aberto (teclado/leitores: cada trilho é um botão com <code>aria-expanded</code>).<br><b>375:</b> eixo gira: trilhos viram linhas de 64 px empilhadas; toque abre a linha para ~360 px com o mesmo conteúdo.</dd>
+  <dt>Backdrop</dt><dd>Seção de página (segue o tema): linhas finas <code>border</code>, blob lima atrás dos trilhos, palavra-fantasma "PROBLEMA" gigante. A imagem do trilho aberto é o que o card de vidro dobra.</dd>
+  <dt>Glass</dt><dd><span class="glass">GlassCard</span> sobre a imagem do trilho aberto (não <code>live</code>; só um aberto por vez) com o link "Ver como resolvemos →" dentro como texto. 1 superfície.</dd>
+  <dt>Build from</dt><dd>Skiper UI <a href="https://skiper-ui.com/v1/skiper35">skiper35</a>: tentar <code>npx shadcn@latest add @skiper-ui/skiper35</code>; se pago/falhar, reverse-engineer (reanimate) do demo. Variante mobile (eixo vertical) é do mesmo componente.</dd>
+  <dt>Títulos (H2)</dt><dd><ol>
+    <li>"Seu site está resolvendo ou atrapalhando?" <mark class="d">draft</mark></li>
+    <li>"Os problemas que mais ouvimos de quem precisa de um site profissional" <mark class="d">draft</mark></li>
+    <li>"Se você já disse uma destas frases, dá para resolver" <mark class="d">draft</mark></li></ol>
+    Intro: "Escolha o problema. Mostramos como resolvemos e em que serviço ele entra." <mark class="d">draft</mark></dd>
+  <dt>Conteúdo</dt><dd><table>
+    <tr><th>Rótulo</th><th>Frase do cliente</th><th>Solução (1 linha)</th><th>Link · imagem</th></tr>
+    <tr><td>Google</td><td>"Ninguém acha minha pousada no Google."</td><td>Pesquisa das palavras que seu hóspede digita + SEO técnico desde o primeiro dia.</td><td>/servicos/seo · refugio.webp</td></tr>
+    <tr><td>Lento</td><td>"Meu site demora para abrir no celular."</td><td>Site novo que abre rápido no 4G, com Core Web Vitals medidos.</td><td>/servicos/desenvolvimento-web · jean.webp</td></tr>
+    <tr><td>Reservas</td><td>"As reservas chegam picadas: direct, ligação, e-mail."</td><td>Fluxo de reserva em etapas que chega pronto no seu WhatsApp.</td><td>/servicos/desenvolvimento-web · refugio.webp</td></tr>
+    <tr><td>Cardápio</td><td>"Meu cardápio é um PDF que ninguém abre."</td><td>Cardápio no próprio site, leve no celular, com pedido pelo WhatsApp.</td><td>/servicos/desenvolvimento-web · sabor-com-arte.webp</td></tr>
+    <tr><td>Portfólio</td><td>"Tenho Instagram, mas não tenho onde mostrar meu trabalho."</td><td>Landing page ou site institucional com agendamento direto.</td><td>/servicos/desenvolvimento-web · jean.webp</td></tr>
+    <tr><td>Produto</td><td>"Minha startup tem a API, falta a interface."</td><td>Front-end em React ligado à sua API, pronto para usuário e investidor.</td><td>/servicos/apps-front-end · qf.webp</td></tr>
+    <tr><td>Medir</td><td>"Pago SEO e não sei se está funcionando."</td><td>Auditoria com as ferramentas do Google e relatório em português claro.</td><td>/servicos/seo · mapa.webp</td></tr>
+  </table>Todas as frases e soluções: <mark class="d">draft</mark>.</dd>
+  <dt>Motion</dt><dd><ul>
+    <li>Hover expande o trilho, vizinhos encolhem, imagem aparece — <b>clone</b> (skiper35 / reanimate).</li>
+    <li>Expandido segue o ponteiro de trilho em trilho — <b>clone</b>.</li>
+    <li>Toque/teclado abre (mobile e acessibilidade) — <b>add</b>, mesmo componente.</li>
+    <li>Blob e palavra-fantasma derivam devagar no scroll — <b>add</b>, GSAP ScrollTrigger (direção liquid glass).</li></ul></dd>
+  <dt>Dados</dt><dd>estático (array no componente, textos em <code>ui.{lang}.json</code>).</dd>
+</dl>
+</div>
+
+<div class="sec" id="home-servicos">
+<header><span class="id">servicos</span><h3>Serviços</h3><span class="goal">informar → converter</span></header>
+<div class="ref">
+  <img src="screenshots/services-7.png" alt="hyaline Services">
+  <dl>
+    <dt>Referência</dt><dd>hyaline (template Framer de estúdio) — <a href="https://hyaline.framer.website/#services">https://hyaline.framer.website/#services</a> — seletor <code>#services</code>.</dd>
+    <dt>Layout da ref.</dt><dd>Full-bleed escuro; 2 colunas em 1440: esquerda imagem alta (~300 px, troca por linha), direita lista de 4 linhas numeradas ((001)–(004), título, ícone +/−, divisórias finas) + botão "Start a project"; título gigante "Services." com contador "(4)" e label "What we do". ~1200 px de altura.</dd>
+    <dt>Motion da ref.</dt><dd>load: nenhum · scroll: só reveal · clique: a linha abre (frase de resultado + chips de entregáveis), a imagem da esquerda troca em crossfade · cursor: nenhum.</dd>
+  </dl>
+</div>
+<dl>
+  <dt>Layout</dt><dd>Palco full-bleed (sempre grafite). Label "O que fazemos" (<code>type-small</code>) + H2 gigante "Serviços." com "(3)" (<code>type-display</code>, exceção aprovada) em <code>site-container</code>. Corpo: grade 5/7 colunas; esquerda imagem alta sticky (raio 24 px) que troca por linha; direita 3 linhas: (001) número · título (<code>type-sub</code>) · ícone +/−. Linha aberta: problema que resolve (1 linha) · resultado (1 linha) · chips de entregáveis (pílulas com borda fina, não vidro) · link "Ver o serviço →". A primeira começa aberta. Abaixo das linhas, CTA. 375: imagem sai da coluna e vira faixa 16:9 dentro da linha aberta.</dd>
+  <dt>Backdrop</dt><dd>Grafite + blob verde profundo atrás da imagem; a imagem (capa desenhada grande do serviço, spec das capas, sobre fundo <code>#1B1F1A</code>) é o que o card de vidro dobra.</dd>
+  <dt>Glass</dt><dd><span class="glass">GlassCard</span> pequeno no canto inferior da imagem com o resultado da linha aberta · <span class="glass">GlassButton</span> "Começar um projeto" (tinted <code>bg-primary</code>). Linhas, divisórias e chips ficam planos (direção liquid glass: listas de serviço não são vidro). 2 superfícies.</dd>
+  <dt>Build from</dt><dd>reverse-engineer (reanimate) a abertura da linha e a troca de imagem; estrutura = shadcn Accordion (Animate UI Accordion se existir para a base do projeto). Nota: o accordion daqui fica <b>plano</b> de propósito (a tabela da biblioteca troca accordions por GlassAccordion; aqui a direção de vidro pede linhas planas) — aprovar.</dd>
+  <dt>Títulos</dt><dd>H2: "Serviços." (gigante, como a ref.). Intro (<code>type-lead</code>), escolher uma: <ol>
+    <li>"Criação de sites profissionais, SEO e apps front-end. Escolha pelo problema." <mark class="d">draft</mark></li>
+    <li>"Três jeitos de resolver. Nenhum deles é loja virtual." <mark class="d">draft</mark></li>
+    <li>"Desenvolvimento de sites e SEO para pequenas empresas, do rascunho até o ar." <mark class="d">draft</mark></li></ol></dd>
+  <dt>Conteúdo</dt><dd><table>
+    <tr><th>Linha</th><th>Problema</th><th>Resultado</th><th>Chips</th></tr>
+    <tr><td>(001) Desenvolvimento web</td><td>Site lento, velho ou que não traz contato.</td><td>Site rápido, seu, que leva o cliente para o WhatsApp.</td><td>Layout sob medida · Core Web Vitals · Reserva no WhatsApp · Blog · 3 idiomas</td></tr>
+    <tr><td>(002) SEO</td><td>Ninguém te acha no Google.</td><td>Aparecer quando procuram o que você faz.</td><td>Pesquisa de palavras · Auditoria · Dados estruturados · Conteúdo</td></tr>
+    <tr><td>(003) Apps front-end</td><td>Produto sem interface, ou interface que trava.</td><td>App no navegador, rápido e pronto para usar.</td><td>React · Dashboards · Mapas interativos · Design system</td></tr>
+  </table>CTA: "Começar um projeto" → <code>#contato</code>. Todos os textos <mark class="d">draft</mark>.</dd>
+  <dt>Motion</dt><dd><ul>
+    <li>Clique abre a linha, ícone + → − — <b>clone</b> (reanimate mede altura/duração; ícone animado Animate UI <code>plus</code>).</li>
+    <li>Imagem troca em crossfade — <b>clone</b> (reanimate).</li>
+    <li>Reveal no scroll — <b>clone</b> (reanimate mede; GSAP ScrollTrigger).</li></ul></dd>
+  <dt>Dados</dt><dd>estático (<code>services/{lang}/*.md</code>, campos <code>name</code>, <code>symptoms[0]</code>, <code>outcome</code>, <code>deliverables</code>).</dd>
+</dl>
+</div>
+
+<div class="sec" id="home-cases">
+<header><span class="id">cases</span><h3>Cases</h3><span class="goal">provar</span></header>
+<div class="ref">
+  <img src="screenshots/cases-5.png" alt="Morphin Liquid Glass Carousel">
+  <dl>
+    <dt>Referência</dt><dd>Morphin "Liquid Glass Carousel" — <a href="https://morphin.dev/components/liquid-glass-carousel-gsap-react">https://morphin.dev/components/liquid-glass-carousel-gsap-react</a> (demo: <a href="https://cdn.morphin.dev/camellia/screens/05eb4b8c-e975-4d73-8c11-98139614391b/index.html">cdn.morphin.dev/…/index.html</a>) — seletor <code>canvas</code>. <b>PRO</b>: código pago.</dd>
+    <dt>Layout da ref.</dt><dd>Full-bleed 100vw × 100vh escuro; 3 imagens visíveis + 2 cortadas nas bordas; título embaixo à esquerda (kicker pequeno + título ~48 px); contador "04 / 07" embaixo à direita com barra de progresso.</dd>
+    <dt>Motion da ref.</dt><dd>load: nenhum · scroll: nenhum · arrastar/swipe move a faixa, imagens curvam e distorcem nas bordas como lente, título troca · hover: cursor pointer.</dd>
+  </dl>
+</div>
+<dl>
+  <dt>Layout</dt><dd>Palco full-bleed grafite, ~100svh. H2 + intro em <code>site-container</code> no topo. Faixa: slides 16:10 com a capa do case (~44vw em 1440, ~82vw em 375), centralizado, loop, 2 cortados nas bordas. Embaixo à esquerda: kicker (segmento · serviços, <code>type-small</code>) + nome do cliente (<code>type-section</code>; na ref. ~48 px) + 1 linha de resultado + link "Ver case →". Embaixo à direita: contador <code>01 / 07</code> com barra de progresso + setas. Link "Todos os cases" → <code>/cases</code>.</dd>
+  <dt>Backdrop</dt><dd>As próprias capas (webp servidos pelo site) + grafite. As setas e o contador de vidro ficam sobre a faixa de imagens.</dd>
+  <dt>Glass</dt><dd><span class="glass">GlassButtonGroup</span> com as setas anterior/próximo (<code>aria-label</code>) · <span class="glass">GlassBadge</span> "Modelo" nos slides que são projeto-modelo. 2 superfícies. Uma ilha <code>client:visible</code> (carrossel + vidro juntos).</dd>
+  <dt>Build from</dt><dd>shadcn/ui Carousel (<code>npx shadcn@latest add carousel</code>) como ilha React; slides do Astro entram como children com <code>opts={{ slides: '[data-slide]', loop: true, align: 'center' }}</code>; timing/easing/tamanhos tirados do demo por reanimate. Nenhuma outra lib de carrossel. A curvatura WebGL nas bordas da ref. <mark class="o">outside the stack</mark> (opcional, só se aprovada; o vidro não enxergaria canvas): padrão é escala/opacidade por progresso.</dd>
+  <dt>Títulos (H2)</dt><dd><ol>
+    <li>"Problemas reais, sites no ar" <mark class="d">draft</mark></li>
+    <li>"Pousadas, restaurantes, médicos e startups que já resolvemos" <mark class="d">draft</mark></li>
+    <li>"Cases de criação de sites e apps" <mark class="d">draft</mark></li></ol></dd>
+  <dt>Conteúdo</dt><dd>7 slides, nesta ordem: Refúgio da Pedra · Restaurante Sabor com Arte · Dr. Jean Almeida · Mapa Turístico de São Bento do Sapucaí · Quotation Factory · Higgx · Forno Boêmio (Modelo). Dados de cada um em <a href="#cases-dados">Os cases</a>; linha de resultado = <mark class="c">draft — confirmar com o cliente</mark> até confirmar (enquanto isso mostrar o que foi entregue, não um número).</dd>
+  <dt>Motion</dt><dd><ul>
+    <li>Arrastar/swipe move a faixa — <b>clone</b> (Embla via shadcn Carousel; duração/easing do demo por reanimate).</li>
+    <li>Imagens curvam nas bordas — <b>clone aproximado</b>: escala 0.86→1 e opacidade 0.5→1 pelo progresso de cada slide (<code>api.on('scroll')</code>); WebGL só se aprovado.</li>
+    <li>Título troca ao mudar de slide — <b>clone</b> (GSAP, saída/entrada vertical 0.4 s).</li>
+    <li>Contador e barra de progresso — <b>clone</b> (<code>api.selectedScrollSnap()</code>).</li>
+    <li>Cursor grab/pointer — <b>clone</b> (CSS).</li></ul></dd>
+  <dt>Dados</dt><dd>estático (<code>cases/{lang}</code>, ordenado por <code>order</code>).</dd>
+</dl>
+</div>
+
+<div class="sec" id="home-processo">
+<header><span class="id">processo</span><h3>Como funciona</h3><span class="goal">informar (tira o medo) → converter</span></header>
+<div class="ref">
+  <img src="screenshots/process-2.png" alt="Skiper UI skiper19 SVG follow scroll">
+  <dl>
+    <dt>Referência</dt><dd>Skiper UI "Svg follow scroll" (skiper19) — <a href="https://skiper-ui.com/v1/skiper19">https://skiper-ui.com/v1/skiper19</a> — seletor: o container de scroll (<code>div</code>, scrollHeight ~3357 px sobre 869 px) com o SVG sticky e o título grande.</dd>
+    <dt>Layout da ref.</dt><dd>Full-bleed, fundo off-white; título gigante centralizado (~100 px, 3 linhas) com um traço lima grosso (~18 px) dando a volta por trás à direita; ~3.9 viewports de scroll.</dd>
+    <dt>Motion da ref.</dt><dd>load: nenhum · scroll: o traço se desenha pelo caminho conforme a página rola (progresso scrubbed) · hover: nenhum · cursor: nenhum.</dd>
+  </dl>
+</div>
+<dl>
+  <dt>Layout</dt><dd>Seção de página (segue o tema), full-bleed, ~3.5 viewports de scroll com conteúdo sticky. Topo: H2 gigante em 3 linhas (<code>type-display</code>, exceção aprovada), centralizado. O traço lima (18 px em 1440, 10 px em 375, ponta redonda) é um caminho SVG próprio que passa pelo título e depois por 4 marcos; em cada marco um card de passo (número, nome, prazo, 1 linha). No fim, lista "O que você recebe" e CTA. 375: caminho vertical em S, cards empilhados à direita do traço.</dd>
+  <dt>Backdrop</dt><dd>Fundo do tema + o traço lima (SVG inline: o vidro enxerga) + o título gigante. O traço passa atrás dos cards de vidro e dobra na borda deles.</dd>
+  <dt>Glass</dt><dd><span class="glass">GlassCard</span> em cada um dos 4 passos (<code>live</code>, porque o traço se desenha atrás) · <span class="glass">GlassButton</span> CTA final. Só 1–2 cards visíveis por viewport.</dd>
+  <dt>Build from</dt><dd>Skiper UI <a href="https://skiper-ui.com/v1/skiper19">skiper19</a> (grátis, <code>npx shadcn@latest add @skiper-ui/skiper19</code>; usa <code>motion</code>, aceito porque a ferramenta exige); caminho SVG trocado por um próprio pelos 4 marcos. Se o código divergir do demo, reanimate.</dd>
+  <dt>Títulos (H2)</dt><dd><ol>
+    <li>"Do primeiro oi ao site no ar" <mark class="d">draft</mark></li>
+    <li>"Como funciona a criação do seu site" <mark class="d">draft</mark></li>
+    <li>"Quatro passos. Prazo combinado antes." <mark class="d">draft</mark></li></ol></dd>
+  <dt>Conteúdo</dt><dd><ol>
+    <li><b>Conversa</b> — você conta o problema, sem formulário longo. Prazo: dia 1. <mark class="c">draft — confirmar com o cliente</mark></li>
+    <li><b>Plano e orçamento</b> — escopo, páginas, palavras-chave e preço fechados antes de começar. Prazo: até 3 dias úteis. <mark class="c">draft — confirmar com o cliente</mark></li>
+    <li><b>Construção</b> — layout e código feitos aqui, com link de prévia para você acompanhar. Prazo: 2 a 6 semanas, conforme o escopo. <mark class="c">draft — confirmar com o cliente</mark></li>
+    <li><b>Lançamento e medição</b> — site no ar, Search Console configurado, ajustes depois do lançamento. Prazo: 30 dias de acompanhamento. <mark class="c">draft — confirmar com o cliente</mark></li></ol>
+    "O que você recebe": site no seu domínio e no seu nome · código no seu repositório · Google Search Console e Analytics configurados · textos em até 3 idiomas · manutenção continua com a gente (portfólio: "ajustes e manutenção continuam comigo"). <mark class="d">draft</mark><br>
+    Qualificador honesto (1 linha sob a lista): "Não fazemos loja virtual. Se você vende produto online, indicamos quem faz." <mark class="d">draft</mark><br>
+    CTA: "Começar pela conversa" → <code>#contato</code>.</dd>
+  <dt>Motion</dt><dd><ul>
+    <li>Traço se desenha com o scroll (scrubbed) — <b>clone</b> (skiper19).</li>
+    <li>Card de passo aparece quando o traço chega ao marco (escala 0.96→1 + opacidade) — <b>add</b>, GSAP ScrollTrigger.</li>
+    <li>Reduced motion: traço desenhado inteiro, cards visíveis.</li></ul></dd>
+  <dt>Dados</dt><dd>estático.</dd>
+</dl>
+</div>
+
+<div class="sec" id="home-faq">
+<header><span class="id">faq</span><h3>Perguntas frequentes</h3><span class="goal">informar + SEO (PAA)</span></header>
+<div class="ref">
+  <img src="screenshots/faq-7.png" alt="Webflow FAQ por categorias">
+  <dl>
+    <dt>Referência</dt><dd>Webflow pricing FAQ (por categorias) — <a href="https://webflow.com/pricing#:~:text=Frequently%20asked%20questions">https://webflow.com/pricing#:~:text=Frequently%20asked%20questions</a> — seletor: <code>section</code> com o h2 "Frequently asked questions".</dd>
+    <dt>Layout da ref.</dt><dd>Contido, 2 colunas: título grande acima; por grupo, label da categoria à esquerda e o accordion do grupo à direita. ~2190 px. Divisórias finas, ícones +/−.</dd>
+    <dt>Motion da ref.</dt><dd>load/scroll: nenhum · hover: <code>color 0.3s cubic-bezier(.455,.03,.515,.955)</code> no texto da pergunta · clique: <code>&lt;details&gt;</code> nativo, ícone + → − · cursor: nenhum.</dd>
+  </dl>
+</div>
+<dl>
+  <dt>Layout</dt><dd>Contido em <code>site-container</code>. H2 + intro. Por grupo: label da categoria à esquerda (4/12 col, <code>type-sub</code>, sticky dentro do grupo) e accordion à direita (8/12). 5 grupos, 12 perguntas (justifica as categorias). 375: label em cima do grupo.</dd>
+  <dt>Backdrop</dt><dd>Fundo do tema + blobs lima/verde profundo atrás da coluna direita + palavra-fantasma "DÚVIDAS". Sem isso o vidro vira pílula cinza.</dd>
+  <dt>Glass</dt><dd><span class="glass">GlassAccordion</span> com <code>keepMounted</code> (respostas no HTML para crawlers), uma ilha por grupo (<code>client:visible</code>). Labels planos.</dd>
+  <dt>Build from</dt><dd>layout do CSS ao vivo da Webflow; GlassAccordion. JSON-LD <code>FAQPage</code> gerado do mesmo JSON.</dd>
+  <dt>Títulos (H2)</dt><dd><ol>
+    <li>"Perguntas sobre criação de sites" <mark class="d">draft</mark></li>
+    <li>"Quanto custa, quanto demora e outras dúvidas" <mark class="d">draft</mark></li>
+    <li>"Antes de pedir um orçamento" <mark class="d">draft</mark></li></ol></dd>
+  <dt>Conteúdo</dt><dd>Respostas curtas (2–4 linhas), cada uma com link para o post ou serviço. Todas <mark class="d">draft</mark>; preços e prazos <mark class="c">draft — confirmar com o cliente</mark>.
+  <table>
+    <tr><th>Grupo</th><th>Perguntas</th></tr>
+    <tr><td>Preço</td><td>Quanto custa um site profissional? (o que muda o preço; sem número fixo; link post 1) · Tem valor mensal? (domínio, hospedagem, manutenção) · Por que não usar um site grátis? (link post 2)</td></tr>
+    <tr><td>Prazo</td><td>Quanto tempo leva para criar um site? · Preciso ter textos e fotos prontos?</td></tr>
+    <tr><td>SEO e resultados</td><td>Em quanto tempo apareço no Google? (link post 4) · Vocês garantem primeiro lugar? (não; ninguém garante honestamente) · O site já sai otimizado para o Google?</td></tr>
+    <tr><td>Depois do lançamento</td><td>Quem atualiza o site? · O site e o domínio ficam no meu nome?</td></tr>
+    <tr><td>Escopo</td><td>Vocês fazem loja virtual? (não) · Atendem em inglês e espanhol, fora do Brasil? (sim: pt, en, es; 100% remoto)</td></tr>
+  </table></dd>
+  <dt>Motion</dt><dd><ul>
+    <li>Hover muda a cor da pergunta, 0.3 s <code>cubic-bezier(.455,.03,.515,.955)</code> — <b>clone</b> (CSS).</li>
+    <li>Clique abre, + → − — <b>clone</b> pela animação do GlassAccordion.</li>
+    <li>Blobs derivam — <b>add</b>, GSAP (direção liquid glass).</li></ul></dd>
+  <dt>Dados</dt><dd>estático (<code>faq/{lang}.json</code>).</dd>
+</dl>
+</div>
+
+<div class="sec" id="home-blog">
+<header><span class="id">blog</span><h3>Últimos posts</h3><span class="goal">informar + SEO</span></header>
+<div class="ref">
+  <img src="screenshots/blog-5.png" alt="Linear Now">
+  <dl>
+    <dt>Referência</dt><dd>Linear "Now" — <a href="https://linear.app/now#:~:text=Product%20launches">https://linear.app/now#:~:text=Product%20launches</a> — seletor <code>a[href^="/now/"]</code> (cards).</dd>
+    <dt>Layout da ref.</dt><dd>Contido ~1050 px; H1 + chips à esquerda, busca + RSS à direita; grade de 3 colunas com divisórias verticais finas (sem borda nos textos); card: moldura de ilustração ~4:3 (borda 1 px), título, resumo de 2 linhas, autor · data. 1 coluna no mobile.</dd>
+    <dt>Motion da ref.</dt><dd>load/scroll: nenhum · hover no card: setinha aparece depois da data, capa não muda · chip: texto clareia · cursor: nenhum.</dd>
+  </dl>
+</div>
+<dl>
+  <dt>Layout</dt><dd>Em <code>site-container</code>: H2 à esquerda, link "Ver todos os posts →" à direita. Grade de 3 cards (3 mais recentes) com divisórias verticais finas (<code>divide-x</code>); card = capa desenhada 4:3 · título (<code>type-sub</code>) · resumo 2 linhas · categoria · data · tempo de leitura (<code>type-small</code>). 375: 1 coluna, divisórias horizontais.</dd>
+  <dt>Backdrop</dt><dd>Fundo do tema, sem vidro.</dd>
+  <dt>Glass</dt><dd>nenhum nesta seção (os chips ficam só no índice do blog).</dd>
+  <dt>Build from</dt><dd>layout shadcn/Tailwind (grid + <code>divide-x</code>); seta no hover só CSS; o card é o componente <code>PostCard</code> compartilhado com o índice e os relacionados.</dd>
+  <dt>Títulos (H2)</dt><dd><ol>
+    <li>"Do blog: preço, SEO e o que um site precisa ter" <mark class="d">draft</mark></li>
+    <li>"Antes de contratar, leia isto" <mark class="d">draft</mark></li>
+    <li>"Guias sobre criação de sites e SEO" <mark class="d">draft</mark></li></ol></dd>
+  <dt>Conteúdo</dt><dd>Os 3 posts mais recentes da coleção (no lançamento: posts 1, 3 e 4).</dd>
+  <dt>Motion</dt><dd><ul><li>Hover no card: seta aparece depois da data — <b>clone</b> (CSS, ícone <code>arrow-right</code>).</li></ul></dd>
+  <dt>Dados</dt><dd>estático (<code>getCollection('blog')</code> filtrado por idioma, build time).</dd>
+</dl>
+</div>
+
+<div class="sec" id="home-contato">
+<header><span class="id">contato</span><h3>Contato + footer (todas as páginas)</h3><span class="goal">converter</span></header>
+<div class="ref">
+  <img src="screenshots/contact-6.png" alt="Metalab Say hey.">
+  <dl>
+    <dt>Referência</dt><dd>Metalab "Say hey." — <a href="https://www.metalab.com/contact">https://www.metalab.com/contact</a> — seletor <code>form.ContactForm_form__fA7tu</code>. Comentário: <i>"gostei disso ser um form e um footer"</i>.</dd>
+    <dt>Layout da ref.</dt><dd>Full-bleed, ~1 viewport, 2 colunas em 1440: esquerda título serifado gigante (~80 px) + 3 parágrafos curtos + e-mail direto + link; direita grade de form 2×2 (nome, e-mail, como soube, select) + mensagem largura total + checkbox + pílula Submit; campos só com linha embaixo; links sociais embaixo à esquerda; colunas de links (Careers/Contact, Privacy/Accessibility).</dd>
+    <dt>Motion da ref.</dt><dd>load/scroll: nenhum · hover: Submit ganha um aro colorido fino · campos: cursor de ponto branco no lugar do ponteiro · ambiente: relógio com hora local ao vivo e theme toggle no header.</dd>
+  </dl>
+</div>
+<dl>
+  <dt>Layout</dt><dd>Palco contido grafite (sempre escuro), ~1 viewport + faixa do footer. Em <code>site-container</code>, 2 colunas (5/7):<br>
+  <b>Esquerda:</b> H2 gigante (<code>type-section</code>) · 3 parágrafos curtos (<code>type-body</code>) · e-mail direto · botão WhatsApp.<br>
+  <b>Direita:</b> form em grade 2×2 + mensagem + LGPD + enviar. Campos com linha fina embaixo (como a ref.), label <code>type-small</code>.<br>
+  <b>Base (footer):</b> divisória fina; 4 colunas: logo (lockup-dark) + 1 linha · Serviços (3 links) · Estúdio (Cases, Sobre, Blog, Contato, Privacidade) · Contato (e-mail, WhatsApp, GitHub, LinkedIn, Instagram); última linha: "© 2026 Carmassi Studio" · relógio "São Bento do Sapucaí · 14:32" · seletor de idioma. 375: tudo empilha (pitch → form → footer).</dd>
+  <dt>Backdrop</dt><dd>Grafite + blob lima grande atrás do título + palavra-fantasma "OI." gigante a 5% (texto: o vidro enxerga). O botão enviar e o WhatsApp ficam sobre esse blob.</dd>
+  <dt>Glass</dt><dd><span class="glass">GlassActionButton</span> enviar (único da tela; <code>pendingLabel="Enviando"</code>, <code>successLabel="Recebido"</code>) · <span class="glass">GlassSelect</span> para "Qual é o problema?" e "Prazo" · <span class="glass">GlassButton</span> WhatsApp · <span class="glass">GlassDropdownMenu</span> idioma no footer. Campos de texto: shadcn Input/Textarea com só linha embaixo (como a ref.; caixas de form não são vidro) — aprovar. Form inteiro em uma ilha <code>client:visible</code>.</dd>
+  <dt>Build from</dt><dd>reverse-engineer (reanimate) o cursor de ponto e o layout; shadcn Form/Input/Textarea; vidro do Liquid Glass UI. Envio: Web3Forms (POST para <code>https://api.web3forms.com/submit</code> com <code>access_key</code> público; honeypot <code>botcheck</code>; hCaptcha do Web3Forms se o spam aparecer). Validação no cliente, estado de sucesso e de erro; a mensagem de erro mostra o e-mail direto.</dd>
+  <dt>Títulos (H2)</dt><dd><ol>
+    <li>"Conte seu problema." <mark class="d">draft</mark></li>
+    <li>"Diz oi." <mark class="d">draft</mark></li>
+    <li>"Qual problema a gente resolve primeiro?" <mark class="d">draft</mark></li></ol></dd>
+  <dt>Conteúdo</dt><dd><ul>
+    <li>Parágrafos: "Não sabe por onde começar? Tudo bem." · "Conte o que está travando: o site que não aparece, as reservas que se perdem, o produto sem interface. Diga o prazo, se tiver." · "Lemos tudo e respondemos em até 1 dia útil." <mark class="d">draft</mark> (prazo de resposta <mark class="c">draft — confirmar com o cliente</mark>)</li>
+    <li>E-mail direto: <mark class="c">draft — confirmar com o cliente</mark> (portfólio usa <code>joaovitorcarmassi@gmail.com</code>; domínio do estúdio ainda não definido). O <code>access_key</code> do Web3Forms é gerado com esse e-mail.</li>
+    <li>Campos: Nome* · E-mail* · Qual é o problema?* (select: Site novo · Meu site atual não funciona · Aparecer no Google (SEO) · App / front-end · Outro) · Prazo (select: Sem pressa · Até 1 mês · Até 3 meses · Tenho uma data) · Mensagem* ("Conte com suas palavras") · checkbox LGPD "Concordo com a política de privacidade" (link). Sem newsletter (não está no brief).</li>
+    <li>Botão: "Enviar meu problema" <mark class="d">draft</mark>. Sucesso: "Recebido! Respondemos em até 1 dia útil." Erro: "Não foi. Escreve direto para [e-mail]." <mark class="d">draft</mark></li>
+    <li>Redes: GitHub <code>github.com/joao-carmassi</code>, LinkedIn <code>linkedin.com/in/joao-carmassi</code>, Instagram <code>instagram.com/joao_carmassi</code> (do portfólio; pessoais) <mark class="c">draft — confirmar com o cliente</mark> (o estúdio terá contas próprias?)</li></ul></dd>
+  <dt>Motion</dt><dd><ul>
+    <li>Cursor de ponto sobre o form — <b>clone</b> (reanimate; só <code>pointer: fine</code>, some com reduced motion).</li>
+    <li>Aro colorido no hover do Submit — <b>não clonado</b>: o hover do botão é o swell do GlassActionButton (o vidro é sempre da biblioteca).</li>
+    <li>Relógio com hora local ao vivo — <b>clone</b>, movido do header para a linha final do footer (<code>Intl.DateTimeFormat</code>, fuso <code>America/Sao_Paulo</code>, atualiza por minuto).</li>
+    <li>Onda do GlassActionButton (<code>sweep</code>) no sucesso — <b>add</b>, da biblioteca, só dentro da página.</li>
+    <li>Blob deriva devagar — <b>add</b>, GSAP.</li></ul></dd>
+  <dt>Dados</dt><dd>estático; envio para Web3Forms no cliente.</dd>
+</dl>
+</div>
+</div>
+
+<!-- ================= SERVIÇOS ================= -->
+<div class="page" id="servicos">
+<h2>Páginas de serviço (×3, um modelo)</h2>
+<p class="small">Rotas: <code>/servicos/desenvolvimento-web</code>, <code>/servicos/seo</code>, <code>/servicos/apps-front-end</code> (+ en/es). Um arquivo <code>[slug].astro</code> por idioma, conteúdo de <code>services/{lang}/*.md</code>. Ordem: navbar · svc-hero · svc-sintomas · svc-entregaveis · svc-processo · svc-cases · svc-faq · svc-posts · contato. <b>8 seções.</b> "Para quem é" entra no hero (chips de segmento), não vira seção própria. Cada seção reaproveita o componente da home com props.</p>
+
+<div class="sec" id="svc-conteudo">
+<header><h3>Conteúdo por serviço</h3></header>
+<table>
+<tr><th></th><th>Desenvolvimento web</th><th>SEO</th><th>Apps front-end</th></tr>
+<tr><td>H1 (<code>type-display</code>)</td><td>"Um site que traz cliente, não só visita." / "Seu site novo, rápido e no seu nome." <mark class="d">draft</mark></td><td>"Apareça no Google quando procuram o que você faz." / "Mais gente te achando, sem pagar anúncio." <mark class="d">draft</mark></td><td>"A interface do seu produto, pronta para usar." / "Seu app no navegador, sem instalar nada." <mark class="d">draft</mark></td></tr>
+<tr><td>Lead</td><td>Criação de sites profissionais para pousadas, restaurantes, profissionais e pequenas empresas. <mark class="d">draft</mark></td><td>Consultoria de SEO e otimização de sites para pequenas empresas, em português claro. <mark class="d">draft</mark></td><td>Desenvolvimento front-end em React para startups, SaaS e agências. Nós cuidamos da tela; o back-end é seu. <mark class="d">draft</mark></td></tr>
+<tr><td>Chips de segmento</td><td>Pousadas · Restaurantes · Médicos e advogados · Agências · Pequenas empresas</td><td>Pousadas · Restaurantes · Profissionais liberais · Negócios locais</td><td>Startups · SaaS B2B · Agências · Turismo e mapas</td></tr>
+<tr><td>H2 com palavra-chave</td><td>"Criação de sites profissionais: o que você recebe" · "Desenvolvimento de sites para empresas, passo a passo"</td><td>"Consultoria de SEO: o que fazemos" · "Otimização de sites: quanto tempo leva"</td><td>"Desenvolvimento web de front-end: o que entregamos" · "Apps que rodam no navegador"</td></tr>
+<tr><td>Sintomas (frases do cliente, 5)</td><td>"Meu site é lento no celular." · "Parece de 2015." · "Ninguém me chama pelo site." · "Não consigo mudar nada sozinho." · "Fiz no Wix e não aparece em lugar nenhum." <mark class="d">draft</mark></td><td>"Ninguém me acha no Google." · "O concorrente aparece e eu não." · "Pago SEO e não vejo relatório." · "Meu site não aparece no Maps." · "Não sei que palavra meu cliente procura." <mark class="d">draft</mark></td><td>"Temos a API, falta a interface." · "O dashboard trava com muito dado." · "Cada tela tem um estilo diferente." · "Precisamos de uma demo para investidor." · "Nosso mapa não funciona no celular." <mark class="d">draft</mark></td></tr>
+<tr><td>Entregáveis (linhas)</td><td>(001) Layout feito para o seu negócio, sem tema pronto · (002) Rápido no 4G, Core Web Vitals medidos · (003) Reserva, pedido ou agendamento direto no WhatsApp · (004) Blog e até 3 idiomas · (005) SEO técnico desde o primeiro dia · (006) Ajustes e manutenção depois do lançamento</td><td>(001) Pesquisa das palavras que seu cliente digita · (002) Auditoria com as ferramentas do Google e correções · (003) SEO técnico: HTML semântico, dados estruturados, sitemap, idiomas · (004) Plano de conteúdo para o blog · (005) Perfil no Google (Maps) <mark class="c">draft — confirmar com o cliente</mark> · (006) Relatório mensal <mark class="c">draft — confirmar com o cliente</mark></td><td>(001) Interface React/Next.js ligada à sua API · (002) Dashboards e tabelas com muito dado · (003) Mapas interativos · (004) Componentes e design system (a gente mantém a Prisma UI) · (005) Acessível e rápido · (006) Código no seu repositório</td></tr>
+<tr><td>Fonte real</td><td>Portfólio "O que eu faço" + cases Refúgio, Sabor com Arte, Dr. Jean</td><td>Portfólio "Como eu trabalho" (pesquisa de palavras, auditoria Google)</td><td>Cases QF, Higgx, Mapa; Prisma UI</td></tr>
+<tr><td>Cases ligados</td><td>Refúgio da Pedra · Sabor com Arte · Dr. Jean Almeida · Forno Boêmio (Modelo)</td><td>Sabor com Arte · Dr. Jean Almeida · Mapa Turístico (SEO feito? <mark class="c">draft — confirmar com o cliente</mark>)</td><td>Quotation Factory · Higgx · Mapa Turístico</td></tr>
+<tr><td>FAQ (4–5)</td><td>Quanto custa? (o que muda o preço) · Quanto tempo? · Posso editar sozinho? · Wix ou site profissional? · Fica no meu nome?</td><td>Quanto custa uma consultoria de SEO? · Em quanto tempo aparece resultado? · Vocês garantem 1º lugar? · Preciso de blog? · Agência de SEO ou consultoria?</td><td>Vocês fazem o back-end? (não) · Trabalham com o nosso time/design? · Quais tecnologias? · Assinam NDA? · Como cobram?</td></tr>
+<tr><td>Posts ligados</td><td>1, 2, 3, 5</td><td>4, 3</td><td>2 (IA), 1</td></tr>
+</table>
+</div>
+
+<div class="sec" id="svc-hero">
+<header><span class="id">svc-hero</span><h3>Hero do serviço</h3><span class="goal">informar + converter</span></header>
+<dl>
+  <dt>Referência</dt><dd>Mesma do <a href="#home-hero">hero da home</a> (Morphin Shaders Hero, <img src="screenshots/hero-1.png" alt="" style="width:120px;vertical-align:middle;border-radius:6px">). Componente <code>Hero</code> com <code>variant="service"</code>.</dd>
+  <dt>Layout</dt><dd>Palco contido, altura <code>min(80svh, 760px)</code>. Pilha embaixo à esquerda: breadcrumb (Início / Serviços / Nome, <code>type-small</code>) → H1 → lead → chips de segmento (planos) → CTAs.</dd>
+  <dt>Backdrop</dt><dd>O mesmo vídeo de shader, enquadramento diferente por serviço (<code>object-position</code>) + gradiente que segue o ponteiro.</dd>
+  <dt>Glass</dt><dd><span class="glass">GlassButton</span> "Conte seu problema" (tinted) + <span class="glass">GlassButton</span> WhatsApp. Sem badge.</dd>
+  <dt>Build from</dt><dd>componente da home (reverse-engineer reanimate da Morphin).</dd>
+  <dt>Títulos / conteúdo</dt><dd>Ver tabela <a href="#svc-conteudo">Conteúdo por serviço</a>.</dd>
+  <dt>Motion</dt><dd>Igual à home (shader em loop — clone; ponteiro — clone; entrada da pilha — add).</dd>
+  <dt>Dados</dt><dd>estático.</dd>
+</dl>
+</div>
+
+<div class="sec" id="svc-sintomas">
+<header><span class="id">svc-sintomas</span><h3>Sintomas</h3><span class="goal">informar</span></header>
+<dl>
+  <dt>Referência</dt><dd>Mesma de <a href="#home-problemas">problemas</a> (Skiper UI skiper35, <a href="https://skiper-ui.com/v1/skiper35">skiper-ui.com/v1/skiper35</a>, <img src="screenshots/problems-3.png" alt="" style="width:120px;vertical-align:middle;border-radius:6px">). Mesmo componente, 5 trilhos.</dd>
+  <dt>Layout</dt><dd>Igual à home, 5 trilhos (mais largos). Trilho aberto: frase do cliente + como o serviço resolve (1 linha), sem link (já estamos na página). Imagem = capa do case ligado.</dd>
+  <dt>Backdrop / Glass</dt><dd>Igual à home: <span class="glass">GlassCard</span> sobre a imagem do trilho aberto.</dd>
+  <dt>Títulos (H2)</dt><dd>"Você reconhece algum destes?" · "Sinais de que seu site precisa de ajuda" (dev web) · "Sinais de que você não aparece no Google" (SEO) <mark class="d">draft</mark></dd>
+  <dt>Conteúdo</dt><dd>Sintomas da tabela.</dd>
+  <dt>Motion</dt><dd>Igual à home (expandir e seguir o ponteiro — clone; toque — add; blobs — add).</dd>
+  <dt>Dados</dt><dd>estático (<code>symptoms[]</code>).</dd>
+</dl>
+</div>
+
+<div class="sec" id="svc-entregaveis">
+<header><span class="id">svc-entregaveis</span><h3>O que você recebe</h3><span class="goal">informar + provar</span></header>
+<dl>
+  <dt>Referência</dt><dd>Mesma de <a href="#home-servicos">servicos</a> (hyaline <a href="https://hyaline.framer.website/#services">#services</a>, <img src="screenshots/services-7.png" alt="" style="width:120px;vertical-align:middle;border-radius:6px">). Mesmo componente, 6 linhas.</dd>
+  <dt>Layout</dt><dd>Palco full-bleed grafite. H2 gigante "O que você recebe." com "(6)" (<code>type-display</code>, exceção). Linhas (001)–(006) da tabela; linha aberta: 1–2 frases do que é e por que importa. Imagem da esquerda: tela real de um case ligado (troca por linha).</dd>
+  <dt>Backdrop / Glass</dt><dd>Igual à home: <span class="glass">GlassCard</span> na imagem + <span class="glass">GlassButton</span> CTA.</dd>
+  <dt>Títulos</dt><dd>H2 "O que você recebe." + intro com o H2 de palavra-chave da tabela como lead, ex. "Criação de sites profissionais, do layout ao código." <mark class="d">draft</mark></dd>
+  <dt>Motion</dt><dd>Igual à home (abrir linha, troca de imagem, reveal — clone).</dd>
+  <dt>Dados</dt><dd>estático (<code>deliverables[]</code>).</dd>
+</dl>
+</div>
+
+<div class="sec" id="svc-processo">
+<header><span class="id">svc-processo</span><h3>Processo do serviço</h3><span class="goal">informar → converter</span></header>
+<dl>
+  <dt>Referência</dt><dd>Mesma de <a href="#home-processo">processo</a> (skiper19, <img src="screenshots/process-2.png" alt="" style="width:120px;vertical-align:middle;border-radius:6px">).</dd>
+  <dt>Layout</dt><dd>Mesmo componente, versão curta (~2.5 viewports), 4 passos com prazo do serviço. SEO: Diagnóstico → Pesquisa de palavras → Correções e conteúdo → Medição mensal. Apps: Conversa técnica → Escopo das telas → Sprints com prévia → Entrega e handoff. Dev web: os 4 da home. Prazos <mark class="c">draft — confirmar com o cliente</mark>.</dd>
+  <dt>Glass</dt><dd><span class="glass">GlassCard</span> por passo + <span class="glass">GlassButton</span> CTA.</dd>
+  <dt>Títulos (H2)</dt><dd>"Como funciona o SEO com a gente" · "Do primeiro oi ao site no ar" · "Como entramos no seu produto" <mark class="d">draft</mark></dd>
+  <dt>Motion</dt><dd>Traço scrubbed — clone; cards — add.</dd>
+  <dt>Dados</dt><dd>estático (<code>steps[]</code>).</dd>
+</dl>
+</div>
+
+<div class="sec" id="svc-cases">
+<header><span class="id">svc-cases</span><h3>Cases do serviço</h3><span class="goal">provar</span></header>
+<dl>
+  <dt>Referência</dt><dd>Mesma de <a href="#home-cases">cases</a> (Morphin Liquid Glass Carousel, <img src="screenshots/cases-5.png" alt="" style="width:120px;vertical-align:middle;border-radius:6px">).</dd>
+  <dt>Layout</dt><dd>Mesmo carrossel, filtrado pelos cases ligados (3–4 slides), altura ~80svh. Com 3 slides o loop duplica os slides (Embla precisa de largura).</dd>
+  <dt>Glass</dt><dd>Igual: <span class="glass">GlassButtonGroup</span> setas + <span class="glass">GlassBadge</span> "Modelo".</dd>
+  <dt>Títulos (H2)</dt><dd>"Sites que já resolvemos" · "SEO na prática" · "Produtos que ganharam interface" <mark class="d">draft</mark></dd>
+  <dt>Motion</dt><dd>Igual à home (clone).</dd>
+  <dt>Dados</dt><dd>estático (<code>relatedCases[]</code>).</dd>
+</dl>
+</div>
+
+<div class="sec" id="svc-faq">
+<header><span class="id">svc-faq</span><h3>FAQ do serviço</h3><span class="goal">informar + SEO</span></header>
+<dl>
+  <dt>Referência</dt><dd>Mesma de <a href="#home-faq">faq</a> (Webflow, <img src="screenshots/faq-7.png" alt="" style="width:120px;vertical-align:middle;border-radius:6px">).</dd>
+  <dt>Layout</dt><dd>Um grupo só (label à esquerda = nome do serviço), 4–5 perguntas da tabela. Inclui sempre a pergunta de custo (o que muda o preço, sem número fixo).</dd>
+  <dt>Glass</dt><dd><span class="glass">GlassAccordion</span> <code>keepMounted</code>. JSON-LD FAQPage.</dd>
+  <dt>Títulos (H2)</dt><dd>"Perguntas sobre criação de sites" · "Perguntas sobre consultoria de SEO" · "Perguntas sobre desenvolvimento front-end" <mark class="d">draft</mark></dd>
+  <dt>Motion</dt><dd>Igual à home.</dd>
+  <dt>Dados</dt><dd>estático (<code>faq[]</code> do serviço).</dd>
+</dl>
+</div>
+
+<div class="sec" id="svc-posts">
+<header><span class="id">svc-posts</span><h3>Posts relacionados</h3><span class="goal">informar + SEO (links internos)</span></header>
+<dl>
+  <dt>Referência</dt><dd>Mesma de <a href="#home-blog">blog</a> (Linear Now, <img src="screenshots/blog-5.png" alt="" style="width:120px;vertical-align:middle;border-radius:6px">).</dd>
+  <dt>Layout</dt><dd>Mesma grade de <code>PostCard</code>, 2–3 posts de <code>relatedPosts[]</code>.</dd>
+  <dt>Glass</dt><dd>nenhum.</dd>
+  <dt>Títulos (H2)</dt><dd>"Para ler antes de decidir" <mark class="d">draft</mark></dd>
+  <dt>Motion</dt><dd>Seta no hover — clone (CSS).</dd>
+  <dt>Dados</dt><dd>estático.</dd>
+</dl>
+</div>
+<p class="small">Fecha com <a href="#home-contato">contato</a> (o select "Qual é o problema?" vem pré-selecionado com o serviço da página).</p>
+</div>
+
+<!-- ================= CASES ================= -->
+<div class="page" id="cases">
+<h2>Cases <code>/cases</code> + modelo <code>/cases/[slug]</code></h2>
+
+<div class="sec" id="cases-dados">
+<header><h3>Os cases (dados reais do portfólio)</h3></header>
+<p class="small">Fonte: <code>portifolio/src/locales/pt/clients.json</code> (+ en). Problema → solução → resultado. Solução = o que o portfólio diz que foi construído. Problema escrito por nós a partir do segmento <mark class="d">draft</mark>. Resultado: ninguém informou números → sempre <mark class="c">draft — confirmar com o cliente</mark>.</p>
+<table>
+<tr><th>Slug · tipo</th><th>Cliente · segmento · serviço</th><th>Problema <mark class="d">draft</mark></th><th>Solução (real)</th><th>Resultado</th></tr>
+<tr><td><code>refugio-da-pedra</code> · cliente</td><td>Refúgio da Pedra — pousada familiar (2018) em São Bento do Sapucaí, 5 acomodações · Desenvolvimento web</td><td>Reservas chegando por canais soltos; acomodações sem página própria.</td><td>Site com galeria completa, uma página por acomodação (3 chalés, cabana, domo geodésico) e fluxo de reserva próprio em 4 etapas que monta a solicitação e envia pelo WhatsApp da pousada. <a href="https://refugiodapedrasp.com">refugiodapedrasp.com</a></td><td>ex.: pedidos de reserva/mês pelo site, posição para "pousada são bento do sapucaí" <mark class="c">draft — confirmar com o cliente</mark></td></tr>
+<tr><td><code>sabor-com-arte</code> · cliente</td><td>Restaurante Sabor com Arte — truta, São Bento do Sapucaí · Desenvolvimento web (+ SEO? <mark class="c">draft — confirmar com o cliente</mark>)</td><td>Cardápio de 16 páginas difícil de abrir no celular; pedidos só por telefone.</td><td>Cardápio completo de 16 páginas abrindo no navegador, pedidos pelo WhatsApp, depoimentos, FAQ, mapa, blog com 21 artigos sobre a cidade e a culinária, páginas da Pousada Riacho Doce e do Paiol das Artes. Astro + React + Tailwind + GSAP; textos e horários em arquivos fáceis de atualizar. <a href="https://restaurantesaborcomarte.com.br">restaurantesaborcomarte.com.br</a></td><td><mark class="c">draft — confirmar com o cliente</mark></td></tr>
+<tr><td><code>dr-jean-almeida</code> · cliente</td><td>Dr. Jean Almeida — psiquiatra, Av. Paulista, São Paulo · Desenvolvimento web (landing page)</td><td>Pacientes sem um lugar claro para entender a abordagem e agendar.</td><td>Landing page de página única com abordagem clínica, áreas de atuação, depoimentos, FAQ, agendamento em 4 etapas até o WhatsApp e blog com 22 artigos de saúde mental. <a href="https://drjeanalmeida.com">drjeanalmeida.com</a></td><td><mark class="c">draft — confirmar com o cliente</mark> (e permissão para citar o nome)</td></tr>
+<tr><td><code>mapa-turistico-sao-bento</code> · cliente? <mark class="c">draft — confirmar com o cliente</mark></td><td>Mapa Turístico de São Bento do Sapucaí — turismo · Apps front-end</td><td>Turista sem um guia único da cidade que funcione no celular.</td><td>Mapa interativo com 40+ lugares por categoria (foto, endereço, horários, distância, rota no Google Maps), lista lateral com "aberto agora", busca tolerante a erro de digitação e acento, roteiros, agenda e blog; sem app e sem cadastro. <a href="https://mapaturisticosaobento.com">mapaturisticosaobento.com</a></td><td><mark class="c">draft — confirmar com o cliente</mark></td></tr>
+<tr><td><code>quotation-factory</code> · cliente</td><td>Quotation Factory — SaaS B2B holandês de orçamentação para metalurgia · Apps front-end</td><td>Produto complexo (CAD, custos, ERP) que precisa de interface clara.</td><td>Contexto do produto (real): lê CAD em 30+ formatos e gera orçamentos em minutos; 281 mil+ orçamentos para 1.200+ usuários (número do produto, não do estúdio). O que o estúdio/João construiu nele: <mark class="c">draft — confirmar com o cliente</mark>. <a href="https://www.quotationfactory.com">quotationfactory.com</a></td><td><mark class="c">draft — confirmar com o cliente</mark></td></tr>
+<tr><td><code>higgx</code> · cliente</td><td>Higgx — plataforma aberta de IA para metalurgia de alto mix · Apps front-end</td><td>Nova plataforma precisando de front-end desde o início.</td><td>Contexto: runtime de relacionamentos de negócio para operações com agentes (SignalMesh, Expectation Management System), nascido de 10+ anos de Quotation Factory. Papel do estúdio: <mark class="c">draft — confirmar com o cliente</mark>. <a href="https://higgx.app">higgx.app</a></td><td><mark class="c">draft — confirmar com o cliente</mark></td></tr>
+<tr><td><code>forno-boemio</code> · projeto-modelo</td><td>Forno Boêmio — pizzaria/choperia fictícia, Campinas · Desenvolvimento web</td><td>(modelo) Como um bar com música ao vivo mostra cardápio e agenda.</td><td>Cardápio de 70 itens em 13 categorias, home contada com animações de scroll, agenda de shows, blog, reserva de mesa; pedidos e reservas no WhatsApp. Next.js + Tailwind + Motion. <a href="https://forno-boemio.vercel.app">forno-boemio.vercel.app</a></td><td>sem resultado (é modelo): mostrar badge "Modelo"</td></tr>
+<tr><td><code>serra-muda</code> · projeto-modelo (só no índice)</td><td>Serra Muda Vinícola — vinícola fictícia, São Joaquim (SC) · Desenvolvimento web</td><td>(modelo) Vinícola que vende os próprios rótulos.</td><td>Catálogo de 8 vinhos com filtro, página por rótulo, 3 kits, visita com degustação reservada pelo WhatsApp, confirmação de idade. <a href="https://serra-muda.vercel.app">serra-muda.vercel.app</a></td><td>sem resultado (modelo). Tem carrinho → perto de e-commerce: incluir? <mark class="c">draft — confirmar com o cliente</mark></td></tr>
+</table>
+<p class="small">Fora: Loja do VRF (e-commerce), Prisma UI (vai para Sobre). Imagens: <code>refugio.webp</code>, <code>sabor-com-arte.webp</code>, <code>jean.webp</code>, <code>mapa.webp</code>, <code>qf.webp</code>, <code>higgx.webp</code>, <code>forno-boemio.webp</code>, <code>serra-muda.webp</code>.</p>
+</div>
+
+<h3 style="margin-top:32px">Índice <code>/cases</code> — 2 seções (cases-lista · contato)</h3>
+<div class="sec" id="cases-lista">
+<header><span class="id">cases-lista</span><h3>Lista de cases</h3><span class="goal">provar</span></header>
+<div class="ref">
+  <img src="screenshots/blog-5.png" alt="Linear Now como modelo de grade">
+  <dl>
+    <dt>Referência</dt><dd>Linear "Now" (mesma do blog; nenhuma referência de índice de cases foi escolhida, então o índice segue a grade do blog para o site ter uma só linguagem de lista) — <a href="https://linear.app/now#:~:text=Product%20launches">linear.app/now#:~:text=Product%20launches</a> — seletor <code>a[href^="/now/"]</code>.</dd>
+    <dt>Layout da ref.</dt><dd>Contido ~1050 px; H1 + chips; grade de 3 colunas com divisórias verticais; card com moldura 4:3, título, resumo, meta.</dd>
+    <dt>Motion da ref.</dt><dd>hover: seta depois da meta; chip clareia.</dd>
+  </dl>
+</div>
+<dl>
+  <dt>Layout</dt><dd>Topo com padding extra para a navbar. H1 (<code>type-display</code>) + lead em <code>site-container</code>; chips de filtro abaixo à esquerda. Grade de 3 colunas (2 em tablet, 1 em 375) com divisórias finas; card = capa real 4:3 (screenshot, borda 1 px) · cliente (<code>type-sub</code>) · 1 linha do que foi feito · segmento · serviço (<code>type-small</code>) · badge "Modelo" quando for o caso.</dd>
+  <dt>Backdrop</dt><dd>Fundo do tema + um blob atrás dos chips (para as abas de vidro terem o que dobrar).</dd>
+  <dt>Glass</dt><dd><span class="glass">GlassTabs</span> filtro: Todos · Sites · SEO · Apps (filtra no cliente; cada card também tem link normal) · <span class="glass">GlassBadge</span> "Modelo" sobre a capa. Ilha <code>client:load</code> para as abas; cards renderizados pelo Astro, filtro por atributo <code>data-service</code>.</dd>
+  <dt>Build from</dt><dd>layout shadcn/Tailwind (grid + <code>divide-x</code>), GlassTabs; estado do filtro em zustand não é preciso (estado local da ilha).</dd>
+  <dt>Títulos (H1)</dt><dd><ol><li>"Cases" <mark class="d">draft</mark></li><li>"Problemas que já resolvemos" <mark class="d">draft</mark></li><li>"Sites, SEO e apps no ar" <mark class="d">draft</mark></li></ol>Lead: "Cada case conta o problema, o que construímos e o que mudou." <mark class="d">draft</mark></dd>
+  <dt>Conteúdo</dt><dd>8 cards (os 6 clientes + 2 modelos), ordem de <code>order</code>.</dd>
+  <dt>Motion</dt><dd>Hover: seta — <b>clone</b> (CSS). Chip clareia — <b>clone</b> pelo GlassTabs. Cards filtrados entram com GSAP Flip — <b>add</b>.</dd>
+  <dt>Dados</dt><dd>estático (<code>cases/{lang}</code>).</dd>
+</dl>
+</div>
+
+<h3 style="margin-top:32px">Modelo <code>/cases/[slug]</code> — 5 seções (case-hero · case-historia · case-telas · case-proximo · contato)</h3>
+
+<div class="sec" id="case-hero">
+<header><span class="id">case-hero</span><h3>Hero do case</h3><span class="goal">provar</span></header>
+<dl>
+  <dt>Referência</dt><dd>Mesma do <a href="#home-hero">hero</a> (Morphin, <img src="screenshots/hero-1.png" alt="" style="width:120px;vertical-align:middle;border-radius:6px">), <code>variant="case"</code>.</dd>
+  <dt>Layout</dt><dd>Palco contido, ~80svh. Backdrop = capa do case em tela cheia (<code>object-fit: cover</code>) com véu grafite (gradiente linear de baixo, 85% → 0%). Pilha embaixo à esquerda: breadcrumb → H1 = nome do cliente → linha de resultado (ou do que foi feito) → meta (segmento · serviços · ano <mark class="c">draft — confirmar com o cliente</mark>) → CTAs.</dd>
+  <dt>Glass</dt><dd><span class="glass">GlassButton</span> "Ver o site no ar ↗" (link externo, <code>rel="noopener"</code>) · <span class="glass">GlassBadge</span> "Modelo" se for modelo. A imagem real atrás é o que o vidro dobra.</dd>
+  <dt>Títulos</dt><dd>H1 = cliente. Linha: ex. "Reservas montadas no site e entregues no WhatsApp da pousada." (Refúgio) <mark class="d">draft</mark></dd>
+  <dt>Motion</dt><dd>Imagem com zoom lento 1.05→1 no load — <b>add</b> (GSAP). Entrada da pilha — <b>add</b>. (Shader/ponteiro da ref. não se aplicam: o fundo é a foto do case.)</dd>
+  <dt>Dados</dt><dd>estático (frontmatter do case).</dd>
+</dl>
+</div>
+
+<div class="sec" id="case-historia">
+<header><span class="id">case-historia</span><h3>Problema → solução → resultado</h3><span class="goal">provar</span></header>
+<dl>
+  <dt>Referência</dt><dd>Mesma de <a href="#home-servicos">servicos</a> (hyaline, <img src="screenshots/services-7.png" alt="" style="width:120px;vertical-align:middle;border-radius:6px">): imagem sticky à esquerda que troca + linhas numeradas à direita.</dd>
+  <dt>Layout</dt><dd>Palco full-bleed grafite. Linhas (001) Problema · (002) Solução · (003) Resultado · (004) O que foi feito — <b>todas abertas</b> (é texto para ler, não para esconder), divisórias finas. A imagem da esquerda troca conforme a linha entra no centro da tela (scroll, não clique). Linha (004): chips planos (ex. Astro · React · GSAP · Reserva no WhatsApp · Blog). H2 <code>type-section</code> (sem a exceção gigante aqui).</dd>
+  <dt>Glass</dt><dd><span class="glass">GlassCard</span> pequeno na imagem com a legenda da tela. 1 superfície.</dd>
+  <dt>Títulos (H2)</dt><dd>"A história do projeto" · "O que estava travando e o que mudou" <mark class="d">draft</mark></dd>
+  <dt>Conteúdo</dt><dd>Da tabela <a href="#cases-dados">Os cases</a>. Resultado sem confirmação: mostrar "Resultado em medição" e esconder números (<code>resultConfirmed: false</code>). <mark class="c">draft — confirmar com o cliente</mark></dd>
+  <dt>Motion</dt><dd>Troca de imagem — <b>clone</b> (crossfade da hyaline, disparado por ScrollTrigger em vez de clique). Reveal — <b>clone</b>.</dd>
+  <dt>Dados</dt><dd>estático.</dd>
+</dl>
+</div>
+
+<div class="sec" id="case-telas">
+<header><span class="id">case-telas</span><h3>Telas</h3><span class="goal">provar</span></header>
+<dl>
+  <dt>Referência</dt><dd>Mesma de <a href="#home-cases">cases</a> (Morphin carousel, <img src="screenshots/cases-5.png" alt="" style="width:120px;vertical-align:middle;border-radius:6px">).</dd>
+  <dt>Layout</dt><dd>Mesmo carrossel; slides = 3–5 telas do site (desktop 16:10 e celular 9:19.5 misturados), título embaixo = legenda da tela. Contador <code>01 / 05</code>.</dd>
+  <dt>Glass</dt><dd><span class="glass">GlassButtonGroup</span> setas.</dd>
+  <dt>Títulos (H2)</dt><dd>"Por dentro do site" <mark class="d">draft</mark></dd>
+  <dt>Conteúdo</dt><dd>Telas capturadas do site ao vivo no build (Chrome, 1440 e 375), salvas em <code>src/assets/cases/&lt;slug&gt;/</code>, com alt descritivo. Só existe hoje 1 capa por case.</dd>
+  <dt>Motion</dt><dd>Igual à home (clone).</dd>
+  <dt>Dados</dt><dd>estático (<code>screens[]</code>).</dd>
+</dl>
+</div>
+
+<div class="sec" id="case-proximo">
+<header><span class="id">case-proximo</span><h3>Próximo case</h3><span class="goal">provar (mantém navegando)</span></header>
+<dl>
+  <dt>Referência</dt><dd>Card do <a href="#cases-lista">cases-lista</a> (Linear Now), em tamanho grande.</dd>
+  <dt>Layout</dt><dd>Em <code>site-container</code>: label "Próximo case" (<code>type-small</code>) + um card largo (capa 16:9 à esquerda, cliente + linha à direita) linkando o próximo por <code>order</code> (o último volta ao primeiro). Link "Todos os cases".</dd>
+  <dt>Glass</dt><dd>nenhum.</dd>
+  <dt>Motion</dt><dd>Hover: seta — clone (CSS); capa 1→1.03 — add (CSS).</dd>
+  <dt>Dados</dt><dd>estático.</dd>
+</dl>
+</div>
+</div>
+
+<!-- ================= SOBRE ================= -->
+<div class="page" id="sobre">
+<h2>Sobre <code>/sobre</code></h2>
+<p class="small">4 seções: sobre-hero · sobre-historia · sobre-principios · contato. Pessoa: João Vitor Carmassi, desenvolvedor front-end, base em São Bento do Sapucaí (SP), 100% remoto; português nativo, inglês C1, espanhol B2 (fonte: <code>about.json</code> do portfólio). Voz do estúdio em "a gente"; esta página em primeira pessoa do João. <mark class="c">draft — confirmar com o cliente</mark> (o estúdio é só o João ou tem mais gente?)</p>
+
+<div class="sec" id="sobre-hero">
+<header><span class="id">sobre-hero</span><h3>Hero do Sobre</h3><span class="goal">informar (confiança)</span></header>
+<dl>
+  <dt>Referência</dt><dd>Mesma do <a href="#home-hero">hero</a> (Morphin), <code>variant="about"</code>.</dd>
+  <dt>Layout</dt><dd>Palco contido ~80svh, backdrop = mesmo vídeo de shader. Pilha embaixo à esquerda: H1 → lead → CTAs.</dd>
+  <dt>Glass</dt><dd><span class="glass">GlassButton</span> "Conte seu problema" + <span class="glass">GlassButton</span> WhatsApp.</dd>
+  <dt>Títulos (H1)</dt><dd><ol><li>"Um estúdio que começa pelo problema." <mark class="d">draft</mark></li><li>"Da serra para o mundo, do rascunho até o ar." (frase do vídeo do portfólio) <mark class="d">draft</mark></li><li>"Quem faz o seu site." <mark class="d">draft</mark></li></ol>
+  Lead: "A Carmassi Studio é o João Carmassi: layout e código feitos pela mesma pessoa, de São Bento do Sapucaí para clientes no Brasil e fora dele." <mark class="d">draft</mark></dd>
+  <dt>Motion</dt><dd>Igual à home.</dd>
+  <dt>Dados</dt><dd>estático.</dd>
+</dl>
+</div>
+
+<div class="sec" id="sobre-historia">
+<header><span class="id">sobre-historia</span><h3>História</h3><span class="goal">informar (confiança)</span></header>
+<dl>
+  <dt>Referência</dt><dd>Coluna esquerda da Metalab "Say hey." (<a href="https://www.metalab.com/contact">metalab.com/contact</a>, <img src="screenshots/contact-6.png" alt="" style="width:120px;vertical-align:middle;border-radius:6px">): título grande + parágrafos curtos, muito espaço. Nenhuma referência própria foi escolhida para esta seção.</dd>
+  <dt>Layout</dt><dd>Seção de página. 2 colunas em 1440: esquerda H2 + 4 parágrafos curtos (<code>text column</code>, <code>type-body</code>); direita o vídeo "O que eu construo" do portfólio (<code>/videos/about/profissional-pt.mp4</code> + poster; en também existe), 16:9, raio 24 px, com controles nativos e o <code>srText</code> do portfólio como descrição acessível. 375: empilha. Linha de idiomas no fim: "Português · English · Español".</dd>
+  <dt>Glass</dt><dd><span class="glass">GlassButton</span> "Assistir" sobre o poster do vídeo (o vídeo/poster é o backdrop). 1 superfície.</dd>
+  <dt>Títulos (H2)</dt><dd>"Por que um estúdio de solução de problema" · "Antes do código, a conversa" <mark class="d">draft</mark></dd>
+  <dt>Conteúdo</dt><dd><mark class="d">draft</mark>, apoiado no portfólio: faço o layout e escrevo o código (sem tema pronto) · SEO desde o primeiro dia · trabalho remoto de São Bento do Sapucaí, na Serra da Mantiqueira, onde ficam vários clientes (Refúgio, Sabor com Arte, Mapa) · atendo em pt, en (C1) e es (B2) · mantenho a Prisma UI, biblioteca de componentes React open source (13 componentes, <code>github.com/joao-carmassi/prisma-ui</code>). Ano de início do estúdio: <mark class="c">draft — confirmar com o cliente</mark>.</dd>
+  <dt>Motion</dt><dd>Fade-up dos parágrafos — <b>add</b> (GSAP ScrollTrigger). Vídeo não toca sozinho (tem som).</dd>
+  <dt>Dados</dt><dd>estático (vídeo copiado de <code>portifolio/public/videos/about/</code>; confirmar que existe es ou usar en).</dd>
+</dl>
+</div>
+
+<div class="sec" id="sobre-principios">
+<header><span class="id">sobre-principios</span><h3>Como a gente trabalha</h3><span class="goal">informar + converter</span></header>
+<dl>
+  <dt>Referência</dt><dd>Mesma de <a href="#home-servicos">servicos</a> (hyaline, <img src="screenshots/services-7.png" alt="" style="width:120px;vertical-align:middle;border-radius:6px">).</dd>
+  <dt>Layout</dt><dd>Palco full-bleed grafite; 4 linhas numeradas que abrem; imagem da esquerda = capa desenhada por princípio (spec das capas). H2 <code>type-section</code>.</dd>
+  <dt>Glass</dt><dd><span class="glass">GlassButton</span> CTA "Conte seu problema".</dd>
+  <dt>Títulos (H2)</dt><dd>"Como a gente trabalha" · "Quatro regras da casa" <mark class="d">draft</mark></dd>
+  <dt>Conteúdo</dt><dd>(001) Problema primeiro, tecnologia depois · (002) Escopo e preço combinados antes · (003) Português claro, sem jargão · (004) Medido: Core Web Vitals, Search Console, resultado. Cada uma com 2 frases. <mark class="d">draft</mark> (base: portfólio "Escopo combinado antes, link no ar e SEO desde o primeiro dia").</dd>
+  <dt>Motion</dt><dd>Igual a servicos (clone).</dd>
+  <dt>Dados</dt><dd>estático.</dd>
+</dl>
+</div>
+</div>
+
+<!-- ================= CONTATO ================= -->
+<div class="page" id="contato">
+<h2>Contato <code>/contato</code></h2>
+<div class="sec" id="contato-pagina">
+<header><span class="id">contato</span><h3>contato, variante page</h3><span class="goal">converter</span></header>
+<dl>
+  <dt>Referência</dt><dd>Metalab "Say hey." — é literalmente a página de contato da referência (<a href="https://www.metalab.com/contact">metalab.com/contact</a>, <img src="screenshots/contact-6.png" alt="" style="width:120px;vertical-align:middle;border-radius:6px">).</dd>
+  <dt>Layout</dt><dd>A página é <b>1 seção</b>: o mesmo componente <code>contato</code> com <code>variant="page"</code>: título vira H1 (<code>type-display</code>), palco ocupa a primeira tela (padding para a navbar). Na coluna esquerda, abaixo dos parágrafos, entra "O que acontece depois" (3 itens curtos: 1. Lemos e respondemos em até 1 dia útil · 2. Conversa de 20 min, por vídeo ou WhatsApp · 3. Plano e orçamento em até 3 dias) <mark class="c">draft — confirmar com o cliente</mark>, e o link "Dúvidas? Veja as perguntas frequentes" → <code>/#faq</code>. Sem FAQ duplicado.</dd>
+  <dt>Resto</dt><dd>Igual a <a href="#home-contato">contato</a> (vidro, form, footer, motion, dados). Aceita <code>?servico=seo</code> para pré-selecionar o select.</dd>
+</dl>
+</div>
+</div>
+
+<!-- ================= BLOG ================= -->
+<div class="page" id="blog">
+<h2>Blog <code>/blog</code> + post <code>/blog/[slug]</code></h2>
+<p class="small">Onde o blog é linkado: navbar (Blog) · footer (Estúdio → Blog) · home (seção <code>blog</code>) · páginas de serviço (<code>svc-posts</code>) · FAQ (respostas linkam posts).</p>
+
+<div class="sec" id="blog-lista">
+<header><span class="id">blog-lista</span><h3>Índice do blog</h3><span class="goal">informar + SEO</span></header>
+<div class="ref">
+  <img src="screenshots/blog-5.png" alt="Linear Now">
+  <dl>
+    <dt>Referência</dt><dd>Linear "Now" — <a href="https://linear.app/now#:~:text=Product%20launches">https://linear.app/now#:~:text=Product%20launches</a> — seletor <code>a[href^="/now/"]</code>; chips são links (<code>/now/product-launches</code>…).</dd>
+    <dt>Layout da ref.</dt><dd>Contido ~1050 px; H1 "Now" + chips à esquerda, busca e RSS à direita; grade de 3 colunas com divisórias verticais; card com ilustração 4:3 (borda 1 px), título, resumo de 2 linhas, autor · data. 1 coluna no mobile.</dd>
+    <dt>Motion da ref.</dt><dd>load/scroll: nenhum · hover no card: seta depois da data · chip: texto clareia.</dd>
+  </dl>
+</div>
+<dl>
+  <dt>Layout</dt><dd>Em <code>site-container</code>: H1 "Blog" (<code>type-display</code>) + lead; chips abaixo à esquerda. Grade de 3 colunas com <code>divide-x</code>, card <code>PostCard</code> (capa desenhada, título, resumo, categoria · data · leitura). Sem busca e sem RSS por enquanto (5 posts; a ref. tem os dois — entram quando houver ~15 posts).</dd>
+  <dt>Backdrop</dt><dd>Fundo do tema + blob atrás dos chips.</dd>
+  <dt>Glass</dt><dd><span class="glass">GlassTabs</span> categorias: Todos · Criação de sites · SEO · Landing pages. Como na ref., cada chip é rota real (<code>/blog/categoria/seo</code>), não filtro JS: links normais para crawlers, o GlassTabs só mostra a seleção.</dd>
+  <dt>Build from</dt><dd>shadcn layout (grid, <code>divide-x</code>), GlassTabs; seta do hover só CSS.</dd>
+  <dt>Títulos (H1)</dt><dd><ol><li>"Blog" <mark class="d">draft</mark></li><li>"Guias para quem precisa de um site" <mark class="d">draft</mark></li><li>"Preço, SEO e landing pages, sem jargão" <mark class="d">draft</mark></li></ol></dd>
+  <dt>Conteúdo</dt><dd>Os 5 posts; páginas de categoria <code>/blog/categoria/[cat]</code> usam a mesma seção.</dd>
+  <dt>Motion</dt><dd>Seta no hover — <b>clone</b> (CSS). Chip clareia — <b>clone</b> (GlassTabs).</dd>
+  <dt>Dados</dt><dd>estático (<code>getCollection('blog')</code>).</dd>
+</dl>
+</div>
+
+<div class="sec" id="post-header">
+<header><span class="id">post-header</span><h3>Cabeçalho do post</h3><span class="goal">informar</span></header>
+<dl>
+  <dt>Referência</dt><dd>Card do Linear Now ampliado (mesma moldura de ilustração); nenhuma referência de post foi escolhida.</dd>
+  <dt>Layout</dt><dd>Text column centralizada: breadcrumb (Blog / Categoria) · H1 (<code>type-display</code>) · resumo (<code>type-lead</code>) · autor (João Carmassi) · data · atualizado · tempo de leitura (<code>type-small</code>). Abaixo, capa desenhada em <code>site-container</code>, 16:9 recortada do 4:3 (mesmo SVG, <code>preserveAspectRatio="xMidYMid slice"</code>).</dd>
+  <dt>Glass</dt><dd>nenhum.</dd>
+  <dt>Motion</dt><dd>Traços da capa se desenham uma vez no load (<code>stroke-dashoffset</code>, 1.2 s) — <b>add</b>, GSAP DrawSVG.</dd>
+  <dt>Dados</dt><dd>estático (frontmatter).</dd>
+</dl>
+</div>
+
+<div class="sec" id="post-corpo">
+<header><span class="id">post-corpo</span><h3>Corpo do post</h3><span class="goal">informar → converter</span></header>
+<dl>
+  <dt>Referência</dt><dd>Sem referência visual escolhida; segue <code>stack.md</code> (Blog): largura de leitura, âncoras nos títulos, autor/data, relacionados, link para o serviço.</dd>
+  <dt>Layout</dt><dd>Text column (68ch). Em ≥1024: índice (TOC) sticky à esquerda, fora da coluna. H2 do post usam <code>type-section</code>? Não: no corpo, H2 = <code>type-sub</code> em tamanho de 1440 e H3 = <code>type-body</code> 600 (títulos dentro de texto corrido; exceção aprovada aqui). Âncoras <code>#</code> nos H2. CTA no meio do artigo (depois do 2º H2): caixa com borda fina, 1 frase + botão para o serviço ligado. Bloco FAQ no fim quando o post responde perguntas (JSON-LD FAQPage). Caixa do autor no fim (foto <mark class="c">draft — confirmar com o cliente</mark>, 2 linhas, link Sobre).</dd>
+  <dt>Backdrop</dt><dd>Atrás da caixa de CTA: um gradiente radial lima pequeno (para o botão de vidro).</dd>
+  <dt>Glass</dt><dd><span class="glass">GlassButton</span> no CTA do meio · <span class="glass">GlassAccordion</span> <code>keepMounted</code> no FAQ do post. TOC plano.</dd>
+  <dt>Motion</dt><dd>Item do TOC acompanha a seção lida — <b>add</b> (IntersectionObserver, CSS).</dd>
+  <dt>Dados</dt><dd>estático (Markdown).</dd>
+</dl>
+</div>
+
+<div class="sec" id="post-relacionados">
+<header><span class="id">post-relacionados</span><h3>Relacionados</h3><span class="goal">informar + SEO</span></header>
+<dl>
+  <dt>Referência</dt><dd>Grade do Linear Now (mesmo <code>PostCard</code>).</dd>
+  <dt>Layout</dt><dd>Em <code>site-container</code>: H2 "Leia também" + 2 posts da mesma categoria + 1 card de serviço (mesmo formato, capa do serviço) para o <code>service</code> do post.</dd>
+  <dt>Glass</dt><dd>nenhum.</dd>
+  <dt>Motion</dt><dd>Seta no hover — clone (CSS).</dd>
+  <dt>Dados</dt><dd>estático.</dd>
+</dl>
+</div>
+
+<div class="sec" id="blog-posts">
+<header><h3>5 primeiros posts</h3></header>
+<p class="small">Escritos no build como <mark class="d">draft</mark> nos 3 idiomas. Preços, prazos e números do estúdio: <mark class="c">draft — confirmar com o cliente</mark>. H1 humano; palavra-chave no título, no primeiro parágrafo e em 1–2 H2.</p>
+<table>
+<tr><th>#</th><th>Título · slug · palavra-chave</th><th>H2 (esboço)</th><th>Liga para</th><th>Capa (conceito)</th></tr>
+<tr><td>1</td><td><b>Quanto custa um site profissional em 2026 (e o que entra no preço)</b><br><code>quanto-custa-um-site</code><br>kw: quanto custa um site · sec.: quanto custa fazer um site, quanto custa um site profissional, qual o valor mensal de um site<br>Categoria: Criação de sites</td><td>Quanto custa um site: a resposta curta · O que muda o preço (páginas, idiomas, conteúdo, SEO, integrações) · Quanto custa um site por tipo: landing page, institucional, com blog (faixas <mark class="c">draft — confirmar com o cliente</mark>) · Qual o valor mensal de um site (domínio, hospedagem, manutenção) · O site barato que sai caro · Como pedir um orçamento que dá para comparar · Perguntas frequentes</td><td>/servicos/desenvolvimento-web</td><td>Etiqueta de preço desenhada com círculos de construção; dentro, 3 barras subindo e um traço em joelho a 45° (lima).</td></tr>
+<tr><td>2</td><td><b>Site grátis (Wix, IA) ou site profissional: quando cada um vale a pena</b><br><code>site-gratis-ou-profissional</code><br>kw: criação de site gratuito · sec.: o Wix é totalmente gratuito, criação de site com ia, como criar um site 100% gratuito<br>Categoria: Criação de sites</td><td>O Wix é totalmente gratuito? · Dá para criar um site com IA (o ChatGPT faz site?) · O que o site grátis não entrega: domínio, velocidade, Google, anúncios da plataforma · Quando o grátis basta · Quando vale investir em criação de site profissional · Checklist para decidir</td><td>/servicos/desenvolvimento-web (+ /servicos/apps-front-end no trecho de IA)</td><td>Duas molduras de navegador lado a lado: uma tracejada (wireframe), outra sólida com hachura lima a 45°.</td></tr>
+<tr><td>3</td><td><b>Site para pousada e restaurante: o que ele precisa ter para trazer reservas</b><br><code>site-para-pousada-e-restaurante</code><br>kw: site para pousada · sec.: site para restaurante<br>Categoria: Criação de sites</td><td>Por que depender só de Booking, iFood e Instagram sai caro · O que um site para pousada precisa ter (fotos por acomodação, reserva pelo WhatsApp, mapa, avaliações) · O que um site para restaurante precisa ter (cardápio em página, horários, pedido e reserva) · Aparecer no Google Maps e na busca local · Exemplos reais: Refúgio da Pedra e Sabor com Arte · Checklist</td><td>/servicos/desenvolvimento-web + /servicos/seo + cases Refúgio e Sabor com Arte</td><td>Contorno de montanha (perfil da Pedra do Baú) em linha única sobre a grade; um prato (2 círculos) e um pin com o acento lima.</td></tr>
+<tr><td>4</td><td><b>SEO para pequenas empresas: o que é e quanto tempo leva para dar resultado</b><br><code>seo-para-pequenas-empresas</code><br>kw: consultoria seo · sec.: agência de seo, otimização de sites<br>Categoria: SEO</td><td>O que é SEO, em uma frase · O que uma consultoria de SEO faz na prática · Quanto tempo o SEO leva para dar resultado (prazo usado pelo estúdio <mark class="c">draft — confirmar com o cliente</mark>) · Agência de SEO ou consultoria: qual escolher · Como medir no Google Search Console · Erros comuns que travam o site · Perguntas frequentes</td><td>/servicos/seo</td><td>Lupa (círculo + cabo) sobre uma linha em degraus que sobe e vira a 45° (lima); grade de pontos ao fundo.</td></tr>
+<tr><td>5</td><td><b>Landing page de alta conversão: o que é e quando usar</b><br><code>landing-page-de-alta-conversao</code><br>kw: landing page de alta conversão · sec.: landing page, landing page para advogados, landing page preço<br>Categoria: Landing pages</td><td>O que é uma landing page · Landing page ou site: quando usar cada um · O que faz uma landing page converter (uma oferta, prova, um CTA, velocidade) · Landing page para advogados e médicos: respeitando as regras de publicidade do conselho · Quanto custa uma landing page (o que muda o preço) · Exemplo real: Dr. Jean Almeida</td><td>/servicos/desenvolvimento-web + case Dr. Jean</td><td>Funil de elipses concêntricas que estreitam até um ponto lima sólido.</td></tr>
+</table>
+<p class="small">Slugs en/es traduzidos (ex. <code>/en/blog/how-much-does-a-website-cost</code>, <code>/es/blog/cuanto-cuesta-una-pagina-web</code>); mesmo <code>translationKey</code>. Volumes EN/ES não pesquisados (brief).</p>
+</div>
+</div>
+
+<!-- ================= PRIVACIDADE ================= -->
+<div class="page" id="privacidade-pg">
+<h2>Privacidade <code>/privacidade</code></h2>
+<div class="sec" id="privacidade">
+<header><span class="id">privacidade-texto</span><h3>Política de privacidade</h3><span class="goal">confiança (LGPD do formulário)</span></header>
+<dl>
+  <dt>Por quê</dt><dd>Não está no brief; entra porque o formulário coleta nome e e-mail (LGPD) e o checkbox precisa de um link. Se a pessoa não quiser, o checkbox vira só texto.</dd>
+  <dt>Referência</dt><dd>nenhuma (página de texto): text column.</dd>
+  <dt>Layout</dt><dd>H1 + data de atualização + texto em text column; depois <code>contato</code>. 2 seções.</dd>
+  <dt>Conteúdo</dt><dd>Quem é o controlador (CNPJ/CPF <mark class="c">draft — confirmar com o cliente</mark>), que dados o form coleta, para quê, Web3Forms como operador, por quanto tempo, como pedir remoção (e-mail). <mark class="d">draft</mark>; sem cookies de análise até a fase SEO decidir o analytics.</dd>
+  <dt>Glass / Motion</dt><dd>nenhum.</dd>
+  <dt>Dados</dt><dd>estático (Markdown).</dd>
+</dl>
+</div>
+</div>
+
+<!-- ================= PENDÊNCIAS ================= -->
+<div class="page" id="pendencias">
+<h2>Pendências para aprovar</h2>
+<h4><mark class="o">outside the stack</mark></h4>
+<ul>
+  <li>Paper Shaders (MeshGradient) usado offline só para gerar o vídeo do hero.</li>
+  <li>Curvatura WebGL das bordas no carrossel de cases (opcional; o padrão dentro da stack é escala/opacidade).</li>
+</ul>
+<h4><mark class="c">draft — confirmar com o cliente</mark></h4>
+<ul>
+  <li>Resultados de todos os cases (Refúgio, Sabor com Arte, Dr. Jean, Mapa, QF, Higgx) e permissão para citar nomes.</li>
+  <li>O que o estúdio/João fez na Quotation Factory e na Higgx; se o Mapa Turístico foi cliente; se houve SEO em Sabor com Arte, Dr. Jean e Mapa; ano de cada projeto.</li>
+  <li>Excluir Loja do VRF (e-commerce) e incluir Serra Muda (modelo com carrinho)?</li>
+  <li>Prazos dos 4 passos do processo e dos passos de cada serviço; prazo de resposta do formulário; "O que acontece depois".</li>
+  <li>Faixas de preço (post 1, FAQ) e prazo de resultado de SEO (post 4).</li>
+  <li>SEO: o estúdio faz Perfil no Google (Maps) e relatório mensal?</li>
+  <li>E-mail e domínio do estúdio (chave do Web3Forms), número do WhatsApp, redes do estúdio vs pessoais.</li>
+  <li>Estúdio = só o João? (voz "a gente" vs "eu"); foto do autor; ano de início; CNPJ/CPF para a política de privacidade.</li>
+</ul>
+<h4>Decisões de desenho para aprovar</h4>
+<ul>
+  <li>Accordion plano (não GlassAccordion) em <code>servicos</code>/<code>svc-entregaveis</code>/<code>sobre-principios</code>, e campos de texto com linha (não GlassInput) no contato — pela direção liquid glass e pelas referências.</li>
+  <li>Sem índice de Serviços (redirect para <code>/#servicos</code>); sem seção de números; sem busca/RSS no blog; página <code>/privacidade</code> adicionada.</li>
+  <li>Exceções de tipo: títulos gigantes em <code>servicos</code> e <code>processo</code>; H2/H3 menores dentro do corpo do post.</li>
+</ul>
+</div>
+
+</main>
+</div>
+</body>
+</html>

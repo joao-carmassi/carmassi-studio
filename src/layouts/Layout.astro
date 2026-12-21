@@ -1,0 +1,102 @@
+---
+// Root layout: owns <html>/<head> (SEO, fonts, favicons, theme script), the navbar and the contact
+// section that doubles as the footer. Pages own <main>.
+import { Font } from 'astro:assets';
+import { SEO, type SEOProps } from 'astro-seo';
+import '@/styles/global.css';
+import Navbar, { type NavKey } from '@/components/site/navbar/Navbar';
+import Contato from '@/components/sections/contato/Contato.astro';
+import { defaultLang, htmlLang, locales, ogLocale, serviceSlugs, type Lang, type ServiceKey } from '@/i18n/routes';
+import { alternates as routeAlternates, contactAnchor, path, servicePath, useTranslations, whatsappUrl } from '@/i18n/utils';
+import { getCanonicalUrl } from '@/utils/env';
+
+interface Props extends SEOProps {
+  lang: Lang;
+  /** This page in every locale (language switch + hreflang). Default: the home. */
+  alternates?: Record<Lang, string>;
+  /** Navbar item to mark as current. */
+  nav?: NavKey | null;
+  /** false on /contato, where the page renders the contact section itself (variant="page"). */
+  contact?: boolean;
+  /** Pre-selects the contact form's "problem" with this page's service. */
+  contactService?: ServiceKey;
+}
+
+const { lang, alternates = routeAlternates('home'), nav = null, contact = true, contactService, ...seo } = Astro.props;
+const t = useTranslations(lang);
+const serviceKeys = Object.keys(serviceSlugs) as ServiceKey[];
+
+const navbar = {
+  current: nav,
+  homeHref: path('home', lang),
+  ctaHref: contactAnchor,
+  whatsappHref: whatsappUrl(lang),
+  items: [
+    { key: 'cases' as const, label: t.nav.cases, href: path('cases', lang) },
+    { key: 'about' as const, label: t.nav.about, href: path('about', lang) },
+    { key: 'blog' as const, label: t.nav.blog, href: path('blog', lang) },
+  ],
+  services: serviceKeys.map((key) => ({ key, name: t.services[key].name, line: t.services[key].line, href: servicePath(key, lang) })),
+  languages: locales.map((l) => ({ lang: l, short: t.languages[l].short, name: t.languages[l].name, href: alternates[l], current: l === lang })),
+  t: {
+    mainNav: t.a11y.mainNav,
+    home: t.a11y.home,
+    openMenu: t.a11y.openMenu,
+    theme: t.a11y.theme,
+    language: t.a11y.language,
+    whatsapp: t.a11y.whatsapp,
+    services: t.nav.services,
+    cta: t.nav.cta,
+    dropdownTitle: t.nav.dropdownTitle,
+    dropdownText: t.nav.dropdownText,
+    dropdownWhatsapp: t.nav.dropdownWhatsapp,
+  },
+};
+
+const languageAlternates = [
+  ...locales.map((l) => ({ hrefLang: htmlLang[l], href: getCanonicalUrl(alternates[l]) })),
+  { hrefLang: 'x-default', href: getCanonicalUrl(alternates[defaultLang]) },
+];
+---
+
+<!doctype html>
+<html lang={htmlLang[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Theme before paint (no flash): stored choice, else the system. Key shared with ThemeToggle.tsx. */}
+    <script is:inline>
+      (() => {
+        const s = localStorage.getItem('theme');
+        const dark = s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
+    <SEO
+      titleDefault={t.meta.siteName}
+      titleTemplate={`%s | ${t.meta.siteName}`}
+      languageAlternates={languageAlternates}
+      {...seo}
+      openGraph={seo.openGraph ? { ...seo.openGraph, optional: { siteName: t.meta.siteName, locale: ogLocale[lang], ...seo.openGraph.optional } } : undefined}
+    />
+    <Font cssVariable="--font-bricolage" preload />
+    <Font cssVariable="--font-inter" preload />
+    {/* RealFaviconGenerator package (.ylp/logo/favicon/snippet.html) */}
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Carmassi Studio" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <slot name="head" />
+  </head>
+  <body class="min-h-svh">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-background focus:px-4 focus:py-2">
+      {t.a11y.skipToContent}
+    </a>
+    <Navbar client:load {...navbar} />
+    {/* Pages render <main id="main"> (skip link target). */}
+    <slot />
+    {contact && <Contato lang={lang} variant="section" service={contactService} />}
+  </body>
+</html>

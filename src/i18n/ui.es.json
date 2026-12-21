@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "siteName": "Carmassi Studio",
+    "draft": "borrador"
+  },
+  "a11y": {
+    "skipToContent": "Saltar al contenido",
+    "mainNav": "Navegación principal",
+    "home": "Carmassi Studio, página de inicio",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "theme": "Cambiar tema",
+    "language": "Cambiar idioma",
+    "whatsapp": "Escribir por WhatsApp"
+  },
+  "nav": {
+    "services": "Servicios",
+    "cases": "Casos",
+    "about": "Sobre",
+    "blog": "Blog",
+    "contact": "Contacto",
+    "privacy": "Privacidad",
+    "cta": "Cuéntanos tu problema",
+    "dropdownTitle": "Tres formas de resolverlo",
+    "dropdownText": "Elige por el problema que quieres resolver.",
+    "dropdownWhatsapp": "Habla por WhatsApp"
+  },
+  "services": {
+    "web": {
+      "name": "Desarrollo web",
+      "line": "Un sitio rápido que trae clientes"
+    },
+    "seo": {
+      "name": "SEO",
+      "line": "Aparecer en Google"
+    },
+    "apps": {
+      "name": "Apps front-end",
+      "line": "Tu producto en el navegador"
+    }
+  },
+  "languages": {
+    "pt": {
+      "short": "PT",
+      "name": "Português"
+    },
+    "en": {
+      "short": "EN",
+      "name": "English"
+    },
+    "es": {
+      "short": "ES",
+      "name": "Español"
+    }
+  },
+  "whatsapp": {
+    "label": "Escribir por WhatsApp",
+    "message": "¡Hola! Llegué por el sitio de Carmassi Studio."
+  },
+  "common": {
+    "readMore": "Leer más",
+    "seeService": "Ver el servicio",
+    "seeCase": "Ver caso",
+    "allCases": "Todos los casos",
+    "allPosts": "Ver todos los posts",
+    "nextCase": "Siguiente caso",
+    "startProject": "Empezar un proyecto",
+    "home": "Inicio",
+    "model": "Modelo",
+    "readingTime": "{n} min de lectura",
+    "updated": "Actualizado el",
+    "resultPending": "Resultado en medición",
+    "liveSite": "Ver el sitio en línea"
+  },
+  "contact": {
+    "fields": {
+      "name": "Nombre",
+      "email": "E-mail",
+      "problem": "¿Cuál es el problema?",
+      "deadline": "Plazo",
+      "message": "Mensaje",
+      "messagePlaceholder": "Cuéntalo con tus palabras",
+      "consent": "Acepto la política de privacidad",
+      "required": "obligatorio"
+    },
+    "problemOptions": {
+      "new-site": "Sitio nuevo",
+      "broken-site": "Mi sitio actual no funciona",
+      "seo": "Aparecer en Google (SEO)",
+      "app": "App / front-end",
+      "other": "Otro"
+    },
+    "deadlineOptions": {
+      "no-rush": "Sin prisa",
+      "1-month": "Hasta 1 mes",
+      "3-months": "Hasta 3 meses",
+      "date": "Tengo una fecha"
+    },
+    "submit": "Enviar mi problema",
+    "pending": "Enviando",
+    "success": "¡Recibido! Respondemos en hasta 1 día hábil.",
+    "error": "No se envió. Escribe directo a {email}."
+  },
+  "footer": {
+    "tagline": "Sitios, SEO y apps front-end que resuelven el problema de tu negocio.",
+    "services": "Servicios",
+    "studio": "Estudio",
+    "contact": "Contacto",
+    "copyright": "© 2026 Carmassi Studio",
+    "clockPlace": "São Bento do Sapucaí"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "text": "El enlace puede haber cambiado. Vuelve al inicio o háblanos por WhatsApp.",
+    "home": "Volver al inicio"
+  },
+  "problems": [
+    {
+      "id": "google",
+      "label": "Google",
+      "quote": "Nadie encuentra mi posada en Google.",
+      "solution": "Investigación de las palabras que tu huésped escribe + SEO técnico desde el primer día.",
+      "service": "seo",
+      "image": "refugio"
+    },
+    {
+      "id": "slow",
+      "label": "Lento",
+      "quote": "Mi sitio tarda en abrir en el celular.",
+      "solution": "Sitio nuevo que abre rápido en 4G, con Core Web Vitals medidos.",
+      "service": "web",
+      "image": "jean"
+    },
+    {
+      "id": "bookings",
+      "label": "Reservas",
+      "quote": "Las reservas llegan sueltas: mensajes, llamadas, e-mail.",
+      "solution": "Flujo de reserva por pasos que llega listo a tu WhatsApp.",
+      "service": "web",
+      "image": "refugio"
+    },
+    {
+      "id": "menu",
+      "label": "Menú",
+      "quote": "Mi menú es un PDF que nadie abre.",
+      "solution": "El menú en tu propio sitio, ligero en el celular, con pedidos por WhatsApp.",
+      "service": "web",
+      "image": "sabor-com-arte"
+    },
+    {
+      "id": "portfolio",
+      "label": "Portafolio",
+      "quote": "Tengo Instagram, pero no dónde mostrar mi trabajo.",
+      "solution": "Landing page o sitio institucional con agenda directa.",
+      "service": "web",
+      "image": "jean"
+    },
+    {
+      "id": "product",
+      "label": "Producto",
+      "quote": "Mi startup tiene la API, falta la interfaz.",
+      "solution": "Front-end en React conectado a tu API, listo para usuarios e inversores.",
+      "service": "apps",
+      "image": "qf"
+    },
+    {
+      "id": "measure",
+      "label": "Medir",
+      "quote": "Pago SEO y no sé si funciona.",
+      "solution": "Auditoría con las herramientas de Google e informe en lenguaje claro.",
+      "service": "seo",
+      "image": "mapa"
+    }
+  ],
+  "pages": {
+    "home": {
+      "title": "Creación de sitios web, SEO y apps front-end",
+      "description": "Carmassi Studio: sitios web profesionales, SEO y apps front-end para posadas, restaurantes, profesionales, agencias y startups. Tú cuentas el problema; nosotros entregamos el resultado."
+    },
+    "cases": {
+      "title": "Casos",
+      "description": "Problemas que ya resolvimos: sitios, SEO y apps en línea para posadas, restaurantes, médicos y startups."
+    },
+    "about": {
+      "title": "Sobre",
+      "description": "Un estudio que empieza por el problema: diseño y código hechos por la misma persona, desde São Bento do Sapucaí para Brasil y el mundo."
+    },
+    "contact": {
+      "title": "Contacto",
+      "description": "Cuéntanos tu problema: respondemos en hasta 1 día hábil. Formulario o WhatsApp."
+    },
+    "blog": {
+      "title": "Blog",
+      "description": "Guías sobre creación de sitios, SEO y landing pages, sin jerga."
+    },
+    "blogCategory": {
+      "title": "Blog: {category}",
+      "description": "Posts sobre {category}, sin jerga."
+    },
+    "privacy": {
+      "title": "Política de privacidad",
+      "description": "Qué datos recoge el formulario de contacto, para qué y cómo pedir su eliminación."
+    },
+    "notFound": {
+      "title": "Página no encontrada",
+      "description": "El enlace puede haber cambiado."
+    }
+  },
+  "blogCategories": {
+    "criacao-de-sites": "Creación de sitios",
+    "seo": "SEO",
+    "landing-pages": "Landing pages"
+  }
+}

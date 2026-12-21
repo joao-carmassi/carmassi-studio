@@ -1,0 +1,13 @@
+---
+import BlogPage from '@/views/BlogPage.astro';
+import { blogCategories, type BlogCategory } from '@/i18n/routes';
+
+export const getStaticPaths = () =>
+  (Object.keys(blogCategories) as BlogCategory[]).map((category) => ({
+    params: { slug: blogCategories[category].en },
+    props: { category },
+  }));
+const { category } = Astro.props;
+---
+
+<BlogPage lang="en" category={category} />

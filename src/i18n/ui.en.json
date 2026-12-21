@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "siteName": "Carmassi Studio",
+    "draft": "draft"
+  },
+  "a11y": {
+    "skipToContent": "Skip to content",
+    "mainNav": "Main navigation",
+    "home": "Carmassi Studio, home page",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "theme": "Change theme",
+    "language": "Change language",
+    "whatsapp": "Message us on WhatsApp"
+  },
+  "nav": {
+    "services": "Services",
+    "cases": "Cases",
+    "about": "About",
+    "blog": "Blog",
+    "contact": "Contact",
+    "privacy": "Privacy",
+    "cta": "Tell us your problem",
+    "dropdownTitle": "Three ways to solve it",
+    "dropdownText": "Pick by the problem you want to solve.",
+    "dropdownWhatsapp": "Talk on WhatsApp"
+  },
+  "services": {
+    "web": {
+      "name": "Web development",
+      "line": "A fast site that brings clients"
+    },
+    "seo": {
+      "name": "SEO",
+      "line": "Show up on Google"
+    },
+    "apps": {
+      "name": "Front-end apps",
+      "line": "Your product in the browser"
+    }
+  },
+  "languages": {
+    "pt": {
+      "short": "PT",
+      "name": "Português"
+    },
+    "en": {
+      "short": "EN",
+      "name": "English"
+    },
+    "es": {
+      "short": "ES",
+      "name": "Español"
+    }
+  },
+  "whatsapp": {
+    "label": "Message on WhatsApp",
+    "message": "Hi! I found you on the Carmassi Studio website."
+  },
+  "common": {
+    "readMore": "Read more",
+    "seeService": "See the service",
+    "seeCase": "See case",
+    "allCases": "All cases",
+    "allPosts": "See all posts",
+    "nextCase": "Next case",
+    "startProject": "Start a project",
+    "home": "Home",
+    "model": "Model",
+    "readingTime": "{n} min read",
+    "updated": "Updated on",
+    "resultPending": "Result being measured",
+    "liveSite": "See the live site"
+  },
+  "contact": {
+    "fields": {
+      "name": "Name",
+      "email": "E-mail",
+      "problem": "What is the problem?",
+      "deadline": "Deadline",
+      "message": "Message",
+      "messagePlaceholder": "Tell us in your own words",
+      "consent": "I agree with the privacy policy",
+      "required": "required"
+    },
+    "problemOptions": {
+      "new-site": "New website",
+      "broken-site": "My current site doesn't work",
+      "seo": "Show up on Google (SEO)",
+      "app": "App / front-end",
+      "other": "Other"
+    },
+    "deadlineOptions": {
+      "no-rush": "No rush",
+      "1-month": "Within 1 month",
+      "3-months": "Within 3 months",
+      "date": "I have a date"
+    },
+    "submit": "Send my problem",
+    "pending": "Sending",
+    "success": "Received! We reply within 1 business day.",
+    "error": "That didn't go through. Write to {email}."
+  },
+  "footer": {
+    "tagline": "Websites, SEO and front-end apps that solve your business's problem.",
+    "services": "Services",
+    "studio": "Studio",
+    "contact": "Contact",
+    "copyright": "© 2026 Carmassi Studio",
+    "clockPlace": "São Bento do Sapucaí"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The link may have changed. Go back home or talk to us on WhatsApp.",
+    "home": "Back to home"
+  },
+  "problems": [
+    {
+      "id": "google",
+      "label": "Google",
+      "quote": "Nobody finds my guesthouse on Google.",
+      "solution": "Research of the words your guests type + technical SEO from day one.",
+      "service": "seo",
+      "image": "refugio"
+    },
+    {
+      "id": "slow",
+      "label": "Slow",
+      "quote": "My site takes ages to open on a phone.",
+      "solution": "A new site that opens fast on 4G, with Core Web Vitals measured.",
+      "service": "web",
+      "image": "jean"
+    },
+    {
+      "id": "bookings",
+      "label": "Bookings",
+      "quote": "Bookings arrive scattered: DMs, calls, e-mail.",
+      "solution": "A step-by-step booking flow that lands ready in your WhatsApp.",
+      "service": "web",
+      "image": "refugio"
+    },
+    {
+      "id": "menu",
+      "label": "Menu",
+      "quote": "My menu is a PDF nobody opens.",
+      "solution": "The menu on your own site, light on phones, with orders on WhatsApp.",
+      "service": "web",
+      "image": "sabor-com-arte"
+    },
+    {
+      "id": "portfolio",
+      "label": "Portfolio",
+      "quote": "I have Instagram, but nowhere to show my work.",
+      "solution": "A landing page or company site with direct booking.",
+      "service": "web",
+      "image": "jean"
+    },
+    {
+      "id": "product",
+      "label": "Product",
+      "quote": "My startup has the API, but no interface.",
+      "solution": "A React front-end wired to your API, ready for users and investors.",
+      "service": "apps",
+      "image": "qf"
+    },
+    {
+      "id": "measure",
+      "label": "Measure",
+      "quote": "I pay for SEO and don't know if it works.",
+      "solution": "An audit with Google's tools and a report in plain language.",
+      "service": "seo",
+      "image": "mapa"
+    }
+  ],
+  "pages": {
+    "home": {
+      "title": "Web design, SEO and front-end apps",
+      "description": "Carmassi Studio: professional websites, SEO and front-end apps for guesthouses, restaurants, professionals, agencies and startups. You tell us the problem; we deliver the result."
+    },
+    "cases": {
+      "title": "Cases",
+      "description": "Problems we have solved: websites, SEO and apps live for guesthouses, restaurants, doctors and startups."
+    },
+    "about": {
+      "title": "About",
+      "description": "A studio that starts with the problem: design and code by the same person, from São Bento do Sapucaí to Brazil and the world."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Tell us your problem: we reply within 1 business day. Form or WhatsApp."
+    },
+    "blog": {
+      "title": "Blog",
+      "description": "Guides on websites, SEO and landing pages, without jargon."
+    },
+    "blogCategory": {
+      "title": "Blog: {category}",
+      "description": "Posts about {category}, without jargon."
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "description": "What data the contact form collects, why, and how to ask for removal."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "description": "The link may have changed."
+    }
+  },
+  "blogCategories": {
+    "criacao-de-sites": "Websites",
+    "seo": "SEO",
+    "landing-pages": "Landing pages"
+  }
+}

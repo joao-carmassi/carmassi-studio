@@ -1,0 +1,9 @@
+---
+import ServicePage from '@/views/ServicePage.astro';
+import { localizedPaths } from '@/lib/content';
+
+export const getStaticPaths = () => localizedPaths('services', 'pt');
+const { entry } = Astro.props;
+---
+
+<ServicePage lang="pt" entry={entry} />
