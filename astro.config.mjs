@@ -2,6 +2,8 @@
 import tailwindcss from "@tailwindcss/vite"
 import { defineConfig, envField, fontProviders } from "astro/config"
 import react from "@astrojs/react"
+import sitemap from "@astrojs/sitemap"
+import robotsTxt from "astro-robots-txt"
 import { loadEnv } from "vite"
 
 const { PUBLIC_SITE_URL } = loadEnv(process.env.NODE_ENV ?? "development", process.cwd(), "")
@@ -52,5 +54,20 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  integrations: [react()],
+  integrations: [
+    react(),
+    sitemap({
+      i18n: { defaultLocale: "pt", locales: { pt: "pt-BR", en: "en", es: "es" } },
+      // 404s are not indexable
+      filter: (page) => !/\/404\/?$/.test(page),
+      // canonicals have no trailing slash (except the root): keep the sitemap identical
+      serialize: (item) => {
+        const strip = (u) => (/^https?:\/\/[^/]+\/((en|es)\/)?$/.test(u) ? u : u.replace(/\/$/, ""))
+        item.url = strip(item.url)
+        item.links?.forEach((l) => (l.url = strip(l.url)))
+        return item
+      },
+    }),
+    robotsTxt({ policy: [{ userAgent: "*", allow: "/" }] }),
+  ],
 })

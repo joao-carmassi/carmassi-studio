@@ -1,0 +1,12 @@
+---
+// Renders one JSON-LD script. serialize-javascript escapes "<" etc. so content cannot break out of the tag.
+import serialize from 'serialize-javascript';
+import type { Graph } from 'schema-dts';
+
+interface Props {
+  data: Graph;
+}
+const { data } = Astro.props;
+---
+
+<script is:inline type="application/ld+json" set:html={serialize(data, { isJSON: true })} />

@@ -9,16 +9,19 @@ import SvcCases from '@/components/sections/svc-cases/SvcCases.astro';
 import SvcFaq from '@/components/sections/svc-faq/SvcFaq.astro';
 import SvcPosts from '@/components/sections/svc-posts/SvcPosts.astro';
 import type { Lang } from '@/i18n/routes';
-import { servicePath } from '@/i18n/utils';
+import { path, servicePath, useTranslations } from '@/i18n/utils';
 import { entryAlternates } from '@/lib/content';
 import { pageSeo } from '@/lib/seo';
+import { breadcrumb, faqPage, service } from '@/lib/jsonld';
 
 interface Props {
   lang: Lang;
   entry: CollectionEntry<'services'>;
 }
 const { lang, entry } = Astro.props;
-const { name, lead, translationKey } = entry.data;
+const { name, lead, translationKey, faq } = entry.data;
+const t = useTranslations(lang);
+const here = servicePath(translationKey, lang);
 ---
 
 <Layout
@@ -26,7 +29,12 @@ const { name, lead, translationKey } = entry.data;
   nav="services"
   contactService={translationKey}
   alternates={await entryAlternates('services', entry, 'service')}
-  {...pageSeo(name, lead, servicePath(translationKey, lang))}
+  jsonLd={[
+    service({ lang, name, description: lead, path: here }),
+    breadcrumb([[t.meta.siteName, path('home', lang)], [name, here]]),
+    ...(faq.length ? [faqPage(faq)] : []),
+  ]}
+  {...pageSeo(name, lead, here)}
 >
   <main id="main">
     <SvcHero lang={lang} service={entry} />
