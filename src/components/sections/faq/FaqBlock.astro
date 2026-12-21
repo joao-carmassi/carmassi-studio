@@ -1,0 +1,100 @@
+---
+// Reusable FAQ: category label on the left (sticky), GlassAccordion on the right (Webflow layout).
+// Home passes the faq collection groups; svc-faq passes one group (label = service name) with the service's faq[].
+// Answers may hold markdown links "[text](/blog/<pt slug>)": resolved to the locale's post path.
+import { getCollection } from 'astro:content';
+import SectionHeader from '@/components/site/SectionHeader.astro';
+import type { Lang } from '@/i18n/routes';
+import { entryLang, entrySlug, path } from '@/i18n/utils';
+import FaqGroup, { type FaqEntry, type Segment } from './FaqGroup';
+
+interface Props {
+  lang: Lang;
+  id: string;
+  title: string;
+  intro?: string;
+  groups: { category: string; items: { q: string; a: string }[] }[];
+  /** Big decorative word behind the list. */
+  ghost?: string;
+}
+
+const { lang, id, title, intro, groups, ghost } = Astro.props;
+
+const posts = await getCollection('blog');
+const bySlug = (slug: string) => {
+  const key = posts.find((p) => entrySlug(p.id) === slug)?.data.translationKey;
+  const own = posts.find((p) => entryLang(p.id) === lang && p.data.translationKey === key);
+  return own ? path('post', lang, entrySlug(own.id)) : undefined;
+};
+const link = /\[([^\]]+)\]\(([^)]+)\)/g;
+const toSegments = (text: string): Segment[] => {
+  const out: Segment[] = [];
+  let last = 0;
+  for (const m of text.matchAll(link)) {
+    if (m.index > last) out.push({ t: text.slice(last, m.index) });
+    const href = m[2].startsWith('/blog/') ? bySlug(m[2].slice(6)) : m[2];
+    out.push(href ? { t: m[1], href } : { t: m[1] });
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push({ t: text.slice(last) });
+  return out;
+};
+const rows = groups.map((g) => ({
+  category: g.category,
+  items: g.items.map((i): FaqEntry => ({ q: i.q, a: toSegments(i.a) })),
+}));
+
+// FAQPage JSON-LD from the same data (plain text answers).
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: groups.flatMap((g) =>
+    g.items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a.replace(link, '$1') } })),
+  ),
+}).replace(/</g, '\\u003c');
+---
+
+<section id={id} data-faq-block aria-labelledby={`${id}-title`} class="section-y relative isolate overflow-clip">
+  <!-- Backdrop: only what the glass can see (radial gradients, text), behind the accordion column. -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      data-drift="blob"
+      class="absolute top-[30%] right-[-10%] aspect-square w-[min(90vw,900px)] rounded-full bg-[radial-gradient(closest-side,--alpha(var(--color-lime)/40%),--alpha(var(--color-lime)/12%)_55%,transparent)] dark:bg-[radial-gradient(closest-side,--alpha(var(--color-moss)/95%),--alpha(var(--color-moss)/30%)_60%,transparent)]"
+    >
+    </div>
+    {ghost && <p data-drift="word" class="ghost-word absolute bottom-[2%] left-0">{ghost}</p>}
+  </div>
+
+  <SectionHeader id={`${id}-title`} title={title} intro={intro} />
+
+  <div class="site-container flex flex-col gap-12 md:gap-16">
+    {
+      rows.map((g, gi) => (
+        <div class="grid gap-4 md:grid-cols-12 md:gap-8">
+          <h3 class="type-sub md:col-span-4 md:sticky md:top-[calc(var(--nav-top)+var(--nav-h)+24px)] md:self-start">{g.category}</h3>
+          <div class="md:col-span-8">
+            <FaqGroup client:visible items={g.items} prefix={`${id}-${gi}`} label={g.category} />
+          </div>
+        </div>
+      ))
+    }
+  </div>
+
+  <script type="application/ld+json" set:html={jsonLd} is:inline />
+</section>
+
+<script>
+  // add: blob and ghost word drift slowly with the scroll (liquid glass direction).
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    document.querySelectorAll<HTMLElement>('section[data-faq-block]').forEach((section) => {
+      const scrollTrigger = { trigger: section, start: 'top bottom', end: 'bottom top', scrub: true };
+      gsap.fromTo(section.querySelector('[data-drift="blob"]'), { yPercent: 10 }, { yPercent: -25, ease: 'none', scrollTrigger });
+      const word = section.querySelector('[data-drift="word"]');
+      if (word) gsap.fromTo(word, { xPercent: 4 }, { xPercent: -16, ease: 'none', scrollTrigger });
+    });
+  });
+</script>
