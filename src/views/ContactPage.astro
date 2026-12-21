@@ -15,6 +15,6 @@ const { title, description } = useTranslations(lang).pages.contact;
 {/* The page is one section: the contact section in its "page" variant (H1), so the layout does not add it again. */}
 <Layout lang={lang} contact={false} alternates={alternates('contact')} {...pageSeo(title, description, path('contact', lang))}>
   <main id="main">
-    <Contato lang={lang} variant="page" />
+    <Contato lang={lang} variant="page" alternates={alternates('contact')} />
   </main>
 </Layout>
