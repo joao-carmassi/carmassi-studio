@@ -9,6 +9,9 @@ import Contato from '@/components/sections/contato/Contato.astro';
 import { defaultLang, htmlLang, locales, ogLocale, serviceSlugs, type Lang, type ServiceKey } from '@/i18n/routes';
 import { alternates as routeAlternates, contactAnchor, path, servicePath, useTranslations, whatsappUrl } from '@/i18n/utils';
 import { getCanonicalUrl } from '@/utils/env';
+import JsonLd from '@/components/seo/JsonLd.astro';
+import { graph, siteNodes } from '@/lib/jsonld';
+import type { Thing } from 'schema-dts';
 
 interface Props extends SEOProps {
   lang: Lang;
@@ -20,9 +23,11 @@ interface Props extends SEOProps {
   contact?: boolean;
   /** Pre-selects the contact form's "problem" with this page's service. */
   contactService?: ServiceKey;
+  /** Page JSON-LD nodes (BlogPosting, Service, FAQPage, BreadcrumbList), added to the site-wide graph. */
+  jsonLd?: Thing[];
 }
 
-const { lang, alternates = routeAlternates('home'), nav = null, contact = true, contactService, ...seo } = Astro.props;
+const { lang, alternates = routeAlternates('home'), nav = null, contact = true, contactService, jsonLd = [], ...seo } = Astro.props;
 const t = useTranslations(lang);
 const serviceKeys = Object.keys(serviceSlugs) as ServiceKey[];
 
@@ -88,6 +93,8 @@ const languageAlternates = [
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="Carmassi Studio" />
     <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title={`${t.meta.siteName} RSS`} href={lang === defaultLang ? '/rss.xml' : `/${lang}/rss.xml`} />
+    <JsonLd data={graph([...siteNodes(lang, seo.description ?? t.pages.home.description), ...jsonLd])} />
     <slot name="head" />
   </head>
   <body class="min-h-svh">
