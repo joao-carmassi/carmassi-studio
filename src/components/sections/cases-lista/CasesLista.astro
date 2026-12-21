@@ -1,6 +1,10 @@
 ---
-// MOUNT POINT (placeholder from the base agent). Owned by the "cases-lista" section agent: replace this file's body.
-// Spec: .ylp/blueprint.html, section "cases-lista".
+// /cases index (blueprint "cases-lista"): H1 + lead, glass filter chips, 3-column grid of CaseCards (Linear "Now" look).
+import SectionHeader from '@/components/site/SectionHeader.astro';
+import CaseCard from '@/components/sections/cases/CaseCard.astro';
+import { getCases } from '@/components/sections/cases/case-meta';
+import { caseCopy } from '@/components/sections/case-hero/case-copy';
+import CasesFilter from './CasesFilter';
 import type { Lang } from '@/i18n/routes';
 
 interface Props {
@@ -8,8 +12,30 @@ interface Props {
 }
 
 const { lang } = Astro.props;
+const copy = caseCopy[lang];
+const cases = await getCases(lang);
+const services = (['web', 'seo', 'apps'] as const).filter((s) => cases.some((c) => c.data.services.includes(s)));
+const options = [{ value: 'all', label: copy.filterAll }, ...services.map((s) => ({ value: s, label: copy.filters[s] }))];
 ---
 
-<section id="cases-lista" data-placeholder class="section-y site-container">
-  <p class="type-small text-muted-foreground">[cases-lista] {[lang].filter(Boolean).join(' · ')}</p>
+<section id="cases-lista" aria-labelledby="cases-lista-title" class="relative pt-[calc(var(--nav-top)+var(--nav-h)+var(--section-y))] pb-(--section-y)">
+  <div aria-hidden="true" class="pointer-events-none absolute top-[calc(var(--nav-top)+var(--nav-h)+8rem)] left-[8%] -z-10 h-56 w-[min(34rem,70vw)] rounded-full bg-lime/30 blur-3xl dark:bg-lime/15"></div>
+
+  <SectionHeader id="cases-lista-title" as="h1" title={copy.listTitle} intro={copy.listLead} />
+
+  <div class="site-container mb-12">
+    <CasesFilter client:load options={options} label={copy.filterLabel} target="#cases-grid" />
+  </div>
+
+  <div class="site-container">
+    <div class="overflow-clip">
+      <div id="cases-grid" class="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:-ml-8 lg:grid-cols-3">
+        {
+          cases.map((c, i) => (
+            <CaseCard entry={c} lang={lang} as="h2" eager={i < 3} class="lg:border-l lg:border-border lg:pl-8 [&[hidden]]:hidden" />
+          ))
+        }
+      </div>
+    </div>
+  </div>
 </section>

@@ -1,7 +1,11 @@
 ---
-// MOUNT POINT (placeholder from the base agent). Owned by the "case-proximo" section agent: replace this file's body.
-// Spec: .ylp/blueprint.html, section "case-proximo".
+// Next case (blueprint "case-proximo"): wide CaseCard of the next case by `order` (the last wraps to the first).
 import type { CollectionEntry } from 'astro:content';
+import CaseCard from '@/components/sections/cases/CaseCard.astro';
+import { getCases } from '@/components/sections/cases/case-meta';
+import { caseCopy } from '@/components/sections/case-hero/case-copy';
+import { path, useTranslations } from '@/i18n/utils';
+import { ArrowRight } from 'lucide-react';
 import type { Lang } from '@/i18n/routes';
 
 interface Props {
@@ -10,8 +14,23 @@ interface Props {
 }
 
 const { lang, entry } = Astro.props;
+const t = useTranslations(lang);
+const cases = await getCases(lang);
+const i = cases.findIndex((c) => c.id === entry.id);
+const next = cases[(i + 1) % cases.length];
 ---
 
-<section id="case-proximo" data-placeholder class="section-y site-container">
-  <p class="type-small text-muted-foreground">[case-proximo] {[lang, entry.id].filter(Boolean).join(' · ')}</p>
-</section>
+{
+  next && next.id !== entry.id && (
+    <section id="case-proximo" aria-labelledby="case-proximo-title" class="section-y site-container flex flex-col gap-8">
+      <div class="flex items-end justify-between gap-6">
+        <p id="case-proximo-title" class="type-small text-muted-foreground">{t.common.nextCase}</p>
+        <a href={path('cases', lang)} class="type-body group inline-flex items-center gap-2 underline-offset-4 hover:underline">
+          {caseCopy[lang].allCases}
+          <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+        </a>
+      </div>
+      <CaseCard entry={next} lang={lang} variant="wide" as="h2" />
+    </section>
+  )
+}
