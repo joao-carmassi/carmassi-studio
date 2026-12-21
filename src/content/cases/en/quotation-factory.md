@@ -1,22 +1,21 @@
 ---
-# TODO translate: copy of the pt entry
 client: "Quotation Factory"
-segment: "SaaS B2B · metalurgia (Holanda)"
+segment: "B2B SaaS · metalworking (Netherlands)"
 services:
   - "apps"
 kind: "cliente"
 url: "https://www.quotationfactory.com"
 cover: "../../../assets/cases/qf.webp"
-coverAlt: "Página do produto Quotation Factory, orçamentação para metalurgia"
+coverAlt: "Quotation Factory product page, quoting for metalworking"
 screens: []
-summary: "Interface para um produto que lê CAD e gera orçamentos em minutos."
-problem: "Produto complexo (CAD, custos, ERP) que precisa de interface clara."
-solution: "Contexto do produto: lê CAD em 30+ formatos e gera orçamentos em minutos; 281 mil+ orçamentos para 1.200+ usuários (número do produto, não do estúdio). O que o estúdio construiu nele: a confirmar com o cliente."
-result: "A confirmar com o cliente."
+summary: "Interface for a product that reads CAD and produces quotes in minutes."
+problem: "A complex product (CAD, costs, ERP) that needs a clear interface."
+solution: "Product context: reads CAD in 30+ formats and produces quotes in minutes; 281,000+ quotes for 1,200+ users (the product's numbers, not the studio's). What the studio built on it: to be confirmed with the client."
+result: "To be confirmed with the client."
 resultConfirmed: false
 tags:
   - "React"
-  - "SaaS B2B"
+  - "B2B SaaS"
 order: 5
 indexOnly: false
 translationKey: "quotation-factory"

@@ -1,5 +1,4 @@
 ---
-# TODO translate: copy of the pt entry
 client: "Mapa Turístico de São Bento do Sapucaí"
 segment: "Turismo"
 services:
@@ -7,16 +6,16 @@ services:
 kind: "cliente"
 url: "https://mapaturisticosaobento.com"
 cover: "../../../assets/cases/mapa.webp"
-coverAlt: "Mapa interativo de São Bento do Sapucaí com lugares por categoria"
+coverAlt: "Mapa interactivo de São Bento do Sapucaí con lugares por categoría"
 screens: []
-summary: "Mapa interativo com 40+ lugares, sem app e sem cadastro."
-problem: "Turista sem um guia único da cidade que funcione no celular."
-solution: "Mapa interativo com 40+ lugares por categoria (foto, endereço, horários, distância, rota no Google Maps), lista lateral com \"aberto agora\", busca tolerante a erro de digitação e acento, roteiros, agenda e blog; sem app e sem cadastro."
-result: "A confirmar com o cliente."
+summary: "Mapa interactivo con más de 40 lugares, sin app y sin registro."
+problem: "Los turistas no tenían una guía única de la ciudad que funcionara en el celular."
+solution: "Mapa interactivo con más de 40 lugares por categoría (foto, dirección, horarios, distancia, ruta en Google Maps), lista lateral con \"abierto ahora\", búsqueda tolerante a errores de tipeo y acentos, itinerarios, agenda y blog; sin app y sin registro."
+result: "A confirmar con el cliente."
 resultConfirmed: false
 tags:
-  - "Mapa interativo"
-  - "Busca"
+  - "Mapa interactivo"
+  - "Búsqueda"
   - "Turismo"
 order: 4
 indexOnly: false

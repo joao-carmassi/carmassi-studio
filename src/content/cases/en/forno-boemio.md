@@ -1,23 +1,22 @@
 ---
-# TODO translate: copy of the pt entry
 client: "Forno Boêmio"
-segment: "Pizzaria e choperia (fictícia) · Campinas"
+segment: "Pizzeria and draft-beer bar (fictional) · Campinas"
 services:
   - "web"
 kind: "projeto-modelo"
 url: "https://forno-boemio.vercel.app"
 cover: "../../../assets/cases/forno-boemio.webp"
-coverAlt: "Site modelo da pizzaria Forno Boêmio"
+coverAlt: "Sample site for the Forno Boêmio pizzeria"
 screens: []
-summary: "Cardápio de 70 itens, agenda de shows e reserva de mesa no WhatsApp."
-problem: "(Modelo) Como um bar com música ao vivo mostra cardápio e agenda."
-solution: "Cardápio de 70 itens em 13 categorias, home contada com animações de scroll, agenda de shows, blog, reserva de mesa; pedidos e reservas no WhatsApp. Next.js + Tailwind + Motion."
-result: "Projeto modelo, sem resultado."
+summary: "70-item menu, gig schedule and table booking on WhatsApp."
+problem: "(Sample) How a live-music bar shows its menu and schedule."
+solution: "70-item menu in 13 categories, a home page that tells its story with scroll animations, gig schedule, blog and table booking; orders and bookings go through WhatsApp. Next.js + Tailwind + Motion."
+result: "Sample project, no results."
 resultConfirmed: false
 tags:
   - "Next.js"
-  - "Cardápio"
-  - "Agenda"
+  - "Menu"
+  - "Schedule"
 order: 7
 indexOnly: false
 translationKey: "forno-boemio"

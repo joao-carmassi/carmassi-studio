@@ -1,24 +1,23 @@
 ---
-# TODO translate: copy of the pt entry
-client: "Restaurante Sabor com Arte"
-segment: "Restaurante · São Bento do Sapucaí"
+client: "Sabor com Arte Restaurant"
+segment: "Restaurant · São Bento do Sapucaí"
 services:
   - "web"
 kind: "cliente"
 url: "https://restaurantesaborcomarte.com.br"
 cover: "../../../assets/cases/sabor-com-arte.webp"
-coverAlt: "Página inicial do site do Restaurante Sabor com Arte"
+coverAlt: "Home page of the Sabor com Arte Restaurant website"
 screens: []
-summary: "Cardápio de 16 páginas no navegador e pedidos pelo WhatsApp."
-problem: "Cardápio de 16 páginas difícil de abrir no celular; pedidos só por telefone."
-solution: "Cardápio completo de 16 páginas abrindo no navegador, pedidos pelo WhatsApp, depoimentos, FAQ, mapa, blog com 21 artigos sobre a cidade e a culinária, páginas da Pousada Riacho Doce e do Paiol das Artes. Astro + React + Tailwind + GSAP; textos e horários em arquivos fáceis de atualizar."
-result: "A confirmar com o cliente."
+summary: "A 16-page menu that opens in the browser, and orders through WhatsApp."
+problem: "A 16-page menu that was hard to open on a phone; orders by phone only."
+solution: "Full 16-page menu opening in the browser, orders through WhatsApp, testimonials, FAQ, map, a blog with 21 articles about the town and its cooking, plus pages for Pousada Riacho Doce and Paiol das Artes. Astro + React + Tailwind + GSAP; texts and opening hours live in files that are easy to update."
+result: "To be confirmed with the client."
 resultConfirmed: false
 tags:
   - "Astro"
   - "React"
   - "GSAP"
-  - "Cardápio"
+  - "Menu"
   - "Blog"
 order: 2
 indexOnly: false

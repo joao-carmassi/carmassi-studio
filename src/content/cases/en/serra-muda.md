@@ -1,22 +1,21 @@
 ---
-# TODO translate: copy of the pt entry
-client: "Serra Muda Vinícola"
-segment: "Vinícola (fictícia) · São Joaquim (SC)"
+client: "Serra Muda Winery"
+segment: "Winery (fictional) · São Joaquim (SC)"
 services:
   - "web"
 kind: "projeto-modelo"
 url: "https://serra-muda.vercel.app"
 cover: "../../../assets/cases/serra-muda.webp"
-coverAlt: "Site modelo da vinícola Serra Muda"
+coverAlt: "Sample site for the Serra Muda winery"
 screens: []
-summary: "Catálogo de 8 vinhos, kits e visita com degustação pelo WhatsApp."
-problem: "(Modelo) Vinícola que vende os próprios rótulos."
-solution: "Catálogo de 8 vinhos com filtro, página por rótulo, 3 kits, visita com degustação reservada pelo WhatsApp, confirmação de idade."
-result: "Projeto modelo, sem resultado. Tem carrinho, perto de e-commerce: incluir? (confirmar com o cliente)"
+summary: "Catalog of 8 wines, gift sets and tasting visits booked on WhatsApp."
+problem: "(Sample) A winery that sells its own labels."
+solution: "Catalog of 8 wines with filters, one page per label, 3 gift sets, tasting visits booked through WhatsApp, age confirmation."
+result: "Sample project, no results. It has a cart, close to e-commerce: include it? (confirm with the client)"
 resultConfirmed: false
 tags:
-  - "Catálogo"
-  - "Filtro"
+  - "Catalog"
+  - "Filter"
 order: 8
 indexOnly: true
 translationKey: "serra-muda"

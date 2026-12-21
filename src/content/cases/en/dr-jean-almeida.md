@@ -1,22 +1,21 @@
 ---
-# TODO translate: copy of the pt entry
 client: "Dr. Jean Almeida"
-segment: "Psiquiatra · Av. Paulista, São Paulo"
+segment: "Psychiatrist · Av. Paulista, São Paulo"
 services:
   - "web"
 kind: "cliente"
 url: "https://drjeanalmeida.com"
 cover: "../../../assets/cases/jean.webp"
-coverAlt: "Landing page do Dr. Jean Almeida, psiquiatra em São Paulo"
+coverAlt: "Landing page of Dr. Jean Almeida, psychiatrist in São Paulo"
 screens: []
-summary: "Landing page com agendamento em 4 etapas até o WhatsApp."
-problem: "Pacientes sem um lugar claro para entender a abordagem e agendar."
-solution: "Landing page de página única com abordagem clínica, áreas de atuação, depoimentos, FAQ, agendamento em 4 etapas até o WhatsApp e blog com 22 artigos de saúde mental."
-result: "A confirmar com o cliente (e permissão para citar o nome)."
+summary: "Landing page with 4-step booking that ends in WhatsApp."
+problem: "Patients had no clear place to understand the approach and book."
+solution: "Single-page landing page with the clinical approach, areas of practice, testimonials, FAQ, 4-step booking that ends in WhatsApp, and a blog with 22 mental health articles."
+result: "To be confirmed with the client (and permission to use the name)."
 resultConfirmed: false
 tags:
   - "Landing page"
-  - "Agendamento"
+  - "Booking"
   - "Blog"
 order: 3
 indexOnly: false

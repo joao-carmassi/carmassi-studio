@@ -1,22 +1,21 @@
 ---
-# TODO translate: copy of the pt entry
 client: "Higgx"
-segment: "Plataforma de IA · metalurgia de alto mix"
+segment: "AI platform · high-mix metalworking"
 services:
   - "apps"
 kind: "cliente"
 url: "https://higgx.app"
 cover: "../../../assets/cases/higgx.webp"
-coverAlt: "Página da plataforma Higgx"
+coverAlt: "Higgx platform page"
 screens: []
-summary: "Front-end de uma nova plataforma de IA desde o início."
-problem: "Nova plataforma precisando de front-end desde o início."
-solution: "Contexto: runtime de relacionamentos de negócio para operações com agentes (SignalMesh, Expectation Management System), nascido de 10+ anos de Quotation Factory. Papel do estúdio: a confirmar com o cliente."
-result: "A confirmar com o cliente."
+summary: "Front-end for a new AI platform, built from scratch."
+problem: "A new platform that needed a front-end from day one."
+solution: "Context: a business-relationship runtime for agent-driven operations (SignalMesh, Expectation Management System), born from 10+ years of Quotation Factory. Studio role: to be confirmed with the client."
+result: "To be confirmed with the client."
 resultConfirmed: false
 tags:
   - "React"
-  - "IA"
+  - "AI"
 order: 6
 indexOnly: false
 translationKey: "higgx"
