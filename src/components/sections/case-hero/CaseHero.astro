@@ -1,7 +1,11 @@
 ---
-// MOUNT POINT (placeholder from the base agent). Owned by the "case-hero" section agent: replace this file's body.
-// Spec: .ylp/blueprint.html, section "case-hero".
+// Case hero (blueprint "case-hero"): contained stage, the case cover full-bleed behind a graphite veil, stack bottom-left.
 import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import CaseHeroActions from './CaseHeroActions';
+import { caseCopy } from './case-copy';
+import { caseLine, caseServices, isModel } from '@/components/sections/cases/case-meta';
+import { contactAnchor, path, useTranslations } from '@/i18n/utils';
 import type { Lang } from '@/i18n/routes';
 
 interface Props {
@@ -10,8 +14,42 @@ interface Props {
 }
 
 const { lang, entry } = Astro.props;
+const t = useTranslations(lang);
+const copy = caseCopy[lang];
+const { client, cover, coverAlt, url, year, segment } = entry.data;
+const meta = [segment, caseServices(entry, lang), year ? String(year) : null].filter(Boolean);
 ---
 
-<section id="case-hero" data-placeholder class="section-y site-container">
-  <p class="type-small text-muted-foreground">[case-hero] {[lang, entry.id].filter(Boolean).join(' · ')}</p>
+<section id="case-hero" aria-labelledby="case-hero-title" class="stage stage-contained relative isolate mt-(--nav-top) flex min-h-[80svh] flex-col justify-end">
+  <Image src={cover} alt={coverAlt} widths={[960, 1440, 1920, 2400]} sizes="100vw" loading="eager" data-hero-img class="absolute inset-0 -z-20 h-full w-full object-cover object-top" />
+  <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-t from-[#0a0c09]/95 via-[#0a0c09]/65 to-transparent"></div>
+
+  <div class="site-container flex flex-col items-start gap-6 pt-[calc(var(--nav-h)+var(--nav-top)+3rem)] pb-10 md:pb-14">
+    <div data-hero-in class="flex flex-col items-start gap-6">
+      <nav aria-label={copy.breadcrumb} class="type-small text-muted-foreground">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a href={path('home', lang)} class="hover:text-foreground hover:underline">{t.common.home}</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href={path('cases', lang)} class="hover:text-foreground hover:underline">{t.pages.cases.title}</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-foreground">{client}</li>
+        </ol>
+      </nav>
+      <h1 id="case-hero-title" class="type-display">{client}</h1>
+      <p class="type-lead max-w-[56ch] text-foreground/85">{caseLine(entry)}</p>
+      <p class="type-small text-muted-foreground">{meta.join(' · ')}</p>
+      <CaseHeroActions client:load url={url} liveLabel={t.common.liveSite} startLabel={t.common.startProject} contactHref={contactAnchor} model={isModel(entry) ? t.common.model : undefined} />
+    </div>
+  </div>
 </section>
+
+<script>
+  import gsap from 'gsap';
+
+  const img = document.querySelector<HTMLElement>('[data-hero-img]');
+  const stack = document.querySelector<HTMLElement>('[data-hero-in]');
+  if (img && stack && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.fromTo(img, { scale: 1.05 }, { scale: 1, duration: 2.4, ease: 'expo.out' });
+    gsap.from(stack.children, { opacity: 0, y: 24, filter: 'blur(8px)', duration: 0.9, ease: 'power3.out', stagger: 0.08, delay: 0.15, clearProps: 'filter,transform' });
+  }
+</script>
