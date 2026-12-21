@@ -1,15 +1,30 @@
 ---
-// MOUNT POINT (placeholder from the base agent). Owned by the "blog" section agent: replace this file's body.
-// Spec: .ylp/blueprint.html, section "blog".
+import SectionHeader from '@/components/site/SectionHeader.astro';
 import type { Lang } from '@/i18n/routes';
+import { path, useTranslations } from '@/i18n/utils';
+import { getLocalized } from '@/lib/content';
+import { blogCopy } from './copy';
+import PostEntryCard from './PostEntryCard.astro';
+import { postGridClass } from './util';
 
 interface Props {
   lang: Lang;
 }
-
 const { lang } = Astro.props;
+const t = useTranslations(lang);
+const c = blogCopy(lang);
+const posts = (await getLocalized('blog', lang)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, 3);
 ---
 
-<section id="blog" data-placeholder class="section-y site-container">
-  <p class="type-small text-muted-foreground">[blog] {[lang].filter(Boolean).join(' · ')}</p>
+<section id="blog" aria-labelledby="blog-title" class="section-y">
+  <SectionHeader id="blog-title" title={c.homeTitle} intro={c.homeIntro}>
+    <a slot="aside" href={path('blog', lang)} class="type-small inline-flex items-center gap-1.5 text-foreground underline-offset-4 hover:underline">
+      {t.common.allPosts}<span aria-hidden="true">→</span>
+    </a>
+  </SectionHeader>
+  <div class="site-container">
+    <div class={postGridClass}>
+      {posts.map((entry) => <PostEntryCard lang={lang} entry={entry} />)}
+    </div>
+  </div>
 </section>

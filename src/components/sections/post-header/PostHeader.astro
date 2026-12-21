@@ -1,17 +1,83 @@
 ---
-// MOUNT POINT (placeholder from the base agent). Owned by the "post-header" section agent: replace this file's body.
-// Spec: .ylp/blueprint.html, section "post-header".
 import type { CollectionEntry } from 'astro:content';
+import { blogCopy } from '@/components/sections/blog/copy';
+import { coverSvg, formatDate, readingMinutes } from '@/components/sections/blog/util';
 import type { Lang } from '@/i18n/routes';
+import { blogCategoryPath, path, useTranslations } from '@/i18n/utils';
 
 interface Props {
   lang: Lang;
   entry: CollectionEntry<'blog'>;
 }
-
 const { lang, entry } = Astro.props;
+const t = useTranslations(lang);
+const c = blogCopy(lang);
+const { title, description, date, updated, category, cover, coverAlt } = entry.data;
+const minutes = t.common.readingTime.replace('{n}', String(readingMinutes(entry.body)));
+const iso = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
-<section id="post-header" data-placeholder class="section-y site-container">
-  <p class="type-small text-muted-foreground">[post-header] {[lang, entry.id].filter(Boolean).join(' · ')}</p>
-</section>
+<header id="post-header" class="pt-[calc(var(--nav-top)+var(--nav-h)+3rem)] pb-(--gap-intro-body)">
+  <div class="text-column flex flex-col gap-6">
+    <nav aria-label={c.breadcrumb}>
+      <ol class="type-small flex flex-wrap items-center gap-2 text-muted-foreground">
+        <li><a href={path('blog', lang)} class="hover:text-foreground">{t.nav.blog}</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href={blogCategoryPath(category, lang)} class="hover:text-foreground">{t.blogCategories[category]}</a></li>
+      </ol>
+    </nav>
+    <h1 class="type-display w-[min(58rem,calc(100vw-2*var(--gutter)))]">{title}</h1>
+    <p class="type-lead">{description}</p>
+    <p class="type-small flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground">
+      <span>{c.by} <span class="text-foreground">{c.author}</span></span>
+      <span aria-hidden="true">·</span>
+      <time datetime={iso(date)}>{formatDate(date, lang)}</time>
+      {updated && (<><span aria-hidden="true">·</span><span>{c.updated} <time datetime={iso(updated)}>{formatDate(updated, lang)}</time></span></>)}
+      <span aria-hidden="true">·</span>
+      <span>{minutes}</span>
+    </p>
+  </div>
+  <div class="site-container mt-10 md:mt-14">
+    <div data-draw role="img" aria-label={coverAlt} class="aspect-video overflow-hidden rounded-[12px] border border-border bg-card text-foreground [&>svg]:block [&>svg]:size-full">
+      <Fragment set:html={coverSvg(cover)} />
+    </div>
+  </div>
+</header>
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    [data-draw]:not([data-drawn]) > svg { visibility: hidden; }
+  }
+</style>
+<noscript><style>[data-draw] > svg { visibility: visible !important; }</style></noscript>
+
+<script>
+  import { gsap } from 'gsap';
+
+  // Cover strokes draw once on load (blueprint: stroke-dashoffset, 1.2 s, "add").
+  const box = document.querySelector<HTMLElement>('[data-draw]');
+  const svg = box?.querySelector('svg');
+  if (box && svg) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) box.dataset.drawn = '';
+    else {
+      const shapes = [...svg.querySelectorAll<SVGGeometryElement>('path,line,circle,ellipse,rect,polyline')].filter((el) => !el.closest('defs'));
+      const lines: SVGGeometryElement[] = [];
+      const fades: SVGGeometryElement[] = [];
+      for (const el of shapes) {
+        const solid = !el.hasAttribute('stroke-dasharray') && (el.getAttribute('fill') ?? 'none') === 'none';
+        (solid ? lines : fades).push(el);
+      }
+      for (const el of lines) {
+        const len = el.getTotalLength();
+        el.style.strokeDasharray = `${len}`;
+        el.style.strokeDashoffset = `${len}`;
+      }
+      gsap.set(fades, { opacity: 0 });
+      box.dataset.drawn = '';
+      const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' } });
+      tl.to(lines, { strokeDashoffset: 0, duration: 1.2, stagger: { amount: 0.4 }, onComplete: () => lines.forEach((el) => { el.style.strokeDasharray = ''; el.style.strokeDashoffset = ''; }) });
+      tl.to(fades, { opacity: 1, duration: 0.5, stagger: 0.03 }, 0.7);
+    }
+  }
+</script>

@@ -1,17 +1,134 @@
 ---
-// MOUNT POINT (placeholder from the base agent). Owned by the "post-corpo" section agent: replace this file's body.
-// Spec: .ylp/blueprint.html, section "post-corpo".
 import type { CollectionEntry } from 'astro:content';
+import { blogCopy } from '@/components/sections/blog/copy';
 import type { Lang } from '@/i18n/routes';
+import { path, servicePath, useTranslations } from '@/i18n/utils';
+import PostCta from './PostCta';
+import PostFaq from './PostFaq';
 
 interface Props {
   lang: Lang;
   entry: CollectionEntry<'blog'>;
 }
-
 const { lang, entry } = Astro.props;
+const t = useTranslations(lang);
+const c = blogCopy(lang);
+const { faq, service } = entry.data;
+const strip = (s: string) => s.replace(/<[^>]+>/g, '').trim();
+
+// Body HTML (Astro renders the Markdown at build): add # anchors, cut the Markdown FAQ (the accordion replaces it),
+// split in sections to place the CTA after the 2nd H2.
+let html = entry.rendered?.html ?? '';
+html = html.replace(/<(h[23]) id="([^"]+)"([^>]*)>([\s\S]*?)<\/\1>/g, (_m, tag, id, rest, inner) =>
+  `<${tag} id="${id}"${rest}>${inner}<a class="anchor" href="#${id}" aria-label="${c.anchor}">#</a></${tag}>`);
+const sections = html.split(/(?=<h2[\s>])/);
+const isFaq = (s: string) => s.startsWith('<h2') && strip(s.slice(0, s.indexOf('</h2>'))).replace(/#$/, '').trim().toLowerCase() === c.faqTitle.toLowerCase();
+const kept = faq?.length ? sections.filter((s) => !isFaq(s)) : sections;
+const toc = kept
+  .filter((s) => s.startsWith('<h2'))
+  .map((s) => ({ id: /id="([^"]+)"/.exec(s)![1], text: strip(s.slice(0, s.indexOf('</h2>'))).replace(/#$/, '') }));
+if (faq?.length) toc.push({ id: 'faq', text: c.faqTitle });
+// sections[0] = intro, then one per H2: CTA goes before the 3rd H2 (index 3); fewer H2s: at the end.
+const ctaAt = Math.min(3, kept.length);
+const before = kept.slice(0, ctaAt).join('');
+const after = kept.slice(ctaAt).join('');
+const href = servicePath(service, lang);
 ---
 
-<section id="post-corpo" data-placeholder class="section-y site-container">
-  <p class="type-small text-muted-foreground">[post-corpo] {[lang, entry.id].filter(Boolean).join(' · ')}</p>
-</section>
+<div id="post-corpo" class="site-container pb-(--section-y)">
+  <div class="lg:grid lg:grid-cols-[1fr_min(68ch,100%)_1fr] lg:gap-x-10">
+    {toc.length > 0 && (
+      <>
+        <details class="mb-8 rounded-panel border border-border p-4 lg:hidden">
+          <summary class="type-small cursor-pointer font-semibold">{c.toc}</summary>
+          <ol class="type-small mt-3 flex flex-col gap-2 text-muted-foreground">
+            {toc.map((i) => <li><a href={`#${i.id}`} class="hover:text-foreground">{i.text}</a></li>)}
+          </ol>
+        </details>
+        <aside class="hidden lg:block" aria-label={c.toc}>
+          <nav data-toc class="sticky top-28 ml-auto max-w-[15rem] pt-1">
+            <p class="type-small mb-4 font-semibold text-foreground">{c.toc}</p>
+            <ol class="type-small flex flex-col border-l border-border">
+              {toc.map((i) => (
+                <li><a href={`#${i.id}`} class="-ml-px block border-l border-transparent py-1.5 pl-4 text-muted-foreground transition-colors hover:text-foreground aria-[current=true]:border-primary aria-[current=true]:text-foreground">{i.text}</a></li>
+              ))}
+            </ol>
+          </nav>
+        </aside>
+      </>
+    )}
+    <div class="min-w-0 lg:col-start-2 lg:row-start-1">
+      <article class="post-body" data-post-body>
+        <Fragment set:html={before} />
+        <aside class="relative isolate my-12 overflow-hidden rounded-panel border border-border p-6 md:p-8">
+          <div aria-hidden="true" class="absolute -right-10 -bottom-16 -z-10 size-72 rounded-full" style="background: radial-gradient(closest-side, color-mix(in oklab, var(--primary) 30%, transparent), transparent)"></div>
+          <p class="type-sub mb-5 max-w-[34ch]">{c.ctaText}</p>
+          <PostCta client:visible label={t.common.seeService} href={href} />
+        </aside>
+        <Fragment set:html={after} />
+      </article>
+      {faq?.length ? (
+        <section id="faq" aria-labelledby="post-faq-title" class="mt-16 scroll-mt-28">
+          <h2 id="post-faq-title" class="type-sub mb-6">{c.faqTitle}</h2>
+          <div class="relative isolate">
+            <div aria-hidden="true" class="absolute inset-x-0 -top-8 -bottom-8 -z-10 rounded-[40px]" style="background: radial-gradient(closest-side, color-mix(in oklab, var(--primary) 16%, transparent), transparent)"></div>
+            <PostFaq client:visible items={faq} />
+          </div>
+        </section>
+      ) : null}
+      <aside class="mt-16 flex items-start gap-4 border-t border-border pt-8" aria-label={c.by + ' ' + c.author}>
+        <span aria-hidden="true" class="grid size-14 shrink-0 place-items-center rounded-full border border-border bg-card font-heading text-lg font-extrabold text-primary">JC</span>
+        <div class="flex flex-col gap-2">
+          <p class="font-heading text-lg font-extrabold">{c.author}</p>
+          <p class="type-body text-muted-foreground">{c.authorRole}</p>
+          <a href={path('about', lang)} class="type-small w-fit font-semibold underline underline-offset-4">{c.authorLink} →</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  @reference "../../../styles/global.css";
+  .post-body { @apply type-body; font-size: 1.0625rem; }
+  .post-body > * + * { margin-top: 1.25rem; }
+  .post-body h2 { @apply type-sub; font-size: 1.625rem; font-weight: 800; margin-top: 3.5rem; scroll-margin-top: 7rem; }
+  .post-body h3 { @apply type-body; font-weight: 600; margin-top: 2.25rem; scroll-margin-top: 7rem; }
+  .post-body h2 + *, .post-body h3 + * { margin-top: 0.75rem; }
+  .post-body a:not(.anchor, aside a) { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .post-body a:not(.anchor, aside a):hover { text-decoration-thickness: 2px; }
+  .post-body .anchor { margin-left: 0.5rem; color: var(--muted-foreground); text-decoration: none; opacity: 0; transition: opacity 0.2s; font-weight: 500; }
+  .post-body h2:hover .anchor, .post-body h3:hover .anchor, .post-body .anchor:focus-visible { opacity: 1; }
+  .post-body strong { font-weight: 600; }
+  .post-body ul, .post-body ol { padding-left: 1.4rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  .post-body ul { list-style: disc; }
+  .post-body ol { list-style: decimal; }
+  .post-body li::marker { color: var(--primary); }
+  .post-body blockquote { border-left: 2px solid var(--primary); padding-left: 1.25rem; color: var(--muted-foreground); }
+  .post-body hr { border-color: var(--border); margin-block: 2.5rem; }
+  .post-body code { font-size: 0.9em; background: var(--muted); border-radius: 6px; padding: 0.1em 0.35em; }
+  .post-body pre { overflow-x: auto; background: var(--muted); border-radius: 12px; padding: 1rem; }
+  .post-body pre code { background: none; padding: 0; }
+  .post-body table { display: block; overflow-x: auto; width: 100%; font-size: 0.95em; border-collapse: collapse; }
+  .post-body th, .post-body td { border-bottom: 1px solid var(--border); padding: 0.6rem 0.75rem; text-align: left; }
+  .post-body img { border-radius: 12px; max-width: 100%; height: auto; }
+</style>
+
+<script>
+  // TOC follows the section being read (IntersectionObserver, no library).
+  const nav = document.querySelector('[data-toc]');
+  if (nav) {
+    const links = new Map([...nav.querySelectorAll<HTMLAnchorElement>('a')].map((a) => [a.hash.slice(1), a]));
+    const targets = [...links.keys()].map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
+    const set = (id: string) => links.forEach((a, key) => a.setAttribute('aria-current', String(key === id)));
+    const io = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (hit) set(hit.target.id);
+      },
+      { rootMargin: '-96px 0px -70% 0px' },
+    );
+    targets.forEach((el) => io.observe(el));
+    if (targets[0]) set(targets[0].id);
+  }
+</script>

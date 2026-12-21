@@ -1,0 +1,18 @@
+---
+// PostCard for a blog entry. svc-posts and others: <PostEntryCard lang={lang} entry={post} />
+import type { CollectionEntry } from 'astro:content';
+import type { Lang } from '@/i18n/routes';
+import PostCard from './PostCard.astro';
+import { coverSvg, postHref, postMeta } from './util';
+
+interface Props {
+  lang: Lang;
+  entry: CollectionEntry<'blog'>;
+  as?: 'h2' | 'h3';
+}
+const { lang, entry, as } = Astro.props;
+---
+
+<PostCard href={postHref(entry, lang)} title={entry.data.title} excerpt={entry.data.description} meta={postMeta(entry, lang)} as={as}>
+  <Fragment set:html={coverSvg(entry.data.cover)} />
+</PostCard>
