@@ -12,16 +12,19 @@ import type { Lang } from '@/i18n/routes';
 import { path, servicePath, useTranslations } from '@/i18n/utils';
 import { entryAlternates } from '@/lib/content';
 import { pageSeo } from '@/lib/seo';
-import { breadcrumb, faqPage, service } from '@/lib/jsonld';
+import { breadcrumb, service } from '@/lib/jsonld';
 
 interface Props {
   lang: Lang;
   entry: CollectionEntry<'services'>;
 }
 const { lang, entry } = Astro.props;
-const { name, lead, translationKey, faq } = entry.data;
+const { name, lead, translationKey, keywordH2 } = entry.data;
+// Title = the main keyword (first keyword H2 before the colon), e.g. "Consultoria de SEO".
+const seoTitle = keywordH2[0]?.split(':')[0] ?? name;
 const t = useTranslations(lang);
 const here = servicePath(translationKey, lang);
+// No FAQPage here: FaqBlock (svc-faq) emits it.
 ---
 
 <Layout
@@ -32,9 +35,8 @@ const here = servicePath(translationKey, lang);
   jsonLd={[
     service({ lang, name, description: lead, path: here }),
     breadcrumb([[t.meta.siteName, path('home', lang)], [name, here]]),
-    ...(faq.length ? [faqPage(faq)] : []),
   ]}
-  {...pageSeo(name, lead, here)}
+  {...pageSeo(seoTitle, lead, here)}
 >
   <main id="main">
     <SvcHero lang={lang} service={entry} />

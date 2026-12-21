@@ -11,6 +11,11 @@ category: "landing-pages"
 translationKey: "landing-page-de-alta-conversao"
 service: "web"
 keyword: "landing page de alta conversão"
+faq:
+  - q: "Landing page de alta conversão tem um número padrão?"
+    a: "Não. A taxa depende do tipo de oferta e da origem do tráfego. Meça a sua e melhore aos poucos."
+  - q: "Preciso de anúncio para a landing page funcionar?"
+    a: "Não obrigatoriamente, mas ela é feita para receber visita com um objetivo, e anúncio é um jeito comum de levar essa visita."
 draft: true
 ---
 
@@ -87,10 +92,10 @@ O psiquiatra Dr. Jean Almeida, na Avenida Paulista, em São Paulo, tinha pacient
 
 Resultado: **[confirmar: resultado com o cliente e permissão para citar o nome]**.
 
+Quer uma página assim? Veja o serviço de [desenvolvimento web](/servicos/desenvolvimento-web) ou [fale com a gente](/#contato).
+
 ## Perguntas frequentes
 
 **Landing page de alta conversão tem um número padrão?** Não. A taxa depende do tipo de oferta e da origem do tráfego. Meça a sua e melhore aos poucos.
 
 **Preciso de anúncio para a landing page funcionar?** Não obrigatoriamente, mas ela é feita para receber visita com um objetivo, e anúncio é um jeito comum de levar essa visita.
-
-Quer uma página assim? Veja o serviço de [desenvolvimento web](/servicos/desenvolvimento-web) ou [fale com a gente](/#contato).

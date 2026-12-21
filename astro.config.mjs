@@ -62,6 +62,7 @@ export default defineConfig({
       filter: (page) => !/\/404\/?$/.test(page),
       // canonicals have no trailing slash (except the root): keep the sitemap identical
       serialize: (item) => {
+        /** @param {string} u */
         const strip = (u) => (/^https?:\/\/[^/]+\/((en|es)\/)?$/.test(u) ? u : u.replace(/\/$/, ""))
         item.url = strip(item.url)
         item.links?.forEach((l) => (l.url = strip(l.url)))

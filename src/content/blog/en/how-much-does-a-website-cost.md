@@ -13,9 +13,11 @@ service: "web"
 keyword: "how much does a website cost"
 faq:
   - q: "What is the monthly cost of a website?"
-    a: "Domain, hosting and maintenance. The amounts go in the quote (ranges to be confirmed with the client)."
+    a: "Domain, hosting and maintenance, in that order. The amounts go in the quote: [confirm: total monthly cost]."
   - q: "How much does it cost to build a professional website?"
-    a: "It depends on pages, languages, content and integrations. The ranges in this post are a draft (confirm with the client)."
+    a: "It depends on pages, languages, content and integrations. The range for your case comes in a written quote."
+  - q: "How much does it cost to make my own website?"
+    a: "A simple one-page site costs far less than one with several pages and languages. See the ranges by type above."
 draft: true
 ---
 

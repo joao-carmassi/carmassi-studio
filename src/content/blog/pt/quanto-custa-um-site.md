@@ -13,9 +13,11 @@ service: "web"
 keyword: "quanto custa um site"
 faq:
   - q: "Qual o valor mensal de um site?"
-    a: "Domínio, hospedagem e manutenção. Os valores entram no orçamento (faixas a confirmar com o cliente)."
+    a: "Domínio, hospedagem e manutenção, nessa ordem. Os valores entram no orçamento: [confirmar: valor mensal total]."
   - q: "Quanto custa fazer um site profissional?"
-    a: "Depende de páginas, idiomas, conteúdo e integrações. As faixas deste post são rascunho (confirmar com o cliente)."
+    a: "Depende de páginas, idiomas, conteúdo e integrações. A faixa do seu caso sai em um orçamento por escrito."
+  - q: "Quanto custa criar um site próprio?"
+    a: "Um site simples de uma página custa bem menos que um com várias páginas e idiomas. Veja as faixas por tipo acima."
 draft: true
 ---
 

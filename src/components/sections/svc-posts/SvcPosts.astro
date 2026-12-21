@@ -1,8 +1,13 @@
 ---
-// MOUNT POINT (placeholder from the base agent). Owned by the "svc-posts" section agent: replace this file's body.
-// Spec: .ylp/blueprint.html, section "svc-posts".
+// Service posts (blueprint svc-posts): the blog PostCard grid with the service's relatedPosts (translationKeys).
 import type { CollectionEntry } from 'astro:content';
+import SectionHeader from '@/components/site/SectionHeader.astro';
+import PostEntryCard from '@/components/sections/blog/PostEntryCard.astro';
+import { blogCopy } from '@/components/sections/blog/copy';
+import { postGridClass } from '@/components/sections/blog/util';
 import type { Lang } from '@/i18n/routes';
+import { path, useTranslations } from '@/i18n/utils';
+import { getLocalized } from '@/lib/content';
 
 interface Props {
   lang: Lang;
@@ -10,8 +15,25 @@ interface Props {
 }
 
 const { lang, service } = Astro.props;
+const t = useTranslations(lang);
+const all = await getLocalized('blog', lang);
+const posts = service.data.relatedPosts.flatMap((k) => all.filter((p) => p.data.translationKey === k)).slice(0, 3);
 ---
 
-<section id="svc-posts" data-placeholder class="section-y site-container">
-  <p class="type-small text-muted-foreground">[svc-posts] {[lang, service.id].filter(Boolean).join(' · ')}</p>
-</section>
+{
+  posts.length > 0 && (
+    <section id="svc-posts" aria-labelledby="svc-posts-title" class="section-y">
+      <SectionHeader id="svc-posts-title" title={blogCopy(lang).relatedTitle}>
+        <a slot="aside" href={path('blog', lang)} class="type-small inline-flex items-center gap-1.5 text-foreground underline-offset-4 hover:underline">
+          {t.common.allPosts}
+          <span aria-hidden="true">→</span>
+        </a>
+      </SectionHeader>
+      <div class="site-container">
+        <div class={postGridClass}>
+          {posts.map((entry) => <PostEntryCard lang={lang} entry={entry} as="h3" />)}
+        </div>
+      </div>
+    </section>
+  )
+}

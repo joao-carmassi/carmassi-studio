@@ -88,32 +88,6 @@ const href = servicePath(service, lang);
   </div>
 </div>
 
-<style is:global>
-  @reference "../../../styles/global.css";
-  .post-body { @apply type-body; font-size: 1.0625rem; }
-  .post-body > * + * { margin-top: 1.25rem; }
-  .post-body h2 { @apply type-sub; font-size: 1.625rem; font-weight: 800; margin-top: 3.5rem; scroll-margin-top: 7rem; }
-  .post-body h3 { @apply type-body; font-weight: 600; margin-top: 2.25rem; scroll-margin-top: 7rem; }
-  .post-body h2 + *, .post-body h3 + * { margin-top: 0.75rem; }
-  .post-body a:not(.anchor, aside a) { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-  .post-body a:not(.anchor, aside a):hover { text-decoration-thickness: 2px; }
-  .post-body .anchor { margin-left: 0.5rem; color: var(--muted-foreground); text-decoration: none; opacity: 0; transition: opacity 0.2s; font-weight: 500; }
-  .post-body h2:hover .anchor, .post-body h3:hover .anchor, .post-body .anchor:focus-visible { opacity: 1; }
-  .post-body strong { font-weight: 600; }
-  .post-body ul, .post-body ol { padding-left: 1.4rem; display: flex; flex-direction: column; gap: 0.6rem; }
-  .post-body ul { list-style: disc; }
-  .post-body ol { list-style: decimal; }
-  .post-body li::marker { color: var(--primary); }
-  .post-body blockquote { border-left: 2px solid var(--primary); padding-left: 1.25rem; color: var(--muted-foreground); }
-  .post-body hr { border-color: var(--border); margin-block: 2.5rem; }
-  .post-body code { font-size: 0.9em; background: var(--muted); border-radius: 6px; padding: 0.1em 0.35em; }
-  .post-body pre { overflow-x: auto; background: var(--muted); border-radius: 12px; padding: 1rem; }
-  .post-body pre code { background: none; padding: 0; }
-  .post-body table { display: block; overflow-x: auto; width: 100%; font-size: 0.95em; border-collapse: collapse; }
-  .post-body th, .post-body td { border-bottom: 1px solid var(--border); padding: 0.6rem 0.75rem; text-align: left; }
-  .post-body img { border-radius: 12px; max-width: 100%; height: auto; }
-</style>
-
 <script>
   // TOC follows the section being read (IntersectionObserver, no library).
   const nav = document.querySelector('[data-toc]');

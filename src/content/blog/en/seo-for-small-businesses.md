@@ -13,7 +13,7 @@ service: "seo"
 keyword: "seo consulting"
 faq:
   - q: "How long does SEO take to show results?"
-    a: "First signs in weeks, stable rankings in months (the studio's timeline to be confirmed with the client)."
+    a: "First signs in weeks, stable rankings in months. Timeline used by the studio: [confirm: timeline]."
   - q: "SEO agency or consulting?"
     a: "Consulting to understand and decide together; an agency to outsource everything."
 draft: true

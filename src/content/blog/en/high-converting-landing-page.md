@@ -11,6 +11,11 @@ category: "landing-pages"
 translationKey: "landing-page-de-alta-conversao"
 service: "web"
 keyword: "high converting landing page"
+faq:
+  - q: "Is there a standard number for a high-converting landing page?"
+    a: "No. The rate depends on the type of offer and where the traffic comes from. Measure yours and improve it bit by bit."
+  - q: "Do I need ads for a landing page to work?"
+    a: "Not necessarily, but it is built to receive visits with one goal, and ads are a common way to bring those visits."
 draft: true
 ---
 
@@ -87,10 +92,10 @@ The psychiatrist Dr. Jean Almeida, on Avenida Paulista in São Paulo, had patien
 
 Result: **[confirm: result with the client and permission to use the name]**.
 
+Want a page like this? See the [web development](/en/services/web-development) service or [talk to us](/en/#contato).
+
 ## Frequently asked questions
 
 **Is there a standard number for a high-converting landing page?** No. The rate depends on the type of offer and where the traffic comes from. Measure yours and improve it bit by bit.
 
 **Do I need ads for a landing page to work?** Not necessarily, but it is built to receive visits with one goal, and ads are a common way to bring those visits.
-
-Want a page like this? See the [web development](/en/services/web-development) service or [talk to us](/en/#contato).

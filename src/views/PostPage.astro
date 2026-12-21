@@ -16,10 +16,11 @@ interface Props {
   entry: CollectionEntry<'blog'>;
 }
 const { lang, entry } = Astro.props;
-const { title, description, service, date, updated, tags, faq, coverAlt } = entry.data;
+const { title, description, service, date, updated, tags, faq, cover, coverAlt } = entry.data;
 const t = useTranslations(lang);
 const postPath = path('post', lang, entrySlug(entry.id));
-// shortcut: OG image is the site default until post covers are rasterised (covers are SVG; social cards need PNG/JPG).
+// OG image: the cover rasterised to PNG by scripts/og-covers.py (social cards do not take SVG).
+const ogImage = `/og/blog/${cover.replace(/\.svg$/, '')}.png`;
 ---
 
 <Layout
@@ -28,11 +29,11 @@ const postPath = path('post', lang, entrySlug(entry.id));
   contactService={service}
   alternates={await entryAlternates('blog', entry, 'post')}
   jsonLd={[
-    blogPosting({ lang, title, description, path: postPath, image: '/og-default.png', published: date, modified: updated, keywords: tags }),
+    blogPosting({ lang, title, description, path: postPath, image: ogImage, published: date, modified: updated, keywords: tags }),
     breadcrumb([[t.meta.siteName, path('home', lang)], [t.nav.blog, path('blog', lang)], [title, postPath]]),
     ...(faq?.length ? [faqPage(faq)] : []),
   ]}
-  {...pageSeo(title, description, postPath, { article: { published: date, modified: updated, tags }, imageAlt: coverAlt })}
+  {...pageSeo(title, description, postPath, { article: { published: date, modified: updated, tags }, image: ogImage, imageAlt: coverAlt })}
 >
   <main id="main">
     <PostHeader lang={lang} entry={entry} />

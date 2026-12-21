@@ -6,23 +6,34 @@ import CaseHistoria from '@/components/sections/case-historia/CaseHistoria.astro
 import CaseTelas from '@/components/sections/case-telas/CaseTelas.astro';
 import CaseProximo from '@/components/sections/case-proximo/CaseProximo.astro';
 import type { Lang } from '@/i18n/routes';
-import { entrySlug, path } from '@/i18n/utils';
+import { entrySlug, path, useTranslations } from '@/i18n/utils';
 import { entryAlternates } from '@/lib/content';
+import { getImage } from 'astro:assets';
 import { pageSeo } from '@/lib/seo';
+import { breadcrumb, caseStudy } from '@/lib/jsonld';
+import { getCanonicalUrl } from '@/utils/env';
 
 interface Props {
   lang: Lang;
   entry: CollectionEntry<'cases'>;
 }
 const { lang, entry } = Astro.props;
-const { client, summary } = entry.data;
+const { client, summary, url, cover, coverAlt, tags } = entry.data;
+const t = useTranslations(lang);
+const here = path('case', lang, entrySlug(entry.id));
+// OG/JSON-LD image: the cover at 1200 px wide (JPEG, social cards need raster).
+const og = await getImage({ src: cover, width: 1200, format: 'jpeg' });
 ---
 
 <Layout
   lang={lang}
   nav="cases"
   alternates={await entryAlternates('cases', entry, 'case')}
-  {...pageSeo(client, summary, path('case', lang, entrySlug(entry.id)))}
+  jsonLd={[
+    caseStudy({ lang, name: client, description: summary, path: here, url, image: getCanonicalUrl(og.src), keywords: tags }),
+    breadcrumb([[t.meta.siteName, path('home', lang)], [t.nav.cases, path('cases', lang)], [client, here]]),
+  ]}
+  {...pageSeo(client, summary, here, { image: og.src, imageAlt: coverAlt })}
 >
   <main id="main">
     <CaseHero lang={lang} entry={entry} />

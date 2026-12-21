@@ -22,3 +22,8 @@ pnpm-debug.log*
 .idea/
 !.env.example
 graphify-out/
+
+# section-agent leftovers
+.reanimate/
+astro.dev.mjs
+astro.wt.config.mjs

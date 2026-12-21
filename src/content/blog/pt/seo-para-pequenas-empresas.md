@@ -13,7 +13,7 @@ service: "seo"
 keyword: "consultoria seo"
 faq:
   - q: "Em quanto tempo o SEO dá resultado?"
-    a: "Primeiros sinais em semanas, posições estáveis em meses (prazo usado pelo estúdio a confirmar com o cliente)."
+    a: "Primeiros sinais em semanas, posições estáveis em meses. Prazo usado pelo estúdio: [confirmar: prazo]."
   - q: "Agência de SEO ou consultoria?"
     a: "Consultoria para entender e decidir junto; agência para terceirizar tudo."
 draft: true

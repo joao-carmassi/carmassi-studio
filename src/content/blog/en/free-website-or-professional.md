@@ -12,6 +12,13 @@ category: "criacao-de-sites"
 translationKey: "site-gratis-ou-profissional"
 service: "web"
 keyword: "free website builder"
+faq:
+  - q: "How do I build a 100% free website?"
+    a: "Use a builder's free plan or publish a simple page on free hosting. Accept the platform's address and its limits."
+  - q: "Is it possible to build a website without paying anything?"
+    a: "Yes, with limits: no custom domain, with ads and little control over Google."
+  - q: "Which AI can build websites?"
+    a: "Several, such as ChatGPT and other code-generation tools. They produce a draft; publishing, adjusting and maintaining the site is still human work."
 draft: true
 ---
 

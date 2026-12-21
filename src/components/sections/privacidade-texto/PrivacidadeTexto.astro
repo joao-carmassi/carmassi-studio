@@ -1,15 +1,32 @@
 ---
-// MOUNT POINT (placeholder from the base agent). Owned by the "privacidade-texto" section agent: replace this file's body.
-// Spec: .ylp/blueprint.html, section "privacidade-texto".
+// Privacy policy (blueprint privacidade-texto): H1 + update date + the policy (pt/en/es Markdown) on the text column.
+// Draft: controller identity (CPF/CNPJ) and retention period are marked to confirm with the client.
+import { blogCopy } from '@/components/sections/blog/copy';
+import { formatDate } from '@/components/sections/blog/util';
 import type { Lang } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/utils';
+import { getContactEmail } from '@/utils/env';
+import * as pt from './pt.md';
+import * as en from './en.md';
+import * as es from './es.md';
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
+const t = useTranslations(lang);
+const updated = new Date('2026-12-21');
+// {email} in the Markdown = the contact e-mail from env.
+const html = (await { pt, en, es }[lang].compiledContent()).replaceAll('{email}', getContactEmail());
 ---
 
-<section id="privacidade-texto" data-placeholder class="section-y site-container">
-  <p class="type-small text-muted-foreground">[privacidade-texto] {[lang].filter(Boolean).join(' · ')}</p>
+<section id="privacidade-texto" aria-labelledby="privacidade-title" class="pt-[calc(var(--nav-top)+var(--nav-h)+3rem)] pb-(--section-y)">
+  <div class="text-column flex flex-col gap-(--gap-title-intro)">
+    <h1 id="privacidade-title" class="type-display">{t.pages.privacy.title}</h1>
+    <p class="type-small text-muted-foreground">
+      {blogCopy(lang).updated} <time datetime={updated.toISOString().slice(0, 10)}>{formatDate(updated, lang)}</time>
+    </p>
+  </div>
+  <article class="post-body text-column mt-(--gap-intro-body)" set:html={html} />
 </section>

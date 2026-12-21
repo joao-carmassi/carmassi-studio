@@ -5,6 +5,9 @@ import type { BlogCategory, Lang } from '@/i18n/routes';
 import { blogCategories, locales } from '@/i18n/routes';
 import { alternates, blogCategoryPath, path, useTranslations } from '@/i18n/utils';
 import { pageSeo } from '@/lib/seo';
+import { collectionPage } from '@/lib/jsonld';
+import { getLocalized } from '@/lib/content';
+import { postHref } from '@/components/sections/blog/util';
 
 interface Props {
   lang: Lang;
@@ -16,10 +19,18 @@ const name = category ? t.blogCategories[category] : '';
 const meta = category ? t.pages.blogCategory : t.pages.blog;
 const title = meta.title.replace('{category}', name);
 const description = meta.description.replace('{category}', name);
+const here = category ? blogCategoryPath(category, lang) : path('blog', lang);
+const posts = (await getLocalized('blog', lang)).filter((p) => !category || p.data.category === category).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const alt = category ? alternates('blogCategory', Object.fromEntries(locales.map((l) => [l, blogCategories[category][l]]))) : alternates('blog');
 ---
 
-<Layout lang={lang} nav="blog" alternates={alt} {...pageSeo(title, description, category ? blogCategoryPath(category, lang) : path('blog', lang))}>
+<Layout
+  lang={lang}
+  nav="blog"
+  alternates={alt}
+  jsonLd={[collectionPage({ lang, name: title, description, path: here, items: posts.map((p) => ({ name: p.data.title, path: postHref(p, lang) })) })]}
+  {...pageSeo(title, description, here)}
+>
   <main id="main">
     <BlogLista lang={lang} category={category} />
   </main>

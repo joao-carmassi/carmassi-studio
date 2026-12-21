@@ -12,6 +12,13 @@ category: "criacao-de-sites"
 translationKey: "site-gratis-ou-profissional"
 service: "web"
 keyword: "crear página web gratis"
+faq:
+  - q: "¿Cómo crear un sitio web 100% gratis?"
+    a: "Usa el plan gratuito de un constructor o publica una página simple en un hosting gratuito. Acepta la dirección de la plataforma y sus límites."
+  - q: "¿Es posible crear un sitio web sin pagar nada?"
+    a: "Sí, con límites: sin dominio propio, con anuncios y con poco control sobre Google."
+  - q: "¿Qué IA puede crear sitios web?"
+    a: "Varias, como ChatGPT y otras herramientas de generación de código. Generan un borrador; publicar, ajustar y mantener el sitio sigue siendo trabajo humano."
 draft: true
 ---
 

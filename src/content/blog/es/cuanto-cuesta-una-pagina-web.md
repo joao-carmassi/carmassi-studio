@@ -13,9 +13,11 @@ service: "web"
 keyword: "cuánto cuesta una página web"
 faq:
   - q: "¿Cuál es el costo mensual de un sitio web?"
-    a: "Dominio, hosting y mantenimiento. Los valores van en el presupuesto (rangos a confirmar con el cliente)."
+    a: "Dominio, hosting y mantenimiento, en ese orden. Los valores van en el presupuesto: [confirmar: costo mensual total]."
   - q: "¿Cuánto cuesta hacer una página web profesional?"
-    a: "Depende de las páginas, los idiomas, el contenido y las integraciones. Los rangos de este artículo son un borrador (confirmar con el cliente)."
+    a: "Depende de las páginas, los idiomas, el contenido y las integraciones. El rango para tu caso sale en un presupuesto por escrito."
+  - q: "¿Cuánto cuesta crear una página web propia?"
+    a: "Un sitio simple de una sola página cuesta bastante menos que uno con varias páginas e idiomas. Mira los rangos por tipo más arriba."
 draft: true
 ---
 

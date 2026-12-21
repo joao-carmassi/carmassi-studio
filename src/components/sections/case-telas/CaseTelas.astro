@@ -1,6 +1,6 @@
 ---
 // Case screens (blueprint "case-telas"): the home Morphin carousel (CasesCarousel) fed with the case's screens.
-// Only the cover exists until live screens are captured (`screens[]`), so it is repeated to fill the loop.
+// screens[] = captures of the live site (src/assets/cases/<slug>/); without them the cover is repeated to fill the loop.
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import SectionHeader from '@/components/site/SectionHeader.astro';
@@ -21,7 +21,7 @@ const copy = caseCopy[lang];
 const { cover, coverAlt, screens, url, client } = entry.data;
 const base = screens.length ? screens.map((s) => ({ src: s.src, alt: s.alt, caption: s.caption })) : [{ src: cover, alt: coverAlt, caption: coverAlt }];
 const MIN = 4; // Embla loop needs a few slides
-const slides = Array.from({ length: Math.max(base.length, MIN) }, (_, i) => ({ ...base[i % base.length], href: `${url}#tela-${i + 1}` }));
+const slides = Array.from({ length: Math.max(base.length, MIN) }, (_, i) => ({ ...base[i % base.length], href: url }));
 const items = slides.map((s) => ({ client: s.caption, kicker: `${client} · ${caseServices(entry, lang)}`, line: s.alt, href: s.href, model: false }));
 ---
 
