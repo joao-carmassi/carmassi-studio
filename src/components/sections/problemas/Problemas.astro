@@ -1,15 +1,67 @@
 ---
-// MOUNT POINT (placeholder from the base agent). Owned by the "problemas" section agent: replace this file's body.
-// Spec: .ylp/blueprint.html, section "problemas".
-import type { Lang } from '@/i18n/routes';
+// Home "Problemas que resolvemos". Reference: Skiper UI skiper35 "Hover expand", reverse-engineered
+// (paywalled registry; measurements in .reanimate/problemas/spec.md of the section branch).
+// Page section (follows the theme): lime blob + ghost word behind the rails; only the open rail's card is glass.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import SectionHeader from '@/components/site/SectionHeader.astro';
+import type { Lang, ServiceKey } from '@/i18n/routes';
+import { servicePath, useTranslations } from '@/i18n/utils';
+import ProblemRails, { type Rail } from './ProblemRails';
+import { copy } from './copy';
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
+const c = copy[lang];
+
+const covers = import.meta.glob<{ default: ImageMetadata }>('/src/assets/cases/*.webp', { eager: true });
+const cover = async (name: string) => {
+  const src = covers[`/src/assets/cases/${name}.webp`]?.default;
+  if (!src) throw new Error(`problemas: missing case image ${name}.webp`);
+  return (await getImage({ src, width: 840, format: 'webp' })).src;
+};
+
+const rails: Rail[] = await Promise.all(
+  useTranslations(lang).problems.map(async (p, i) => ({
+    id: p.id,
+    number: String(i + 1).padStart(3, '0'),
+    label: p.label,
+    quote: p.quote,
+    solution: p.solution,
+    href: servicePath(p.service as ServiceKey, lang),
+    image: await cover(p.image),
+  })),
+);
 ---
 
-<section id="problemas" data-placeholder class="section-y site-container">
-  <p class="type-small text-muted-foreground">[problemas] {[lang].filter(Boolean).join(' · ')}</p>
+<section id="problemas" aria-labelledby="problemas-title" class="section-y relative isolate overflow-clip">
+  <!-- Backdrop: only what the glass can see (radial gradients, text). -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      data-drift="blob"
+      class="absolute top-[20%] left-1/2 aspect-square w-[min(80vw,1000px)] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,--alpha(var(--color-lime)/40%),--alpha(var(--color-lime)/12%)_55%,transparent)] dark:bg-[radial-gradient(closest-side,--alpha(var(--color-moss)/95%),--alpha(var(--color-moss)/30%)_60%,transparent)]"
+    >
+    </div>
+    <p data-drift="word" class="ghost-word absolute bottom-[2%] left-0">{c.ghost}</p>
+  </div>
+
+  <SectionHeader id="problemas-title" title={c.title} intro={c.intro} />
+
+  <ProblemRails client:visible rails={rails} linkLabel={c.link} />
 </section>
+
+<script>
+  // add: blob and ghost word drift slowly with the scroll (liquid glass direction).
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const scrollTrigger = { trigger: '#problemas', start: 'top bottom', end: 'bottom top', scrub: true };
+    gsap.fromTo('#problemas [data-drift="blob"]', { xPercent: -18, yPercent: 12 }, { xPercent: 18, yPercent: -22, ease: 'none', scrollTrigger });
+    gsap.fromTo('#problemas [data-drift="word"]', { xPercent: 4 }, { xPercent: -16, ease: 'none', scrollTrigger });
+  });
+</script>
