@@ -1,0 +1,48 @@
+---
+// Reusable "process" section (skiper19 clone): giant display H2 + ProcessoTrack island.
+// Home `processo` mounts it with the home copy; `svc-processo` mounts it with a service's steps:
+//   <ProcessoSection id="svc-processo" title={service.data.processTitle} steps={service.data.steps}
+//     ctaLabel="…" ctaHref={contactAnchor} ghost="…" compact />
+import SectionHeader from '@/components/site/SectionHeader.astro';
+import ProcessoTrack, { type ProcessStep } from './ProcessoTrack';
+
+interface Props {
+  /** The section id (anchor). */
+  id: string;
+  /** H2 text; `titleLines` breaks it like the reference's 3-line title. */
+  title?: string;
+  titleLines?: string[];
+  steps: ProcessStep[];
+  ctaLabel: string;
+  ctaHref: string;
+  receiveTitle?: string;
+  receive?: string[];
+  note?: string;
+  /** Backdrop ghost word (decorative). */
+  ghost?: string;
+  compact?: boolean;
+}
+
+const { id, title, titleLines, steps, ctaLabel, ctaHref, receiveTitle, receive, note, ghost, compact } = Astro.props;
+const lines = titleLines ?? [title ?? ''];
+// Page section backdrop (blueprint stage rule): theme background + lime / deep-green radial blobs + ghost word.
+const blobs =
+  'background-image: radial-gradient(640px 520px at 86% 640px, color-mix(in oklab, var(--color-lime) 16%, transparent), transparent 70%), radial-gradient(720px 620px at 8% 60%, color-mix(in oklab, var(--color-lime-deep) 13%, transparent), transparent 70%)';
+---
+
+<section id={id} aria-labelledby={`${id}-title`} class="section-y relative overflow-hidden" style={blobs}>
+  {ghost && <p aria-hidden="true" class="ghost-word absolute bottom-[8%] left-1/2 -translate-x-1/2">{ghost}</p>}
+  <SectionHeader id={`${id}-title`} title={lines.join(' ')} size="display" align="center" class="relative z-10">
+    <Fragment slot="title">{lines.map((line, k) => (k < lines.length - 1 ? <>{line}<br /></> : line))}</Fragment>
+  </SectionHeader>
+  <ProcessoTrack
+    client:visible
+    steps={steps}
+    ctaLabel={ctaLabel}
+    ctaHref={ctaHref}
+    receiveTitle={receiveTitle}
+    receive={receive}
+    note={note}
+    compact={compact}
+  />
+</section>
