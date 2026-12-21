@@ -16,10 +16,10 @@ export default function FaqGroup({ items, prefix, label }: Props) {
     <GlassAccordion variant="tiles" keepMounted aria-label={label} className="w-full max-w-none">
       {items.map((item, i) => (
         <GlassAccordionItem key={i} value={`${prefix}-${i}`}>
-          <GlassAccordionTrigger className="text-left font-heading text-lg font-medium transition-colors duration-300 ease-[cubic-bezier(.455,.03,.515,.955)] hover:text-lime-deep dark:hover:text-lime">
+          <GlassAccordionTrigger className="type-sub text-left transition-colors duration-300 ease-[cubic-bezier(.455,.03,.515,.955)] hover:text-lime-deep dark:hover:text-lime">
             {item.q}
           </GlassAccordionTrigger>
-          <GlassAccordionContent className="text-base leading-relaxed">
+          <GlassAccordionContent className="type-body">
             {item.a.map((s, j) =>
               s.href ? (
                 <a key={j} href={s.href} className="underline underline-offset-4 hover:text-lime-deep dark:hover:text-lime">

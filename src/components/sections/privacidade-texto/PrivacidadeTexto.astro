@@ -22,7 +22,7 @@ const html = (await { pt, en, es }[lang].compiledContent()).replaceAll('{email}'
 ---
 
 <section id="privacidade-texto" aria-labelledby="privacidade-title" class="pt-[calc(var(--nav-top)+var(--nav-h)+3rem)] pb-(--section-y)">
-  <div class="text-column flex flex-col gap-(--gap-title-intro)">
+  <div class="text-column type-body flex flex-col gap-(--gap-title-intro)">
     <h1 id="privacidade-title" class="type-display">{t.pages.privacy.title}</h1>
     <p class="type-small text-muted-foreground">
       {blogCopy(lang).updated} <time datetime={updated.toISOString().slice(0, 10)}>{formatDate(updated, lang)}</time>
