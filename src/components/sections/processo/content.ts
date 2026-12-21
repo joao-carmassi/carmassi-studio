@@ -1,0 +1,77 @@
+// Home "Como funciona" copy, per locale. DRAFT: steps and timeframes to confirm with the client (blueprint "processo").
+// Kept here (not in a collection) because the base build has no home-process entry; the integrator may move it to ui.*.json.
+import type { Lang } from '@/i18n/routes';
+import type { ProcessStep } from './ProcessoTrack';
+
+export interface ProcessoContent {
+  titleLines: string[];
+  steps: ProcessStep[];
+  receiveTitle: string;
+  receive: string[];
+  note: string;
+  cta: string;
+  ghost: string;
+}
+
+export const processoContent: Record<Lang, ProcessoContent> = {
+  pt: {
+    titleLines: ['Do primeiro oi', 'ao site', 'no ar'],
+    steps: [
+      { name: 'Conversa', time: 'Dia 1', text: 'Você conta o problema, sem formulário longo.' },
+      { name: 'Plano e orçamento', time: 'Até 3 dias úteis', text: 'Escopo, páginas, palavras-chave e preço fechados antes de começar.' },
+      { name: 'Construção', time: '2 a 6 semanas, conforme o escopo', text: 'Layout e código feitos aqui, com link de prévia para você acompanhar.' },
+      { name: 'Lançamento e medição', time: '30 dias de acompanhamento', text: 'Site no ar, Search Console configurado, ajustes depois do lançamento.' },
+    ],
+    receiveTitle: 'O que você recebe',
+    receive: [
+      'Site no seu domínio e no seu nome',
+      'Código no seu repositório',
+      'Google Search Console e Analytics configurados',
+      'Textos em até 3 idiomas',
+      'Ajustes e manutenção continuam com a gente',
+    ],
+    note: 'Não fazemos loja virtual. Se você vende produto online, indicamos quem faz.',
+    cta: 'Começar pela conversa',
+    ghost: 'Processo',
+  },
+  en: {
+    titleLines: ['From the first hello', 'to the site', 'going live'],
+    steps: [
+      { name: 'Conversation', time: 'Day 1', text: 'You tell us the problem, no long form.' },
+      { name: 'Plan and quote', time: 'Up to 3 business days', text: 'Scope, pages, keywords and price agreed before we start.' },
+      { name: 'Build', time: '2 to 6 weeks, depending on scope', text: 'Design and code made in-house, with a preview link so you can follow along.' },
+      { name: 'Launch and measurement', time: '30 days of follow-up', text: 'Site live, Search Console set up, tweaks after launch.' },
+    ],
+    receiveTitle: 'What you get',
+    receive: [
+      'A site on your domain, in your name',
+      'The code in your repository',
+      'Google Search Console and Analytics set up',
+      'Copy in up to 3 languages',
+      'Tweaks and maintenance stay with us',
+    ],
+    note: 'We don’t build online stores. If you sell products online, we’ll point you to someone who does.',
+    cta: 'Start with a conversation',
+    ghost: 'Process',
+  },
+  es: {
+    titleLines: ['Del primer hola', 'al sitio', 'en línea'],
+    steps: [
+      { name: 'Conversación', time: 'Día 1', text: 'Nos cuentas el problema, sin formularios largos.' },
+      { name: 'Plan y presupuesto', time: 'Hasta 3 días hábiles', text: 'Alcance, páginas, palabras clave y precio cerrados antes de empezar.' },
+      { name: 'Construcción', time: '2 a 6 semanas, según el alcance', text: 'Diseño y código hechos aquí, con enlace de vista previa para que lo sigas.' },
+      { name: 'Lanzamiento y medición', time: '30 días de seguimiento', text: 'Sitio en línea, Search Console configurado, ajustes después del lanzamiento.' },
+    ],
+    receiveTitle: 'Lo que recibes',
+    receive: [
+      'Sitio en tu dominio y a tu nombre',
+      'Código en tu repositorio',
+      'Google Search Console y Analytics configurados',
+      'Textos en hasta 3 idiomas',
+      'Ajustes y mantenimiento siguen con nosotros',
+    ],
+    note: 'No hacemos tiendas online. Si vendes productos en línea, te recomendamos a quien las hace.',
+    cta: 'Empezar por la conversación',
+    ghost: 'Proceso',
+  },
+};

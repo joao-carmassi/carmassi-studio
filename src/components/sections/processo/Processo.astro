@@ -1,15 +1,26 @@
 ---
-// MOUNT POINT (placeholder from the base agent). Owned by the "processo" section agent: replace this file's body.
-// Spec: .ylp/blueprint.html, section "processo".
+// Home "Como funciona" (blueprint "processo"): the reusable ProcessoSection with the home copy (draft).
 import type { Lang } from '@/i18n/routes';
+import { contactAnchor } from '@/i18n/utils';
+import ProcessoSection from './ProcessoSection.astro';
+import { processoContent } from './content';
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
+const c = processoContent[lang];
 ---
 
-<section id="processo" data-placeholder class="section-y site-container">
-  <p class="type-small text-muted-foreground">[processo] {[lang].filter(Boolean).join(' · ')}</p>
-</section>
+<ProcessoSection
+  id="processo"
+  titleLines={c.titleLines}
+  steps={c.steps}
+  ctaLabel={c.cta}
+  ctaHref={contactAnchor}
+  receiveTitle={c.receiveTitle}
+  receive={c.receive}
+  note={c.note}
+  ghost={c.ghost}
+/>
