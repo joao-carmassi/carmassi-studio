@@ -1,7 +1,7 @@
 ---
-// MOUNT POINT (placeholder from the base agent). Owned by the "svc-faq" section agent: replace this file's body.
-// Spec: .ylp/blueprint.html, section "svc-faq".
+// Service FAQ (blueprint svc-faq): one group labelled with the service name. FaqBlock emits the FAQPage JSON-LD.
 import type { CollectionEntry } from 'astro:content';
+import FaqBlock from '@/components/sections/faq/FaqBlock.astro';
 import type { Lang } from '@/i18n/routes';
 
 interface Props {
@@ -10,8 +10,7 @@ interface Props {
 }
 
 const { lang, service } = Astro.props;
+const { name, faqTitle, faq } = service.data;
 ---
 
-<section id="svc-faq" data-placeholder class="section-y site-container">
-  <p class="type-small text-muted-foreground">[svc-faq] {[lang, service.id].filter(Boolean).join(' · ')}</p>
-</section>
+<FaqBlock lang={lang} id="svc-faq" title={faqTitle} groups={[{ category: name, items: faq }]} />

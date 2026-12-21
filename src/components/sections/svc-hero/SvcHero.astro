@@ -1,8 +1,12 @@
 ---
-// MOUNT POINT (placeholder from the base agent). Owned by the "svc-hero" section agent: replace this file's body.
-// Spec: .ylp/blueprint.html, section "svc-hero".
+// Service page hero (blueprint svc-hero): contained graphite stage, breadcrumb, H1, lead, segment chips, CTAs.
+// Backdrop: lime / moss radial blobs (framing differs per service) with a gradient that follows the pointer.
+// The home hero's shader video belongs to the "hero" agent; the integrator may swap it in here.
 import type { CollectionEntry } from 'astro:content';
 import type { Lang } from '@/i18n/routes';
+import { contactAnchor, path, useTranslations, whatsappUrl } from '@/i18n/utils';
+import SvcHeroActions from './SvcHeroActions';
+import { svcCopy } from './copy';
 
 interface Props {
   lang: Lang;
@@ -10,8 +14,65 @@ interface Props {
 }
 
 const { lang, service } = Astro.props;
+const { name, h1, lead, segments, translationKey } = service.data;
+const t = useTranslations(lang);
+const c = svcCopy[lang];
+const frame = { web: '72% 30%', seo: '30% 70%', apps: '80% 75%' }[translationKey];
+const crumbs = [
+  { label: t.common.home, href: path('home', lang) },
+  { label: t.nav.services, href: `${path('home', lang)}#servicos` },
+  { label: name },
+];
 ---
 
-<section id="svc-hero" data-placeholder class="section-y site-container">
-  <p class="type-small text-muted-foreground">[svc-hero] {[lang, service.id].filter(Boolean).join(' · ')}</p>
+<section
+  id="svc-hero"
+  aria-labelledby="svc-hero-title"
+  data-svc-hero
+  class="stage stage-contained relative isolate mt-(--nav-top) flex min-h-[min(80svh,760px)] flex-col justify-end overflow-clip pt-[calc(var(--nav-h)+var(--nav-top)+48px)] pb-10 md:pb-14"
+>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute inset-0"
+      style={`background: radial-gradient(60% 70% at ${frame}, color-mix(in oklab, var(--color-lime) 30%, transparent), transparent 70%), radial-gradient(70% 80% at 10% 100%, color-mix(in oklab, var(--color-moss) 90%, transparent), transparent 75%)`}
+    >
+    </div>
+    <div data-pointer class="absolute inset-0 opacity-0 transition-opacity duration-500" style="background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--color-lime) 22%, transparent), transparent 70%)"></div>
+  </div>
+
+  <div class="site-container flex flex-col items-start gap-6">
+    <nav aria-label={c.breadcrumb}>
+      <ol class="type-small flex flex-wrap items-center gap-x-2 text-muted-foreground">
+        {
+          crumbs.map((cr, i) => (
+            <li class="flex items-center gap-2">
+              {cr.href ? <a href={cr.href} class="underline-offset-4 hover:text-foreground hover:underline">{cr.label}</a> : <span aria-current="page" class="text-foreground">{cr.label}</span>}
+              {i < crumbs.length - 1 && <span aria-hidden="true">/</span>}
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+    <h1 id="svc-hero-title" class="type-display max-w-[16ch] sm:max-w-[20ch]">{h1}</h1>
+    <p class="type-lead">{lead}</p>
+    <ul class="flex flex-wrap gap-1.5" aria-label={c.segments}>
+      {segments.map((s) => <li class="type-small rounded-full border border-border px-3 py-1.5">{s}</li>)}
+    </ul>
+    <SvcHeroActions client:load ctaLabel={t.nav.cta} ctaHref={contactAnchor} whatsappLabel={t.whatsapp.label} whatsappHref={whatsappUrl(lang)} />
+  </div>
 </section>
+
+<script>
+  // Gradient follows the pointer inside the stage (add). Pointer devices only; reduced motion keeps it static.
+  document.querySelectorAll<HTMLElement>('[data-svc-hero]').forEach((hero) => {
+    const glow = hero.querySelector<HTMLElement>('[data-pointer]');
+    if (!glow || !matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return;
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      hero.style.setProperty('--my', `${e.clientY - r.top}px`);
+      glow.style.opacity = '1';
+    });
+    hero.addEventListener('pointerleave', () => (glow.style.opacity = '0'));
+  });
+</script>
