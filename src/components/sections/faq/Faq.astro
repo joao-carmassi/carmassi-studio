@@ -1,15 +1,18 @@
 ---
-// MOUNT POINT (placeholder from the base agent). Owned by the "faq" section agent: replace this file's body.
-// Spec: .ylp/blueprint.html, section "faq".
+// Home FAQ. Reference: Webflow pricing FAQ (categorized): labels left, accordion right. Glass = GlassAccordion.
+import { getEntry } from 'astro:content';
 import type { Lang } from '@/i18n/routes';
+import FaqBlock from './FaqBlock.astro';
+import { copy } from './copy';
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
+const entry = await getEntry('faq', lang);
+if (!entry) throw new Error(`faq: missing content/faq/${lang}.json`);
+const c = copy[lang];
 ---
 
-<section id="faq" data-placeholder class="section-y site-container">
-  <p class="type-small text-muted-foreground">[faq] {[lang].filter(Boolean).join(' · ')}</p>
-</section>
+<FaqBlock lang={lang} id="faq" title={c.title} intro={c.intro} groups={entry.data.groups} ghost={c.ghost} />
