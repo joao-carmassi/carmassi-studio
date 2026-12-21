@@ -1,76 +1,75 @@
 {
-  "todo": "translate: copy of pt.json",
   "groups": [
     {
-      "category": "Preço",
+      "category": "Precio",
       "items": [
         {
-          "q": "Quanto custa um site profissional?",
-          "a": "Depende do número de páginas, idiomas, conteúdo e integrações. Não trabalhamos com preço de tabela: fechamos o valor antes de começar. Veja o que muda o preço em [Quanto custa um site profissional](/blog/quanto-custa-um-site)."
+          "q": "¿Cuánto cuesta un sitio web profesional?",
+          "a": "Depende de la cantidad de páginas, idiomas, contenido e integraciones. No trabajamos con lista de precios: cerramos el valor antes de empezar. Mira qué cambia el precio en [Cuánto cuesta una página web profesional](/es/blog/cuanto-cuesta-una-pagina-web)."
         },
         {
-          "q": "Tem valor mensal?",
-          "a": "Sim, pequeno: domínio, hospedagem e manutenção. Os valores entram no orçamento, separados do projeto."
+          "q": "¿Hay un costo mensual?",
+          "a": "Sí, pequeño: dominio, hosting y mantenimiento. Los valores van en el presupuesto, separados del proyecto."
         },
         {
-          "q": "Por que não usar um site grátis?",
-          "a": "Para começar, ele serve. Mas o domínio, a velocidade e o Google ficam limitados. Comparamos os dois em [Site grátis ou profissional](/blog/site-gratis-ou-profissional)."
+          "q": "¿Por qué no usar un sitio gratis?",
+          "a": "Para empezar, sirve. Pero el dominio, la velocidad y Google quedan limitados. Comparamos los dos en [Sitio web gratis o profesional](/es/blog/sitio-web-gratis-o-profesional)."
         }
       ]
     },
     {
-      "category": "Prazo",
+      "category": "Plazos",
       "items": [
         {
-          "q": "Quanto tempo leva para criar um site?",
-          "a": "De 2 a 6 semanas, conforme o escopo. O prazo é combinado no orçamento, antes de começar."
+          "q": "¿Cuánto tarda en crearse una página web?",
+          "a": "De 2 a 6 semanas, según el alcance. El plazo se acuerda en el presupuesto, antes de empezar."
         },
         {
-          "q": "Preciso ter textos e fotos prontos?",
-          "a": "Não. Ajudamos a escrever os textos e indicamos quais fotos fazem falta."
+          "q": "¿Necesito tener los textos y las fotos listos?",
+          "a": "No. Te ayudamos a escribir los textos y te indicamos qué fotos hacen falta."
         }
       ]
     },
     {
-      "category": "SEO e resultados",
+      "category": "SEO y resultados",
       "items": [
         {
-          "q": "Em quanto tempo apareço no Google?",
-          "a": "O site já sai pronto para o Google; posições estáveis levam meses. Explicamos em [SEO para pequenas empresas](/blog/seo-para-pequenas-empresas)."
+          "q": "¿En cuánto tiempo aparezco en Google?",
+          "a": "El sitio sale listo para Google; las posiciones estables tardan meses. Lo explicamos en [SEO para pequeñas empresas](/es/blog/seo-para-pequenas-empresas)."
         },
         {
-          "q": "Vocês garantem primeiro lugar?",
-          "a": "Não. Ninguém garante isso honestamente: quem decide é o Google. Garantimos o trabalho bem feito e medido."
+          "q": "¿Garantizan el primer lugar?",
+          "a": "No. Nadie puede garantizar eso con honestidad: quien decide es Google. Garantizamos un trabajo bien hecho y medido."
         },
         {
-          "q": "O site já sai otimizado para o Google?",
-          "a": "Sim: HTML semântico, dados estruturados, sitemap, velocidade e Search Console configurado no lançamento."
+          "q": "¿El sitio sale optimizado para Google?",
+          "a": "Sí: HTML semántico, datos estructurados, sitemap, velocidad y Search Console configurado en el lanzamiento."
         }
       ]
     },
     {
-      "category": "Depois do lançamento",
+      "category": "Después del lanzamiento",
       "items": [
         {
-          "q": "Quem atualiza o site?",
-          "a": "Textos e horários ficam fáceis de mudar; ajustes e manutenção continuam com a gente."
+          "q": "¿Quién actualiza el sitio?",
+          "a": "Los textos y horarios son fáciles de cambiar; los ajustes y el mantenimiento siguen con nosotros."
         },
         {
-          "q": "O site e o domínio ficam no meu nome?",
-          "a": "Sim. Domínio, código e contas do Google ficam no seu nome."
+          "q": "¿El sitio y el dominio quedan a mi nombre?",
+          "a": "Sí. El dominio, el código y las cuentas de Google quedan a tu nombre."
         }
       ]
     },
     {
-      "category": "Escopo",
+      "category": "Alcance",
       "items": [
         {
-          "q": "Vocês fazem loja virtual?",
-          "a": "Não. Se você vende produto online, indicamos quem faz."
+          "q": "¿Hacen tiendas en línea?",
+          "a": "No. Si vendes productos en línea, te recomendamos a quien lo haga."
         },
         {
-          "q": "Atendem em inglês e espanhol, fora do Brasil?",
-          "a": "Sim: português, inglês e espanhol, 100% remoto."
+          "q": "¿Atienden en inglés y español, fuera de Brasil?",
+          "a": "Sí: portugués, inglés y español, 100% remoto."
         }
       ]
     }

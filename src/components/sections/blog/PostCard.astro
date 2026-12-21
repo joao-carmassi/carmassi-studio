@@ -1,0 +1,31 @@
+---
+// Reusable editorial card (Linear "Now"): drawn cover 4:3 in a 1 px frame, title, 2-line excerpt, meta + hover arrow.
+// Generic: the cover comes through the default slot. Used by blog, blog-lista, post-relacionados and svc-posts
+// (svc-posts: import PostEntryCard).
+interface Props {
+  href: string;
+  title: string;
+  excerpt: string;
+  meta: string[];
+  /** Heading level of the title. */
+  as?: 'h2' | 'h3';
+  hreflang?: string;
+}
+const { href, title, excerpt, meta, as: Tag = 'h3', hreflang } = Astro.props;
+---
+
+<article class="group min-w-0">
+  <a href={href} hreflang={hreflang} class="flex h-full flex-col gap-5 rounded-[12px] outline-none focus-visible:ring-2 focus-visible:ring-ring">
+    <div class="post-cover aspect-[4/3] overflow-hidden rounded-[12px] border border-border bg-card text-foreground [&>svg]:block [&>svg]:size-full">
+      <slot />
+    </div>
+    <div class="flex flex-1 flex-col gap-2">
+      <Tag class="type-sub">{title}</Tag>
+      <p class="type-body line-clamp-2 text-muted-foreground">{excerpt}</p>
+      <p class="type-small mt-auto flex flex-wrap items-center gap-x-2 pt-3 text-muted-foreground">
+        {meta.map((m, i) => (<><span>{m}</span>{i < meta.length - 1 && <span aria-hidden="true">·</span>}</>))}
+        <svg aria-hidden="true" viewBox="0 0 16 16" class="size-3.5 -translate-x-1 text-foreground opacity-0 transition duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 motion-reduce:transition-none" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+      </p>
+    </div>
+  </a>
+</article>
