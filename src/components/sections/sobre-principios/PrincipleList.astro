@@ -1,0 +1,152 @@
+---
+// Sobre "principios" (blueprint sobre-principios). Reference: Clay About "Why Clay" (clay.global/about):
+// contained list, each item = big grey number, H3, text in the left ~43%; one portrait image per item, absolutely
+// placed in the right 40% and centred on the item's text. Only the active item's image shows
+// (inactive: opacity 0, clip inset(2%), translateY(-40%); active: 1, inset(0), -50%; 0.3 s opacity, 0.4 s transform/clip).
+// The active item is the one crossing the viewport centre, or the hovered one. Items fade up once (0.9/1.2 s expo-out).
+// Below 768 px the image sits above each item, always visible (reference mobile). Images = drawn lime covers.
+import SectionHeader from '@/components/site/SectionHeader.astro';
+import { buttonVariants } from '@/components/ui/button';
+import type { Lang } from '@/i18n/routes';
+import { contactAnchor } from '@/i18n/utils';
+import PrincipleCover from './PrincipleCover';
+import { principlesCopy } from './copy';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = principlesCopy[lang];
+const num = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+<section id="sobre-principios" aria-labelledby="sobre-principios-title" class="section-y" data-pr>
+  <SectionHeader as="h2" id="sobre-principios-title" title={c.title} eyebrow={c.eyebrow} />
+  <div class="site-container">
+    <ol class="pr-list">
+      {
+        c.items.map((item, i) => (
+          <li class="pr-item" data-pr-item data-active={i === 0 ? '' : undefined}>
+            <span aria-hidden="true" class="pr-num type-section hidden md:block">{num(i)}</span>
+            <div class="pr-body">
+              <div class="pr-img stage" aria-hidden="true">
+                <PrincipleCover kind={item.id} className="size-full text-foreground" />
+              </div>
+              <span aria-hidden="true" class="pr-num type-section md:hidden">{num(i)}</span>
+              <h3 class="type-section">{item.title}</h3>
+              <p class="type-lead mt-6 text-foreground">{item.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <a href={contactAnchor} class={buttonVariants({ size: 'lg', className: 'mt-4' })}>{c.cta}</a>
+  </div>
+</section>
+
+<style>
+  .pr-item {
+    opacity: 0;
+    transform: translateY(15px);
+    transition:
+      opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .pr-item[data-in],
+  :global(html:not(.js-pr)) .pr-item {
+    opacity: 1;
+    transform: none;
+  }
+  .pr-item:not(:last-child) {
+    margin-bottom: clamp(4rem, 1rem + 10vw, 11.25rem); /* 64 -> 180 (reference) */
+  }
+  .pr-item:last-child {
+    padding-bottom: clamp(2rem, 8vw, 8rem);
+  }
+  .pr-num {
+    color: color-mix(in oklch, var(--muted-foreground), transparent 45%);
+    margin-bottom: 1.75rem;
+  }
+  .pr-body {
+    position: relative;
+  }
+  .pr-body > h3,
+  .pr-body > p {
+    max-width: 100%;
+  }
+  .pr-img {
+    position: relative;
+    width: 100%;
+    max-width: 214px;
+    aspect-ratio: 1260 / 1640;
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+  }
+  @media (width >= 48rem) {
+    .pr-body > h3 {
+      max-width: 50%; /* reference: H3 654 px, text 556 px of 1290 */
+    }
+    .pr-body > p {
+      max-width: 43%;
+    }
+    .pr-img {
+      position: absolute;
+      top: calc(50% - 26px);
+      right: 0;
+      width: 40%;
+      max-width: none;
+      margin: 0;
+      opacity: 0;
+      clip-path: inset(2%);
+      transform: translateY(-40%);
+      transition:
+        opacity 0.3s,
+        transform 0.4s,
+        clip-path 0.4s;
+      will-change: transform, opacity, clip-path;
+    }
+    .pr-item[data-active] .pr-img {
+      opacity: 1;
+      clip-path: inset(0);
+      transform: translateY(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pr-item,
+    .pr-img {
+      transition: none !important;
+    }
+    .pr-item {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  // Hide-then-reveal only when this script runs (no-JS shows everything).
+  document.documentElement.classList.add('js-pr');
+  const items = [...document.querySelectorAll<HTMLElement>('[data-pr-item]')];
+  const activate = (el: HTMLElement) => items.forEach((it) => it.toggleAttribute('data-active', it === el));
+
+  // Fade up once on entering the viewport.
+  const reveal = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.setAttribute('data-in', '');
+        reveal.unobserve(e.target);
+      }),
+    { rootMargin: '0px 0px -10% 0px' },
+  );
+  // Active = the item crossing the viewport's centre line.
+  const centre = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && activate(e.target as HTMLElement)), {
+    rootMargin: '-50% 0px -50% 0px',
+  });
+  items.forEach((it) => {
+    reveal.observe(it);
+    centre.observe(it);
+    it.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && activate(it));
+  });
+</script>
