@@ -1,212 +1,659 @@
-import { useState } from 'react';
-import { ArrowUpRight, Languages } from 'lucide-react';
-import { GlassButton, GlassCard, GlassLens } from '@/components/liquid-glass';
-import { GlassPopover, GlassPopoverContent, GlassPopoverTitle, GlassPopoverTrigger } from '@/components/liquid-glass/glass-popover';
-import { GlassMenu, GlassMenuContent, GlassMenuItem, GlassMenuLabel, GlassMenuGroup, GlassMenuSeparator, GlassMenuTrigger } from '@/components/liquid-glass/glass-menu';
+// Minimal bar + Morphin "Stacked Drawer Navigation Menu" (free to copy), ported and restyled to the brand.
+// Motion = the library's GSAP timings: drawer 0.6 s in / 0.45 s out, panel push 0.5 s / pop 0.4 s, 40 ms reveal stagger, ease (.22,1,.36,1).
 import {
-  GlassDropdownMenu,
-  GlassDropdownMenuContent,
-  GlassDropdownMenuItem,
-  GlassDropdownMenuTrigger,
-} from '@/components/liquid-glass/glass-dropdown-menu';
-import { ChevronDown } from '@/components/animate-ui/icons/chevron-down';
-import { Menu } from '@/components/animate-ui/icons/menu';
-import { ArrowRight } from '@/components/animate-ui/icons/arrow-right';
-import ThemeToggle, { THEME_TOGGLE_EVENT } from '@/components/site/ThemeToggle';
-import ServiceCover, { type ServiceCoverKind } from '@/components/site/ServiceCover';
-import WhatsappIcon from '@/components/site/WhatsappIcon';
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react"
+import { gsap } from "gsap"
+import { CustomEase } from "gsap/CustomEase"
+import { ChevronLeft, ChevronRight } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import ThemeToggle from "@/components/site/ThemeToggle"
+import ServiceCover, {
+  type ServiceCoverKind,
+} from "@/components/site/ServiceCover"
+import WhatsappIcon from "@/components/site/WhatsappIcon"
+import { drawerStrings, featuredCase, type DrawerLang } from "./strings"
 
-export type NavKey = 'services' | 'cases' | 'about' | 'blog';
+export type NavKey = "services" | "cases" | "about" | "blog"
 
 export type NavbarProps = {
-  current: NavKey | null;
-  homeHref: string;
-  ctaHref: string;
-  whatsappHref: string;
-  items: { key: Exclude<NavKey, 'services'>; label: string; href: string }[];
-  services: { key: ServiceCoverKind; name: string; line: string; href: string }[];
-  languages: { lang: string; short: string; name: string; href: string; current: boolean }[];
+  current: NavKey | null
+  homeHref: string
+  ctaHref: string
+  whatsappHref: string
+  items: { key: Exclude<NavKey, "services">; label: string; href: string }[]
+  services: {
+    key: ServiceCoverKind
+    name: string
+    line: string
+    href: string
+  }[]
+  languages: {
+    lang: string
+    short: string
+    name: string
+    href: string
+    current: boolean
+  }[]
   t: {
-    mainNav: string;
-    home: string;
-    openMenu: string;
-    theme: string;
-    language: string;
-    whatsapp: string;
-    services: string;
-    cta: string;
-    dropdownTitle: string;
-    dropdownText: string;
-    dropdownWhatsapp: string;
-  };
-};
+    mainNav: string
+    home: string
+    openMenu: string
+    theme: string
+    language: string
+    whatsapp: string
+    services: string
+    cta: string
+    dropdownTitle: string
+    dropdownText: string
+    dropdownWhatsapp: string
+  }
+}
 
-const go = (href: string) => () => window.location.assign(href);
+gsap.registerPlugin(CustomEase)
+const ease = CustomEase.create("smooth-out", "0.22, 1, 0.36, 1")
+const T = {
+  stagger: 0.04,
+  fast: 0.25,
+  pop: 0.4,
+  push: 0.5,
+  open: 0.6,
+  close: 0.45,
+  reveal: 32,
+  shade: 0.06,
+}
+const dur = (s: number) =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : s
+const part = (panel: HTMLElement, name: string) =>
+  panel.querySelector<HTMLElement>(`[data-panel-${name}]`)
+const focusFirst = (panel?: HTMLElement | null) =>
+  panel
+    ?.querySelector<HTMLElement>("[data-panel-content] :is(a, button)")
+    ?.focus({ preventScroll: true })
 
-export default function Navbar({ current, homeHref, ctaHref, whatsappHref, items, services, languages, t }: NavbarProps) {
-  const [pill, setPill] = useState<HTMLDivElement | null>(null);
-  const [servicesOpen, setServicesOpen] = useState(false);
-  const currentLang = languages.find((l) => l.current);
+type PanelId = "root" | "services"
+
+/** Morphin's useStackedDrawer, reduced to what this menu needs (a stack of panels, one level deep here). */
+function useStackedDrawer() {
+  const [isOpen, setOpen] = useState(false)
+  const [stack, setStack] = useState<PanelId[]>(["root"])
+  const [depth, setDepth] = useState(0)
+  const drawerRef = useRef<HTMLDivElement>(null)
+  const backdropRef = useRef<HTMLDivElement>(null)
+  const toggleRef = useRef<HTMLButtonElement>(null)
+  const panels = useRef<(HTMLElement | null)[]>([])
+  const openers = useRef<(HTMLElement | null)[]>([])
+  const drawerTl = useRef<gsap.core.Timeline | null>(null)
+  const panelTl = useRef<gsap.core.Timeline | null>(null)
+  const pushed = useRef(false)
+  const refocus = useRef<HTMLElement | null>(null)
+
+  const setPanel = useCallback(
+    (i: number, el: HTMLElement | null) => void (panels.current[i] = el),
+    []
+  )
+  const finishPanels = () => {
+    panelTl.current?.progress(1).kill()
+    panelTl.current = null
+  }
+  // Covered panels fade their content out, show their "back" strip and darken a little per level.
+  const layer = (tl: gsap.core.Timeline, active: number) => {
+    for (let i = 0; i <= active; i++) {
+      const p = panels.current[i]
+      if (!p) continue
+      const above = active - i
+      tl.to(
+        part(p, "content"),
+        above
+          ? { opacity: 0, x: -24, duration: dur(T.fast) }
+          : { opacity: 1, x: 0 },
+        0
+      )
+        .to(part(p, "strip"), { autoAlpha: above ? 1 : 0 }, 0)
+        .to(part(p, "shade"), { opacity: Math.min(above * T.shade, 0.24) }, 0)
+    }
+  }
+
+  const reset = useCallback(() => {
+    finishPanels()
+    const root = panels.current[0]
+    if (root) {
+      gsap.set(part(root, "content"), { opacity: 1, x: 0 })
+      gsap.set(part(root, "strip"), { autoAlpha: 0 })
+      gsap.set(part(root, "shade"), { opacity: 0 })
+    }
+    openers.current = []
+    setStack(["root"])
+    setDepth(0)
+  }, [])
+
+  const open = useCallback(() => {
+    drawerTl.current?.kill()
+    setOpen(true)
+    const drawer = drawerRef.current!
+    const wasClosed = Number(gsap.getProperty(drawer, "xPercent")) >= 99
+    const panel = panels.current[depth]
+    gsap.set(drawer, { visibility: "visible" })
+    const tl = gsap.timeline({ defaults: { ease } })
+    tl.to(drawer, { xPercent: 0, duration: dur(T.open) }, 0).to(
+      backdropRef.current,
+      { autoAlpha: 1, duration: dur(T.open) },
+      0
+    )
+    if (wasClosed && panel)
+      tl.fromTo(
+        panel.querySelectorAll("[data-reveal]"),
+        { x: T.reveal * 1.5, opacity: 0 },
+        { x: 0, opacity: 1, duration: dur(T.open), stagger: dur(T.stagger) },
+        dur(0.08)
+      )
+    drawerTl.current = tl
+    focusFirst(panel)
+  }, [depth])
+
+  const close = useCallback(() => {
+    drawerTl.current?.kill()
+    setOpen(false)
+    const drawer = drawerRef.current!
+    drawerTl.current = gsap
+      .timeline({ defaults: { ease }, onComplete: reset })
+      .to(drawer, { xPercent: 100, duration: dur(T.close) }, 0)
+      .to(backdropRef.current, { autoAlpha: 0, duration: dur(T.close) }, 0)
+      .set(drawer, { visibility: "hidden" })
+    if (drawer.contains(document.activeElement))
+      toggleRef.current?.focus({ preventScroll: true })
+  }, [reset])
+
+  const push = useCallback((id: PanelId, from: number, opener: HTMLElement) => {
+    finishPanels()
+    openers.current[from] = opener
+    pushed.current = true
+    setStack((s) => [...s.slice(0, from + 1), id])
+    setDepth(from + 1)
+  }, [])
+
+  const popTo = useCallback(
+    (to: number) => {
+      finishPanels()
+      const above = panels.current.slice(to + 1, stack.length).filter(Boolean)
+      if (!above.length) return
+      setDepth(to)
+      const tl = gsap.timeline({
+        defaults: { ease, duration: dur(T.pop) },
+        onComplete: () => setStack((s) => s.slice(0, to + 1)),
+      })
+      tl.to(above, { xPercent: 100 }, 0)
+      layer(tl, to)
+      panelTl.current = tl
+      refocus.current = openers.current[to] ?? null
+    },
+    [stack.length]
+  )
+
+  useLayoutEffect(() => {
+    gsap.set(drawerRef.current, { xPercent: 100, visibility: "hidden" })
+    gsap.set(backdropRef.current, { autoAlpha: 0 })
+    return () => {
+      drawerTl.current?.kill()
+      panelTl.current?.kill()
+    }
+  }, [])
+
+  useLayoutEffect(() => {
+    if (!pushed.current) return
+    pushed.current = false
+    const top = stack.length - 1
+    const p = panels.current[top]
+    if (!p) return
+    const tl = gsap.timeline({ defaults: { ease, duration: dur(T.push) } })
+    tl.fromTo(p, { xPercent: 100 }, { xPercent: 0 }, 0).fromTo(
+      p.querySelectorAll("[data-reveal]"),
+      { x: T.reveal, opacity: 0 },
+      { x: 0, opacity: 1, stagger: dur(T.stagger) },
+      dur(0.06)
+    )
+    layer(tl, top)
+    panelTl.current = tl
+    focusFirst(p)
+  }, [stack])
+
+  useEffect(() => {
+    refocus.current?.focus({ preventScroll: true })
+    refocus.current = null
+  }, [depth])
+
+  // While open: Esc steps back / closes, the rest of the page is inert (focus trap) and doesn't scroll.
+  useEffect(() => {
+    if (!isOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") depth > 0 ? popTo(depth - 1) : close()
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [isOpen, depth, popTo, close])
+
+  useEffect(() => {
+    if (!isOpen) return
+    const island =
+      drawerRef.current?.closest("astro-island") ??
+      drawerRef.current?.parentElement
+    const others = [...document.body.children].filter(
+      (el): el is HTMLElement =>
+        el instanceof HTMLElement && el !== island && !el.inert
+    )
+    others.forEach((el) => (el.inert = true))
+    const root = document.documentElement
+    const overflow = root.style.overflow
+    root.style.overflow = "hidden"
+    return () => {
+      others.forEach((el) => (el.inert = false))
+      root.style.overflow = overflow
+    }
+  }, [isOpen])
+
+  return {
+    isOpen,
+    stack,
+    depth,
+    drawerRef,
+    backdropRef,
+    toggleRef,
+    setPanel,
+    toggle: () => (isOpen ? close() : open()),
+    close,
+    push,
+    popTo,
+  }
+}
+
+const bigLink =
+  "type-sub flex w-full items-center justify-between py-[10px] text-left outline-none transition-colors duration-150 hover:text-muted-foreground focus-visible:text-muted-foreground aria-[current=page]:text-primary"
+const quiet =
+  "outline-none transition-colors duration-150 hover:text-foreground focus-visible:text-foreground focus-visible:underline"
+
+function Panel({
+  depth,
+  title,
+  back,
+  active,
+  covered,
+  onReveal,
+  children,
+  ref,
+}: {
+  depth: number
+  title: string
+  back: string
+  active: boolean
+  covered: boolean
+  onReveal: () => void
+  children: ReactNode
+  ref: (el: HTMLElement | null) => void
+}) {
+  return (
+    <section
+      ref={ref}
+      aria-label={title}
+      className={`absolute inset-y-0 right-0 overflow-hidden bg-background ${depth > 0 ? "shadow-[-20px_0_40px_-24px_rgb(10_12_9/0.45)]" : ""}`}
+      style={{ left: `calc(var(--strip) * ${depth})` }}
+    >
+      <div
+        data-panel-content
+        inert={!active}
+        className="flex h-full flex-col overflow-y-auto overscroll-contain px-6 pt-[100px] pb-7 sm:px-8 sm:pb-8"
+      >
+        {children}
+      </div>
+      <div
+        data-panel-shade
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-black opacity-0"
+      />
+      <button
+        data-panel-strip
+        type="button"
+        tabIndex={covered ? 0 : -1}
+        aria-label={back}
+        onClick={onReveal}
+        className="group invisible absolute inset-y-0 left-0 flex w-(--strip) justify-center pt-[102px] opacity-0 outline-none focus-visible:bg-muted"
+      >
+        <ChevronLeft
+          aria-hidden
+          className="size-4 transition-[translate] duration-250 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-x-0.5"
+        />
+      </button>
+    </section>
+  )
+}
+
+export default function Navbar({
+  current,
+  homeHref,
+  ctaHref,
+  whatsappHref,
+  items,
+  services,
+  languages,
+  t,
+}: NavbarProps) {
+  const d = useStackedDrawer()
+  const lang = (languages.find((l) => l.current)?.lang ?? "pt") as DrawerLang
+  const s = drawerStrings[lang] ?? drawerStrings.pt
+  const casesHref = items.find((i) => i.key === "cases")?.href ?? homeHref
+  const servicesHref = `${homeHref}#servicos`
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
+
+  const swap =
+    "col-start-1 row-start-1 transition-[opacity,translate,filter] duration-150 ease-in-out"
+  const bar =
+    "absolute inset-x-0 top-1/2 -mt-px h-[1.5px] bg-current transition-[translate,rotate] duration-250 ease-[cubic-bezier(.22,1,.36,1)]"
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-(--nav-top) z-50 flex justify-center px-3">
-      <div ref={setPill} className="pointer-events-auto w-full max-w-[870px]">
-        <GlassCard live blur={6} className="flex h-(--nav-h) items-center gap-2 rounded-full py-2 pr-2 pl-5">
-          <a href={homeHref} aria-label={t.home} className="mr-auto flex shrink-0 items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring lg:mr-2">
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 pt-(--nav-top) transition-[background-color,border-color] duration-200 ${
+          scrolled && !d.isOpen
+            ? "border-b border-border bg-background"
+            : "border-b border-transparent"
+        }`}
+      >
+        <div className="flex h-(--nav-h) bleed-container items-center gap-2">
+          <a
+            href={homeHref}
+            aria-label={t.home}
+            className="mr-auto flex shrink-0 items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
             <span className="logo-light">
-              <img src="/logo/lockup-light.svg" alt="" width={132} height={28} className="hidden h-7 w-auto sm:block" />
-              <img src="/logo/mark-small.svg" alt="" width={20} height={30} className="h-7 w-auto sm:hidden" />
+              <img
+                src="/logo/lockup-light.svg"
+                alt=""
+                width={132}
+                height={28}
+                className="h-7 w-auto"
+              />
             </span>
             <span className="logo-dark">
-              <img src="/logo/lockup-dark.svg" alt="" width={132} height={28} className="hidden h-7 w-auto sm:block" />
-              <img src="/logo/mark-small-lime.svg" alt="" width={20} height={30} className="h-7 w-auto sm:hidden" />
+              <img
+                src="/logo/lockup-dark.svg"
+                alt=""
+                width={132}
+                height={28}
+                className="h-7 w-auto"
+              />
             </span>
           </a>
 
-          {/* Desktop links */}
-          <nav aria-label={t.mainNav} className="hidden flex-1 items-center gap-1 lg:flex">
-            <GlassPopover open={servicesOpen} onOpenChange={setServicesOpen} from="top">
-              <GlassPopoverTrigger
-                aria-current={current === 'services' ? 'page' : undefined}
-                className="h-10 px-4 text-sm"
-              >
-                {t.services}
-                <ChevronDown size={16} className={`transition-transform duration-300 ${servicesOpen ? 'rotate-180' : ''}`} />
-              </GlassPopoverTrigger>
-              <GlassPopoverContent
-                over="edge"
-                side="bottom"
-                align="center"
-                sideOffset={10}
-                anchor={pill}
-                className="w-[min(870px,calc(100vw-24px))] max-w-none rounded-[28px] p-5"
-              >
-                <div className="grid grid-cols-[1fr_2fr] gap-6">
-                  <div className="flex flex-col gap-3 p-2">
-                    <GlassPopoverTitle className="type-sub px-0">{t.dropdownTitle}</GlassPopoverTitle>
-                    <p className="type-small opacity-70">{t.dropdownText}</p>
-                    <a href={whatsappHref} target="_blank" rel="noopener" className="type-small mt-auto inline-flex items-center gap-1.5 underline-offset-4 hover:underline">
-                      <WhatsappIcon className="size-4" />
-                      {t.dropdownWhatsapp}
+          {/* The drawer covers the bar's right side: hide links + CTA while it's open, as the reference bar only has the pill. */}
+          <div
+            className={`hidden items-center gap-2 transition-opacity duration-150 lg:flex ${d.isOpen ? "pointer-events-none opacity-0" : ""}`}
+            inert={d.isOpen}
+          >
+            <nav aria-label={t.mainNav} className="flex items-center">
+              <ul className="flex items-center">
+                {[
+                  {
+                    key: "services" as const,
+                    label: t.services,
+                    href: servicesHref,
+                  },
+                  ...items,
+                ].map((item) => (
+                  <li key={item.key}>
+                    <a
+                      href={item.href}
+                      aria-current={item.key === current ? "page" : undefined}
+                      className="flex h-10 items-center px-3 type-small text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:text-foreground focus-visible:underline aria-[current=page]:text-foreground"
+                    >
+                      {item.label}
                     </a>
-                  </div>
-                  <ul className="grid grid-cols-3 gap-3">
-                    {services.map((s) => (
-                      <li key={s.key}>
-                        <a href={s.href} className="group flex flex-col gap-2 rounded-2xl p-2 outline-none transition-colors hover:bg-current/5 focus-visible:ring-2 focus-visible:ring-ring">
-                          <span className="block overflow-hidden rounded-xl border border-current/15 bg-card text-card-foreground">
-                            <ServiceCover kind={s.key} className="aspect-4/3 w-full" />
-                          </span>
-                          <span className="type-small flex items-center gap-1 font-semibold">
-                            {s.name}
-                            <ArrowRight size={14} className="opacity-0 transition-opacity group-hover:opacity-100" />
-                          </span>
-                          <span className="type-small opacity-70">{s.line}</span>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <Button asChild variant="outline" className="mr-1">
+              <a href={ctaHref}>{t.cta}</a>
+            </Button>
+          </div>
+
+          <button
+            ref={d.toggleRef}
+            type="button"
+            onClick={d.toggle}
+            aria-expanded={d.isOpen}
+            aria-controls="site-menu"
+            aria-label={d.isOpen ? s.closeMenu : t.openMenu}
+            data-open={d.isOpen}
+            className="group inline-flex h-10 items-center gap-2.5 rounded-full bg-foreground pr-3.5 pl-4 text-[15px] text-background outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            <span aria-hidden className="grid">
+              <span
+                className={`${swap} group-data-[open=true]:-translate-y-1 group-data-[open=true]:opacity-0 group-data-[open=true]:blur-[2px]`}
+              >
+                {s.menu}
+              </span>
+              <span
+                className={`${swap} translate-y-1 opacity-0 blur-[2px] group-data-[open=true]:translate-y-0 group-data-[open=true]:opacity-100 group-data-[open=true]:blur-none`}
+              >
+                {s.close}
+              </span>
+            </span>
+            <span aria-hidden className="relative size-3.5">
+              <span
+                className={`${bar} -translate-y-[3px] group-data-[open=true]:translate-y-0 group-data-[open=true]:rotate-45`}
+              />
+              <span
+                className={`${bar} translate-y-[3px] group-data-[open=true]:translate-y-0 group-data-[open=true]:-rotate-45`}
+              />
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <div
+        ref={d.backdropRef}
+        aria-hidden
+        onClick={d.close}
+        className="invisible fixed inset-0 z-40 bg-[rgb(10_12_9/0.34)] opacity-0"
+      />
+      <div
+        ref={d.drawerRef}
+        id="site-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-label={s.menu}
+        className="invisible fixed inset-y-0 right-0 z-[45] w-full overflow-hidden bg-background text-foreground [--strip:2.75rem] sm:w-[max(28rem,33.3333vw)] sm:[--strip:3.5rem]"
+      >
+        {d.stack.map((id, i) => (
+          <Panel
+            key={`${i}-${id}`}
+            ref={(el) => d.setPanel(i, el)}
+            depth={i}
+            title={id === "root" ? s.menu : t.services}
+            back={s.back}
+            active={i === d.depth}
+            covered={i < d.depth}
+            onReveal={() => d.popTo(i)}
+          >
+            {id === "root" ? (
+              <>
+                <nav aria-label={t.mainNav}>
+                  <ul>
+                    <li data-reveal>
+                      <button
+                        type="button"
+                        aria-haspopup="true"
+                        aria-current={
+                          current === "services" ? "page" : undefined
+                        }
+                        className={bigLink}
+                        onClick={(e) => d.push("services", i, e.currentTarget)}
+                      >
+                        {t.services}
+                        <ChevronRight aria-hidden className="size-4 shrink-0" />
+                      </button>
+                    </li>
+                    {items.map((item) => (
+                      <li key={item.key} data-reveal>
+                        <a
+                          href={item.href}
+                          aria-current={
+                            item.key === current ? "page" : undefined
+                          }
+                          onClick={d.close}
+                          className={bigLink}
+                        >
+                          {item.label}
                         </a>
                       </li>
                     ))}
+                    <li data-reveal>
+                      <a href={ctaHref} onClick={d.close} className={bigLink}>
+                        {t.cta}
+                      </a>
+                    </li>
                   </ul>
-                </div>
-              </GlassPopoverContent>
-            </GlassPopover>
-
-            <div role="tablist" aria-label={t.mainNav} className="relative isolate flex items-center gap-1">
-              <GlassLens value={current} />
-              {items.map((item) => {
-                const active = item.key === current;
-                return (
-                  <a
-                    key={item.key}
-                    href={item.href}
-                    role="tab"
-                    aria-selected={active}
-                    aria-current={active ? 'page' : undefined}
-                    className="relative flex h-10 items-center rounded-full px-4 text-sm font-medium outline-none transition-colors hover:bg-foreground/6 focus-visible:ring-2 focus-visible:ring-ring [[data-glass-traveling]_&]:aria-selected:text-foreground"
+                </nav>
+                <div className="mt-auto pt-12">
+                  <div data-reveal>
+                    <article className="relative flex gap-4 rounded-md bg-muted p-2">
+                      <img
+                        src={featuredCase.image.src}
+                        alt=""
+                        loading="lazy"
+                        className="size-[104px] shrink-0 rounded-[3px] object-cover object-top sm:size-[120px]"
+                      />
+                      <div className="flex min-w-0 flex-col pt-[18px] pr-2">
+                        <p className="type-small text-muted-foreground">
+                          {s.featured.label}
+                        </p>
+                        <h3 className="mt-0.5 type-body font-heading">
+                          {s.featured.title}
+                        </h3>
+                        <p className="mt-1 type-small text-foreground/70">
+                          {s.featured.text}
+                        </p>
+                        <a
+                          href={`${casesHref}/${featuredCase.slug}`}
+                          onClick={d.close}
+                          className="mt-2 self-start type-small underline decoration-1 underline-offset-[3px] transition-colors duration-150 outline-none after:absolute after:inset-0 hover:text-muted-foreground focus-visible:text-muted-foreground"
+                        >
+                          {s.featured.cta}
+                        </a>
+                      </div>
+                    </article>
+                  </div>
+                  <div
+                    data-reveal
+                    className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border pt-4 text-foreground/60"
                   >
-                    {active && <span data-glass-highlight className="absolute inset-0 -z-10 rounded-full bg-white shadow-sm dark:bg-white/15 [[data-glass-moving]_&]:opacity-0" />}
-                    {item.label}
-                  </a>
-                );
-              })}
-            </div>
-          </nav>
-
-          {/* Language (desktop) */}
-          <div className="hidden lg:block">
-            <GlassDropdownMenu>
-              <GlassDropdownMenuTrigger aria-label={t.language} className="h-10 px-3 text-sm">
-                <Languages className="size-4" />
-                {currentLang?.short}
-              </GlassDropdownMenuTrigger>
-              <GlassDropdownMenuContent align="end">
-                {languages.map((l) => (
-                  <GlassDropdownMenuItem key={l.lang} onSelect={go(l.href)} aria-current={l.current ? 'true' : undefined}>
-                    <span lang={l.lang}>{l.name}</span>
-                  </GlassDropdownMenuItem>
-                ))}
-              </GlassDropdownMenuContent>
-            </GlassDropdownMenu>
-          </div>
-
-          {/* Mounted at every width: the mobile menu toggles the theme through it. */}
-          <div className="hidden lg:block">
-            <ThemeToggle label={t.theme} />
-          </div>
-
-          <div className="hidden lg:block">
-            <GlassButton asChild material="tinted" className="bg-primary text-primary-foreground">
-              <a href={ctaHref}>{t.cta}</a>
-            </GlassButton>
-          </div>
-
-          {/* Mobile */}
-          <div className="lg:hidden">
-            <GlassButton asChild aria-label={t.whatsapp} className="w-10 !px-0">
-              <a href={whatsappHref} target="_blank" rel="noopener">
-                <WhatsappIcon className="size-[18px]" />
-              </a>
-            </GlassButton>
-          </div>
-          <div className="lg:hidden">
-            <GlassMenu>
-              <GlassMenuTrigger aria-label={t.openMenu} className="h-10 w-10 px-0">
-                <Menu size={18} />
-              </GlassMenuTrigger>
-              <GlassMenuContent align="end" className="w-[min(320px,calc(100vw-24px))]">
-                <GlassMenuGroup>
-                  <GlassMenuLabel>{t.services}</GlassMenuLabel>
-                  {services.map((s) => (
-                    <GlassMenuItem key={s.key} onSelect={go(s.href)}>
-                      {s.name}
-                    </GlassMenuItem>
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener"
+                      aria-label={t.whatsapp}
+                      className={`inline-flex items-center gap-1.5 type-small ${quiet}`}
+                    >
+                      <WhatsappIcon className="size-4" />
+                      WhatsApp
+                    </a>
+                    <ul aria-label={t.language} className="flex gap-3">
+                      {languages.map((l) => (
+                        <li key={l.lang}>
+                          <a
+                            href={l.href}
+                            hrefLang={l.lang}
+                            lang={l.lang}
+                            title={l.name}
+                            aria-current={l.current ? "true" : undefined}
+                            className={`type-small uppercase aria-[current=true]:text-foreground ${quiet}`}
+                          >
+                            {l.short}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                    <ThemeToggle label={t.theme} className="-my-2 ml-auto" />
+                  </div>
+                </div>
+              </>
+            ) : (
+              <>
+                <button
+                  data-reveal
+                  type="button"
+                  onClick={() => d.popTo(i - 1)}
+                  className={`group -ml-1 inline-flex items-center gap-1 self-start type-small text-foreground/60 ${quiet}`}
+                >
+                  <ChevronLeft
+                    aria-hidden
+                    className="size-4 transition-[translate] duration-250 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-x-0.5"
+                  />
+                  {s.menu}
+                </button>
+                <h2 data-reveal className="mt-4 type-section">
+                  {t.services}
+                </h2>
+                <ul className="mt-9 flex flex-col gap-2">
+                  {services.map((svc) => (
+                    <li key={svc.key} data-reveal>
+                      <a
+                        href={svc.href}
+                        onClick={d.close}
+                        className="group flex items-center gap-4 py-1.5 outline-none"
+                      >
+                        <span className="block w-24 shrink-0 overflow-hidden rounded-[3px] border border-border bg-card text-card-foreground">
+                          <ServiceCover
+                            kind={svc.key}
+                            className="aspect-4/3 w-full"
+                          />
+                        </span>
+                        <span className="flex min-w-0 flex-col">
+                          <span className="type-sub transition-colors duration-150 group-hover:text-muted-foreground group-focus-visible:text-muted-foreground">
+                            {svc.name}
+                          </span>
+                          <span className="type-small text-foreground/60">
+                            {svc.line}
+                          </span>
+                        </span>
+                      </a>
+                    </li>
                   ))}
-                </GlassMenuGroup>
-                <GlassMenuSeparator />
-                {items.map((item) => (
-                  <GlassMenuItem key={item.key} onSelect={go(item.href)}>
-                    {item.label}
-                  </GlassMenuItem>
-                ))}
-                <GlassMenuItem onSelect={go(ctaHref)}>
-                  {t.cta}
-                  <ArrowUpRight className="ml-auto size-4 opacity-60" />
-                </GlassMenuItem>
-                <GlassMenuSeparator />
-                <GlassMenuGroup>
-                  <GlassMenuLabel>{t.language}</GlassMenuLabel>
-                  {languages.map((l) => (
-                    <GlassMenuItem key={l.lang} onSelect={go(l.href)}>
-                      <span lang={l.lang}>{l.name}</span>
-                    </GlassMenuItem>
-                  ))}
-                </GlassMenuGroup>
-                <GlassMenuSeparator />
-                <GlassMenuItem onSelect={() => window.dispatchEvent(new Event(THEME_TOGGLE_EVENT))}>{t.theme}</GlassMenuItem>
-              </GlassMenuContent>
-            </GlassMenu>
-          </div>
-        </GlassCard>
+                </ul>
+                <div data-reveal className="mt-10">
+                  <p className="type-small tracking-[0.08em] text-foreground/50 uppercase">
+                    {t.dropdownTitle}
+                  </p>
+                  <p className="mt-3 type-body text-foreground/80">
+                    {t.dropdownText}
+                  </p>
+                </div>
+                <a
+                  data-reveal
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener"
+                  className="mt-10 inline-flex items-center gap-1.5 self-start type-small underline decoration-1 underline-offset-4 transition-colors duration-150 outline-none hover:text-muted-foreground focus-visible:text-muted-foreground"
+                >
+                  <WhatsappIcon className="size-4" />
+                  {t.dropdownWhatsapp}
+                </a>
+              </>
+            )}
+          </Panel>
+        ))}
       </div>
-    </div>
-  );
+    </>
+  )
 }
