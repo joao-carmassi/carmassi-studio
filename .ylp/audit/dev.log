@@ -1,0 +1,85 @@
+{"message":"Generated 4ms","label":"types","level":"info"}
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"Syncing content","label":"content","level":"info"}
+{"message":"Synced content","label":"content","level":"info"}
+{"message":" astro  v7.5.2 ready in 10445 ms\n┃ Local    http://localhost:4430/\n┃ Network  use --host to expose","label":"SKIP_FORMAT","level":"info"}
+{"message":"watching for file changes...","label":null,"level":"info"}
+{"message":"[200] / 410ms","label":null,"level":"info"}
+{"message":"[200] /_image 315ms","label":null,"level":"info"}
+{"message":"[200] /_image 317ms","label":null,"level":"info"}
+{"message":"[200] /_image 321ms","label":null,"level":"info"}
+{"message":"[200] /_image 46ms","label":null,"level":"info"}
+{"message":"[200] /_image 52ms","label":null,"level":"info"}
+{"message":"[200] /_image 57ms","label":null,"level":"info"}
+{"message":"[200] /_image 64ms","label":null,"level":"info"}
+{"message":"[200] /_image 91ms","label":null,"level":"info"}
+{"message":"[200] /_image 63ms","label":null,"level":"info"}
+{"message":"[200] /_image 57ms","label":null,"level":"info"}
+{"message":"[200] /_image 71ms","label":null,"level":"info"}
+{"message":"[200] /_image 88ms","label":null,"level":"info"}
+{"message":"[console.warn] [contato] PUBLIC_WEB3FORMS_KEY is not set: the contact form cannot send (see .env.example).","label":"vite","level":"warn"}
+{"message":"/src/styles/global.css","label":"watch","level":"info"}
+{"message":"/src/styles/global.css","label":"watch","level":"info"}
+{"message":"[200] / 67ms","label":null,"level":"info"}
+{"message":"[console.warn] [contato] PUBLIC_WEB3FORMS_KEY is not set: the contact form cannot send (see .env.example).","label":"vite","level":"warn"}
+{"message":"/src/styles/global.css","label":"watch","level":"info"}
+{"message":"/src/styles/global.css","label":"watch","level":"info"}
+{"message":"/src/styles/global.css, /src/components/sections/processo/ProcessoTrack.tsx","label":"watch","level":"info"}
+{"message":"src/components/sections/servicos/ServiceStage.astro","label":"watch","level":"info"}
+{"message":"src/components/sections/problemas/Problemas.astro","label":"watch","level":"info"}
+{"message":"src/components/sections/contato/Contato.astro","label":"watch","level":"info"}
+{"message":"[200] / 67ms","label":null,"level":"info"}
+{"message":"[console.warn] [contato] PUBLIC_WEB3FORMS_KEY is not set: the contact form cannot send (see .env.example).","label":"vite","level":"warn"}
+{"message":"/src/styles/global.css","label":"watch","level":"info"}
+{"message":"/src/styles/global.css","label":"watch","level":"info"}
+{"message":"/src/styles/global.css","label":"watch","level":"info"}
+{"message":"/src/styles/global.css","label":"watch","level":"info"}
+{"message":"[200] / 74ms","label":null,"level":"info"}
+{"message":"slideClass is not defined\n  Stack trace:\n    at eval (D:\\vs-programs\\carmassi\\carmassi-studio\\src\\components\\sections\\cases\\Cases.astro:43:127)\n    at Array.map (<anonymous>)\n    at default (D:\\vs-programs\\carmassi\\carmassi-studio\\src\\components\\sections\\cases\\Cases.astro:42:7)\n    [...] See full stack trace in the browser, or rerun with --verbose.","label":null,"level":"error"}
+{"message":"/src/styles/global.css","label":"watch","level":"info"}
+{"message":"/src/styles/global.css","label":"watch","level":"info"}
+{"message":"/src/styles/global.css","label":"watch","level":"info"}
+{"message":"/src/styles/global.css","label":"watch","level":"info"}
+{"message":"/src/styles/global.css","label":"watch","level":"info"}
+{"message":"[200] / 62ms","label":null,"level":"info"}
+{"message":"[200] /_image 75ms","label":null,"level":"info"}
+{"message":"[200] /_image 62ms","label":null,"level":"info"}
+{"message":"[200] /_image 82ms","label":null,"level":"info"}
+{"message":"[200] /_image 84ms","label":null,"level":"info"}
+{"message":"[200] /_image 96ms","label":null,"level":"info"}
+{"message":"[200] /_image 41ms","label":null,"level":"info"}
+{"message":"[200] /_image 40ms","label":null,"level":"info"}
+{"message":"/src/styles/global.css, /src/components/sections/cases/CasesCarousel.tsx","label":"watch","level":"info"}
+{"message":"[200] / 50ms","label":null,"level":"info"}
+{"message":"[200] / 40ms","label":null,"level":"info"}
+{"message":"[console.warn] [contato] PUBLIC_WEB3FORMS_KEY is not set: the contact form cannot send (see .env.example).","label":"vite","level":"warn"}
+{"message":"[404] /404-frame 49ms","label":null,"level":"info"}
+{"message":"[200] / 43ms","label":null,"level":"info"}
+{"message":"[200] /_image 40ms","label":null,"level":"info"}
+{"message":"[200] /_image 51ms","label":null,"level":"info"}
+{"message":"[200] /_image 53ms","label":null,"level":"info"}
+{"message":"[200] /_image 25ms","label":null,"level":"info"}
+{"message":"[200] /_image 32ms","label":null,"level":"info"}
+{"message":"[200] /_image 38ms","label":null,"level":"info"}
+{"message":"/src/styles/global.css, /src/components/sections/cases/CasesCarousel.tsx","label":"watch","level":"info"}
+{"message":"[200] / 55ms","label":null,"level":"info"}
+{"message":"[200] / 85ms","label":null,"level":"info"}
+{"message":"/src/styles/global.css, /src/components/sections/cases/CasesCarousel.tsx","label":"watch","level":"info"}
+{"message":"[404] /404-frame 175ms","label":null,"level":"info"}
+{"message":"[console.warn] [contato] PUBLIC_WEB3FORMS_KEY is not set: the contact form cannot send (see .env.example).","label":"vite","level":"warn"}
+{"message":"[200] / 85ms","label":null,"level":"info"}
+{"message":"[console.warn] [contato] PUBLIC_WEB3FORMS_KEY is not set: the contact form cannot send (see .env.example).","label":"vite","level":"warn"}
+{"message":"[200] /cases/refugio-da-pedra 24ms","label":null,"level":"info"}
+{"message":"[200] /_image 78ms","label":null,"level":"info"}
+{"message":"[200] /_image 97ms","label":null,"level":"info"}
+{"message":"[200] /_image 96ms","label":null,"level":"info"}
+{"message":"[200] /_image 72ms","label":null,"level":"info"}
+{"message":"[200] /_image 100ms","label":null,"level":"info"}
+{"message":"[200] /_image 148ms","label":null,"level":"info"}
+{"message":"[200] /_image 103ms","label":null,"level":"info"}
+{"message":"[200] /_image 68ms","label":null,"level":"info"}
+{"message":"[200] /_image 90ms","label":null,"level":"info"}
+{"message":"[200] /_image 92ms","label":null,"level":"info"}
+{"message":"[200] /sobre 135ms","label":null,"level":"info"}
+{"message":"graphify-out/graph.html","label":"watch","level":"info"}

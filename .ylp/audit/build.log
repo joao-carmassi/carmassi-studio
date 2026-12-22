@@ -1,0 +1,318 @@
+
+> carmassi-studio@0.0.1 build
+> astro build
+
+[2m19:43:49[22m [34m[content][39m Syncing content
+[2m19:43:49[22m [34m[content][39m Synced content
+[2m19:43:49[22m [34m[types][39m Generated [2m698ms[22m
+[2m19:43:49[22m [34m[build][39m output: [34m"static"[39m
+[2m19:43:49[22m [34m[build][39m mode: [34m"static"[39m
+[2m19:43:49[22m [34m[build][39m directory: [34mD:\vs-programs\carmassi\carmassi-studio\dist\[39m
+[2m19:43:49[22m [34m[build][39m Collecting build info...
+[2m19:43:49[22m [34m[build][39m [32m✓ Completed in 752ms.[39m
+[2m19:43:49[22m [34m[build][39m Building static entrypoints...
+[2m19:43:50[22m [34m[assets][39m Copying fonts (4 files)...
+[2m19:43:51[22m [34m[vite][39m [32m✓ built in 1.22s[39m
+[2m19:43:51[22m [34m[vite][39m [32m✓ built in 606ms[39m
+[2m19:43:51[22m [34m[build][39m Rearranging server assets...
+
+[42m[30m generating static routes [39m[49m
+[2m19:43:53[22m   [34m├─[39m [2m/404.html[22m [2m(+66ms)[22m 
+[2m19:43:53[22m   [34m├─[39m [2m/blog/categoria/criacao-de-sites/index.html[22m [2m(+20ms)[22m 
+[2m19:43:53[22m   [34m├─[39m [2m/blog/categoria/seo/index.html[22m [2m(+13ms)[22m 
+[2m19:43:53[22m   [34m├─[39m [2m/blog/categoria/landing-pages/index.html[22m [2m(+12ms)[22m 
+[2m19:43:53[22m   [34m├─[39m [2m/blog/landing-page-de-alta-conversao/index.html[22m [2m(+19ms)[22m 
+[2m19:43:53[22m   [34m├─[39m [2m/blog/quanto-custa-um-site/index.html[22m [2m(+13ms)[22m 
+[2m19:43:53[22m   [34m├─[39m [2m/blog/seo-para-pequenas-empresas/index.html[22m [2m(+19ms)[22m 
+[2m19:43:53[22m   [34m├─[39m [2m/blog/site-gratis-ou-profissional/index.html[22m [2m(+13ms)[22m 
+[2m19:43:53[22m   [34m├─[39m [2m/blog/site-para-pousada-e-restaurante/index.html[22m [2m(+12ms)[22m 
+[2m19:43:53[22m   [34m├─[39m [2m/blog/index.html[22m [2m(+14ms)[22m 
+[2m19:43:53[22m   [34m├─[39m [2m/cases/dr-jean-almeida/index.html[22m [2m(+30ms)[22m 
+[2m19:43:53[22m   [34m├─[39m [2m/cases/forno-boemio/index.html[22m [2m(+19ms)[22m 
+[2m19:43:53[22m   [34m├─[39m [2m/cases/higgx/index.html[22m [2m(+18ms)[22m 
+[2m19:43:53[22m   [34m├─[39m [2m/cases/mapa-turistico-sao-bento/index.html[22m [2m(+15ms)[22m 
+[2m19:43:53[22m   [34m├─[39m [2m/cases/quotation-factory/index.html[22m [2m(+15ms)[22m 
+[2m19:43:53[22m   [34m├─[39m [2m/cases/refugio-da-pedra/index.html[22m [2m(+16ms)[22m 
+[2m19:43:53[22m   [34m├─[39m [2m/cases/sabor-com-arte/index.html[22m [2m(+15ms)[22m 
+[2m19:43:53[22m   [34m├─[39m [2m/cases/serra-muda/index.html[22m [2m(+19ms)[22m 
+[2m19:43:53[22m   [34m├─[39m [2m/cases/index.html[22m [2m(+25ms)[22m 
+[2m19:43:53[22m   [34m├─[39m [2m/contato/index.html[22m [2m(+13ms)[22m 
+[2m19:43:53[22m   [34m├─[39m [2m/en/404/index.html[22m [2m(+11ms)[22m 
+[2m19:43:53[22m   [34m├─[39m [2m/en/about/index.html[22m [2m(+33ms)[22m 
+[2m19:43:53[22m   [34m├─[39m [2m/en/blog/category/websites/index.html[22m [2m(+12ms)[22m 
+[2m19:43:53[22m   [34m├─[39m [2m/en/blog/category/seo/index.html[22m [2m(+9ms)[22m 
+[2m19:43:53[22m   [34m├─[39m [2m/en/blog/category/landing-pages/index.html[22m [2m(+9ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/en/blog/free-website-or-professional/index.html[22m [2m(+12ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/en/blog/high-converting-landing-page/index.html[22m [2m(+11ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/en/blog/how-much-does-a-website-cost/index.html[22m [2m(+10ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/en/blog/seo-for-small-businesses/index.html[22m [2m(+10ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/en/blog/website-for-guesthouses-and-restaurants/index.html[22m [2m(+9ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/en/blog/index.html[22m [2m(+12ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/en/cases/dr-jean-almeida/index.html[22m [2m(+15ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/en/cases/forno-boemio/index.html[22m [2m(+17ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/en/cases/higgx/index.html[22m [2m(+14ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/en/cases/mapa-turistico-sao-bento/index.html[22m [2m(+14ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/en/cases/quotation-factory/index.html[22m [2m(+13ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/en/cases/refugio-da-pedra/index.html[22m [2m(+13ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/en/cases/sabor-com-arte/index.html[22m [2m(+13ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/en/cases/serra-muda/index.html[22m [2m(+12ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/en/cases/index.html[22m [2m(+13ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/en/contact/index.html[22m [2m(+9ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/en/privacy/index.html[22m [2m(+11ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/en/rss.xml[22m [2m(+58ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/en/services/front-end-apps/index.html[22m [2m(+29ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/en/services/seo/index.html[22m [2m(+17ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/en/services/web-development/index.html[22m [2m(+17ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/en/services/index.html[22m [2m(+2ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/en/index.html[22m [2m(+31ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/es/404/index.html[22m [2m(+9ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/es/blog/categoria/creacion-de-sitios/index.html[22m [2m(+9ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/es/blog/categoria/seo/index.html[22m [2m(+7ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/es/blog/categoria/landing-pages/index.html[22m [2m(+7ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/es/blog/cuanto-cuesta-una-pagina-web/index.html[22m [2m(+9ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/es/blog/landing-page-de-alta-conversion/index.html[22m [2m(+9ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/es/blog/pagina-web-para-posada-y-restaurante/index.html[22m [2m(+8ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/es/blog/seo-para-pequenas-empresas/index.html[22m [2m(+9ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/es/blog/sitio-web-gratis-o-profesional/index.html[22m [2m(+9ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/es/blog/index.html[22m [2m(+16ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/es/casos/dr-jean-almeida/index.html[22m [2m(+12ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/es/casos/forno-boemio/index.html[22m [2m(+11ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/es/casos/higgx/index.html[22m [2m(+12ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/es/casos/mapa-turistico-sao-bento/index.html[22m [2m(+11ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/es/casos/quotation-factory/index.html[22m [2m(+12ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/es/casos/refugio-da-pedra/index.html[22m [2m(+12ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/es/casos/sabor-com-arte/index.html[22m [2m(+13ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/es/casos/serra-muda/index.html[22m [2m(+12ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/es/casos/index.html[22m [2m(+13ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/es/contacto/index.html[22m [2m(+9ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/es/privacidad/index.html[22m [2m(+9ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/es/rss.xml[22m [2m(+4ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/es/servicios/apps-front-end/index.html[22m [2m(+23ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/es/servicios/desarrollo-web/index.html[22m [2m(+16ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/es/servicios/seo/index.html[22m [2m(+15ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/es/servicios/index.html[22m [2m(+1ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/es/sobre/index.html[22m [2m(+12ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/es/index.html[22m [2m(+21ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/llms.txt[22m [2m(+5ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/privacidade/index.html[22m [2m(+8ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/rss.xml[22m [2m(+3ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/servicos/apps-front-end/index.html[22m [2m(+15ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/servicos/desenvolvimento-web/index.html[22m [2m(+16ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/servicos/seo/index.html[22m [2m(+15ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/servicos/index.html[22m [2m(+1ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/sobre/index.html[22m [2m(+15ms)[22m 
+[2m19:43:54[22m   [34m├─[39m [2m/index.html[22m [2m(+22ms)[22m 
+[2m19:43:54[22m [32m✓ Completed in 2.94s.
+[39m
+[42m[30m generating optimized images [39m[49m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.Cvd9Y6uX_1NA6U4.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(1/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/jean.Dpg9uOOz_ZR9Qnj.jpeg [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(2/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.CVBjkPnn_Z2qHaKW.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(3/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.P_Q6go5a_1kvqzl.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(4/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.Dv4BdlKh_kJvx5.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(5/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/serra-muda.D4Xe1tyJ_1NIwFe.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(6/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/forno-boemio.eJqeyIbu_1fXqe.jpeg [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(7/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/mapa.D2Aa7v0L_1DhudL.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(8/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/higgx.BJgKIWba_ZS7JOb.jpeg [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(9/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.Bha97iGb_ZGu8Le.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(10/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.CdIaRjj7_27oxRR.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(11/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.C3IoT45F_5UKsV.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(12/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.DDmWM7ke_1y3LY8.webp [2m(reused cache entry)[22m [2m(+12ms)[22m [2m(13/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.BzQETpb__ZPabq5.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(14/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.ChaBR7cB_1BHJBR.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(15/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.D1KZwLWo_ZALwc1.webp [2m(reused cache entry)[22m [2m(+12ms)[22m [2m(16/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.Wv8cqwqV_ZmTmRi.webp [2m(reused cache entry)[22m [2m(+12ms)[22m [2m(17/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.D9vXXpbW_Z1MQmQ5.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(18/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/qf.Cj2s7H_-_Z2actIC.webp [2m(reused cache entry)[22m [2m(+12ms)[22m [2m(19/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.ykDjgpr9_ZnQIys.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(20/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.xvSpidC2_29h6lM.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(21/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.CdHHLerO_zJpi1.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(22/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/refugio.DwTs43gp_Z2i01LK.jpeg [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(23/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.BUHPtM2w_Ztl1lr.webp [2m(reused cache entry)[22m [2m(+12ms)[22m [2m(24/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.BU6p5mH9_Z1UM0GE.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(25/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.DQbct-Wi_gHn8B.webp [2m(reused cache entry)[22m [2m(+12ms)[22m [2m(26/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.tRW8B6Bu_1uKWlj.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(27/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.BqE6NaCK_Z2s3f4q.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(28/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.a_SHZXjz_u5SNz.webp [2m(reused cache entry)[22m [2m(+12ms)[22m [2m(29/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/sabor-com-arte.CBpbzr5p_Z17G29w.webp [2m(reused cache entry)[22m [2m(+12ms)[22m [2m(30/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.BwsXq1ds_Z57B2e.webp [2m(reused cache entry)[22m [2m(+12ms)[22m [2m(31/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.8vEb-Fr4_Z258O2K.webp [2m(reused cache entry)[22m [2m(+12ms)[22m [2m(32/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.Cvd9Y6uX_Z2i2UVs.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(33/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.CVBjkPnn_Z1s94Nx.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(34/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/jean.Dpg9uOOz_ZvbLGn.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(35/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.Dv4BdlKh_1jiBuu.webp [2m(reused cache entry)[22m [2m(+10ms)[22m [2m(36/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.P_Q6go5a_2j4wwK.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(37/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/forno-boemio.eJqeyIbu_Z1fJQzO.webp [2m(reused cache entry)[22m [2m(+10ms)[22m [2m(38/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/mapa.D2Aa7v0L_Z1NCBo3.webp [2m(reused cache entry)[22m [2m(+10ms)[22m [2m(39/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/serra-muda.D4Xe1tyJ_Z1axfvQ.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(40/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/higgx.BJgKIWba_Zqo9gI.webp [2m(reused cache entry)[22m [2m(+10ms)[22m [2m(41/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.Bha97iGb_h3Wbb.webp [2m(reused cache entry)[22m [2m(+10ms)[22m [2m(42/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.CdIaRjj7_Z1YetXE.webp [2m(reused cache entry)[22m [2m(+10ms)[22m [2m(43/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.C3IoT45F_14tQql.webp [2m(reused cache entry)[22m [2m(+10ms)[22m [2m(44/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.DDmWM7ke_2wBRVx.webp [2m(reused cache entry)[22m [2m(+10ms)[22m [2m(45/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.BzQETpb__8nTwk.webp [2m(reused cache entry)[22m [2m(+10ms)[22m [2m(46/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.ChaBR7cB_Z2tUieE.webp [2m(reused cache entry)[22m [2m(+10ms)[22m [2m(47/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.D1KZwLWo_mLyKo.webp [2m(reused cache entry)[22m [2m(+10ms)[22m [2m(48/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.Wv8cqwqV_ADI57.webp [2m(reused cache entry)[22m [2m(+10ms)[22m [2m(49/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.D9vXXpbW_ZOigSF.webp [2m(reused cache entry)[22m [2m(+10ms)[22m [2m(50/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/qf.Cj2s7H_-_KLiss.webp [2m(reused cache entry)[22m [2m(+10ms)[22m [2m(51/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.ykDjgpr9_zGmnW.webp [2m(reused cache entry)[22m [2m(+10ms)[22m [2m(52/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.xvSpidC2_Z1WlVuJ.webp [2m(reused cache entry)[22m [2m(+10ms)[22m [2m(53/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/refugio.DwTs43gp_prIqD.webp [2m(reused cache entry)[22m [2m(+10ms)[22m [2m(54/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.CdHHLerO_1yivfq.webp [2m(reused cache entry)[22m [2m(+10ms)[22m [2m(55/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.BUHPtM2w_ud4AX.webp [2m(reused cache entry)[22m [2m(+10ms)[22m [2m(56/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.DQbct-Wi_1fgt61.webp [2m(reused cache entry)[22m [2m(+10ms)[22m [2m(57/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.tRW8B6Bu_2tk3iI.webp [2m(reused cache entry)[22m [2m(+10ms)[22m [2m(58/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.BU6p5mH9_ZWdTJf.webp [2m(reused cache entry)[22m [2m(+10ms)[22m [2m(59/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/sabor-com-arte.CBpbzr5p_1Ob9Ha.webp [2m(reused cache entry)[22m [2m(+10ms)[22m [2m(60/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.BqE6NaCK_Z1tu971.webp [2m(reused cache entry)[22m [2m(+10ms)[22m [2m(61/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.a_SHZXjz_1sDYKY.webp [2m(reused cache entry)[22m [2m(+10ms)[22m [2m(62/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.BwsXq1ds_SqtUb.webp [2m(reused cache entry)[22m [2m(+10ms)[22m [2m(63/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.8vEb-Fr4_Z16zI5l.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(64/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.CVBjkPnn_ZdWhtM.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(65/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.Cvd9Y6uX_Z13Q8BH.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(66/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/jean.Dpg9uOOz_Z24IFV0.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(67/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.P_Q6go5a_Z1wUNWq.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(68/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.Dv4BdlKh_Z2wGIYG.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(69/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/forno-boemio.eJqeyIbu_Z2lEQGw.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(70/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/serra-muda.D4Xe1tyJ_19zz5i.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(71/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/mapa.D2Aa7v0L_dODud.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(72/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.Bha97iGb_1vfJuV.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(73/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/higgx.BJgKIWba_2oKHAW.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(74/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.CdIaRjj7_ZK2GDT.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(75/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.C3IoT45F_2iFDK6.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(76/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.DDmWM7ke_Z1jnsxD.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(77/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.BzQETpb__1mzGQ5.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(78/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.ChaBR7cB_Z1fIuTT.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(79/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.Wv8cqwqV_1OPvoR.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(80/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.D1KZwLWo_1AXm59.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(81/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.D9vXXpbW_oSvq5.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(82/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/qf.Cj2s7H_-_1XRyIE.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(83/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.xvSpidC2_ZIa9aY.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(84/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.CdHHLerO_Z2hGPeK.webp [2m(reused cache entry)[22m [2m(+10ms)[22m [2m(85/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.ykDjgpr9_1NS9HH.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(86/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.DQbct-Wi_2tsgpL.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(87/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/refugio.DwTs43gp_ZpL5gV.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(88/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.BUHPtM2w_1IoQUI.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(89/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.tRW8B6Bu_Z1mFibs.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(90/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.BU6p5mH9_gWRzv.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(91/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/sabor-com-arte.CBpbzr5p_Z2ikEa1.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(92/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.BqE6NaCK_ZfilMg.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(93/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.a_SHZXjz_Z2nllIc.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(94/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.BwsXq1ds_27CheV.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(95/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.8vEb-Fr4_7B4ep.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(96/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.CVBjkPnn_LXu4l.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(97/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/jean.Dpg9uOOz_ZxNxUd.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(98/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.Cvd9Y6uX_l5I8y.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(99/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.Dv4BdlKh_rEwOt.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(100/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/forno-boemio.eJqeyIbu_ZabTnJ.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(101/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.P_Q6go5a_Oj940.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(102/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/serra-muda.D4Xe1tyJ_ZsFKvT.jpeg [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(103/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/mapa.D2Aa7v0L_1qot2T.jpeg [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(104/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.Bha97iGb_Z1aA54z.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(105/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/higgx.BJgKIWba_1gcX3u.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(106/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.CdIaRjj7_ZgaQBp.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(107/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.C3IoT45F_Z1YpIsa.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(108/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.DDmWM7ke_Z2s8fXt.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(109/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.BzQETpb__Zufhv4.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(110/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.Wv8cqwqV_Z1nNwMt.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(111/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.ChaBR7cB_ZAOshB.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(112/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.D1KZwLWo_1Iz0O2.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(113/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.D9vXXpbW_buLbx.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(114/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/qf.Cj2s7H_-_1h1sai.jpeg [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(115/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.xvSpidC2_G2953.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(116/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.CdHHLerO_Z25LUsq.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(117/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.ykDjgpr9_Z1Rsydy.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(118/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.DQbct-Wi_Z1ApIBg.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(119/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/refugio.DwTs43gp_DjV9V.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(120/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.BUHPtM2w_pPxcS.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(121/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.tRW8B6Bu_W0973.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(122/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/sabor-com-arte.CBpbzr5p_Z2ii6xS.jpeg [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(123/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.BU6p5mH9_1eUaMG.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(124/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.BqE6NaCK_6giFB.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(125/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.a_SHZXjz_7kdnM.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(126/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.BwsXq1ds_Z2vV1tj.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(127/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.8vEb-Fr4_1z2eSz.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(128/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.CVBjkPnn_ZSiLHC.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(129/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.Cvd9Y6uX_Z1kbxDp.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(130/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/jean.Dpg9uOOz_14IAGB.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(131/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/forno-boemio.eJqeyIbu_Z1VVf2T.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(132/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.Dv4BdlKh_Z1dBIWu.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(133/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.P_Q6go5a_ZPX7HX.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(134/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/mapa.D2Aa7v0L_sV6K6.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(135/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/serra-muda.D4Xe1tyJ_Z1R6nwF.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(136/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/higgx.BJgKIWba_Z2vGIHQ.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(137/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.CdIaRjj7_Z1Vs8on.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(138/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.Bha97iGb_2ejLWo.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(139/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.C3IoT45F_1pu8yN.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(140/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.DDmWM7ke_VLB3u.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(141/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.BzQETpb__Z2awyi2.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(142/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.Wv8cqwqV_216keu.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(143/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.ChaBR7cB_Z2h6J4z.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(144/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.D1KZwLWo_3hJ24.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(145/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.D9vXXpbW_Z1tLuAq.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(146/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.xvSpidC2_ZYf7GU.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(147/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/qf.Cj2s7H_-_Z288hgU.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(148/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.CdHHLerO_1j7Vyx.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(149/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.ykDjgpr9_1wriNp.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(150/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.DQbct-Wi_1Nu8pH.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(151/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.tRW8B6Bu_ZIh7EU.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(152/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.BUHPtM2w_Z1fqIz5.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(153/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/refugio.DwTs43gp_a6wTT.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(154/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/sabor-com-arte.CBpbzr5p_Zpeq31.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(155/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.BU6p5mH9_Zqm5Yh.webp [2m(reused cache entry)[22m [2m(+12ms)[22m [2m(156/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-2.BqE6NaCK_Z1z0X6m.webp [2m(reused cache entry)[22m [2m(+12ms)[22m [2m(157/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-1.a_SHZXjz_Z1xW3ob.webp [2m(reused cache entry)[22m [2m(+13ms)[22m [2m(158/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-3.BwsXq1ds_RXPxE.webp [2m(reused cache entry)[22m [2m(+13ms)[22m [2m(159/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/tela-4.8vEb-Fr4_Z6f1So.webp [2m(reused cache entry)[22m [2m(+12ms)[22m [2m(160/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/jean.Dpg9uOOz_1GfhW3.webp [2m(reused cache entry)[22m [2m(+6ms)[22m [2m(161/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/forno-boemio.eJqeyIbu_1Om4Iw.webp [2m(reused cache entry)[22m [2m(+6ms)[22m [2m(162/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/mapa.D2Aa7v0L_1MuDfx.webp [2m(reused cache entry)[22m [2m(+6ms)[22m [2m(163/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/serra-muda.D4Xe1tyJ_Z1UQkqc.webp [2m(reused cache entry)[22m [2m(+6ms)[22m [2m(164/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/higgx.BJgKIWba_gvFBX.webp [2m(reused cache entry)[22m [2m(+6ms)[22m [2m(165/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/qf.Cj2s7H_-_ZBtmOF.webp [2m(reused cache entry)[22m [2m(+5ms)[22m [2m(166/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/refugio.DwTs43gp_Zfvvcn.webp [2m(reused cache entry)[22m [2m(+5ms)[22m [2m(167/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/sabor-com-arte.CBpbzr5p_ZzFEvH.webp [2m(reused cache entry)[22m [2m(+5ms)[22m [2m(168/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/jean.Dpg9uOOz_ZbUy27.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(169/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/forno-boemio.eJqeyIbu_Z8qkIg.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(170/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/mapa.D2Aa7v0L_adB3q.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(171/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/serra-muda.D4Xe1tyJ_1zhPw6.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(172/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/higgx.BJgKIWba_Z1jkifl.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(173/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/refugio.DwTs43gp_Z2oXXqb.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(174/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/qf.Cj2s7H_-_ZoVIL9.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(175/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/sabor-com-arte.CBpbzr5p_1xDhqx.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(176/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/jean.Dpg9uOOz_scTra.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(177/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/forno-boemio.eJqeyIbu_ZD2q0o.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(178/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/serra-muda.D4Xe1tyJ_ZAf3HG.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(179/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/mapa.D2Aa7v0L_Z2gyg7u.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(180/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/higgx.BJgKIWba_1gHQT2.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(181/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/refugio.DwTs43gp_zIA2b.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(182/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/qf.Cj2s7H_-_VeJ4h.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(183/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/sabor-com-arte.CBpbzr5p_Z1P8Dg2.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(184/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/forno-boemio.eJqeyIbu_Z1fy4pL.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(185/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/jean.Dpg9uOOz_Z1DXTke.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(186/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/mapa.D2Aa7v0L_Z1UT2Qd.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(187/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/higgx.BJgKIWba_2fXPx9.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(188/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/refugio.DwTs43gp_Z14wxvg.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(189/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/qf.Cj2s7H_-_SNKtp.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(190/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/sabor-com-arte.CBpbzr5p_Z1KUFp6.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(191/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/forno-boemio.eJqeyIbu_2fRp42.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(192/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/mapa.D2Aa7v0L_1WgOcj.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(193/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/jean.Dpg9uOOz_2njLjK.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(194/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/higgx.BJgKIWba_Z1eWb2r.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(195/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/refugio.DwTs43gp_Z1HJ2b8.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(196/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/qf.Cj2s7H_-_2wDd6B.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(197/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/sabor-com-arte.CBpbzr5p_o6OOG.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(198/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/mapa.D2Aa7v0L_Z1LEQSI.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(199/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/jean.Dpg9uOOz_ZvLxdh.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(200/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/refugio.DwTs43gp_1WOULN.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(201/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/qf.Cj2s7H_-_Z1u6JNp.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(202/203)[22m
+[2m19:43:54[22m   [32m▶[39m /_astro/sabor-com-arte.CBpbzr5p_24wry7.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(203/203)[22m
+[2m19:43:54[22m [32m✓ Completed in 76ms.
+[39m
+[2m19:43:54[22m [34m[build][39m [32m✓ Completed in 5.10s.[39m
+[2m19:43:54[22m [34m[@astrojs/sitemap][39m `sitemap-index.xml` created at `dist`
+[32mastro-robots-txt:[0m `robots.txt` is created.
+
+[2m19:43:54[22m [34m[build][39m 78 page(s) built in [1m5.99s[22m
+[2m19:43:54[22m [34m[build][39m [1mComplete![22m

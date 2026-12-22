@@ -20,7 +20,7 @@
 - Stacki: no
 - i18n: yes — pt (default), en, es — Astro built-in i18n routing
 - Themes: light + dark
-- Style: liquid glass
+- Style: none — liquid glass dropped 2026-12-22 (person rejected it after the first build). Round 1 references archived in `.ylp/round-1/`.
 - Project folder: `D:\vs-programs\carmassi\carmassi-studio`
 
 ## SEO

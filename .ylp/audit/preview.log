@@ -1,0 +1,5 @@
+
+> carmassi-studio@0.0.1 preview
+> astro preview --port 4321 --host 0.0.0.0
+
+{"message":" astro  v7.5.2 ready in 18 ms\n┃ Local    http://localhost:4321/\n┃ Network  http://100.106.82.84:4321/\n           http://192.168.68.53:4321/","label":"SKIP_FORMAT","level":"info"}
