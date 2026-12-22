@@ -1,0 +1,247 @@
+---
+// Problem chaos that resolves on scroll (home "problemas" + service "svc-sintomas").
+// Reference: Spade "…but most of that data is hard to use" — pinned 1-vh stage in a ~3.8-vh track; dark panel with a
+// centred problem sentence and scattered chips; scrubbed: panel + sentence fade, grid lines draw in, chips re-form as
+// ordered cards around the solution sentence. Without JS or with reduced motion the resolved state renders statically.
+import { ArrowUpRight, TriangleAlert } from 'lucide-react';
+import { cn } from '@/lib/utils';
+
+export interface ProblemItem {
+  label: string;
+  quote: string;
+  solution: string;
+  before?: string;
+  href?: string;
+  tag?: string;
+}
+
+interface Props {
+  id: string;
+  title: string;
+  titleEm?: string;
+  solved: string;
+  items: ProblemItem[];
+  ghosts?: string[];
+}
+
+const { id, title, titleEm, solved, items, ghosts = [] } = Astro.props;
+const titleId = `${id}-title`;
+
+// Chip centres in % of the stage [x, y], desktop then mobile (real chips first, then the faded ghosts).
+const posD = [[58, 24], [21, 31], [24, 70], [81, 42], [50, 83], [74, 90], [39, 14], [11, 82], [72, 76], [67, 36]];
+const posM = [[64, 19], [30, 27], [68, 73], [28, 81], [62, 90], [74, 33], [32, 67], [18, 92], [86, 64], [14, 34]];
+const chips = [...items.map((it, i) => ({ ...it, ghost: false, i })), ...ghosts.map((g, i) => ({ label: g, quote: '', ghost: true, i: items.length + i, before: undefined }))].slice(0, posD.length);
+
+const side = Math.floor((items.length - 1) / 2);
+const cols = [items.slice(0, side), items.slice(side * 2), items.slice(side, side * 2)];
+const vLines = Array.from({ length: 13 });
+const hLines = Array.from({ length: 9 });
+const ticks = 'ps-ticks';
+---
+
+<section id={id} aria-labelledby={titleId} data-problem-stage class="ps relative">
+  <div class="ps-track">
+    <div class="ps-sticky relative overflow-hidden">
+      <!-- Grid backdrop of the resolved state; its lines draw in on scroll. -->
+      <div aria-hidden="true" data-grid class="pointer-events-none absolute inset-0 flex justify-between">
+        {vLines.map(() => <span data-v class="h-full w-px origin-top bg-border"></span>)}
+        <span class="absolute inset-0 flex flex-col justify-between">
+          {hLines.map(() => <span data-h class="h-px w-full origin-left bg-border"></span>)}
+        </span>
+      </div>
+
+      <div aria-hidden="true" data-panel class="ps-panel absolute inset-0 bg-[color-mix(in_oklab,var(--color-moss)_45%,var(--color-graphite))] md:inset-x-4 md:inset-y-16"></div>
+
+      <div aria-hidden="true" data-chaos class="ps-chaos pointer-events-none absolute inset-0">
+        {
+          chips.map((c) => (
+            <div class="ps-pos absolute" style={`--x:${posD[c.i][0]}%;--y:${posD[c.i][1]}%;--mx:${posM[c.i][0]}%;--my:${posM[c.i][1]}%`}>
+              <div class="ps-drift" style={`--d:${5 + (c.i % 4) * 1.3}s;--dl:-${c.i * 0.7}s`}>
+                <div data-chip={c.ghost ? 'ghost' : c.i} class="-translate-x-1/2 -translate-y-1/2">
+                  {c.before ? (
+                    <div class="flex items-center gap-3 border border-paper/70 bg-[color-mix(in_oklab,var(--color-moss)_45%,var(--color-graphite))] px-3 py-2.5 text-paper max-md:gap-2 max-md:px-2 max-md:py-1.5">
+                      <span class="grid size-8 shrink-0 place-items-center rounded-[5px] bg-mist-2 text-graphite max-md:size-6">
+                        <TriangleAlert className="size-4 max-md:size-3" strokeWidth={2.2} />
+                      </span>
+                      <span class="grid min-w-0">
+                        <span class="max-w-[24ch] truncate font-sans text-[15px] font-semibold max-md:hidden">{c.quote}</span>
+                        <span class="font-mono text-[11px] text-paper/70 max-md:font-sans max-md:text-[12px] max-md:font-semibold max-md:text-paper">{c.label}</span>
+                      </span>
+                      <span class="ms-3 font-sans text-[15px] font-semibold whitespace-nowrap max-md:ms-1 max-md:text-[12px]">{c.before}</span>
+                    </div>
+                  ) : (
+                    <div class={cn(ticks, 'w-[220px] border border-paper/25 bg-graphite/30 px-4 py-3 font-mono text-[11px] leading-snug text-paper/80 uppercase max-md:w-[150px] max-md:px-3 max-md:py-2 max-md:text-[9px]', c.ghost && 'opacity-50')}>
+                      <span class="block tracking-[0.18em] text-paper"><span class="text-lime">▸</span> {c.label}</span>
+                      {c.quote && <span class="mt-1 block text-paper/60 normal-case">{c.quote}</span>}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <div data-problem class="ps-problem flex items-center justify-center px-6 md:px-12">
+        <h2 id={titleId} class="type-section max-w-[11.5em] text-center">
+          {title}{titleEm && <span class="text-primary">{titleEm}</span>}
+        </h2>
+      </div>
+
+      <div data-solved class="ps-solved site-container">
+        <div class="grid gap-2.5 in-[.ps-anim]:grid-cols-2 md:grid-cols-[1fr_minmax(0,1.25fr)_1fr] md:items-center md:gap-6">
+          <p data-sentence class="type-sub text-center md:type-section max-md:col-span-full md:col-start-2 md:row-start-1 md:mb-6 md:self-end">{solved}</p>
+          {
+            cols.map((col, k) => (
+              <div class={cn('grid max-md:contents md:gap-5', k === 0 && 'md:col-start-1 md:row-span-2 md:row-start-1', k === 1 && 'md:col-start-2 md:row-start-2 md:self-start', k === 2 && 'md:col-start-3 md:row-span-2 md:row-start-1')}>
+                {col.map((it) => {
+                  const Tag = it.href ? 'a' : 'div';
+                  return (
+                    <Tag href={it.href} data-card={items.indexOf(it)} class={cn(ticks, 'group relative flex flex-col gap-1.5 border border-border bg-card p-4 text-card-foreground transition-colors duration-200 max-md:p-3', it.href && 'hover:border-primary focus-visible:border-primary')}>
+                      <span class="flex items-center justify-between gap-2 font-mono text-[11px] tracking-[0.18em] text-primary uppercase max-md:text-[10px]">
+                        <span><span aria-hidden="true">▸</span> {it.label}</span>
+                        {it.href && <ArrowUpRight className="size-4 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" aria-hidden="true" />}
+                      </span>
+                      <span class="type-body text-muted-foreground in-[.ps-anim]:max-md:hidden">{it.quote}</span>
+                      <span class="type-body font-medium in-[.ps-anim]:max-md:type-small in-[.ps-anim]:max-md:line-clamp-3">{it.solution}</span>
+                      {it.tag && <span class="type-small mt-1 text-muted-foreground in-[.ps-anim]:max-md:hidden">{it.tag}</span>}
+                    </Tag>
+                  );
+                })}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Static (no JS / reduced motion): the resolved state in flow, problem sentence as its heading. */
+  .ps-sticky {
+    padding-block: var(--section-y);
+  }
+  .ps-panel,
+  .ps-chaos {
+    display: none;
+  }
+  .ps-problem {
+    margin-bottom: var(--gap-intro-body);
+  }
+  .ps-ticks {
+    background-image:
+      linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor),
+      linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+    background-size: 3px 3px;
+    background-position: -1px -1px, calc(100% + 1px) -1px, -1px calc(100% + 1px), calc(100% + 1px) calc(100% + 1px);
+    background-repeat: no-repeat;
+  }
+  a.ps-ticks,
+  div.ps-ticks[data-card] {
+    background-color: var(--card);
+  }
+
+  /* Animated: pinned stage in a 3.8-vh track (Spade 3,420 px at 900). */
+  .ps.ps-anim .ps-track {
+    height: 380svh;
+  }
+  .ps.ps-anim .ps-sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding-block: 0;
+  }
+  .ps.ps-anim .ps-panel,
+  .ps.ps-anim .ps-chaos {
+    display: block;
+  }
+  .ps.ps-anim .ps-problem {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    color: var(--color-paper);
+    --primary: var(--color-lime);
+  }
+  .ps.ps-anim .ps-solved {
+    position: absolute;
+    inset: calc(var(--nav-top) + var(--nav-h) + 12px) 0 16px;
+    left: 50%;
+    translate: -50% 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .ps-panel {
+    clip-path: polygon(17px 0, calc(100% - 17px) 0, 100% 17px, 100% calc(100% - 17px), calc(100% - 17px) 100%, 17px 100%, 0 calc(100% - 17px), 0 17px);
+  }
+  .ps-pos {
+    left: var(--mx);
+    top: var(--my);
+  }
+  @media (width >= 48rem) {
+    .ps-pos {
+      left: var(--x);
+      top: var(--y);
+    }
+  }
+  .ps-drift {
+    animation: ps-drift var(--d) ease-in-out var(--dl) infinite alternate;
+  }
+  @keyframes ps-drift {
+    from { transform: translate3d(-6px, 5px, 0); }
+    to { transform: translate3d(6px, -7px, 0); }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const stages = [...document.querySelectorAll<HTMLElement>('[data-problem-stage]')];
+    stages.forEach((s) => s.classList.add('ps-anim'));
+    ScrollTrigger.refresh();
+    stages.forEach((stage) => {
+      const q = gsap.utils.selector(stage);
+      const chips = q('[data-chip]') as HTMLElement[];
+      const real = chips.filter((c) => c.dataset.chip !== 'ghost');
+      // Each chip flies to the centre of its card (layout positions, before any tween).
+      const delta = (c: HTMLElement) => {
+        const card = stage.querySelector(`[data-card="${c.dataset.chip}"]`);
+        if (!card) return { x: 0, y: 0 };
+        const a = c.getBoundingClientRect();
+        const b = card.getBoundingClientRect();
+        // Remove the tweened offsets, so the result is from layout to layout whenever it is computed.
+        const ay = Number(gsap.getProperty(c, 'y'));
+        const ax = Number(gsap.getProperty(c, 'x'));
+        const by = Number(gsap.getProperty(card, 'y'));
+        return { x: b.left + b.width / 2 - (a.left - ax + a.width / 2), y: b.top - by + b.height / 2 - (a.top - ay + a.height / 2) };
+      };
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: stage, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true },
+      });
+      // Start states set up front (staggered fromTo in a scrubbed timeline only pre-rendered its first target).
+      gsap.set(q('[data-v]'), { scaleY: 0 });
+      gsap.set(q('[data-h]'), { scaleX: 0 });
+      gsap.set(q('[data-sentence]'), { autoAlpha: 0, y: 40 });
+      gsap.set(q('[data-card]'), { autoAlpha: 0, y: 24 });
+      gsap.set(chips, { autoAlpha: 0, scale: 0.92 });
+      tl.to(q('[data-sentence]'), { autoAlpha: 1, y: 0, duration: 0.12 }, 0.58)
+        .to(q('[data-card]'), { autoAlpha: 1, y: 0, duration: 0.1, stagger: 0.01 }, 0.58)
+        .to(chips, { autoAlpha: 1, scale: 1, duration: 0.08, stagger: { each: 0.012, from: 'random' } }, 0.02)
+        .to(chips, { y: (i) => -30 - (i % 3) * 40, duration: 0.24 }, 0.14)
+        .to(q('[data-panel]'), { autoAlpha: 0, duration: 0.12 }, 0.4)
+        .to(q('[data-problem]'), { autoAlpha: 0, y: -40, duration: 0.12 }, 0.4)
+        .to(chips.filter((c) => c.dataset.chip === 'ghost'), { autoAlpha: 0, duration: 0.08 }, 0.42)
+        .to(real, { x: (_, c) => delta(c).x, y: (_, c) => delta(c).y, scale: 0.7, duration: 0.16, ease: 'power2.inOut' }, 0.44)
+        .to(real, { autoAlpha: 0, duration: 0.06 }, 0.56)
+        .to(q('[data-v]'), { scaleY: 1, duration: 0.12, stagger: 0.008 }, 0.5)
+        .to(q('[data-h]'), { scaleX: 1, duration: 0.12, stagger: 0.008 }, 0.52)
+        .to({}, { duration: 0.2 }, 0.8);
+    });
+    return () => document.querySelectorAll('[data-problem-stage]').forEach((s) => s.classList.remove('ps-anim'));
+  });
+</script>

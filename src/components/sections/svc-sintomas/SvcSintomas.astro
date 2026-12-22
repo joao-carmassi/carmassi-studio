@@ -1,10 +1,10 @@
 ---
-// Service symptoms (blueprint svc-sintomas): what the client says, how the service solves it. skiper35-style rails.
+// Service symptoms (blueprint svc-sintomas): same pinned problem -> resolved stage as the home "problemas"
+// (no liquid glass), fed by the service entry's symptoms; segments become the faded background cards.
 import type { CollectionEntry } from 'astro:content';
-import SectionHeader from '@/components/site/SectionHeader.astro';
 import type { Lang } from '@/i18n/routes';
-import { relatedImages } from '@/components/sections/svc-hero/copy';
-import SintomasRails from './SintomasRails';
+import ProblemStage from '@/components/sections/problemas/ProblemStage.astro';
+import { svcCopy } from '@/components/sections/svc-hero/copy';
 
 interface Props {
   lang: Lang;
@@ -12,12 +12,8 @@ interface Props {
 }
 
 const { lang, service } = Astro.props;
-const { symptomsTitle, symptoms } = service.data;
-const imgs = await relatedImages(lang, service, symptoms.length);
-const rails = symptoms.map((s, i) => ({ quote: s.quote, solution: s.solution, ...imgs[i] }));
+const { symptomsTitle, symptoms, segments } = service.data;
+const items = symptoms.map((s, i) => ({ label: String(i + 1).padStart(2, '0'), quote: s.quote, solution: s.solution }));
 ---
 
-<section id="svc-sintomas" aria-labelledby="svc-sintomas-title" class="section-y relative overflow-clip">
-  <SectionHeader id="svc-sintomas-title" title={symptomsTitle} />
-  <SintomasRails client:visible rails={rails} />
-</section>
+<ProblemStage id="svc-sintomas" title={symptomsTitle} solved={svcCopy[lang].solved} items={items} ghosts={segments.slice(0, 3)} />
