@@ -45,7 +45,7 @@ const rows = deliverables.map((d, i) => ({ ...d, pic: pool.length ? pool[i % poo
           rows.map((r, i) => (
             <li data-row={i} class="flex flex-col gap-8 lg:min-h-[min(720px,80svh)] lg:justify-center">
               <div class="flex max-w-[33rem] flex-col gap-4">
-                <h3 class="type-sub">{r.title}</h3>
+                <h3 class="type-statement">{r.title}</h3>
                 <p class="type-body text-muted-foreground">{r.text}</p>
                 {r.pic && (
                   <a href={r.pic.href} class="type-small group inline-flex w-fit items-center gap-1.5 text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-primary">

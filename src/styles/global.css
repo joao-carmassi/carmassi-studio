@@ -161,6 +161,15 @@
   letter-spacing: -0.02em;
 }
 
+/* Statement: card titles and editorial statements between sub and section (Cuberto cards, Metalab chapters, Webflow rows). */
+@utility type-statement {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 1.31rem + 1.878vw, 3rem); /* 28 -> 48 */
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
 @utility type-lead {
   font-family: var(--font-sans);
   font-weight: 400;

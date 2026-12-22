@@ -19,7 +19,7 @@ Repo `D:\vs-programs\carmassi\carmassi-studio`, branch `main`. Commits: base sca
 - **Redirects** (astro.config): `/servicos`, `/en/services`, `/es/servicios` → `#servicos` of the locale's home (301).
 
 ## Paths section agents use
-- **Type roles** (global.css `@utility`, fluid 375→1440): `type-display` (44→96), `type-section` (34→64), `type-sub` (20→26), `type-lead` (17→20, max 56ch, muted colour), `type-body` (16→17), `type-small` (13). No `text-*`/`font-*`/`leading-*`/`tracking-*` on titles or text.
+- **Type roles** (global.css `@utility`, fluid 375→1440): `type-display` (44→96), `type-section` (34→64), `type-sub` (20→26), `type-statement` (28→48, card titles + editorial statements, added round 2), `type-lead` (17→20, max 56ch, muted colour), `type-body` (16→17), `type-small` (13). No `text-*`/`font-*`/`leading-*`/`tracking-*` on titles or text.
 - **Widths**: `site-container` (1200 + gutter 20/40 px), `full-bleed`, `text-column` (68ch). Gutter var `--gutter` (use `px-(--gutter)` for text inside full-bleed bodies).
 - **Rhythm**: `section-y` (72→140 px); vars `--gap-title-intro`, `--gap-intro-body`.
 - **Stages (palcos)**: `stage` (always graphite: re-declares the dark tokens locally, so `text-foreground`, `text-primary`, `text-muted-foreground` read right; #0A0C09 light, #1B1F1A dark) + `stage-contained` (inset 12/16 px, radius 28) or `stage-bleed` (edge to edge, dark-theme hairlines). Also `ghost-word` (22vw, 5% opacity, use with `aria-hidden`), `logo-light` / `logo-dark`. Radius tokens `rounded-stage` (28), `rounded-panel` (24). Navbar vars `--nav-h` (56), `--nav-top` (12): heroes leave room for the floating pill.
