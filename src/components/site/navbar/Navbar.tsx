@@ -347,12 +347,39 @@ export default function Navbar({
   const casesHref = items.find((i) => i.key === "cases")?.href ?? homeHref
   const servicesHref = `${homeHref}#servicos`
   const [scrolled, setScrolled] = useState(false)
+  const [onDark, setOnDark] = useState(false)
+  const headerRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
+    // Transparent bar over a dark section (graphite stage hero) in the light theme: switch the bar to dark tokens.
+    const darkBelow = () => {
+      const h = headerRef.current
+      if (!h) return false
+      const y = h.getBoundingClientRect().bottom + 1
+      for (const el of document.elementsFromPoint(innerWidth / 2, y)) {
+        if (h.contains(el)) continue
+        const bg = getComputedStyle(el).backgroundColor
+        const m = bg.match(/[\d.]+/g)
+        if (!m) continue
+        if (bg.startsWith("oklch")) {
+          if (bg.includes("/") && +m[3] < 0.5) continue
+          return +m[0] < 0.5
+        }
+        if (m[3] !== undefined && +m[3] < 0.5) continue
+        const [r, g, b] = m.map(Number)
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b < 110
+      }
+      return false
+    }
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8)
+      setOnDark(darkBelow())
+    }
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+    }
   }, [])
 
   const swap =
@@ -363,7 +390,8 @@ export default function Navbar({
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 pt-(--nav-top) transition-[background-color,border-color] duration-200 ${
+        ref={headerRef}
+        className={`fixed inset-x-0 top-0 z-50 pt-(--nav-top) transition-[background-color,border-color] duration-200 ${onDark && !d.isOpen ? "dark text-foreground " : ""}${
           scrolled && !d.isOpen
             ? "border-b border-border bg-background"
             : "border-b border-transparent"
