@@ -1,0 +1,119 @@
+---
+// Sobre "publico" (replaces sobre-principios on /sobre). Reference: Refokus About "For ambitious tech startups at moments
+// of change." (refokus.com/about, section.c-section): edge-to-edge 12-column grid; statement H2 on top; left half =
+// text (cols 2-5) then a big image; right = cols 8-12, image (12 px lower) then text (indented one column). Mobile: one
+// column, heading, text, image, image, text. No hover or cursor state in the reference.
+// Motion (measured): H2 chars blur 30 -> 0, scale 1.5 -> 1, opacity 0 -> 1, 0.75 s ease-out, 0.03 s stagger, once at
+// top 80%; paragraph lines blur 2 -> 0 + opacity, 0.5 s, 0.1 s stagger, once at top 80%; images reveal top-down
+// (clip inset bottom 100% -> 0, 1.5 s inOut); from 768 px a two-layer scroll parallax (frame drifts up, the 1.1x image
+// inside drifts down). Images = sites the studio built (the reference shows team photos).
+import { Image } from 'astro:assets';
+import type { Lang } from '@/i18n/routes';
+import refugio from '@/assets/cases/refugio-da-pedra/tela-1.jpg';
+import sabor from '@/assets/cases/sabor-com-arte/tela-1.jpg';
+import { aboutAudienceCopy } from './copy';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = aboutAudienceCopy[lang];
+const frame = 'ap-img relative overflow-hidden rounded-[8px] bg-muted';
+const img = 'ap-inner size-full object-cover';
+---
+
+<section id="sobre-publico" aria-labelledby="sobre-publico-title" class="section-y" data-ap>
+  <div class="bleed-container">
+    <h2 id="sobre-publico-title" class="type-section" data-ap-title>{c.title}</h2>
+    <div class="mt-5 grid gap-4 md:mt-16 md:grid-cols-12 md:gap-0">
+      <div class="flex flex-col gap-5 md:col-span-6 md:gap-16">
+        <p class="ap-text type-lead text-foreground md:ml-[calc(100%/6)]" data-ap-text>{c.paras[0]}</p>
+        <div class={`${frame} aspect-[684/466]`}>
+          <Image src={refugio} alt={c.alts[0]} widths={[400, 700, 1000]} sizes="(min-width: 768px) 50vw, 100vw" class={img} />
+        </div>
+      </div>
+      <div class="flex flex-col gap-7 md:col-span-5 md:col-start-8 md:gap-20 md:pt-3">
+        <div class={`${frame} aspect-[570/329]`}>
+          <Image src={sabor} alt={c.alts[1]} widths={[400, 700, 1000]} sizes="(min-width: 768px) 42vw, 100vw" class={img} />
+        </div>
+        <p class="ap-text type-lead text-foreground md:ml-[20%]" data-ap-text>{c.paras[1]}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ap-text {
+    max-width: 27rem; /* reference: 432 px column at 18 px */
+  }
+  @media (width >= 48rem) {
+    /* Room for the parallax drift: the image is 1.1x its frame (reference .a-img_inner). */
+    .ap-inner {
+      scale: 1.1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ap-inner {
+      scale: 1;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { SplitText } from 'gsap/SplitText';
+
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  const section = document.querySelector<HTMLElement>('[data-ap]');
+  if (section) {
+    const title = section.querySelector<HTMLElement>('[data-ap-title]')!;
+    const texts = [...section.querySelectorAll<HTMLElement>('[data-ap-text]')];
+    const frames = [...section.querySelectorAll<HTMLElement>('.ap-img')];
+    const once = (trigger: Element) => ({ trigger, start: 'top 80%', once: true });
+
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      document.fonts.ready.then(() => {
+        SplitText.create(title, {
+          type: 'words,chars',
+          autoSplit: true,
+          onSplit: (s) =>
+            gsap.fromTo(
+              s.chars,
+              { opacity: 0, filter: 'blur(30px)', scale: 1.5 },
+              { opacity: 1, filter: 'blur(0px)', scale: 1, duration: 0.75, ease: 'power2.out', stagger: 0.03, scrollTrigger: once(title) },
+            ),
+        });
+        texts.forEach((p) =>
+          SplitText.create(p, {
+            type: 'lines',
+            autoSplit: true,
+            onSplit: (s) =>
+              gsap.fromTo(
+                s.lines,
+                { opacity: 0, filter: 'blur(2px)' },
+                { opacity: 1, filter: 'blur(0px)', duration: 0.5, ease: 'power2.out', stagger: 0.1, scrollTrigger: once(p) },
+              ),
+          }),
+        );
+      });
+      frames.forEach((f) =>
+        gsap.fromTo(
+          f,
+          { clipPath: 'inset(0% 0% 100% 0%)' },
+          { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'power3.inOut', scrollTrigger: { trigger: f, start: 'top bottom', once: true } },
+        ),
+      );
+    });
+
+    gsap.matchMedia().add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+      frames.forEach((f) => {
+        const st = { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true };
+        gsap.fromTo(f, { yPercent: 20 }, { yPercent: -30, ease: 'none', scrollTrigger: st });
+        gsap.fromTo(f.querySelector('.ap-inner'), { yPercent: -9 }, { yPercent: 9, ease: 'none', scrollTrigger: st });
+      });
+    });
+  }
+</script>

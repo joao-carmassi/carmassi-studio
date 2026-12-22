@@ -1,0 +1,27 @@
+---
+// Service guide: the service entry's Markdown body (long-form, keyword-focused H2s) on the text column.
+// Gives each service page its own depth on its main topic. Renders nothing when the body is empty.
+import { render, type CollectionEntry } from 'astro:content';
+import type { Lang } from '@/i18n/routes';
+
+interface Props {
+  lang: Lang;
+  service: CollectionEntry<'services'>;
+}
+
+const { service } = Astro.props;
+const { Content } = await render(service);
+const hasBody = Boolean(service.body?.trim());
+---
+
+{
+  hasBody && (
+    <section id="svc-guia" aria-label={service.data.name} class="section-y">
+      <div class="site-container">
+        <div class="post-body text-column mx-auto">
+          <Content />
+        </div>
+      </div>
+    </section>
+  )
+}
