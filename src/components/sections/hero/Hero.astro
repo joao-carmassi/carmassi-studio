@@ -1,10 +1,13 @@
 ---
-// Home hero (blueprint "hero"). Reference: Morphin "Shaders Hero Section" — stack bottom-left over a
-// flowing mesh-gradient backdrop. The backdrop is a video baked offline from Paper Shaders
-// (src/assets/hero/bake/), because the liquid glass sees video but not a live WebGL canvas.
+// Home hero (blueprint "hero"). Reference: Cal.com headline with inline media chips (see HeadlineHero).
+import { getImage } from 'astro:assets';
 import type { Lang } from '@/i18n/routes';
 import { contactAnchor, useTranslations, whatsappUrl } from '@/i18n/utils';
-import HeroStack from './HeroStack';
+import refugio from '@/assets/cases/refugio.webp';
+import sabor from '@/assets/cases/sabor-com-arte.webp';
+import jean from '@/assets/cases/jean.webp';
+import mapa from '@/assets/cases/mapa.webp';
+import HeadlineHero from './HeadlineHero.astro';
 import { heroCopy } from './copy';
 
 interface Props {
@@ -14,72 +17,19 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const c = heroCopy[lang];
+const photos = await Promise.all([refugio, sabor, jean, mapa].map(async (src) => (await getImage({ src, width: 320, format: 'webp' })).src));
 ---
 
-<section
+<HeadlineHero
   id="hero"
-  aria-labelledby="hero-title"
-  class="hero-pending stage stage-contained relative isolate mt-(--stage-inset) flex flex-col justify-end bg-background text-foreground"
->
-  <div aria-hidden="true" class="absolute inset-0 -z-10">
-    <video
-      data-hero-video
-      class="size-full object-cover"
-      muted
-      loop
-      playsinline
-      preload="auto"
-      poster="/hero/hero-poster.jpg"
-      disablepictureinpicture
-    >
-      <source src="/hero/hero-540.webm" type="video/webm" media="(max-width: 767px)" />
-      <source src="/hero/hero-540.mp4" type="video/mp4" media="(max-width: 767px)" />
-      <source src="/hero/hero-1080.webm" type="video/webm" />
-      <source src="/hero/hero-1080.mp4" type="video/mp4" />
-    </video>
-    <!-- Pointer glow (moved by HeroStack) and a graphite scrim under the stack: plain gradients, so the glass sees them. -->
-    <div data-hero-glow class="hero-glow absolute inset-0"></div>
-    <div class="hero-scrim absolute inset-0"></div>
-  </div>
-
-  <div class="site-container pt-[calc(var(--nav-top)+var(--nav-h)+48px)] pb-10 lg:pb-16">
-    <HeroStack
-      client:load
-      badge={c.badge}
-      ctaLabel={t.nav.cta}
-      ctaHref={contactAnchor}
-      whatsappLabel={t.whatsapp.label}
-      whatsappHref={whatsappUrl(lang)}
-    >
-      <h1 id="hero-title" data-hero-in class="type-display max-w-[14ch]">
-        {c.titleBefore}<span class="text-primary">{c.titleEm}</span>{c.titleAfter}
-      </h1>
-      <p data-hero-in class="type-lead mt-(--gap-title-intro) text-paper/85">{c.subtitle}</p>
-    </HeroStack>
-    <p data-hero-in class="type-small mt-6 text-paper/70">{c.proof}</p>
-  </div>
-</section>
-
-<style>
-  #hero {
-    min-height: min(100svh - 2 * var(--stage-inset), 900px);
-  }
-  .hero-glow {
-    --hx: 72;
-    --hy: 38;
-    background: radial-gradient(40vw circle at calc(var(--hx) * 1%) calc(var(--hy) * 1%), rgb(140 179 29 / 0.35), transparent 70%);
-  }
-  .hero-scrim {
-    background: linear-gradient(to top, rgb(10 12 9 / 0.7), rgb(10 12 9 / 0) 55%);
-  }
-  /* Hidden until the island starts the entrance; the island removes the class (also with reduced motion). */
-  @media (prefers-reduced-motion: no-preference) {
-    #hero.hero-pending :global([data-hero-in]) {
-      opacity: 0;
-    }
-  }
-</style>
-<script is:inline>
-  // Safety net: never leave the stack hidden if the island fails to hydrate.
-  setTimeout(() => document.getElementById('hero')?.classList.remove('hero-pending'), 3000);
-</script>
+  title={c.title}
+  em={c.em}
+  lead={c.subtitle}
+  badge={{ tag: c.badge, text: c.badgeText, href: contactAnchor }}
+  photos={photos}
+  flip={c.flip}
+  dial={c.dial}
+  cta={{ label: t.nav.cta, href: contactAnchor }}
+  whatsapp={{ label: t.whatsapp.label, href: whatsappUrl(lang) }}
+  proof={c.proof}
+/>

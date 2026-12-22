@@ -5,9 +5,9 @@ import type { Lang } from '@/i18n/routes';
 import { getCases } from '@/components/sections/cases/case-meta';
 
 export const svcCopy = {
-  pt: { breadcrumb: 'Navegação', receive: 'O que você recebe.', ghost: 'RESULTADO', segments: 'Para quem é' },
-  en: { breadcrumb: 'Breadcrumb', receive: 'What you get.', ghost: 'RESULT', segments: 'Who it is for' },
-  es: { breadcrumb: 'Migas de pan', receive: 'Lo que recibes.', ghost: 'RESULTADO', segments: 'Para quién es' },
+  pt: { breadcrumb: 'Navegação', receive: 'O que você recebe.', ghost: 'RESULTADO', segments: 'Para quem é', badge: 'Serviço', done: 'Entregue', solved: 'Cada sinal tem um jeito de resolver.' },
+  en: { breadcrumb: 'Breadcrumb', receive: 'What you get.', ghost: 'RESULT', segments: 'Who it is for', badge: 'Service', done: 'Delivered', solved: 'Every sign has a way to fix it.' },
+  es: { breadcrumb: 'Migas de pan', receive: 'Lo que recibes.', ghost: 'RESULTADO', segments: 'Para quién es', badge: 'Servicio', done: 'Entregado', solved: 'Cada señal tiene una forma de resolverse.' },
 } satisfies Record<Lang, Record<string, string>>;
 
 /** Cases linked to the service (relatedCases translationKeys), in the order of the service file. */
