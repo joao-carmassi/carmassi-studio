@@ -1,6 +1,7 @@
 ---
-// Contact section = the site footer (blueprint "contato"; reference Metalab "Say hey.").
-// Graphite contained stage: pitch left, glass form right, footer links at the base.
+// Contact section = the site footer (blueprint "contato"; reference Metalab "Say hey." https://www.metalab.com/contact).
+// Graphite bleed stage, about one viewport: giant headline + short paragraphs + direct e-mail left, underline form right,
+// plain link columns at the base (socials bottom-left), custom dot cursor over the stage.
 // variant="section" closes every page (Layout.astro); variant="page" is /contato (H1 + "o que acontece depois").
 import type { Lang, ServiceKey } from '@/i18n/routes';
 import { htmlLang, locales, serviceSlugs } from '@/i18n/routes';
@@ -8,7 +9,7 @@ import { path, servicePath, useTranslations, whatsappUrl, alternates as routeAlt
 import { getContactEmail, getWeb3FormsKey } from '@/utils/env';
 import ContactForm from './ContactForm';
 import FooterMeta from './FooterMeta';
-import WhatsappButton from './WhatsappButton';
+import WhatsappButton from './WhatsappButton.astro';
 import { copy, socials } from './copy';
 
 interface Props {
@@ -32,48 +33,43 @@ const serviceProblems: Record<ServiceKey, string> = { web: 'new-site', seo: 'seo
 const toOptions = (o: Record<string, string>) => Object.entries(o).map(([value, label]) => ({ value, label }));
 const serviceKeys = Object.keys(serviceSlugs) as ServiceKey[];
 
+const socialLinks = [...socials, { label: 'WhatsApp', href: whatsappUrl(lang) }];
 const studioLinks = [
   { label: t.nav.cases, href: path('cases', lang) },
   { label: t.nav.about, href: path('about', lang) },
   { label: t.nav.blog, href: path('blog', lang) },
   { label: t.nav.contact, href: path('contact', lang) },
-  { label: t.nav.privacy, href: path('privacy', lang) },
 ];
 const languages = locales.map((l) => ({ lang: l, short: t.languages[l].short, name: t.languages[l].name, href: alternates[l], current: l === lang }));
-const linkClass = 'type-body text-foreground/80 transition-colors hover:text-primary focus-visible:text-primary';
+// Metalab footer links: 16 px white text, no labels; underline slides in on hover.
+const linkClass =
+  'type-body self-start bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat text-foreground transition-[background-size] duration-300 ease-out hover:bg-[length:100%_1px] focus-visible:bg-[length:100%_1px] motion-reduce:transition-none';
 ---
 
-<div class:list={['stage stage-contained relative isolate mb-(--stage-inset)', isPage && 'mt-(--stage-inset)']} data-contato-stage>
-  {/* Backdrop the glass can see: a lime radial blob behind the title + the ghost word (text). */}
-  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-    <div
-      data-contato-blob
-      class="absolute -top-[10%] -left-[15%] size-[min(110vw,900px)] rounded-full bg-[radial-gradient(closest-side,#8cb31d_0%,#4e6a0bcc_35%,#2d3f0e80_60%,transparent_100%)] opacity-70"
-    >
-    </div>
-    <p aria-hidden="true" data-ghost={c.ghost} class="ghost-word absolute top-[2%] right-[-2vw] text-foreground"></p>
-  </div>
-
+<div class="stage stage-bleed relative isolate" data-contato-stage>
   <section
     id="contato"
     aria-labelledby="contato-title"
-    class:list={['pt-(--section-y) pb-(--gap-intro-body) bleed-container grid grid-cols-1 gap-x-10 gap-y-16 lg:grid-cols-12', isPage && 'pt-[calc(var(--nav-h)+var(--nav-top)+var(--section-y))]!']}
+    class:list={[
+      'bleed-container grid grid-cols-1 gap-x-10 gap-y-20 pt-(--section-y) pb-24 lg:min-h-svh lg:grid-cols-2 lg:pt-[max(var(--section-y),180px)]',
+      isPage && 'pt-[calc(var(--nav-h)+var(--nav-top)+var(--section-y))]!',
+    ]}
   >
-    <div class="flex flex-col gap-(--gap-title-intro) lg:col-span-5">
-      <Heading id="contato-title" class:list={[isPage ? 'type-display' : 'type-section']}>{c.title}</Heading>
-      <div class="mt-4 flex flex-col gap-5">
-        {c.paragraphs.map((p) => <p class="type-body max-w-[46ch]">{p}</p>)}
-        <p class="type-body text-muted-foreground">
+    <div class="flex flex-col">
+      <Heading id="contato-title" class="type-display max-w-[12ch]">{c.title}</Heading>
+      <div class="mt-16 flex max-w-[30rem] flex-col gap-6 lg:mt-20">
+        {c.paragraphs.map((p) => <p class="type-lead text-foreground">{p}</p>)}
+        <p class="type-lead text-foreground">
           {c.emailLead}{' '}
-          <a href={`mailto:${email}`} class="break-all text-foreground underline underline-offset-4 hover:text-primary">{email}</a>
+          <a href={`mailto:${email}`} class="break-words underline underline-offset-4 hover:text-primary">{email}</a>.
         </p>
       </div>
-      <div class="mt-6">
-        <WhatsappButton client:visible href={whatsappUrl(lang)} label={t.whatsapp.label} />
+      <div class="mt-10">
+        <WhatsappButton href={whatsappUrl(lang)} label={t.whatsapp.label} />
       </div>
       {
         isPage && (
-          <div class="mt-10 flex flex-col gap-4">
+          <div class="mt-14 flex flex-col gap-4">
             <h2 class="type-sub">{c.nextTitle}</h2>
             <ol class="flex flex-col gap-3">
               {c.next.map((item, i) => (
@@ -83,7 +79,7 @@ const linkClass = 'type-body text-foreground/80 transition-colors hover:text-pri
                 </li>
               ))}
             </ol>
-            <a href={`${path('home', lang)}#faq`} class="type-body mt-2 self-start text-primary underline underline-offset-4">
+            <a href={`${path('home', lang)}#faq`} class="type-body mt-2 self-start underline underline-offset-4 hover:text-primary">
               {c.faqLink}
             </a>
           </div>
@@ -91,7 +87,7 @@ const linkClass = 'type-body text-foreground/80 transition-colors hover:text-pri
       }
     </div>
 
-    <div class="lg:col-span-7">
+    <div class="lg:pt-2">
       <ContactForm
         client:visible
         accessKey={getWeb3FormsKey()}
@@ -114,37 +110,40 @@ const linkClass = 'type-body text-foreground/80 transition-colors hover:text-pri
     </div>
   </section>
 
-  <footer class="bleed-container pb-10">
-    <div class="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-border pt-12 lg:grid-cols-12">
-      <div class="col-span-2 flex flex-col gap-4 lg:col-span-4">
-        <a href={path('home', lang)} aria-label={t.a11y.home} class="self-start">
-          <img src="/logo/lockup-dark.svg" alt="" width="152" height="32" class="h-8 w-auto" loading="lazy" />
-        </a>
-        <p class="type-small max-w-[32ch] text-muted-foreground">{t.footer.tagline}</p>
-      </div>
-      <nav aria-label={t.footer.services} class="flex flex-col gap-3 lg:col-span-3">
-        <p class="type-small text-muted-foreground">{t.footer.services}</p>
-        {serviceKeys.map((k) => <a href={servicePath(k, lang)} class={linkClass}>{t.services[k].name}</a>)}
-      </nav>
-      <nav aria-label={t.footer.studio} class="flex flex-col gap-3 lg:col-span-2">
-        <p class="type-small text-muted-foreground">{t.footer.studio}</p>
-        {studioLinks.map((l) => <a href={l.href} class={linkClass}>{l.label}</a>)}
-      </nav>
-      <div class="col-span-2 flex flex-col gap-3 sm:col-span-1 lg:col-span-3">
-        <p class="type-small text-muted-foreground">{t.footer.contact}</p>
-        <a href={`mailto:${email}`} class:list={[linkClass, 'break-all']}>{email}</a>
-        <a href={whatsappUrl(lang)} target="_blank" rel="noopener" class={linkClass}>WhatsApp</a>
-        {socials.map((s) => <a href={s.href} target="_blank" rel="noopener me" class={linkClass}>{s.label}</a>)}
-      </div>
+  {/* Metalab footer: plain link columns on a 6-column grid, socials bottom-left, everything bottom-aligned. */}
+  <footer class="bleed-container grid grid-cols-2 items-start gap-x-6 gap-y-10 pb-6 sm:grid-cols-3 lg:grid-cols-12 lg:items-end lg:gap-x-10">
+    <nav aria-label={c.socialTitle} class="flex flex-col gap-1.5 lg:col-span-2">
+      {socialLinks.map((s) => <a href={s.href} target="_blank" rel="noopener me" class={linkClass}>{s.label}</a>)}
+    </nav>
+    <nav aria-label={t.footer.services} class="flex flex-col gap-1.5 lg:col-span-2">
+      {serviceKeys.map((k) => <a href={servicePath(k, lang)} class={linkClass}>{t.services[k].name}</a>)}
+    </nav>
+    <nav aria-label={t.footer.studio} class="flex flex-col gap-1.5 lg:col-span-2">
+      {studioLinks.map((l) => <a href={l.href} class={linkClass}>{l.label}</a>)}
+    </nav>
+    <div class="col-span-2 flex flex-col gap-1.5 sm:col-span-1 lg:col-span-3">
+      <a href={`mailto:${email}`} class:list={[linkClass, 'break-words']}>{email}</a>
+      <a href={path('privacy', lang)} class={linkClass}>{t.nav.privacy}</a>
+      <p class="type-body whitespace-nowrap text-muted-foreground">{t.footer.copyright}</p>
     </div>
-    <div class="mt-12 flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
-      <p class="type-small text-muted-foreground">{t.footer.copyright}</p>
-      <FooterMeta client:visible place={t.footer.clockPlace} clockLabel={c.clockLabel} locale={htmlLang[lang]} languageLabel={t.a11y.language} languages={languages} />
+    <div class="col-span-2 flex flex-col gap-1.5 lg:col-span-3 lg:items-end lg:text-right">
+      <FooterMeta client:idle place={t.footer.clockPlace} clockLabel={c.clockLabel} locale={htmlLang[lang]} />
+      <nav aria-label={t.a11y.language} class="flex gap-4">
+        {
+          languages.map((l) =>
+            l.current ? (
+              <span lang={l.lang} aria-current="true" title={l.name} class="type-body text-primary">{l.short}</span>
+            ) : (
+              <a href={l.href} lang={l.lang} hreflang={l.lang} title={l.name} class:list={[linkClass, 'text-muted-foreground hover:text-foreground']}>{l.short}</a>
+            ),
+          )
+        }
+      </nav>
     </div>
   </footer>
 
-  {/* Metalab's dot cursor (clone): 12 px dot that follows the pointer 1:1; over links/buttons/selects it opens into a 33 px ring with a 2 px centre (0.2 s). */}
-  <span data-contato-cursor data-glass-skip aria-hidden="true" class="pointer-events-none fixed top-0 left-0 z-[70] hidden size-24">
+  {/* Metalab's dot cursor (clone): 12 px dot that follows the pointer 1:1; over links/buttons/fields it opens into a 33 px ring with a 2 px centre (0.2 s). */}
+  <span data-contato-cursor aria-hidden="true" class="pointer-events-none fixed top-0 left-0 z-[70] hidden size-24">
     <svg viewBox="0 0 96 96" class="size-full overflow-visible">
       <circle data-ring cx="48" cy="48" r="6" fill="none" stroke="#8cb31d" stroke-width="1.5" class="transition-[r] duration-200"></circle>
       <circle data-dot cx="48" cy="48" r="6" fill="#f1f5ea" class="transition-[r] duration-200"></circle>
@@ -153,24 +152,16 @@ const linkClass = 'type-body text-foreground/80 transition-colors hover:text-pri
 </div>
 
 <script>
-  import { gsap } from 'gsap';
-
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(pointer: fine)');
 
   for (const stage of document.querySelectorAll<HTMLElement>('[data-contato-stage]')) {
-    // Blob drifts slowly (add, GSAP). Translation/scale only: the glass does not see rotation.
-    const blob = stage.querySelector<HTMLElement>('[data-contato-blob]');
-    if (blob && !reduce.matches) {
-      gsap.to(blob, { xPercent: 12, yPercent: 8, scale: 1.08, duration: 14, ease: 'sine.inOut', repeat: -1, yoyo: true });
-    }
-
     // Dot cursor over the stage (clone of Metalab's): pointer: fine only, off with reduced motion.
     const cursor = stage.querySelector<HTMLElement>('[data-contato-cursor]');
     if (!cursor || reduce.matches || !fine.matches) continue;
     const ring = cursor.querySelector<SVGCircleElement>('[data-ring]')!;
     const dot = cursor.querySelector<SVGCircleElement>('[data-dot]')!;
-    const interactive = 'a, button, [role="combobox"], [role="option"], [role="menuitem"], label';
+    const interactive = 'a, button, select, input, textarea, label';
     let frame = 0;
     const show = (on: boolean) => {
       cursor.classList.toggle('hidden', !on);

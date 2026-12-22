@@ -2,9 +2,10 @@
 // Reusable "process" section (skiper19 clone): giant display H2 + ProcessoTrack island.
 // Home `processo` mounts it with the home copy; `svc-processo` mounts it with a service's steps:
 //   <ProcessoSection id="svc-processo" title={service.data.processTitle} steps={service.data.steps}
-//     ctaLabel="…" ctaHref={contactAnchor} ghost="…" compact />
+//     ctaLabel="…" ctaHref={contactAnchor} visuals={processoContent[lang].visuals} ghost="…" compact />
 import SectionHeader from '@/components/site/SectionHeader.astro';
 import ProcessoTrack, { type ProcessStep } from './ProcessoTrack';
+import type { ProcessVisualCopy } from './ProcessoVisuals';
 
 interface Props {
   /** The section id (anchor). */
@@ -18,12 +19,14 @@ interface Props {
   receiveTitle?: string;
   receive?: string[];
   note?: string;
+  /** Mock UI text of the step visuals. */
+  visuals: ProcessVisualCopy;
   /** Backdrop ghost word (decorative). */
   ghost?: string;
   compact?: boolean;
 }
 
-const { id, title, titleLines, steps, ctaLabel, ctaHref, receiveTitle, receive, note, ghost, compact } = Astro.props;
+const { id, title, titleLines, steps, ctaLabel, ctaHref, receiveTitle, receive, note, visuals, ghost, compact } = Astro.props;
 const lines = titleLines ?? [title ?? ''];
 // Page section backdrop (blueprint stage rule): theme background + lime / deep-green radial blobs + ghost word.
 const blobs =
@@ -43,6 +46,7 @@ const blobs =
     receiveTitle={receiveTitle}
     receive={receive}
     note={note}
+    visuals={visuals}
     compact={compact}
   />
 </section>

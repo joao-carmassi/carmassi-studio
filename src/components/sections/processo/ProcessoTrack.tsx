@@ -1,10 +1,12 @@
 // Body of the "process" sections (home processo, svc-processo): step cards on a lime stroke that draws
 // itself with the scroll. Clone of Skiper UI skiper19 (free, attribution: Skiper UI, @gurvinder-singh02):
 // same stroke and title loop, scrubbed by scroll with motion; the tail is our own path through the steps.
+// Each step = a live visual (ProcessoVisuals) on the stroke + its text on the other side.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { Check } from 'lucide-react';
-import { GlassButton, GlassCard } from '@/components/liquid-glass';
+import { Button } from '@/components/ui/button';
+import ProcessoVisual, { type ProcessVisualCopy } from './ProcessoVisuals';
 
 export interface ProcessStep {
   name: string;
@@ -19,6 +21,7 @@ interface Props {
   receiveTitle?: string;
   receive?: string[];
   note?: string;
+  visuals: ProcessVisualCopy;
   /** Shorter scroll (svc-processo, ~2.5 viewports instead of ~3.5). */
   compact?: boolean;
 }
@@ -71,7 +74,7 @@ function buildPath(section: HTMLElement, root: HTMLElement): Track {
   return { d, head, top: t.y, headEnd: oy + LOOP_END.y * s };
 }
 
-export default function ProcessoTrack({ steps, ctaLabel, ctaHref, receiveTitle, receive, note, compact }: Props) {
+export default function ProcessoTrack({ steps, ctaLabel, ctaHref, receiveTitle, receive, note, visuals, compact }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const path = useRef<SVGPathElement>(null);
   const samples = useRef<{ len: number[]; y: number[]; total: number }>({ len: [], y: [], total: 0 });
@@ -155,20 +158,26 @@ export default function ProcessoTrack({ steps, ctaLabel, ctaHref, receiveTitle, 
         )}
       </svg>
 
-      <ol className="bleed-container relative z-10 flex flex-col">
-        {steps.map((step, k) => (
-          <li
-            key={step.name}
-            className={`flex items-center max-md:pl-10 ${compact ? 'min-h-[45svh] md:min-h-[50svh]' : 'min-h-[55svh] md:min-h-[70svh]'} ${k % 2 ? 'md:justify-end' : 'md:justify-start'}`}
-          >
-            <GlassCard live tint={0.6} blur={2} data-step className="flex w-full flex-col rounded-panel p-6 md:w-[420px] md:p-8">
-              <span className="type-small tabular-nums opacity-70">{String(k + 1).padStart(2, '0')}</span>
-              <h3 className="type-sub mt-3">{step.name}</h3>
-              <p className="type-small mt-1 text-lime-deep dark:text-lime">{step.time}</p>
-              <p className="type-body mt-3">{step.text}</p>
-            </GlassCard>
-          </li>
-        ))}
+      <ol className="bleed-container relative z-10 flex flex-col gap-20 md:gap-0">
+        {steps.map((step, k) => {
+          const right = k % 2 === 1;
+          return (
+            <li
+              key={step.name}
+              className={`grid grid-cols-[minmax(0,1fr)] items-center gap-8 max-md:pl-10 md:grid-cols-2 md:gap-16 ${compact ? 'md:min-h-[80svh]' : 'md:min-h-[95svh]'}`}
+            >
+              <div data-step className={`w-full min-w-0 md:max-w-[480px] ${right ? 'md:order-2 md:justify-self-end' : 'md:justify-self-start'}`}>
+                <ProcessoVisual index={k} copy={visuals} />
+              </div>
+              <div className={`flex max-w-[30rem] flex-col max-md:order-first ${right ? 'md:justify-self-end' : 'md:justify-self-start'}`}>
+                <span aria-hidden="true" className="type-display text-primary tabular-nums">{String(k + 1).padStart(2, '0')}</span>
+                <h3 className="type-sub mt-4">{step.name}</h3>
+                <p className="type-small mt-2 text-lime-deep dark:text-lime">{step.time}</p>
+                <p className="type-lead mt-4">{step.text}</p>
+              </div>
+            </li>
+          );
+        })}
       </ol>
 
       <div className="bleed-container relative z-10 grid gap-10 pt-(--gap-intro-body) max-md:pl-[calc(var(--gutter)+2.5rem)] md:grid-cols-2 md:items-end">
@@ -189,11 +198,11 @@ export default function ProcessoTrack({ steps, ctaLabel, ctaHref, receiveTitle, 
           <div />
         )}
         <div className="flex md:justify-end">
-          <GlassButton asChild size="lg" material="tinted" className="bg-primary text-primary-foreground">
+          <Button asChild size="lg">
             <a href={ctaHref} data-cta>
               {ctaLabel}
             </a>
-          </GlassButton>
+          </Button>
         </div>
       </div>
     </div>
