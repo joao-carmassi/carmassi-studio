@@ -173,7 +173,8 @@ const ticks = 'ps-ticks';
     justify-content: center;
   }
   .ps-panel {
-    clip-path: polygon(17px 0, calc(100% - 17px) 0, 100% 17px, 100% calc(100% - 17px), calc(100% - 17px) 100%, 17px 100%, 0 calc(100% - 17px), 0 17px);
+    border-radius: var(--radius-panel, 24px);
+    overflow: clip;
   }
   .ps-pos {
     left: var(--mx);

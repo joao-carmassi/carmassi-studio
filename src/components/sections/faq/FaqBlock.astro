@@ -1,6 +1,6 @@
 ---
-// Reusable FAQ (Morphin "Smooth Expand Accordion"): numbered category rows in one centred column, each opening onto its questions.
-// Home passes the faq collection groups; svc-faq passes one group, whose questions become the numbered rows.
+// Reusable FAQ (Morphin "Smooth Expand Accordion"): group headings left, question rows right, on the site container.
+// Home passes the faq collection groups; svc-faq passes one group (the service name).
 // Answers may hold markdown links "[text](/blog/<pt slug>)": resolved to the locale's post path.
 import { getCollection } from 'astro:content';
 import SectionHeader from '@/components/site/SectionHeader.astro';
@@ -53,8 +53,8 @@ const jsonLd = JSON.stringify({
 ---
 
 <section id={id} aria-labelledby={`${id}-title`} class="section-y">
-  <SectionHeader id={`${id}-title`} title={title} intro={intro} class="max-w-[calc(42rem+2*var(--gutter))]!" />
-  <div class="site-container max-w-[calc(42rem+2*var(--gutter))]!">
+  <SectionHeader id={`${id}-title`} title={title} intro={intro} />
+  <div class="site-container">
     <FaqAccordion client:visible groups={rows} prefix={id} />
   </div>
   <script type="application/ld+json" set:html={jsonLd} is:inline />

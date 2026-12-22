@@ -345,8 +345,6 @@ export default function Navbar({
   const lang = (languages.find((l) => l.current)?.lang ?? "pt") as DrawerLang
   const s = drawerStrings[lang] ?? drawerStrings.pt
   const casesHref = items.find((i) => i.key === "cases")?.href ?? homeHref
-  const servicesHref = `${homeHref}#servicos`
-  const [scrolled, setScrolled] = useState(false)
   const [onDark, setOnDark] = useState(false)
   const headerRef = useRef<HTMLElement>(null)
 
@@ -372,7 +370,6 @@ export default function Navbar({
       return false
     }
     const onScroll = () => {
-      setScrolled(window.scrollY > 8)
       setOnDark(darkBelow())
     }
     onScroll()
@@ -391,11 +388,7 @@ export default function Navbar({
     <>
       <header
         ref={headerRef}
-        className={`fixed inset-x-0 top-0 z-50 pt-(--nav-top) transition-[background-color,border-color] duration-200 ${onDark && !d.isOpen ? "dark text-foreground " : ""}${
-          scrolled && !d.isOpen
-            ? "border-b border-border bg-background"
-            : "border-b border-transparent"
-        }`}
+        className={`fixed inset-x-0 top-0 z-50 pt-(--nav-top) transition-[background-color,border-color] duration-200 ${onDark && !d.isOpen ? "dark text-foreground " : ""}`}
       >
         <div className="flex h-(--nav-h) bleed-container items-center gap-2">
           <a
@@ -428,28 +421,6 @@ export default function Navbar({
             className={`hidden items-center gap-2 transition-opacity duration-150 lg:flex ${d.isOpen ? "pointer-events-none opacity-0" : ""}`}
             inert={d.isOpen}
           >
-            <nav aria-label={t.mainNav} className="flex items-center">
-              <ul className="flex items-center">
-                {[
-                  {
-                    key: "services" as const,
-                    label: t.services,
-                    href: servicesHref,
-                  },
-                  ...items,
-                ].map((item) => (
-                  <li key={item.key}>
-                    <a
-                      href={item.href}
-                      aria-current={item.key === current ? "page" : undefined}
-                      className="flex h-10 items-center px-3 type-small text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:text-foreground focus-visible:underline aria-[current=page]:text-foreground"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
             <Button asChild variant="outline" className="mr-1">
               <a href={ctaHref}>{t.cta}</a>
             </Button>
