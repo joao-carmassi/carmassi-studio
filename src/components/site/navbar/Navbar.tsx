@@ -345,17 +345,29 @@ export default function Navbar({
   const lang = (languages.find((l) => l.current)?.lang ?? "pt") as DrawerLang
   const s = drawerStrings[lang] ?? drawerStrings.pt
   const casesHref = items.find((i) => i.key === "cases")?.href ?? homeHref
-  const [onDark, setOnDark] = useState(false)
+  // Per element: the bar is transparent, so the logo and the right-side controls can sit over different backgrounds
+  // (e.g. the servicos cards switching graphite/light under one side only).
+  const [onDark, setOnDark] = useState({ logo: false, actions: false })
   const headerRef = useRef<HTMLElement>(null)
+  const logoRef = useRef<HTMLAnchorElement>(null)
 
   useEffect(() => {
-    // Transparent bar over a dark section (graphite stage hero) in the light theme: switch the bar to dark tokens.
-    const darkBelow = () => {
+    // Transparent bar over a dark section in the light theme: switch that element to dark tokens.
+    const darkBehind = (target: Element | null) => {
       const h = headerRef.current
-      if (!h) return false
-      const y = h.getBoundingClientRect().bottom + 1
-      for (const el of document.elementsFromPoint(innerWidth / 2, y)) {
+      if (!h || !target) return false
+      const r = target.getBoundingClientRect()
+      for (const el of document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2)) {
         if (h.contains(el)) continue
+        // Reached the page itself: page background = theme background, already handled by the theme.
+        if (el === document.body || el === document.documentElement) return false
+        // Skip layers faded out by an animation (e.g. the problemas panel at opacity 0).
+        let alpha = 1
+        for (let n: Element | null = el; n && alpha >= 0.5; n = n.parentElement) {
+          const cs = getComputedStyle(n)
+          alpha *= cs.visibility === "hidden" ? 0 : +cs.opacity
+        }
+        if (alpha < 0.5) continue
         const bg = getComputedStyle(el).backgroundColor
         const m = bg.match(/[\d.]+/g)
         if (!m) continue
@@ -369,13 +381,26 @@ export default function Navbar({
       }
       return false
     }
-    const onScroll = () => {
-      setOnDark(darkBelow())
+    const check = () => {
+      const logo = darkBehind(logoRef.current)
+      const actions = darkBehind(d.toggleRef.current)
+      setOnDark((o) => (o.logo === logo && o.actions === actions ? o : { logo, actions }))
     }
-    onScroll()
+    // Sample after the frame's scroll-driven animations (GSAP pins) have updated, plus once when scrolling settles.
+    let raf = 0
+    let settle: ReturnType<typeof setTimeout>
+    const onScroll = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => requestAnimationFrame(check))
+      clearTimeout(settle)
+      settle = setTimeout(check, 150)
+    }
+    check()
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => {
       window.removeEventListener("scroll", onScroll)
+      cancelAnimationFrame(raf)
+      clearTimeout(settle)
     }
   }, [])
 
@@ -388,13 +413,14 @@ export default function Navbar({
     <>
       <header
         ref={headerRef}
-        className={`fixed inset-x-0 top-0 z-50 pt-(--nav-top) transition-[background-color,border-color] duration-200 ${onDark && !d.isOpen ? "dark text-foreground " : ""}`}
+        className={`fixed inset-x-0 top-0 z-50 pt-(--nav-top) transition-[background-color,border-color] duration-200 `}
       >
         <div className="flex h-(--nav-h) bleed-container items-center gap-2">
           <a
+            ref={logoRef}
             href={homeHref}
             aria-label={t.home}
-            className="mr-auto flex shrink-0 items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className={`${onDark.logo ? "dark text-foreground " : ""}mr-auto flex shrink-0 items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring`}
           >
             {/* Mark only, 40 px like the Menu pill and CTA (h-10); one size in every theme/background. */}
             <img
@@ -415,7 +441,7 @@ export default function Navbar({
 
           {/* The drawer covers the bar's right side: hide links + CTA while it's open, as the reference bar only has the pill. */}
           <div
-            className={`hidden items-center gap-2 transition-opacity duration-150 lg:flex ${d.isOpen ? "pointer-events-none opacity-0" : ""}`}
+            className={`${onDark.actions ? "dark text-foreground " : ""}hidden items-center gap-2 transition-opacity duration-150 lg:flex ${d.isOpen ? "pointer-events-none opacity-0" : ""}`}
             inert={d.isOpen}
           >
             <Button asChild variant="outline" className="mr-1">
@@ -431,7 +457,7 @@ export default function Navbar({
             aria-controls="site-menu"
             aria-label={d.isOpen ? s.closeMenu : t.openMenu}
             data-open={d.isOpen}
-            className="group inline-flex h-10 items-center gap-2.5 rounded-full bg-foreground pr-3.5 pl-4 text-[15px] text-background outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            className={`${onDark.actions && !d.isOpen ? "dark " : ""}group inline-flex h-10 items-center gap-2.5 rounded-full bg-foreground pr-3.5 pl-4 text-[15px] text-background outline-none focus-visible:ring-3 focus-visible:ring-ring/50`}
           >
             <span aria-hidden className="grid">
               <span
