@@ -50,7 +50,7 @@ const ticks = 'ps-ticks';
         </span>
       </div>
 
-      <div aria-hidden="true" data-panel class="ps-panel absolute inset-0 bg-[color-mix(in_oklab,var(--color-moss)_45%,var(--color-graphite))] md:inset-x-4 md:inset-y-16"></div>
+      <div aria-hidden="true" data-panel class="ps-panel absolute inset-0 bg-[color-mix(in_oklab,var(--color-moss)_45%,var(--color-graphite))]"></div>
 
       <div aria-hidden="true" data-chaos class="ps-chaos pointer-events-none absolute inset-0">
         {
@@ -158,7 +158,6 @@ const ticks = 'ps-ticks';
   }
   .ps.ps-anim .ps-problem {
     position: absolute;
-    inset: 0;
     margin: 0;
     color: var(--color-paper);
     --primary: var(--color-lime);
@@ -171,6 +170,19 @@ const ticks = 'ps-ticks';
     display: flex;
     flex-direction: column;
     justify-content: center;
+  }
+  /* Panel box: the gap nav -> panel equals the nav's own top offset, and the same gap below. Chaos + sentence share it so they stay centred. */
+  .ps.ps-anim .ps-panel,
+  .ps.ps-anim .ps-chaos,
+  .ps.ps-anim .ps-problem {
+    inset: calc(var(--nav-top) * 2 + var(--nav-h)) var(--nav-top) var(--nav-top);
+  }
+  @media (width >= 48rem) {
+    .ps.ps-anim .ps-panel,
+    .ps.ps-anim .ps-chaos,
+    .ps.ps-anim .ps-problem {
+      inset-inline: 1rem;
+    }
   }
   .ps-panel {
     border-radius: var(--radius-panel, 24px);

@@ -38,7 +38,7 @@ const cases = defineCollection({
       client: z.string(),
       segment: z.string(),
       services: z.array(service),
-      kind: z.enum(['cliente', 'projeto-modelo']),
+      kind: z.enum(['cliente', 'projeto-modelo', 'proprio']),
       url: z.string().url(),
       cover: image(),
       coverAlt: z.string(),

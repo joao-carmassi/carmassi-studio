@@ -20,7 +20,7 @@ export const GET: APIRoute = async () => {
         link(t.nav.blog, path('blog', lang), t.pages.blog.description),
         link(t.pages.contact.title, path('contact', lang), t.pages.contact.description),
         ...services.sort((a, b) => a.data.order - b.data.order).map((s) => link(s.data.name, servicePath(s.data.translationKey, lang), s.data.lead)),
-        ...cases.filter((c) => c.data.kind === 'cliente').map((c) => link(c.data.client, path('case', lang, entrySlug(c.id)), c.data.summary)),
+        ...cases.filter((c) => c.data.kind !== 'projeto-modelo').map((c) => link(c.data.client, path('case', lang, entrySlug(c.id)), c.data.summary)),
         ...posts.map((p) => link(p.data.title, path('post', lang, entrySlug(p.id)), p.data.description)),
         '',
       ].join('\n');

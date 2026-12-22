@@ -51,7 +51,8 @@ const tags = (c: CollectionEntry<'cases'>) => [c.data.segment.split(' · ')[0], 
               alt=""
               widths={[640, 960, 1440]}
               sizes="100vw"
-              loading={i === 0 ? 'eager' : 'lazy'}
+              loading="lazy"
+              decoding="async"
               class="size-full object-cover object-top"
             />
           </div>
@@ -117,7 +118,7 @@ const tags = (c: CollectionEntry<'cases'>) => [c.data.segment.split(' · ')[0], 
           {
             cases.map((c, i) => (
               <div data-cs-prev class="cs-prev absolute inset-0 overflow-hidden" data-on={i === 0 ? '' : undefined}>
-                <Image src={c.data.screens[1]?.src ?? c.data.cover} alt="" widths={[480, 720, 1070]} sizes="37vw" loading="lazy" class="size-full object-cover object-top" />
+                <Image src={c.data.screens[1]?.src ?? c.data.cover} alt="" widths={[480, 720, 1070]} sizes="(min-width: 1446px) 535px, 37vw" loading="lazy" decoding="async" class="size-full object-cover object-top" />
               </div>
             ))
           }
@@ -281,7 +282,43 @@ const tags = (c: CollectionEntry<'cases'>) => [c.data.segment.split(' · ')[0], 
     const screen = track.querySelector<HTMLAnchorElement>('[data-cs-screen]')!;
     const live = track.querySelector<HTMLElement>('[data-cs-live]')!;
     const card = track.querySelector<HTMLElement>('[data-cs-card]')!;
-    let index = -1;
+    const bgImgs = bgs.map((b) => b.querySelector('img')!);
+    const prevImgs = prevs.map((p) => p.querySelector('img')!);
+    const fine = matchMedia('(hover: hover) and (pointer: fine)');
+    // The markup already renders slide 0, so loading the page above the section requests nothing.
+    let index = 0;
+    let want = 0;
+
+    // Images are lazy in the markup (the section is below the fold, so the hero keeps the bandwidth). About one
+    // viewport before the section arrives, every slide image is switched to eager so the wipes run on loaded frames.
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        bgImgs[0].fetchPriority = 'high';
+        bgImgs.forEach((img) => (img.loading = 'eager'));
+        // The cursor previews are only shown with a fine pointer; touch screens skip those files.
+        if (fine.matches) prevImgs.forEach((img) => (img.loading = 'eager'));
+      },
+      { rootMargin: '100% 0px' },
+    );
+    io.observe(track);
+
+    // Resolves once the slide's images are decoded; capped so a stalled download never freezes the slideshow.
+    const ready = (i: number) => {
+      const imgs = fine.matches ? [bgImgs[i], prevImgs[i]] : [bgImgs[i]];
+      if (imgs.every((img) => img.complete && img.naturalWidth > 0)) return null;
+      imgs.forEach((img) => (img.loading = 'eager'));
+      return Promise.race([Promise.all(imgs.map((img) => img.decode().catch(() => {}))), new Promise((r) => setTimeout(r, 2500))]);
+    };
+
+    const go = (i: number) => {
+      if (i === want) return;
+      want = i;
+      const wait = ready(i);
+      if (!wait) return show(i);
+      wait.then(() => want === i && show(i));
+    };
 
     const show = (i: number) => {
       if (i === index) return;
@@ -299,9 +336,9 @@ const tags = (c: CollectionEntry<'cases'>) => [c.data.segment.split(' · ')[0], 
       trigger: track,
       start: 'top top',
       end: 'bottom bottom',
-      onUpdate: (self) => show(Math.min(n - 1, Math.floor(self.progress * n))),
+      onUpdate: (self) => go(Math.min(n - 1, Math.floor(self.progress * n))),
     });
-    show(Math.min(n - 1, Math.floor(st.progress * n)));
+    go(Math.min(n - 1, Math.floor(st.progress * n)));
 
     // Keyboard: focusing a case's link scrolls the pinned track to that slide.
     links.forEach((a, i) =>

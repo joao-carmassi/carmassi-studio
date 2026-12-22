@@ -73,9 +73,9 @@ faq:
   - q: "¿Cómo cobran?"
     a: "Por alcance cerrado o por sprint, acordado antes de empezar."
 relatedCases:
-  - "quotation-factory"
-  - "higgx"
+  - "prisma-ui"
   - "mapa-turistico-sao-bento"
+  - "portfolio"
 relatedPosts:
   - "site-gratis-ou-profissional"
   - "quanto-custa-um-site"

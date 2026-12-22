@@ -73,9 +73,9 @@ faq:
   - q: "Como cobram?"
     a: "Por escopo fechado ou por sprint, combinado antes de começar."
 relatedCases:
-  - "quotation-factory"
-  - "higgx"
+  - "prisma-ui"
   - "mapa-turistico-sao-bento"
+  - "portfolio"
 relatedPosts:
   - "site-gratis-ou-profissional"
   - "quanto-custa-um-site"

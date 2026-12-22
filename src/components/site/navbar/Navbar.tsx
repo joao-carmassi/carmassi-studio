@@ -396,24 +396,21 @@ export default function Navbar({
             aria-label={t.home}
             className="mr-auto flex shrink-0 items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <span className="logo-light">
-              <img
-                src="/logo/lockup-light.svg"
-                alt=""
-                width={132}
-                height={28}
-                className="h-7 w-auto"
-              />
-            </span>
-            <span className="logo-dark">
-              <img
-                src="/logo/lockup-dark.svg"
-                alt=""
-                width={132}
-                height={28}
-                className="h-7 w-auto"
-              />
-            </span>
+            {/* Mark only, 40 px like the Menu pill and CTA (h-10); one size in every theme/background. */}
+            <img
+              src="/logo/mark.svg"
+              alt=""
+              width={40}
+              height={40}
+              className="logo-light size-10 object-contain"
+            />
+            <img
+              src="/logo/mark-light.svg"
+              alt=""
+              width={40}
+              height={40}
+              className="logo-dark size-10 object-contain"
+            />
           </a>
 
           {/* The drawer covers the bar's right side: hide links + CTA while it's open, as the reference bar only has the pill. */}

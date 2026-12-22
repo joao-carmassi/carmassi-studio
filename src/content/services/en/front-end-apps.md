@@ -73,9 +73,9 @@ faq:
   - q: "How do you charge?"
     a: "By fixed scope or by sprint, agreed before we start."
 relatedCases:
-  - "quotation-factory"
-  - "higgx"
+  - "prisma-ui"
   - "mapa-turistico-sao-bento"
+  - "portfolio"
 relatedPosts:
   - "site-gratis-ou-profissional"
   - "quanto-custa-um-site"

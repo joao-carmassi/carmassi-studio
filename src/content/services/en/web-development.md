@@ -79,6 +79,8 @@ relatedCases:
   - "sabor-com-arte"
   - "dr-jean-almeida"
   - "forno-boemio"
+  - "serra-muda"
+  - "loja-do-vrf"
 relatedPosts:
   - "quanto-custa-um-site"
   - "site-gratis-ou-profissional"

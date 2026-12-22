@@ -1,5 +1,5 @@
 ---
-// Home "cases": Halo Lab full-bleed pinned case slideshow (references.md ### cases), cases without indexOnly.
+// Home "cases": Halo Lab full-bleed pinned case slideshow (references.md ### cases), every case (indexOnly ones too).
 import CaseSlides from './CaseSlides.astro';
 import { casesCopy, getCases } from './case-meta';
 import type { Lang } from '@/i18n/routes';
@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const cases = await getCases(lang, { home: true });
+const cases = await getCases(lang);
 ---
 
 <CaseSlides id="cases" title={casesCopy[lang].title} lang={lang} cases={cases} />
