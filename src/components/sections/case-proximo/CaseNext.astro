@@ -1,0 +1,86 @@
+---
+// Next case (Metalab "Midjourney" "Next case study"): a giant grey ticker "Próximo case •" runs behind a centred
+// portrait card of the next case (by `order`, the last wraps to the first) with its name below. The ticker slides
+// sideways and drifts on scroll; over the card the pointer becomes a 96 px circle with an arrow (Metalab FOCUS cursor).
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { caseHref, caseLine, getCases } from '@/components/sections/cases/case-meta';
+import { caseCopy } from '@/components/sections/case-hero/case-copy';
+import { path, useTranslations } from '@/i18n/utils';
+import type { Lang } from '@/i18n/routes';
+
+interface Props {
+  lang: Lang;
+  entry: CollectionEntry<'cases'>;
+}
+
+const { lang, entry } = Astro.props;
+const t = useTranslations(lang);
+const copy = caseCopy[lang];
+const cases = await getCases(lang);
+const i = cases.findIndex((c) => c.id === entry.id);
+const next = cases[(i + 1) % cases.length];
+const word = `${t.common.nextCase} •`;
+---
+
+{
+  next && next.id !== entry.id && (
+    <section id="case-proximo" aria-labelledby="case-proximo-title" data-case-next class="relative overflow-clip section-y">
+      <h2 id="case-proximo-title" class="sr-only">
+        {t.common.nextCase}
+      </h2>
+
+      <div aria-hidden="true" data-ticker-wrap class="pointer-events-none absolute inset-x-0 top-[42%] -translate-y-1/2">
+        <div data-ticker class="flex w-max">
+          {[0, 1, 2, 3].map(() => (
+            <span class="ghost-word pr-[0.25em]" style="opacity:0.28" data-ghost={word} />
+          ))}
+        </div>
+      </div>
+
+      <div class="bleed-container relative flex flex-col items-center">
+        <a href={caseHref(next, lang)} data-next-card class="group flex w-[min(72vw,449px)] flex-col gap-5 md:w-[31vw]">
+          <div class="relative aspect-[449/727] overflow-hidden rounded-[4px] bg-moss">
+            <Image
+              src={next.data.cover}
+              alt=""
+              widths={[480, 720, 960, 1280]}
+              sizes="(min-width: 768px) 60vw, 140vw"
+              class="absolute top-[16%] left-[12%] w-[190%] max-w-none rounded-[6px] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-x-[3%]"
+            />
+          </div>
+          <div class="flex flex-col gap-1">
+            <p class="type-sub">{next.data.client}</p>
+            <p class="type-small text-muted-foreground">{caseLine(next)}</p>
+          </div>
+        </a>
+
+        <a href={path('cases', lang)} class="type-body group mt-12 inline-flex items-center gap-2 underline-offset-4 hover:underline">
+          {copy.allCases}
+          <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+        </a>
+      </div>
+
+      <span aria-hidden="true" data-next-cursor class="pointer-events-none fixed top-0 left-0 z-50 -mt-12 -ml-12 hidden size-24 items-center justify-center rounded-full bg-foreground text-background [@media(pointer:fine)]:flex">
+        <ArrowUpRight size={28} />
+      </span>
+    </section>
+  )
+}
+
+<script>
+  import gsap from 'gsap';
+  import { followCursor, reduced } from '@/components/sections/case-hero/motion';
+
+  const root = document.querySelector<HTMLElement>('[data-case-next]');
+  if (root) {
+    followCursor(root.querySelector<HTMLElement>('[data-next-cursor]'), root.querySelectorAll<HTMLElement>('[data-next-card]'));
+    const ticker = root.querySelector<HTMLElement>('[data-ticker]');
+    if (ticker && !reduced()) {
+      const st = { trigger: root, start: 'top bottom', end: 'bottom top', scrub: true };
+      gsap.fromTo(ticker, { xPercent: 0 }, { xPercent: -25, ease: 'none', scrollTrigger: st });
+      gsap.fromTo(root.querySelector('[data-ticker-wrap]'), { y: 120 }, { y: -120, ease: 'none', scrollTrigger: { ...st } });
+    }
+  }
+</script>

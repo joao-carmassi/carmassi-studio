@@ -1,0 +1,84 @@
+---
+// Case screens (Metalab "Midjourney" chapters "Sweating the details" / "Prototyping the possibilities"): label +
+// statement from column 2, two half-width panels side by side (screen inset on a coloured ground), then wider screens
+// with a side note. Screens = captures of the live site (src/assets/cases/<slug>/); screens[0] is already used by
+// case-historia, so this section starts at screens[1] and is skipped when there are none left.
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { caseCopy } from '@/components/sections/case-hero/case-copy';
+import type { Lang } from '@/i18n/routes';
+import { htmlLang } from '@/i18n/routes';
+
+interface Props {
+  lang: Lang;
+  entry: CollectionEntry<'cases'>;
+}
+
+const { lang, entry } = Astro.props;
+const copy = caseCopy[lang];
+const { screens } = entry.data;
+const rest = screens.slice(1);
+const pair = rest.slice(0, 2);
+const wide = rest.slice(2);
+const statement = screens.length ? `${new Intl.ListFormat(htmlLang[lang], { type: 'conjunction' }).format(screens.map((s) => s.caption))}.` : '';
+const grounds = ['bg-moss', 'bg-graphite-2'];
+---
+
+{
+  rest.length > 0 && (
+    <section id="case-telas" aria-labelledby="case-telas-title" data-case-screens class="pb-(--section-y)">
+      <div class="bleed-container grid gap-x-6 lg:grid-cols-6">
+        <div class="lg:col-span-3 lg:col-start-2">
+          <h2 id="case-telas-title" data-fade class="type-body text-foreground">
+            {copy.screensTitle}
+          </h2>
+          <p data-fade class="type-sub mt-6">
+            {statement}
+          </p>
+        </div>
+      </div>
+
+      <div class="bleed-container mt-[clamp(3.5rem,8vw,7rem)] grid gap-6 md:grid-cols-2">
+        {pair.map((s, i) => (
+          <figure class="flex flex-col gap-4">
+            <div data-reveal class:list={['relative aspect-[684/677] overflow-hidden rounded-[4px]', grounds[i % 2]]}>
+              <div data-reveal-inner class="absolute inset-0 origin-center">
+                <Image
+                  src={s.src}
+                  alt={s.alt}
+                  widths={[480, 720, 960, 1280]}
+                  sizes="(min-width: 768px) 60vw, 120vw"
+                  class:list={['absolute top-[14%] w-[118%] max-w-none rounded-[6px] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]', i % 2 ? 'right-[12%]' : 'left-[12%]']}
+                />
+              </div>
+            </div>
+            <figcaption data-fade class="type-small max-w-[36ch] text-muted-foreground">
+              <span class="text-foreground">{s.caption}</span> · {s.alt}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+
+      {wide.map((s, i) => (
+        <div class="bleed-container mt-[clamp(3.5rem,8vw,7rem)] grid gap-x-6 gap-y-4 lg:grid-cols-6">
+          <figure class:list={['lg:col-span-5', i % 2 ? 'lg:col-start-1' : 'lg:col-start-2']}>
+            <div data-reveal class="overflow-hidden rounded-[4px] bg-muted">
+              <div data-reveal-inner class="origin-center">
+                <Image src={s.src} alt={s.alt} widths={[640, 960, 1280, 1600, 2000]} sizes="(min-width: 1024px) 80vw, 100vw" class="aspect-16/10 w-full object-cover object-top" />
+              </div>
+            </div>
+          </figure>
+          <p data-fade class:list={['type-body lg:col-span-1 lg:row-start-1 lg:self-end', i % 2 ? 'lg:col-start-6' : 'lg:col-start-1']}>
+            <span class="block text-foreground">{s.caption}</span>
+            <span class="text-muted-foreground">{s.alt}</span>
+          </p>
+        </div>
+      ))}
+    </section>
+  )
+}
+
+<script>
+  import { caseReveal } from '@/components/sections/case-hero/motion';
+  caseReveal(document.querySelector('[data-case-screens]'));
+</script>

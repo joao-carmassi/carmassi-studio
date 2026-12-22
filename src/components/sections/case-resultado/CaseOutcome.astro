@@ -1,0 +1,55 @@
+---
+// Case outcome (Metalab "Midjourney" "Shipping work to millions"): heading + "Outcomes" row (label left, text right)
+// on a centred 10-of-12 grid, then hairline rows with a large figure and a small label. Numbers stay hidden until
+// the client confirms them (resultConfirmed), so the rows list what was built (tags) instead of invented figures.
+import type { CollectionEntry } from 'astro:content';
+import { caseCopy } from '@/components/sections/case-hero/case-copy';
+import { useTranslations } from '@/i18n/utils';
+import type { Lang } from '@/i18n/routes';
+
+interface Props {
+  lang: Lang;
+  entry: CollectionEntry<'cases'>;
+}
+
+const { lang, entry } = Astro.props;
+const copy = caseCopy[lang];
+const t = useTranslations(lang);
+const { result, resultConfirmed, summary, tags } = entry.data;
+---
+
+<section id="case-resultado" aria-labelledby="case-resultado-title" data-case-outcome class="section-y">
+  <div class="bleed-container grid gap-x-6 lg:grid-cols-12">
+    <div class="lg:col-span-10 lg:col-start-2">
+      <h2 id="case-resultado-title" data-fade class="type-section max-w-[18ch]">{resultConfirmed ? result : t.common.resultPending}</h2>
+
+      <div class="mt-[clamp(3rem,7vw,6rem)] grid gap-4 border-b border-border pb-[clamp(2.5rem,5vw,4rem)] md:grid-cols-2 md:gap-6">
+        <p data-fade class="type-body text-foreground">{copy.result}</p>
+        <div data-fade class="flex max-w-[46ch] flex-col gap-3">
+          <p class="type-body">{resultConfirmed ? summary : result}</p>
+          {!resultConfirmed && <p class="type-small text-muted-foreground">{copy.resultNote}</p>}
+        </div>
+      </div>
+
+      {
+        tags.length > 0 && (
+          <ol aria-label={copy.built} class="md:ml-[50%]">
+            {tags.map((tag, i) => (
+              <li data-fade class="grid grid-cols-[1fr_auto] items-baseline gap-6 border-b border-border py-[clamp(1.5rem,3.5vw,3.25rem)] md:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
+                <span class="type-section md:text-right">{tag}</span>
+                <span class="type-small tabular-nums text-muted-foreground">
+                  {i === 0 ? copy.built : String(i + 1).padStart(2, '0')}
+                </span>
+              </li>
+            ))}
+          </ol>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  import { caseReveal } from '@/components/sections/case-hero/motion';
+  caseReveal(document.querySelector('[data-case-outcome]'));
+</script>

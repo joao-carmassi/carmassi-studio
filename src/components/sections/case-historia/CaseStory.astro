@@ -1,0 +1,48 @@
+---
+// Case story (Metalab "Midjourney": "Introduction" + first chapter). Intro label + the problem as a large statement
+// over 5 of 6 columns; then a chapter: label + short statement (what was built) from column 2, a 5-column screen
+// that opens top -> bottom on scroll, and the long solution text as a small side note in column 1.
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { caseCopy } from '@/components/sections/case-hero/case-copy';
+import type { Lang } from '@/i18n/routes';
+
+interface Props {
+  lang: Lang;
+  entry: CollectionEntry<'cases'>;
+}
+
+const { lang, entry } = Astro.props;
+const copy = caseCopy[lang];
+const { cover, coverAlt, screens, problem, solution, summary } = entry.data;
+const media = screens[0] ? { src: screens[0].src, alt: screens[0].alt } : { src: cover, alt: coverAlt };
+---
+
+<section id="case-historia" aria-labelledby="case-historia-title" data-case-story class="section-y">
+  <div class="bleed-container grid gap-x-6 lg:grid-cols-6">
+    <h2 id="case-historia-title" data-fade class="type-body text-foreground lg:col-span-5">{copy.problem}</h2>
+    <p data-fade class="type-section mt-6 lg:col-span-5">{problem}</p>
+  </div>
+
+  <div class="bleed-container mt-(--section-y) grid gap-x-6 gap-y-10 lg:grid-cols-6">
+    <div class="lg:col-span-3 lg:col-start-2">
+      <h2 data-fade class="type-body text-foreground">{copy.solution}</h2>
+      <p data-fade class="type-sub mt-6">{summary}</p>
+    </div>
+
+    <figure class="lg:col-span-5 lg:col-start-2 lg:row-start-2 lg:mt-[clamp(4rem,8vw,7rem)]">
+      <div data-reveal class="overflow-hidden rounded-[4px] bg-muted">
+        <div data-reveal-inner class="origin-center">
+          <Image src={media.src} alt={media.alt} widths={[640, 960, 1280, 1600, 2000]} sizes="(min-width: 1024px) 80vw, 100vw" class="aspect-16/10 w-full object-cover object-top" />
+        </div>
+      </div>
+    </figure>
+
+    <p data-fade class="type-body text-foreground lg:col-span-1 lg:col-start-1 lg:row-start-2 lg:self-end">{solution}</p>
+  </div>
+</section>
+
+<script>
+  import { caseReveal } from '@/components/sections/case-hero/motion';
+  caseReveal(document.querySelector('[data-case-story]'));
+</script>
