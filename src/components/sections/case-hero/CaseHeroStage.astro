@@ -1,0 +1,80 @@
+---
+// Case hero (Metalab "Midjourney" case study hero): full-bleed dark stage, giant client name top-left, a meta row of
+// labelled columns on a 6-column grid, then the cover full width: the client's site on a desktop monitor that rises
+// under the text as you scroll.
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { ArrowUpRight } from 'lucide-react';
+import { caseCopy } from './case-copy';
+import { caseServices } from '@/components/sections/cases/case-meta';
+import type { Lang } from '@/i18n/routes';
+
+interface Props {
+  lang: Lang;
+  entry: CollectionEntry<'cases'>;
+}
+
+const { lang, entry } = Astro.props;
+const copy = caseCopy[lang];
+const { client, cover, coverAlt, url, year, segment, kind } = entry.data;
+const host = new URL(url).hostname.replace(/^www\./, '');
+const meta = [
+  { label: copy.segment, value: segment, span: 'lg:col-span-3' },
+  { label: copy.services, value: caseServices(entry, lang), span: 'lg:col-span-1' },
+  { label: year ? copy.year : copy.kind, value: year ? String(year) : copy.kinds[kind], span: 'lg:col-span-1' },
+];
+---
+
+<section id="case-hero" aria-labelledby="case-hero-title" data-case-hero class="stage stage-bleed overflow-clip">
+  <div class="bleed-container pt-[calc(var(--nav-top)+var(--nav-h)+clamp(3rem,6vw,5.5rem))]">
+    <h1 id="case-hero-title" data-hero-in class="type-display max-w-[16ch]">{client}</h1>
+
+    <dl data-hero-in class="mt-[clamp(2.5rem,5vw,4.5rem)] grid grid-cols-2 gap-x-6 gap-y-6 pb-[clamp(1.75rem,2vw,1.75rem)] lg:grid-cols-6">
+      {
+        meta.map((m) => (
+          <div class:list={['flex flex-col gap-0.5', m.span]}>
+            <dt class="type-body text-foreground">{m.label}</dt>
+            <dd class="type-body text-muted-foreground">{m.value}</dd>
+          </div>
+        ))
+      }
+      <div class="flex flex-col gap-0.5 lg:col-span-1">
+        <dt class="type-body text-foreground">{copy.site}</dt>
+        <dd class="type-body">
+          <a href={url} target="_blank" rel="noopener" class="group inline-flex items-center gap-1 text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline">
+            {host}
+            <ArrowUpRight size={16} aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+        </dd>
+      </div>
+    </dl>
+  </div>
+
+  <!-- Cover: the site on a monitor over a graphite light falloff (Metalab's monitor video, as a still). -->
+  <div class="relative flex h-[max(58vw,22rem)] justify-center overflow-clip bg-[radial-gradient(120%_90%_at_0%_0%,#3b4236_0%,#161a14_45%,#0a0c09_75%)] [perspective:1600px]">
+    <div class="absolute top-[14%] left-1/2 w-[min(78vw,980px)] max-md:-translate-x-1/2 md:w-[54vw] md:[transform:translateX(-50%)_rotateY(-16deg)_rotateX(2deg)]">
+     <div data-hero-device>
+      <div class="rounded-[clamp(8px,1vw,16px)] bg-[linear-gradient(160deg,#3a3f37,#0e100d_40%)] p-[1.1%] shadow-[0_60px_120px_-30px_rgba(0,0,0,0.9)] ring-1 ring-white/10">
+        <div class="overflow-hidden rounded-[clamp(3px,0.4vw,6px)] bg-black">
+          <Image src={cover} alt={coverAlt} widths={[640, 960, 1280, 1600]} sizes="(min-width: 768px) 54vw, 78vw" loading="eager" fetchpriority="high" class="block h-auto w-full" />
+        </div>
+      </div>
+      <div aria-hidden="true" class="mx-auto h-[clamp(3rem,9vw,8rem)] w-[18%] bg-[linear-gradient(90deg,#1c1f1a,#3a3f37_45%,#141612)]"></div>
+      <div aria-hidden="true" class="mx-auto h-[clamp(0.5rem,1vw,1rem)] w-[38%] rounded-t-md bg-[linear-gradient(180deg,#3a3f37,#111310)]"></div>
+     </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { reduced } from './motion';
+
+  const root = document.querySelector<HTMLElement>('[data-case-hero]');
+  const device = root?.querySelector<HTMLElement>('[data-hero-device]');
+  if (root && device && !reduced()) {
+    gsap.from(root.querySelectorAll('[data-hero-in]'), { opacity: 0, y: 24, duration: 1, ease: 'power3.out', stagger: 0.1, clearProps: 'transform' });
+    // The monitor rises under the text while the hero scrolls away (no pin).
+    gsap.fromTo(device, { yPercent: 8 }, { yPercent: -10, ease: 'none', scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: true } });
+  }
+</script>

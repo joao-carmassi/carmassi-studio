@@ -3,6 +3,13 @@ import type { Lang } from '@/i18n/routes';
 /** Draft copy of the cases index and case pages (blueprint titles, to review with the client). Shared by the 5 case section folders. */
 export const caseCopy = {
   pt: {
+    segment: 'Segmento',
+    services: 'Serviços',
+    kind: 'Tipo',
+    kinds: { cliente: 'Cliente', 'projeto-modelo': 'Projeto modelo' },
+    site: 'Site',
+    viewCase: 'Ver case',
+    count: 'cases',
     listTitle: 'Problemas que já resolvemos',
     listLead: 'Cada case conta o problema, o que construímos e o que mudou.',
     filterLabel: 'Filtrar cases por serviço',
@@ -22,6 +29,13 @@ export const caseCopy = {
     allCases: 'Todos os cases',
   },
   en: {
+    segment: 'Segment',
+    services: 'Services',
+    kind: 'Type',
+    kinds: { cliente: 'Client', 'projeto-modelo': 'Model project' },
+    site: 'Website',
+    viewCase: 'View case',
+    count: 'cases',
     listTitle: 'Problems we have already solved',
     listLead: 'Each case tells the problem, what we built and what changed.',
     filterLabel: 'Filter cases by service',
@@ -41,6 +55,13 @@ export const caseCopy = {
     allCases: 'All cases',
   },
   es: {
+    segment: 'Segmento',
+    services: 'Servicios',
+    kind: 'Tipo',
+    kinds: { cliente: 'Cliente', 'projeto-modelo': 'Proyecto modelo' },
+    site: 'Sitio',
+    viewCase: 'Ver caso',
+    count: 'casos',
     listTitle: 'Problemas que ya resolvimos',
     listLead: 'Cada caso cuenta el problema, lo que construimos y lo que cambió.',
     filterLabel: 'Filtrar casos por servicio',

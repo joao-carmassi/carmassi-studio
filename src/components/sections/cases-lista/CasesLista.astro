@@ -1,41 +1,166 @@
 ---
-// /cases index (blueprint "cases-lista"): H1 + lead, glass filter chips, 3-column grid of CaseCards (Linear "Now" look).
+// /cases index (Clay "Work", clay.global/work): H1 left, a small vertical filter list with counts top-right, then big
+// covers in Clay's rhythm (wide left · pair · wide right · pair) with client, one line and service tags under each.
+// Hover: cover scales to 1.029, a second screen fades in over it, a "Ver case" label follows the pointer.
+import { Image } from 'astro:assets';
 import SectionHeader from '@/components/site/SectionHeader.astro';
-import CaseCard from '@/components/sections/cases/CaseCard.astro';
-import { getCases } from '@/components/sections/cases/case-meta';
+import { Badge } from '@/components/ui/badge';
+import { caseHref, caseLine, getCases, isModel } from '@/components/sections/cases/case-meta';
 import { caseCopy } from '@/components/sections/case-hero/case-copy';
-import CasesFilter from './CasesFilter';
+import { useTranslations } from '@/i18n/utils';
 import type { Lang } from '@/i18n/routes';
+import { shapes } from './layout';
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
+const t = useTranslations(lang);
 const copy = caseCopy[lang];
 const cases = await getCases(lang);
 const services = (['web', 'seo', 'apps'] as const).filter((s) => cases.some((c) => c.data.services.includes(s)));
-const options = [{ value: 'all', label: copy.filterAll }, ...services.map((s) => ({ value: s, label: copy.filters[s] }))];
+const filters = [
+  { value: 'all', label: copy.filterAll, count: cases.length },
+  ...services.map((s) => ({ value: s, label: copy.filters[s], count: cases.filter((c) => c.data.services.includes(s)).length })),
+];
+const shape = shapes(cases.length);
+const grounds = ['bg-moss', 'bg-graphite-2'];
 ---
 
-<section id="cases-lista" aria-labelledby="cases-lista-title" class="relative pt-[calc(var(--nav-top)+var(--nav-h)+var(--section-y))] pb-(--section-y)">
-  <div aria-hidden="true" class="pointer-events-none absolute top-[calc(var(--nav-top)+var(--nav-h)+8rem)] left-[8%] -z-10 h-56 w-[min(34rem,70vw)] rounded-full bg-lime/30 blur-3xl dark:bg-lime/15"></div>
-
-  <SectionHeader id="cases-lista-title" as="h1" title={copy.listTitle} intro={copy.listLead} />
-
-  <div class="site-container mb-12">
-    <CasesFilter client:load options={options} label={copy.filterLabel} target="#cases-grid" />
-  </div>
+<section id="cases-lista" aria-labelledby="cases-lista-title" data-cases-list class="pt-[calc(var(--nav-top)+var(--nav-h)+var(--section-y))] pb-(--section-y)">
+  <SectionHeader id="cases-lista-title" as="h1" title={copy.listTitle} intro={copy.listLead} class="md:items-start! [&_h1]:max-w-[14ch]">
+    <ul slot="aside" aria-label={copy.filterLabel} class="flex flex-wrap gap-x-5 gap-y-1 md:flex-col md:pt-3">
+      {
+        filters.map((f) => (
+          <li>
+            <button
+              type="button"
+              data-filter={f.value}
+              aria-pressed={f.value === 'all' ? 'true' : 'false'}
+              class="type-lead group relative inline-flex items-start gap-1 text-muted-foreground transition-colors hover:text-foreground aria-pressed:text-foreground"
+            >
+              <span aria-hidden="true" class="absolute top-0 -left-4 opacity-0 transition-opacity group-aria-pressed:opacity-100">•</span>
+              {f.label}
+              <sup class="type-small tabular-nums">{f.count}</sup>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </SectionHeader>
 
   <div class="site-container">
-    <div class="overflow-clip">
-      <div id="cases-grid" class="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:-ml-8 lg:grid-cols-3">
-        {
-          cases.map((c, i) => (
-            <CaseCard entry={c} lang={lang} as="h2" eager={i < 3} class="lg:border-l lg:border-border lg:pl-8 [&[hidden]]:hidden" />
-          ))
-        }
-      </div>
-    </div>
+    <ul data-cases-grid class="flex flex-wrap items-start justify-between gap-y-[clamp(3.5rem,7vw,6.5rem)]">
+      {
+        cases.map((c, i) => {
+          const second = c.data.screens[0] ?? c.data.screens[1];
+          const wide = shape[i].startsWith('wide');
+          return (
+            <li
+              data-shape={shape[i]}
+              data-service={c.data.services.join(' ')}
+              class="w-full lg:data-[shape=pair-l]:mt-[16%] lg:data-[shape=pair-l]:w-[45.6%] lg:data-[shape=pair-r]:w-[45.6%] lg:data-[shape=wide-l]:mr-auto lg:data-[shape=wide-l]:w-[87%] lg:data-[shape=wide-r]:ml-auto lg:data-[shape=wide-r]:w-[87%] [&[hidden]]:hidden"
+            >
+              <article class="group relative">
+                <a href={caseHref(c, lang)} data-case-link class="block focus-visible:outline-none">
+                  <div data-media class="overflow-hidden rounded-[2px] transition-shadow duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:shadow-[0_40px_90px_-40px_color-mix(in_oklab,var(--primary)_70%,transparent)] group-focus-within:ring-2 group-focus-within:ring-ring">
+                    <div
+                      class:list={[
+                        'relative transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.029]',
+                        wide ? 'aspect-video' : shape[i] === 'pair-l' ? 'aspect-square' : 'aspect-[4/5]',
+                        !wide && grounds[i % 2],
+                      ]}
+                    >
+                      <div data-parallax class:list={['absolute inset-0', wide && 'scale-110']}>
+                        {wide ? (
+                          <>
+                            <Image src={c.data.cover} alt={c.data.coverAlt} widths={[640, 960, 1280, 1600]} sizes="(min-width: 1024px) 80vw, 100vw" loading={i < 2 ? 'eager' : 'lazy'} class="absolute inset-0 h-full w-full object-cover object-top" />
+                            {second && (
+                              <Image src={second.src} alt="" widths={[640, 960, 1280, 1600]} sizes="(min-width: 1024px) 80vw, 100vw" class="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-opacity duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100" />
+                            )}
+                          </>
+                        ) : (
+                          <div class="absolute top-[16%] left-[10%] w-[160%] overflow-hidden rounded-[6px] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]">
+                            <Image src={c.data.cover} alt={c.data.coverAlt} widths={[640, 960, 1280]} sizes="(min-width: 1024px) 70vw, 150vw" loading={i < 2 ? 'eager' : 'lazy'} class="block w-full" />
+                            {second && (
+                              <Image src={second.src} alt="" widths={[640, 960, 1280]} sizes="(min-width: 1024px) 70vw, 150vw" class="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-opacity duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100" />
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mt-5 flex flex-col gap-2">
+                    <h2 class="type-sub flex items-center gap-3">
+                      {c.data.client}
+                      {isModel(c) && <Badge>{t.common.model}</Badge>}
+                    </h2>
+                    <p class="type-body max-w-[60ch]">{caseLine(c)}</p>
+                    <ul class="type-body flex flex-wrap text-muted-foreground" aria-label={copy.built}>
+                      {c.data.tags.map((tag, k) => (
+                        <li>
+                          {k > 0 && (
+                            <span aria-hidden="true" class="px-3">
+                              ·
+                            </span>
+                          )}
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </a>
+              </article>
+            </li>
+          );
+        })
+      }
+    </ul>
   </div>
+
+  <span aria-hidden="true" data-list-cursor class="type-lead pointer-events-none fixed top-0 left-0 z-50 hidden rounded-[2px] bg-graphite px-3 py-2 whitespace-nowrap text-paper [@media(pointer:fine)]:block">
+    {copy.viewCase}
+  </span>
 </section>
+
+<script>
+  import gsap from 'gsap';
+  import { Flip } from 'gsap/Flip';
+  import { followCursor, reduced } from '@/components/sections/case-hero/motion';
+  import { shapes } from './layout';
+
+  gsap.registerPlugin(Flip);
+  const root = document.querySelector<HTMLElement>('[data-cases-list]');
+  if (root) {
+    const items = Array.from(root.querySelectorAll<HTMLElement>('[data-cases-grid] > li'));
+    // The label sits just right of the pointer, like Clay's "View case study".
+    const cursor = root.querySelector<HTMLElement>('[data-list-cursor]');
+    if (cursor) cursor.style.translate = '14px 14px';
+    followCursor(cursor, root.querySelectorAll<HTMLElement>('[data-media]'));
+
+    if (!reduced()) {
+      items.forEach((li) => {
+        const media = li.querySelector('[data-media]');
+        const layer = li.querySelector('[data-parallax]');
+        gsap.from(media, { y: 80, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: li, start: 'top 92%', once: true } });
+        // Covers drift a little slower than the page (Clay's parallax-like offset).
+        if (layer) gsap.fromTo(layer, { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: li, start: 'top bottom', end: 'bottom top', scrub: true } });
+      });
+    }
+
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        const value = b.dataset.filter!;
+        buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        const state = reduced() ? null : Flip.getState(items);
+        items.forEach((li) => (li.hidden = value !== 'all' && !li.dataset.service?.split(' ').includes(value)));
+        const visible = items.filter((li) => !li.hidden);
+        shapes(visible.length).forEach((s, i) => (visible[i].dataset.shape = s));
+        if (state) Flip.from(state, { duration: 0.7, ease: 'expo.out', absolute: true, onEnter: (els) => gsap.fromTo(els, { opacity: 0 }, { opacity: 1, duration: 0.5 }) });
+      }),
+    );
+  }
+</script>

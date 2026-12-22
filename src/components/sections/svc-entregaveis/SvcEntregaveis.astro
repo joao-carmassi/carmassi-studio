@@ -1,34 +1,127 @@
 ---
-// Service deliverables (blueprint svc-entregaveis): the home ServiceStage with the service's deliverables as rows.
+// Service deliverables (Webflow SEO feature page "All the power you need, without plugins", #learn-more):
+// H2 + lead on top, then one ~720 px row per deliverable: text left (H3 + why + small link to the case that shows it),
+// a product screen right that stays put while the rows pass and swaps per row with a clip-path wipe.
+// Screens = covers and captured screens of the service's related cases. Below lg: each row shows its own screen, no sticky.
 import type { CollectionEntry } from 'astro:content';
-import ServiceStage from '@/components/sections/servicos/ServiceStage.astro';
-import type { ServiceRow } from '@/components/sections/servicos/ServiceRows';
-import { relatedImages, svcCopy } from '@/components/sections/svc-hero/copy';
+import { Image } from 'astro:assets';
+import { ArrowRight } from 'lucide-react';
+import SectionHeader from '@/components/site/SectionHeader.astro';
+import { caseHref, getCases } from '@/components/sections/cases/case-meta';
 import type { Lang } from '@/i18n/routes';
-import { contactAnchor, useTranslations } from '@/i18n/utils';
 
 interface Props {
   lang: Lang;
   service: CollectionEntry<'services'>;
 }
 
+const copy = {
+  pt: { title: 'O que você recebe.', see: 'Ver no case' },
+  en: { title: 'What you get.', see: 'See it in the case' },
+  es: { title: 'Lo que recibes.', see: 'Verlo en el caso' },
+} satisfies Record<Lang, Record<string, string>>;
+
 const { lang, service } = Astro.props;
-const { deliverables, keywordH2 } = service.data;
-const imgs = await relatedImages(lang, service, deliverables.length, 900);
-const rows: ServiceRow[] = deliverables.map((d, i) => ({
-  id: `d${i}`,
-  title: d.title,
-  text: d.text,
-  caption: d.title,
-  media: { type: 'image', ...imgs[i] },
-}));
+const { deliverables, keywordH2, relatedCases } = service.data;
+const all = await getCases(lang);
+const cases = relatedCases.flatMap((k) => all.filter((c) => c.data.translationKey === k));
+// Interleave the cases' pictures (case A cover, case B cover, case A screen 1...) so neighbouring rows differ.
+const pool = Array.from({ length: Math.max(...cases.map((c) => c.data.screens.length + 1), 0) }, (_, j) =>
+  cases.flatMap((c) => {
+    const pics = [{ src: c.data.cover, alt: c.data.coverAlt, label: c.data.client }, ...c.data.screens.map((s) => ({ src: s.src, alt: s.alt, label: `${c.data.client} · ${s.caption}` }))];
+    return pics[j] ? [{ ...pics[j], href: caseHref(c, lang), client: c.data.client }] : [];
+  }),
+).flat();
+const rows = deliverables.map((d, i) => ({ ...d, pic: pool.length ? pool[i % pool.length] : undefined }));
 ---
 
-<ServiceStage
-  id="svc-entregaveis"
-  title={svcCopy[lang].receive}
-  intro={keywordH2[0]}
-  rows={rows}
-  labels={{}}
-  cta={{ label: useTranslations(lang).common.startProject, href: contactAnchor }}
-/>
+<section id="svc-entregaveis" aria-labelledby="svc-entregaveis-title" data-deliverables class="section-y">
+  <SectionHeader id="svc-entregaveis-title" title={copy[lang].title} intro={keywordH2[0]} class="[&_h2]:max-w-[14ch]" />
+
+  <div class="site-container">
+    <div class="relative grid gap-16 lg:grid-cols-2 lg:gap-6">
+      <ol class="flex flex-col gap-16 lg:gap-0">
+        {
+          rows.map((r, i) => (
+            <li data-row={i} class="flex flex-col gap-8 lg:min-h-[min(720px,80svh)] lg:justify-center">
+              <div class="flex max-w-[33rem] flex-col gap-4">
+                <h3 class="type-sub">{r.title}</h3>
+                <p class="type-body text-muted-foreground">{r.text}</p>
+                {r.pic && (
+                  <a href={r.pic.href} class="type-small group inline-flex w-fit items-center gap-1.5 text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-primary">
+                    {copy[lang].see} {r.pic.client}
+                    <ArrowRight size={14} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5" />
+                  </a>
+                )}
+              </div>
+              {r.pic && (
+                <div class="relative aspect-[527/612] overflow-hidden rounded-[8px] bg-graphite lg:hidden">
+                  <Image src={r.pic.src} alt={r.pic.alt} widths={[480, 720, 960]} sizes="150vw" class="absolute top-[12%] left-[10%] w-[150%] max-w-none rounded-[6px] ring-1 ring-white/10" />
+                  <span class="type-small absolute top-[5%] left-[6%] rounded-md bg-graphite-2 px-3 py-2 text-paper shadow-lg ring-1 ring-white/10">{r.pic.label}</span>
+                </div>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+
+      <!-- Sticky screen (lg+): one stacked picture per row; the active one is wiped in with clip-path. -->
+      <div aria-hidden="true" class="hidden lg:block">
+        <div class="sticky top-0 flex h-svh items-center justify-end">
+          <div class="relative aspect-[527/612] w-full max-w-[527px] overflow-hidden rounded-[8px] bg-graphite">
+            {
+              rows.map((r, i) =>
+                r.pic ? (
+                  <div data-shot={i} class="absolute inset-0" style={i === 0 ? '' : 'clip-path: inset(100% 0 0 0); opacity: 0'}>
+                    <Image src={r.pic.src} alt="" widths={[720, 960, 1280]} sizes="60vw" class="absolute top-[14%] left-[12%] w-[150%] max-w-none rounded-[6px] ring-1 ring-white/10" />
+                    <span class="type-small absolute top-[6%] left-[8%] rounded-md bg-graphite-2 px-3 py-2 text-paper shadow-lg ring-1 ring-white/10">{r.pic.label}</span>
+                  </div>
+                ) : null,
+              )
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { CustomEase } from 'gsap/CustomEase';
+
+  gsap.registerPlugin(ScrollTrigger, CustomEase);
+  const wipe = CustomEase.create('svc-wipe', '0.77,0,0.175,1');
+  const root = document.querySelector<HTMLElement>('[data-deliverables]');
+  if (root) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const shots = Array.from(root.querySelectorAll<HTMLElement>('[data-shot]'));
+    let current = 0;
+    const show = (next: number) => {
+      if (next === current || !shots[next]) return;
+      const down = next > current;
+      const inEl = shots[next];
+      const outEl = shots[current];
+      current = next;
+      // Webflow: clip-path wipe 0.45 s cubic-bezier(0.77,0,0.175,1) + opacity 0.3 s.
+      gsap.killTweensOf([inEl, outEl]);
+      shots.forEach((s) => (s.style.zIndex = s === inEl ? '2' : s === outEl ? '1' : '0'));
+      if (reduced) {
+        gsap.set(inEl, { clipPath: 'inset(0% 0 0% 0)', opacity: 1 });
+        gsap.set(outEl, { opacity: 0 });
+        return;
+      }
+      gsap.fromTo(inEl, { clipPath: down ? 'inset(100% 0 0% 0)' : 'inset(0% 0 100% 0)', opacity: 0 }, { clipPath: 'inset(0% 0 0% 0)', duration: 0.45, ease: wipe });
+      gsap.to(inEl, { opacity: 1, duration: 0.3, ease: 'power1.out' });
+      gsap.to(outEl, { opacity: 0, duration: 0.3, delay: 0.3, ease: 'power1.out' });
+    };
+    root.querySelectorAll<HTMLElement>('[data-row]').forEach((row) => {
+      ScrollTrigger.create({ trigger: row, start: 'top 50%', end: 'bottom 50%', onToggle: (s) => s.isActive && show(Number(row.dataset.row)) });
+    });
+    // Load: heading and lead scale in as they enter (Webflow: GSAP SplitText scale-in).
+    if (!reduced) {
+      gsap.from(root.querySelectorAll('h2, h2 + p'), { opacity: 0, scale: 0.94, y: 24, transformOrigin: '0% 100%', duration: 0.9, ease: 'power3.out', stagger: 0.08, scrollTrigger: { trigger: root, start: 'top 80%', once: true } });
+    }
+  }
+</script>

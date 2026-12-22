@@ -1,10 +1,11 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Layout from '@/layouts/Layout.astro';
-import CaseHero from '@/components/sections/case-hero/CaseHero.astro';
-import CaseHistoria from '@/components/sections/case-historia/CaseHistoria.astro';
-import CaseTelas from '@/components/sections/case-telas/CaseTelas.astro';
-import CaseProximo from '@/components/sections/case-proximo/CaseProximo.astro';
+import CaseHeroStage from '@/components/sections/case-hero/CaseHeroStage.astro';
+import CaseStory from '@/components/sections/case-historia/CaseStory.astro';
+import CaseScreens from '@/components/sections/case-telas/CaseScreens.astro';
+import CaseOutcome from '@/components/sections/case-resultado/CaseOutcome.astro';
+import CaseNext from '@/components/sections/case-proximo/CaseNext.astro';
 import type { Lang } from '@/i18n/routes';
 import { entrySlug, path, useTranslations } from '@/i18n/utils';
 import { entryAlternates } from '@/lib/content';
@@ -36,9 +37,11 @@ const og = await getImage({ src: cover, width: 1200, format: 'jpeg' });
   {...pageSeo(client, summary, here, { image: og.src, imageAlt: coverAlt })}
 >
   <main id="main">
-    <CaseHero lang={lang} entry={entry} />
-    <CaseHistoria lang={lang} entry={entry} />
-    <CaseTelas lang={lang} entry={entry} />
-    <CaseProximo lang={lang} entry={entry} />
+    <!-- Metalab case-study anatomy: hero + meta + cover, intro + chapter, screens, outcomes, next case. -->
+    <CaseHeroStage lang={lang} entry={entry} />
+    <CaseStory lang={lang} entry={entry} />
+    <CaseScreens lang={lang} entry={entry} />
+    <CaseOutcome lang={lang} entry={entry} />
+    <CaseNext lang={lang} entry={entry} />
   </main>
 </Layout>
