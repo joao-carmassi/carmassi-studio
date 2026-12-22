@@ -27,3 +27,14 @@ export const postMeta = (entry: CollectionEntry<'blog'>, lang: Lang): string[] =
 /** Grid of PostCards: hairline dividers between columns (md+) and rows, 1 column + horizontal dividers below md. */
 export const postGridClass =
   'grid md:-mx-6 md:grid-cols-3 [&>*]:border-border [&>*]:py-8 max-md:[&>*+*]:border-t md:[&>*]:px-6 md:[&>*:not(:nth-child(3n+1))]:border-l md:[&>*:nth-child(n+4)]:border-t';
+
+/** Data for a PostTiles tile (home blog, svc-posts). */
+export const postTile = (entry: CollectionEntry<'blog'>, lang: Lang) => ({
+  href: postHref(entry, lang),
+  title: entry.data.title,
+  label: useTranslations(lang).blogCategories[entry.data.category],
+  author: 'João Carmassi',
+  date: formatDate(entry.data.date, lang),
+  dateIso: entry.data.date.toISOString().slice(0, 10),
+  cover: coverSvg(entry.data.cover),
+});

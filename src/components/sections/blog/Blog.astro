@@ -1,11 +1,12 @@
 ---
+// Home "latest posts": Netguru "Explore insights for acceleration" (staggered tiles, parallax, counter-scale hover).
 import SectionHeader from '@/components/site/SectionHeader.astro';
 import type { Lang } from '@/i18n/routes';
 import { path, useTranslations } from '@/i18n/utils';
 import { getLocalized } from '@/lib/content';
 import { blogCopy } from './copy';
-import PostEntryCard from './PostEntryCard.astro';
-import { postGridClass } from './util';
+import PostTiles from './PostTiles';
+import { postTile } from './util';
 
 interface Props {
   lang: Lang;
@@ -16,15 +17,11 @@ const c = blogCopy(lang);
 const posts = (await getLocalized('blog', lang)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, 3);
 ---
 
-<section id="blog" aria-labelledby="blog-title" class="section-y">
-  <SectionHeader id="blog-title" title={c.homeTitle} intro={c.homeIntro}>
-    <a slot="aside" href={path('blog', lang)} class="type-small inline-flex items-center gap-1.5 text-foreground underline-offset-4 hover:underline">
-      {t.common.allPosts}<span aria-hidden="true">→</span>
-    </a>
+<section id="blog" aria-labelledby="blog-title" class="section-y overflow-x-clip">
+  <SectionHeader id="blog-title" title={c.homeTitle}>
+    <Fragment slot="title">{c.homeTitleLead}{' '}<span class="text-primary">{c.homeTitleEm}</span></Fragment>
   </SectionHeader>
   <div class="site-container">
-    <div class={postGridClass}>
-      {posts.map((entry) => <PostEntryCard lang={lang} entry={entry} />)}
-    </div>
+    <PostTiles client:load items={posts.map((p) => postTile(p, lang))} more={{ label: t.common.allPosts, href: path('blog', lang) }} />
   </div>
 </section>

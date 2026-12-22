@@ -1,4 +1,5 @@
 ---
+// Blog index (kept from round 1, per the person): now full screen width (bleed-container), plain CSS category chips.
 import SectionHeader from '@/components/site/SectionHeader.astro';
 import PostEntryCard from '@/components/sections/blog/PostEntryCard.astro';
 import { blogCopy } from '@/components/sections/blog/copy';
@@ -6,7 +7,6 @@ import { postGridClass } from '@/components/sections/blog/util';
 import { blogCategories, type BlogCategory, type Lang } from '@/i18n/routes';
 import { blogCategoryPath, path, useTranslations } from '@/i18n/utils';
 import { getLocalized } from '@/lib/content';
-import CategoryChips from './CategoryChips';
 
 interface Props {
   lang: Lang;
@@ -18,20 +18,31 @@ const t = useTranslations(lang);
 const c = blogCopy(lang);
 const all = (await getLocalized('blog', lang)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const posts = category ? all.filter((p) => p.data.category === category) : all;
+const current = category ?? 'all';
 const chips = [
   { key: 'all', label: c.all, href: path('blog', lang) },
   ...(Object.keys(blogCategories) as BlogCategory[]).map((k) => ({ key: k, label: t.blogCategories[k], href: blogCategoryPath(k, lang) })),
 ];
 ---
 
-<section id="blog-lista" aria-labelledby="blog-lista-title" class="relative isolate overflow-hidden pt-[calc(var(--nav-top)+var(--nav-h)+3rem)] pb-(--section-y)">
-  <!-- backdrop for the glass chips: soft lime blob, inline gradient (the glass can see it) -->
-  <div aria-hidden="true" class="pointer-events-none absolute -top-24 left-[-10%] -z-10 h-[420px] w-[70%] rounded-full" style="background: radial-gradient(closest-side, color-mix(in oklab, var(--primary) 22%, transparent), transparent)"></div>
-  <SectionHeader id="blog-lista-title" as="h1" title={category ? t.blogCategories[category] : c.listTitle} intro={c.listLead} />
-  <div class="site-container">
-    <div class="mb-12">
-      <CategoryChips client:load chips={chips} current={category ?? 'all'} label={c.categoryNav} />
-    </div>
+<section id="blog-lista" aria-labelledby="blog-lista-title" class="pt-[calc(var(--nav-top)+var(--nav-h)+3rem)] pb-(--section-y)">
+  <SectionHeader id="blog-lista-title" as="h1" width="bleed" title={category ? t.blogCategories[category] : c.listTitle} intro={c.listLead} />
+  <div class="bleed-container">
+    <nav aria-label={c.categoryNav} class="mb-12 max-w-full overflow-x-auto">
+      <ul class="inline-flex items-center gap-1 rounded-full bg-foreground/[0.05] p-1">
+        {chips.map((chip) => (
+          <li>
+            <a
+              href={chip.href}
+              aria-current={chip.key === current ? 'page' : undefined}
+              class="type-small inline-flex h-10 items-center rounded-full px-4 whitespace-nowrap text-muted-foreground outline-none transition-colors duration-200 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:bg-card aria-[current=page]:text-foreground aria-[current=page]:shadow-sm"
+            >
+              {chip.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
     {posts.length > 0 ? (
       <div class={postGridClass}>
         {posts.map((entry) => <PostEntryCard lang={lang} entry={entry} as="h2" />)}

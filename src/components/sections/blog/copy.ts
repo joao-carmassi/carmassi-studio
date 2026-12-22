@@ -4,6 +4,8 @@ import type { Lang } from '@/i18n/routes';
 const copy = {
   pt: {
     homeTitle: 'Antes de contratar, leia isto',
+    homeTitleLead: 'Antes de contratar,',
+    homeTitleEm: 'leia isto',
     homeIntro: 'Preço, SEO e o que um site precisa ter, sem jargão.',
     all: 'Todos',
     categoryNav: 'Categorias do blog',
@@ -24,6 +26,8 @@ const copy = {
   },
   en: {
     homeTitle: 'Read this before you hire',
+    homeTitleLead: 'Read this',
+    homeTitleEm: 'before you hire',
     homeIntro: 'Price, SEO and what a website needs, with no jargon.',
     all: 'All',
     categoryNav: 'Blog categories',
@@ -44,6 +48,8 @@ const copy = {
   },
   es: {
     homeTitle: 'Antes de contratar, lee esto',
+    homeTitleLead: 'Antes de contratar,',
+    homeTitleEm: 'lee esto',
     homeIntro: 'Precio, SEO y lo que necesita un sitio, sin jerga.',
     all: 'Todos',
     categoryNav: 'Categorías del blog',
