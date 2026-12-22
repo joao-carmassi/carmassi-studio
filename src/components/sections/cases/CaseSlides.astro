@@ -1,0 +1,333 @@
+---
+// Full-bleed pinned case slideshow (clone of Halo Lab "case study" slides, halo-lab.com section.mod--case-study).
+// Measured at 1440x900: a sticky 100vh slide in a track of 100vh + 50vh per case; the slide index is
+// floor(progress * n). New background wipes up (clip-path inset(100% 0 0) -> inset(0), 0.8 s ease); texts move in
+// from +35vh with opacity (0.6 s), title clip reveal 0.6 s, tags/line fade 0.4 s; counter digits roll 0.6 s.
+// Hover: a "Ver case" preview card follows the cursor (it returns to the centre over the texts), the preview wipes
+// open (0.6 s) and swaps per case (clip inset(50% 0) -> 0); the text link shows an arrow and a "Ver case" line.
+// Used by home "cases" and svc-cases.
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { ArrowRight } from 'lucide-react';
+import SectionHeader from '@/components/site/SectionHeader.astro';
+import ModelBadge from './ModelBadge';
+import { caseHref, caseLine, casesCopy } from './case-meta';
+import type { Lang } from '@/i18n/routes';
+import { path, useTranslations } from '@/i18n/utils';
+
+interface Props {
+  /** The <section id>. */
+  id: string;
+  title: string;
+  lang: Lang;
+  cases: CollectionEntry<'cases'>[];
+}
+
+const { id, title, lang, cases } = Astro.props;
+const t = useTranslations(lang);
+const copy = casesCopy[lang];
+const n = cases.length;
+const pad = (i: number) => String(i).padStart(2, '0');
+const tags = (c: CollectionEntry<'cases'>) => [c.data.segment.split(' · ')[0], ...c.data.services.map((s) => t.services[s].name)];
+---
+
+<section id={id} aria-labelledby={`${id}-title`} class="stage stage-bleed relative">
+  <div class="pt-(--section-y)">
+    <SectionHeader width="bleed" id={`${id}-title`} title={title}>
+      <a slot="aside" href={path('cases', lang)} class="type-body group inline-flex items-center gap-2 text-foreground underline-offset-4 hover:underline">
+        {t.common.allCases}
+        <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+      </a>
+    </SectionHeader>
+  </div>
+
+  <div data-cs data-n={n} class="relative" style={`height: calc(100svh + ${n} * 50svh)`}>
+    <div data-cs-frame class="cs-frame sticky top-0 h-svh overflow-hidden" aria-roledescription="carousel" aria-label={copy.label}>
+      {
+        cases.map((c, i) => (
+          <div data-cs-bg class="cs-bg absolute inset-0" data-on={i === 0 ? '' : undefined}>
+            <Image
+              src={c.data.screens[0]?.src ?? c.data.cover}
+              alt=""
+              widths={[640, 960, 1440]}
+              sizes="100vw"
+              loading={i === 0 ? 'eager' : 'lazy'}
+              class="size-full object-cover object-top"
+            />
+          </div>
+        ))
+      }
+      <div aria-hidden="true" class="absolute inset-0 bg-graphite/80 md:bg-graphite/70" />
+      <div aria-hidden="true" class="absolute inset-y-0 left-0 w-full bg-linear-to-r from-graphite/70 to-transparent md:w-1/2" />
+
+      <a data-cs-screen href={caseHref(cases[0], lang)} tabindex="-1" aria-hidden="true" class="cs-screen absolute inset-0" />
+
+      <div class="bleed-container pointer-events-none absolute inset-0 flex items-center">
+        <ol class="grid w-full max-w-[21rem]">
+          {
+            cases.map((c, i) => (
+              <li data-cs-text data-state={i === 0 ? 'on' : 'next'} class="cs-text col-start-1 row-start-1">
+                <a href={caseHref(c, lang)} data-i={i} class="cs-link group/cs pointer-events-auto flex flex-col items-start gap-3 outline-offset-8">
+                  <div class="cs-title flex items-center gap-3">
+                    <h3 class="type-sub">{c.data.client}</h3>
+                    <span class="cs-arrow block overflow-hidden" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" class="size-4">
+                        <path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" />
+                      </svg>
+                    </span>
+                    {c.data.kind === 'projeto-modelo' && <ModelBadge label={t.common.model} />}
+                  </div>
+                  <span class="cs-fade type-body flex flex-wrap gap-x-2 text-foreground">
+                    {tags(c).map((tag, k) => (
+                      <>
+                        {k > 0 && (
+                          <span aria-hidden="true" class="text-muted-foreground">
+                            ·
+                          </span>
+                        )}
+                        <span>{tag}</span>
+                      </>
+                    ))}
+                  </span>
+                  <span class="cs-fade type-body text-foreground/60">{caseLine(c)}</span>
+                  <span class="cs-more type-small mt-4 tracking-wide uppercase">{t.common.seeCase}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <!-- Counter for touch screens (on desktop it sits under the cursor card, as in the reference). -->
+      <p class="cs-count-touch type-small bleed-container absolute bottom-8 left-0 tabular-nums" aria-hidden="true">
+        <span class="cs-roll-wrap"><span data-cs-roll class="cs-roll">{cases.map((_, i) => <span>{pad(i + 1)}</span>)}</span></span>
+        <span class="text-muted-foreground"> / {pad(n)}</span>
+      </p>
+      <p class="sr-only" aria-live="polite" data-cs-live>{`1 ${copy.of} ${n}: ${cases[0]?.data.client}`}</p>
+
+      <!-- Scroll hint (right edge): mouse outline with a moving wheel. -->
+      <svg viewBox="0 0 20 30" aria-hidden="true" class="cs-mouse pointer-events-none absolute top-1/2 right-(--gutter) hidden h-7.5 w-5 -translate-y-1/2 text-paper md:block">
+        <rect x="1" y="1" width="18" height="28" rx="9" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <rect class="cs-wheel" x="9" y="7" width="2" height="5" rx="1" fill="currentColor" />
+      </svg>
+
+      <div data-cs-card aria-hidden="true" class="cs-card pointer-events-none absolute top-0 left-0 hidden w-[37vw] max-w-[535px] flex-col items-center gap-3">
+        <span class="cs-card-fade type-small tracking-wide uppercase">{t.common.seeCase}</span>
+        <div class="cs-previews relative aspect-535/396 w-full">
+          {
+            cases.map((c, i) => (
+              <div data-cs-prev class="cs-prev absolute inset-0 overflow-hidden" data-on={i === 0 ? '' : undefined}>
+                <Image src={c.data.screens[1]?.src ?? c.data.cover} alt="" widths={[480, 720, 1070]} sizes="37vw" loading="lazy" class="size-full object-cover object-top" />
+              </div>
+            ))
+          }
+        </div>
+        <span class="cs-card-fade type-small tabular-nums">
+          <span class="cs-roll-wrap"><span data-cs-roll class="cs-roll">{cases.map((_, i) => <span>{pad(i + 1)}</span>)}</span></span>
+          <span> / {pad(n)}</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cs-bg {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 0.8s ease;
+  }
+  .cs-bg[data-on] {
+    clip-path: inset(0);
+  }
+
+  .cs-text {
+    transition:
+      transform 0.6s ease,
+      opacity 0.6s ease;
+  }
+  .cs-text[data-state='next'] {
+    transform: translateY(35svh);
+    opacity: 0;
+  }
+  .cs-text[data-state='prev'] {
+    transform: translateY(-35svh);
+    opacity: 0;
+  }
+  .cs-text:not([data-state='on']) .cs-link {
+    pointer-events: none;
+  }
+  .cs-title {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 0.6s ease;
+  }
+  .cs-fade {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  [data-state='on'] .cs-title {
+    clip-path: inset(0);
+  }
+  [data-state='on'] .cs-fade {
+    opacity: 1;
+  }
+  .cs-arrow svg {
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+  }
+  .cs-more {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 0.4s ease;
+  }
+  .cs-link:hover .cs-arrow svg,
+  .cs-link:focus-visible .cs-arrow svg {
+    transform: none;
+  }
+  .cs-link:hover .cs-more,
+  .cs-link:focus-visible .cs-more {
+    clip-path: inset(0);
+  }
+
+  .cs-roll-wrap {
+    display: inline-block;
+    height: 1lh;
+    overflow: hidden;
+    vertical-align: top;
+  }
+  .cs-roll {
+    display: flex;
+    flex-direction: column;
+    transform: translateY(calc(var(--i, 0) * -1lh));
+    transition: transform 0.6s ease;
+  }
+
+  .cs-wheel {
+    animation: cs-wheel 1.6s ease-in-out infinite;
+  }
+  @keyframes cs-wheel {
+    0% { transform: translateY(0); opacity: 1; }
+    70% { transform: translateY(8px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 0; }
+  }
+
+  .cs-screen {
+    cursor: pointer;
+  }
+  .cs-previews {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 0.6s ease;
+  }
+  .cs-prev {
+    border-radius: 8px;
+    clip-path: inset(50% 0 round 8px);
+    transition: clip-path 0.6s ease;
+  }
+  .cs-prev[data-on] {
+    clip-path: inset(0 round 8px);
+  }
+  .cs-card-fade {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  [data-hover] .cs-previews {
+    clip-path: inset(0);
+  }
+  [data-hover] .cs-card-fade {
+    opacity: 1;
+  }
+  /* The cursor card exists only with a fine pointer; touch screens get the counter at the bottom. */
+  @media (hover: hover) and (pointer: fine) {
+    .cs-card {
+      display: flex;
+    }
+    .cs-count-touch {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cs-bg,
+    .cs-text,
+    .cs-title,
+    .cs-fade,
+    .cs-arrow svg,
+    .cs-more,
+    .cs-roll,
+    .cs-previews,
+    .cs-prev,
+    .cs-card-fade {
+      transition: none;
+    }
+    .cs-wheel {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  for (const track of document.querySelectorAll<HTMLElement>('[data-cs]')) {
+    const n = Number(track.dataset.n);
+    const frame = track.querySelector<HTMLElement>('[data-cs-frame]')!;
+    const bgs = [...track.querySelectorAll<HTMLElement>('[data-cs-bg]')];
+    const texts = [...track.querySelectorAll<HTMLElement>('[data-cs-text]')];
+    const links = texts.map((t) => t.querySelector<HTMLAnchorElement>('a')!);
+    const prevs = [...track.querySelectorAll<HTMLElement>('[data-cs-prev]')];
+    const rolls = [...track.querySelectorAll<HTMLElement>('[data-cs-roll]')];
+    const screen = track.querySelector<HTMLAnchorElement>('[data-cs-screen]')!;
+    const live = track.querySelector<HTMLElement>('[data-cs-live]')!;
+    const card = track.querySelector<HTMLElement>('[data-cs-card]')!;
+    let index = -1;
+
+    const show = (i: number) => {
+      if (i === index) return;
+      index = i;
+      // Backgrounds stack: every slide up to the current one stays revealed, so the new one wipes over the last.
+      bgs.forEach((b, k) => b.toggleAttribute('data-on', k <= i));
+      prevs.forEach((p, k) => p.toggleAttribute('data-on', k === i));
+      texts.forEach((t, k) => (t.dataset.state = k === i ? 'on' : k < i ? 'prev' : 'next'));
+      rolls.forEach((r) => r.style.setProperty('--i', String(i)));
+      screen.href = links[i].href;
+      live.textContent = `${i + 1} / ${n}: ${links[i].querySelector('h3')?.textContent ?? ''}`;
+    };
+
+    const st = ScrollTrigger.create({
+      trigger: track,
+      start: 'top top',
+      end: 'bottom bottom',
+      onUpdate: (self) => show(Math.min(n - 1, Math.floor(self.progress * n))),
+    });
+    show(Math.min(n - 1, Math.floor(st.progress * n)));
+
+    // Keyboard: focusing a case's link scrolls the pinned track to that slide.
+    links.forEach((a, i) =>
+      a.addEventListener('focus', () => {
+        if (i === index) return;
+        scrollTo({ top: st.start + ((i + 0.5) / n) * (st.end - st.start), behavior: 'instant' });
+      }),
+    );
+
+    // Cursor card: follows the pointer with lag; over the case texts it goes back to the centre.
+    const dur = () => (reduce.matches ? 0 : 0.6);
+    const x = gsap.quickTo(card, 'x', { duration: dur(), ease: 'power3' });
+    const y = gsap.quickTo(card, 'y', { duration: dur(), ease: 'power3' });
+    const centre = () => {
+      x(frame.clientWidth / 2 - card.offsetWidth / 2);
+      y(frame.clientHeight / 2 - card.offsetHeight / 2);
+    };
+    gsap.set(card, { x: frame.clientWidth / 2 - card.offsetWidth / 2, y: frame.clientHeight / 2 - card.offsetHeight / 2 });
+    frame.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      frame.toggleAttribute('data-hover', true);
+      if ((e.target as Element).closest('.cs-link')) return centre();
+      const r = frame.getBoundingClientRect();
+      x(e.clientX - r.left - card.offsetWidth / 2);
+      y(e.clientY - r.top - card.offsetHeight / 2);
+    });
+    frame.addEventListener('pointerleave', () => (frame.removeAttribute('data-hover'), centre()));
+  }
+</script>

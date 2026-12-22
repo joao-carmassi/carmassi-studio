@@ -1,0 +1,152 @@
+---
+// Numbered service cards that open as they scroll in (clone of Cuberto "What we do", cuberto.com/#features).
+// Measured at 1440x900: 1000 px column, 9 px gap, radius 18, padding 54 (30 at 375), closed card ~150 px light grey,
+// open card black. Openness is scrubbed by the card's own top: 0 at 78% of the viewport, 1 at 38%; the colour leads
+// the height. "Explore" hover: label rolls up (0.8 s cubic-bezier(.16,1,.3,1)), circle scales to .95 (0.4 s).
+import ServiceArt from './ServiceArt.astro';
+import type { ServiceCoverKind } from '@/components/site/ServiceCover';
+
+export interface ServiceCard {
+  id: ServiceCoverKind;
+  title: string;
+  problem: string;
+  outcome: string;
+  chips: string[];
+  href: string;
+}
+
+interface Props {
+  cards: ServiceCard[];
+  link: string;
+}
+
+const { cards, link } = Astro.props;
+const pad = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+<ol data-svc-cards class="mx-auto flex max-w-250 flex-col gap-2.25 [overflow-anchor:none]">
+  {
+    cards.map((c, i) => (
+      <li data-svc-card style="--c: 1" class="svc-card relative overflow-hidden rounded-[18px] p-7.5 md:p-13.5">
+        <div class="svc-art absolute inset-x-0 bottom-0 md:inset-x-auto md:inset-y-0 md:right-0 md:w-[60%]">
+          <ServiceArt kind={c.id} class="aspect-600/374 w-full md:aspect-auto md:h-full" />
+        </div>
+        <div class="relative flex flex-col gap-4 md:flex-row-reverse md:items-baseline md:justify-between md:gap-8">
+          <span aria-hidden="true" class="svc-num type-sub tabular-nums">{pad(i)}</span>
+          <h3 class="svc-title type-sub">{c.title}</h3>
+        </div>
+        <div data-acc class="relative overflow-hidden">
+          <div class="svc-body flex flex-col items-start gap-5 pt-6 pb-[48vw] md:max-w-[52%] md:pt-8 md:pb-0">
+            <p class="type-body text-paper/65">{c.problem}</p>
+            <p class="type-body -mt-3 text-paper">{c.outcome}</p>
+            <ul class="flex flex-wrap gap-1.5">
+              {c.chips.map((chip) => (
+                <li class="type-small rounded-full border border-white/15 px-3 py-1.5 text-paper/85">{chip}</li>
+              ))}
+            </ul>
+            <a href={c.href} class="svc-link group/link mt-2 inline-flex items-center gap-4 text-paper outline-offset-4">
+              <span class="relative block overflow-hidden">
+                <span class="svc-roll type-body block">
+                  {link}
+                  <span aria-hidden="true" class="absolute top-full left-0">{link}</span>
+                </span>
+              </span>
+              <span class="sr-only">: {c.title}</span>
+              <span class="svc-circle grid size-10 place-items-center rounded-full bg-lime text-graphite md:size-9">
+                <svg viewBox="0 0 16 16" class="size-3.5" aria-hidden="true">
+                  <path fill="none" stroke="currentColor" stroke-width="2" d="M3 13 13 3m0 8.65V3H4.35" />
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .svc-card {
+    /* --c: colour progress 0 (closed, light) -> 1 (open, graphite). */
+    --svc-closed: color-mix(in oklab, var(--foreground) 7%, var(--background));
+    --svc-open: #0a0c09;
+    background: color-mix(in oklab, var(--svc-open) calc(var(--c) * 100%), var(--svc-closed));
+  }
+  :global(.dark) .svc-card {
+    --svc-closed: #1b1f1a;
+    box-shadow: inset 0 0 0 1px #ffffff1c;
+  }
+  .svc-title {
+    color: color-mix(in oklab, #f1f5ea calc(var(--c) * 100%), var(--foreground));
+  }
+  .svc-num {
+    color: color-mix(in oklab, #f1f5ea calc(var(--c) * 100%), var(--foreground));
+    opacity: 0.45;
+  }
+  .svc-art,
+  .svc-body {
+    opacity: var(--c);
+  }
+  .svc-roll {
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .svc-circle {
+    transition: transform 0.4s ease;
+  }
+  .svc-link:hover .svc-roll,
+  .svc-link:focus-visible .svc-roll {
+    transform: translateY(-100%);
+  }
+  .svc-link:hover .svc-circle,
+  .svc-link:focus-visible .svc-circle {
+    transform: scale(0.95);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .svc-roll,
+    .svc-circle {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // Scrubbed by each card's live top (not by precomputed trigger points): when card k opens, every card above it is
+  // already open, so its position is stable. Cards start open (no-JS / reduced motion); JS closes them on load.
+  const clamp = (v: number) => Math.min(1, Math.max(0, v));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  for (const list of document.querySelectorAll<HTMLElement>('[data-svc-cards]')) {
+    const cards = [...list.querySelectorAll<HTMLElement>('[data-svc-card]')];
+    const accs = cards.map((c) => c.querySelector<HTMLElement>('[data-acc]')!);
+    let frame = 0;
+
+    // Reserve the all-open height, so the page below does not jump while cards grow (Cuberto does the same).
+    const reserve = () => {
+      list.style.minHeight = '';
+      const gap = parseFloat(getComputedStyle(list).rowGap) || 0;
+      const open = cards.reduce((sum, c, i) => sum + c.offsetHeight - accs[i].offsetHeight + accs[i].scrollHeight, 0);
+      list.style.minHeight = `${open + gap * (cards.length - 1)}px`;
+    };
+
+    const update = () => {
+      frame = 0;
+      const vh = innerHeight;
+      cards.forEach((card, i) => {
+        const focused = card.contains(document.activeElement);
+        const p = reduce.matches || focused ? 1 : clamp((0.78 * vh - card.getBoundingClientRect().top) / (0.4 * vh));
+        const h = p * p * (3 - 2 * p);
+        card.style.setProperty('--c', (p ** 0.6).toFixed(3));
+        accs[i].style.height = p === 1 ? '' : `${h * accs[i].scrollHeight}px`;
+      });
+    };
+    const schedule = () => (frame ||= requestAnimationFrame(update));
+
+    reserve();
+    update();
+    addEventListener('scroll', schedule, { passive: true });
+    addEventListener('resize', () => (reserve(), schedule()));
+    list.addEventListener('focusin', schedule);
+    list.addEventListener('focusout', schedule);
+    reduce.addEventListener('change', schedule);
+  }
+</script>

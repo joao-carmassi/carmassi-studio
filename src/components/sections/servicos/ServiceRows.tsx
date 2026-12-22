@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Accordion as AccordionPrimitive } from 'radix-ui';
-import { GlassButton, GlassCard } from '@/components/liquid-glass';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
 import { Accordion, AccordionItem } from '@/components/ui/accordion';
 import ServiceCover, { type ServiceCoverKind } from '@/components/site/ServiceCover';
 
@@ -58,11 +59,11 @@ export default function ServiceRows({ rows, labels, cta }: ServiceRowsProps) {
               </div>
             ))}
             {active && (
-              <GlassCard live className="absolute bottom-4 left-4 max-w-[calc(100%-2rem)] rounded-2xl px-4 py-3">
+              <Card className="absolute bottom-4 left-4 max-w-[calc(100%-2rem)] gap-0 rounded-2xl border border-border bg-graphite px-4 py-3 shadow-none">
                 <p className="type-small">
                   <span className="tabular-nums opacity-70">{num(current < 0 ? 0 : current)}</span> {active.caption ?? active.outcome ?? active.title}
                 </p>
-              </GlassCard>
+              </Card>
             )}
           </div>
         </div>
@@ -126,9 +127,9 @@ export default function ServiceRows({ rows, labels, cta }: ServiceRowsProps) {
         </Accordion>
         {cta && (
           <div className="pt-10">
-            <GlassButton asChild size="lg" material="tinted" className="bg-primary text-primary-foreground">
+            <Button asChild size="lg">
               <a href={cta.href}>{cta.label}</a>
-            </GlassButton>
+            </Button>
           </div>
         )}
       </div>
