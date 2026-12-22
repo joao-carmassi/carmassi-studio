@@ -72,6 +72,11 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
   .de-num {
     color: color-mix(in oklch, var(--muted-foreground), transparent 45%);
     margin-bottom: 1.75rem;
+    transition: color 0.3s;
+  }
+  /* Violet marks only the deliverable being read (one at a time), the section's "you are here". */
+  .de-item[data-active] .de-num {
+    color: var(--pop);
   }
   .de-body {
     position: relative;

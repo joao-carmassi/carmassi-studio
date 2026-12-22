@@ -1,13 +1,14 @@
 // Copy shared by the svc-* sections that is not in the shared ui json (draft, to review with the client).
+// badge: the hero pill tag, violet in HeadlineHero; it reads "Resolve · <problem>" so the violet marks the pain fixed, not a category label.
 import type { CollectionEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
 import type { Lang } from '@/i18n/routes';
 import { getCases } from '@/components/sections/cases/case-meta';
 
 export const svcCopy = {
-  pt: { breadcrumb: 'Navegação', receive: 'O que você recebe.', ghost: 'RESULTADO', segments: 'Para quem é', badge: 'Serviço', done: 'Entregue', solved: 'Cada sinal tem um jeito de resolver.' },
-  en: { breadcrumb: 'Breadcrumb', receive: 'What you get.', ghost: 'RESULT', segments: 'Who it is for', badge: 'Service', done: 'Delivered', solved: 'Every sign has a way to fix it.' },
-  es: { breadcrumb: 'Migas de pan', receive: 'Lo que recibes.', ghost: 'RESULTADO', segments: 'Para quién es', badge: 'Servicio', done: 'Entregado', solved: 'Cada señal tiene una forma de resolverse.' },
+  pt: { breadcrumb: 'Navegação', receive: 'O que você recebe.', ghost: 'RESULTADO', segments: 'Para quem é', badge: 'Resolve', done: 'Entregue', solved: 'Cada sinal tem um jeito de resolver.' },
+  en: { breadcrumb: 'Breadcrumb', receive: 'What you get.', ghost: 'RESULT', segments: 'Who it is for', badge: 'Fixes', done: 'Delivered', solved: 'Every sign has a way to fix it.' },
+  es: { breadcrumb: 'Migas de pan', receive: 'Lo que recibes.', ghost: 'RESULTADO', segments: 'Para quién es', badge: 'Resuelve', done: 'Entregado', solved: 'Cada señal tiene una forma de resolverse.' },
 } satisfies Record<Lang, Record<string, string>>;
 
 /** Cases linked to the service (relatedCases translationKeys), in the order of the service file. */

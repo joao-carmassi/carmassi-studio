@@ -58,7 +58,13 @@ const linkClass =
     <div class="flex flex-col">
       <Heading id="contato-title" class="type-display max-w-[12ch]">{c.title}</Heading>
       <div class="mt-16 flex max-w-[30rem] flex-col gap-6 lg:mt-20">
-        {c.paragraphs.map((p) => <p class="type-lead text-foreground">{p}</p>)}
+        {
+          c.paragraphs.map((p) => (
+            <p class="type-lead text-foreground">
+              {p.split(c.promise).map((s, i) => (i ? [<span class="text-pop">{c.promise}</span>, s] : s))}
+            </p>
+          ))
+        }
         <p class="type-lead text-foreground">
           {c.emailLead}{' '}
           <a href={`mailto:${email}`} class="break-words underline underline-offset-4 hover:text-primary">{email}</a>.

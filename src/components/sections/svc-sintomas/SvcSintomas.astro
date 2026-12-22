@@ -11,9 +11,19 @@ interface Props {
   service: CollectionEntry<'services'>;
 }
 
+// Tail of symptomsTitle shown in violet (the pain the service fixes, like the home "ou atrapalhando?").
+// If the title no longer ends with it, the heading renders without violet.
+const em: Record<Lang, Record<CollectionEntry<'services'>['data']['translationKey'], string>> = {
+  pt: { web: 'precisa ser refeito', seo: 'não aparece no Google', apps: 'algum destes?' },
+  en: { web: 'needs a rebuild', seo: "don't show up on Google", apps: 'any of these?' },
+  es: { web: 'necesita rehacerse', seo: 'no apareces en Google', apps: 'alguno de estos?' },
+};
+
 const { lang, service } = Astro.props;
-const { symptomsTitle, symptoms, segments } = service.data;
+const { symptomsTitle, symptoms, segments, translationKey } = service.data;
 const items = symptoms.map((s, i) => ({ label: String(i + 1).padStart(2, '0'), quote: s.quote, solution: s.solution }));
+const tail = em[lang][translationKey];
+const cut = symptomsTitle.endsWith(tail) ? symptomsTitle.length - tail.length : symptomsTitle.length;
 ---
 
-<ProblemStage id="svc-sintomas" title={symptomsTitle} solved={svcCopy[lang].solved} items={items} ghosts={segments.slice(0, 3)} />
+<ProblemStage id="svc-sintomas" title={symptomsTitle.slice(0, cut)} titleEm={symptomsTitle.slice(cut) || undefined} solved={svcCopy[lang].solved} items={items} ghosts={segments.slice(0, 3)} />

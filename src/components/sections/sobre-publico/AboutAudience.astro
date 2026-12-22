@@ -25,7 +25,7 @@ const img = 'ap-inner size-full object-cover';
 
 <section id="sobre-publico" aria-labelledby="sobre-publico-title" class="section-y" data-ap>
   <div class="bleed-container">
-    <h2 id="sobre-publico-title" class="type-section" data-ap-title>{c.title}</h2>
+    <h2 id="sobre-publico-title" class="type-section" data-ap-title>{c.title[0]}<span class="text-pop">{c.title[1]}</span>{c.title[2]}</h2>
     <div class="mt-5 grid gap-4 md:mt-16 md:grid-cols-12 md:gap-0">
       <div class="flex flex-col gap-5 md:col-span-6 md:gap-16">
         <p class="ap-text type-lead text-foreground md:ml-[calc(100%/6)]" data-ap-text>{c.paras[0]}</p>

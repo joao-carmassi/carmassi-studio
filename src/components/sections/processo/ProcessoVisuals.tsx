@@ -263,11 +263,11 @@ function Launch({ c }: { c: ProcessVisualCopy['launch'] }) {
         <div className="flex items-end justify-between gap-4">
           <div>
             <p className="type-small text-muted-foreground">{c.clicks}</p>
-            <p className="type-section mt-1 tabular-nums">
+            <p className="type-section mt-1 text-pop tabular-nums">
               +<Count to={212} on={on} reduce={reduce} delay={0.3} />%
             </p>
           </div>
-          <p className="type-small text-primary">{c.growth}</p>
+          <p className="type-small text-muted-foreground">{c.growth}</p>
         </div>
         <svg viewBox={`0 0 ${w} ${h + 4}`} className="mt-4 w-full overflow-visible" aria-hidden="true">
           {[0.25, 0.5, 0.75].map((g) => (
@@ -275,15 +275,15 @@ function Launch({ c }: { c: ProcessVisualCopy['launch'] }) {
           ))}
           <motion.path
             d={`${line}L${w} ${h}L0 ${h}Z`}
-            fill="var(--primary)"
+            fill="var(--foreground)"
             initial={false}
-            animate={{ opacity: on ? 0.14 : 0 }}
+            animate={{ opacity: on ? 0.05 : 0 }}
             transition={at(reduce, 1.2, 0.6)}
           />
           <motion.path
             d={line}
             fill="none"
-            stroke="var(--primary)"
+            stroke="var(--pop)"
             strokeWidth="3"
             strokeLinecap="round"
             strokeLinejoin="round"

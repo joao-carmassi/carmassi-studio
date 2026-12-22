@@ -2,7 +2,7 @@ import type { Lang } from '@/i18n/routes';
 
 // Sobre hero copy. DRAFT (blueprint "sobre-hero": H1 option 1 + lead) — review with the client.
 // Needs integrator: move into ui.{pt,en,es}.json (key `aboutHero`).
-// `titleBefore` + `titleEm` (lime) + `titleAfter` form the H1.
+// `titleBefore` + `titleEm` (violet `pop`: the one word to remember) + `titleAfter` form the H1.
 // The preloader cycles `greetings` (Dennis Snellenberg reference); the page language's own `greeting` closes it.
 // `located` = the three lines of the pill on the left edge.
 export interface AboutHeroCopy {

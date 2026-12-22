@@ -20,6 +20,8 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --color-pop: var(--pop);
+  --color-pop-foreground: var(--pop-foreground);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -61,6 +63,9 @@
   --popover-foreground: #0a0c09;
   --primary: #4e6a0b;
   --primary-foreground: #ffffff;
+  /* Pop: lime's complement on the colour wheel (hue ~256°, violet), for key highlights only. */
+  --pop: #6a45f0;
+  --pop-foreground: #ffffff;
   --secondary: #dfe8c4;
   --secondary-foreground: #0a0c09;
   --muted: #dfe8c4;
@@ -98,6 +103,8 @@
   --popover-foreground: #f1f5ea;
   --primary: #8cb31d;
   --primary-foreground: #0a0c09;
+  --pop: #a48dff;
+  --pop-foreground: #0a0c09;
   --secondary: #2d3f0e;
   --secondary-foreground: #f1f5ea;
   --muted: #2d3f0e;
@@ -239,6 +246,8 @@
   --popover-foreground: #f1f5ea;
   --primary: #8cb31d;
   --primary-foreground: #0a0c09;
+  --pop: #a48dff;
+  --pop-foreground: #0a0c09;
   --secondary: #2d3f0e;
   --secondary-foreground: #f1f5ea;
   --muted: #2d3f0e;

@@ -52,7 +52,7 @@ const ticks = Array.from({ length: 60 }, (_, i) => i);
   class="site-container flex min-h-[min(calc(100svh-9rem),820px)] flex-col items-center justify-center pt-[calc(var(--nav-top)+var(--nav-h)+clamp(1.5rem,3vw,3rem))] pb-[clamp(2rem,3vw,3rem)] text-center"
 >
   <a href={badge.href} class={cn(badgeVariants({ variant: 'outline' }), 'mb-5 h-auto min-h-8 max-w-full gap-2 rounded-full bg-background py-1 ps-[3px] pe-3 text-sm whitespace-normal transition-colors duration-100 ease-out hover:bg-muted/40 md:mb-7')}>
-    <span class="inline-flex h-6 shrink-0 items-center rounded-full bg-muted px-2.5 text-xs uppercase">{badge.tag}</span>
+    <span class="inline-flex h-6 shrink-0 items-center rounded-full bg-pop px-2.5 text-xs text-pop-foreground uppercase">{badge.tag}</span>
     <span class="text-start">{badge.text}</span>
   </a>
 

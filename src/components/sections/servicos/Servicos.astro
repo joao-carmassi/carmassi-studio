@@ -14,9 +14,9 @@ const t = useTranslations(lang);
 
 // Draft copy (blueprint intro option 1). Needs integrator: move to ui.{lang}.json under `servicesSection`.
 const copy = {
-  pt: { eyebrow: 'O que fazemos', title: 'Criação de sites profissionais, SEO e apps front-end. Escolha pelo problema.' },
-  en: { eyebrow: 'What we do', title: 'Professional websites, SEO and front-end apps. Pick by the problem.' },
-  es: { eyebrow: 'Lo que hacemos', title: 'Sitios web profesionales, SEO y apps front-end. Elige por el problema.' },
+  pt: { eyebrow: 'O que fazemos', title: 'Criação de sites profissionais, SEO e apps front-end.', titleEm: 'Escolha pelo problema.' },
+  en: { eyebrow: 'What we do', title: 'Professional websites, SEO and front-end apps.', titleEm: 'Pick by the problem.' },
+  es: { eyebrow: 'Lo que hacemos', title: 'Sitios web profesionales, SEO y apps front-end.', titleEm: 'Elige por el problema.' },
 }[lang];
 
 const services = (await getLocalized('services', lang)).sort((a, b) => a.data.order - b.data.order);
@@ -35,7 +35,7 @@ const cards = services.map(({ data }) => ({
     <!-- Cuberto: small label left, statement right, both on the cards' 1000 px column. -->
     <div class="mx-auto mb-(--gap-intro-body) grid max-w-250 gap-(--gap-title-intro) md:grid-cols-[minmax(0,0.28fr)_minmax(0,0.72fr)] md:gap-8">
       <p class="type-small uppercase">{copy.eyebrow}</p>
-      <h2 id="servicos-title" class="type-sub max-w-[38ch]">{copy.title}</h2>
+      <h2 id="servicos-title" class="type-sub max-w-[38ch]">{copy.title} <span class="text-pop">{copy.titleEm}</span></h2>
     </div>
     <ServiceCards cards={cards} link={t.common.seeService} />
   </div>

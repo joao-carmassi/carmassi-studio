@@ -2,6 +2,7 @@
 // Case outcome (Metalab "Midjourney" "Shipping work to millions"): heading + "Outcomes" row (label left, text right)
 // on a centred 10-of-12 grid, then hairline rows with a large figure and a small label. Numbers stay hidden until
 // the client confirms them (resultConfirmed), so the rows list what was built (tags) instead of invented figures.
+// Violet: the confirmed result headline, or (pending) a small status dot before "Resultado em medição".
 import type { CollectionEntry } from 'astro:content';
 import { caseCopy } from '@/components/sections/case-hero/case-copy';
 import { useTranslations } from '@/i18n/utils';
@@ -21,7 +22,10 @@ const { result, resultConfirmed, summary, tags } = entry.data;
 <section id="case-resultado" aria-labelledby="case-resultado-title" data-case-outcome class="section-y">
   <div class="bleed-container grid gap-x-6 lg:grid-cols-12">
     <div class="lg:col-span-10 lg:col-start-2">
-      <h2 id="case-resultado-title" data-fade class="type-section max-w-[18ch]">{resultConfirmed ? result : t.common.resultPending}</h2>
+      <h2 id="case-resultado-title" data-fade class:list={['type-section max-w-[18ch]', resultConfirmed && 'text-pop']}>
+        {!resultConfirmed && <span aria-hidden="true" class="me-[0.35em] inline-block size-[0.28em] -translate-y-[0.12em] rounded-full bg-pop align-middle"></span>}
+        {resultConfirmed ? result : t.common.resultPending}
+      </h2>
 
       <div class="mt-[clamp(3rem,7vw,6rem)] grid gap-4 border-b border-border pb-[clamp(2.5rem,5vw,4rem)] md:grid-cols-2 md:gap-6">
         <p data-fade class="type-body text-foreground">{copy.result}</p>

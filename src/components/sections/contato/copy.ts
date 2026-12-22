@@ -6,6 +6,8 @@ import type { Lang } from '@/i18n/routes';
 export type ContactCopy = {
   title: string;
   paragraphs: string[];
+  /** The reply promise inside `paragraphs`, shown in violet (pop): the one thing to remember here. */
+  promise: string;
   emailLead: string;
   ghost: string;
   nextTitle: string;
@@ -32,6 +34,7 @@ export const copy: Record<Lang, ContactCopy> = {
       'Conte o que está travando: o site que não aparece, as reservas que se perdem, o produto sem interface. Diga o prazo, se tiver.',
       'Lemos tudo e respondemos em até 1 dia útil.',
     ],
+    promise: '1 dia útil',
     emailLead: 'Ou escreva direto para',
     ghost: 'OI.',
     nextTitle: 'O que acontece depois',
@@ -67,6 +70,7 @@ export const copy: Record<Lang, ContactCopy> = {
       'Tell us what is stuck: the site nobody finds, the bookings that get lost, the product with no interface. Give us the deadline, if you have one.',
       'We read everything and reply within 1 business day.',
     ],
+    promise: '1 business day',
     emailLead: 'Or write straight to',
     ghost: 'HI.',
     nextTitle: 'What happens next',
@@ -102,6 +106,7 @@ export const copy: Record<Lang, ContactCopy> = {
       'Cuéntanos qué está trabado: el sitio que nadie encuentra, las reservas que se pierden, el producto sin interfaz. Dinos el plazo, si lo tienes.',
       'Leemos todo y respondemos en hasta 1 día hábil.',
     ],
+    promise: '1 día hábil',
     emailLead: 'O escribe directo a',
     ghost: 'HOLA.',
     nextTitle: 'Qué pasa después',

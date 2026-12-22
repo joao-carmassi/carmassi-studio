@@ -19,7 +19,7 @@ const posts = (await getLocalized('blog', lang)).sort((a, b) => b.data.date.getT
 
 <section id="blog" aria-labelledby="blog-title" class="section-y overflow-x-clip">
   <SectionHeader id="blog-title" title={c.homeTitle}>
-    <Fragment slot="title">{c.homeTitleLead}{' '}<span class="text-primary">{c.homeTitleEm}</span></Fragment>
+    <Fragment slot="title">{c.homeTitleLead}{' '}<span class="text-pop">{c.homeTitleEm}</span></Fragment>
   </SectionHeader>
   <div class="site-container">
     <PostTiles client:load items={posts.map((p) => postTile(p, lang))} more={{ label: t.common.allPosts, href: path('blog', lang) }} />
