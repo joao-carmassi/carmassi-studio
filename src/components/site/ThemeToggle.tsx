@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ThemeToggler, type Resolved, type ThemeSelection } from '@animate-ui/react/primitives/effects/theme-toggler';
-import { GlassButton } from '@/components/liquid-glass';
+import { Button } from '@/components/ui/button';
 import { Sun } from '@/components/animate-ui/icons/sun';
 import { Moon } from '@/components/animate-ui/icons/moon';
 
 // Same key as the inline script in Layout.astro <head> that sets the class before paint.
 export const THEME_KEY = 'theme';
-/** Dispatch on window to toggle from elsewhere (mobile menu item). */
+/** Dispatch on window to toggle from elsewhere (e.g. a menu item). */
 export const THEME_TOGGLE_EVENT = 'theme:toggle';
 
 const systemTheme = (): Resolved => (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -45,8 +45,8 @@ function ToggleButton({ label, className, dark, onToggle }: { label: string; cla
     return () => window.removeEventListener(THEME_TOGGLE_EVENT, onToggle);
   }, [onToggle]);
   return (
-    <GlassButton aria-label={label} onClick={onToggle} className={`w-10 !px-0 ${className}`}>
+    <Button variant="ghost" size="icon" aria-label={label} onClick={onToggle} className={className}>
       {dark ? <Moon animateOnHover size={18} /> : <Sun animateOnHover size={18} />}
-    </GlassButton>
+    </Button>
   );
 }
