@@ -1,10 +1,9 @@
 ---
-// Home "servicos" (blueprint: home-servicos). Content from the `services` collection; layout + motion in ServiceStage.
+// Home "servicos": Cuberto "What we do" numbered cards (references.md ### servicos). Content from the `services` collection.
 import type { Lang } from '@/i18n/routes';
-import { contactAnchor, servicePath, useTranslations } from '@/i18n/utils';
+import { servicePath, useTranslations } from '@/i18n/utils';
 import { getLocalized } from '@/lib/content';
-import ServiceStage from './ServiceStage.astro';
-import type { ServiceRow } from './ServiceRows';
+import ServiceCards from './ServiceCards.astro';
 
 interface Props {
   lang: Lang;
@@ -15,29 +14,29 @@ const t = useTranslations(lang);
 
 // Draft copy (blueprint intro option 1). Needs integrator: move to ui.{lang}.json under `servicesSection`.
 const copy = {
-  pt: { eyebrow: 'O que fazemos', title: 'Serviços.', intro: 'Criação de sites profissionais, SEO e apps front-end. Escolha pelo problema.', problem: 'Problema', outcome: 'Resultado' },
-  en: { eyebrow: 'What we do', title: 'Services.', intro: 'Professional websites, SEO and front-end apps. Pick by the problem.', problem: 'Problem', outcome: 'Result' },
-  es: { eyebrow: 'Lo que hacemos', title: 'Servicios.', intro: 'Sitios web profesionales, SEO y apps front-end. Elige por el problema.', problem: 'Problema', outcome: 'Resultado' },
+  pt: { eyebrow: 'O que fazemos', title: 'Criação de sites profissionais, SEO e apps front-end. Escolha pelo problema.' },
+  en: { eyebrow: 'What we do', title: 'Professional websites, SEO and front-end apps. Pick by the problem.' },
+  es: { eyebrow: 'Lo que hacemos', title: 'Sitios web profesionales, SEO y apps front-end. Elige por el problema.' },
 }[lang];
 
 const services = (await getLocalized('services', lang)).sort((a, b) => a.data.order - b.data.order);
-const rows: ServiceRow[] = services.map(({ data }) => ({
+const cards = services.map(({ data }) => ({
   id: data.translationKey,
   title: data.name,
   problem: data.problem,
   outcome: data.outcome,
   chips: data.chips,
   href: servicePath(data.translationKey, lang),
-  media: { type: 'cover', cover: data.translationKey },
 }));
 ---
 
-<ServiceStage
-  id="servicos"
-  eyebrow={copy.eyebrow}
-  title={copy.title}
-  intro={copy.intro}
-  rows={rows}
-  labels={{ problem: copy.problem, outcome: copy.outcome, link: t.common.seeService }}
-  cta={{ label: t.common.startProject, href: contactAnchor }}
-/>
+<section id="servicos" aria-labelledby="servicos-title" class="section-y">
+  <div class="site-container">
+    <!-- Cuberto: small label left, statement right, both on the cards' 1000 px column. -->
+    <div class="mx-auto mb-(--gap-intro-body) grid max-w-250 gap-(--gap-title-intro) md:grid-cols-[minmax(0,0.28fr)_minmax(0,0.72fr)] md:gap-8">
+      <p class="type-small uppercase">{copy.eyebrow}</p>
+      <h2 id="servicos-title" class="type-sub max-w-[38ch]">{copy.title}</h2>
+    </div>
+    <ServiceCards cards={cards} link={t.common.seeService} />
+  </div>
+</section>

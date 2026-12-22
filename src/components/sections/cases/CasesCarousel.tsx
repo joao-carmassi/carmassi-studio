@@ -2,7 +2,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNo
 import gsap from 'gsap';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Carousel, CarouselContent, type CarouselApi } from '@/components/ui/carousel';
-import { GlassBadge, GlassButtonGroup, GlassButtonGroupItem } from '@/components/liquid-glass';
+import { Button } from '@/components/ui/button';
+import ModelBadge from './ModelBadge';
 import { ArrowRight } from '@/components/animate-ui/icons/arrow-right';
 import { AnimateIcon } from '@animate-ui/react/icons';
 import { startLens } from './CasesLens';
@@ -190,16 +191,16 @@ export default function CasesCarousel({ items, labels, children }: Props) {
         {/* astro-slot is a wrapper element: display contents keeps the slides direct flex items. */}
         <CarouselContent className="ml-0 [&>astro-slot]:contents">{children}</CarouselContent>
         <canvas ref={canvas} aria-hidden="true" className={`pointer-events-none absolute inset-x-0 w-full ${gl ? '' : 'hidden'}`} />
-        {/* Arrows sit over the bottom of the strip, so the glass bends the covers behind it. */}
+        {/* Arrows sit over the bottom of the strip. */}
         <div className="bleed-container pointer-events-none absolute inset-x-0 bottom-3 flex justify-end">
-          <GlassButtonGroup size="md" aria-label={labels.region} className="pointer-events-auto cursor-auto bg-primary text-primary-foreground">
-            <GlassButtonGroupItem aria-label={labels.prev} className="px-0" onClick={() => api?.scrollPrev()}>
+          <div role="group" aria-label={labels.region} className="pointer-events-auto flex cursor-auto gap-1 rounded-full bg-primary p-1 text-primary-foreground">
+            <Button size="icon" aria-label={labels.prev} className="hover:bg-primary-foreground/10" onClick={() => api?.scrollPrev()}>
               <ChevronLeft aria-hidden="true" />
-            </GlassButtonGroupItem>
-            <GlassButtonGroupItem aria-label={labels.next} className="px-0" onClick={() => api?.scrollNext()}>
+            </Button>
+            <Button size="icon" aria-label={labels.next} className="hover:bg-primary-foreground/10" onClick={() => api?.scrollNext()}>
               <ChevronRight aria-hidden="true" />
-            </GlassButtonGroupItem>
-          </GlassButtonGroup>
+            </Button>
+          </div>
         </div>
       </Carousel>
 
@@ -210,7 +211,7 @@ export default function CasesCarousel({ items, labels, children }: Props) {
               <p data-line className="type-small text-muted-foreground">{it.kicker}</p>
               <div data-line className="flex items-center gap-4">
                 <h3 className="type-section">{it.client}</h3>
-                {it.model && <GlassBadge className="w-[72px] shrink-0 bg-primary text-primary-foreground">{labels.model}</GlassBadge>}
+                {it.model && <ModelBadge label={labels.model} className="shrink-0" />}
               </div>
               <p data-line className="type-body max-w-[48ch] text-muted-foreground">{it.line}</p>
               <a data-line href={it.href} tabIndex={i === index ? undefined : -1} className="type-body text-primary underline-offset-4 hover:underline">

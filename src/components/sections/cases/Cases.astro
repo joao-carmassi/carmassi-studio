@@ -1,59 +1,15 @@
 ---
-// Home "cases": Morphin "Liquid Glass Carousel" clone on the shadcn Carousel (blueprint "cases").
-import { Image } from 'astro:assets';
-import { ArrowRight } from 'lucide-react';
-import SectionHeader from '@/components/site/SectionHeader.astro';
-import CasesCarousel from './CasesCarousel';
-import { caseHref, caseLine, caseServices, casesCopy, getCases, isModel, slideClass } from './case-meta';
+// Home "cases": Halo Lab full-bleed pinned case slideshow (references.md ### cases), cases without indexOnly.
+import CaseSlides from './CaseSlides.astro';
+import { casesCopy, getCases } from './case-meta';
 import type { Lang } from '@/i18n/routes';
-import { path, useTranslations } from '@/i18n/utils';
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
-const t = useTranslations(lang);
-const copy = casesCopy[lang];
 const cases = await getCases(lang, { home: true });
-const items = cases.map((c) => ({
-  client: c.data.client,
-  kicker: `${c.data.segment} · ${caseServices(c, lang)}`,
-  line: caseLine(c),
-  href: caseHref(c, lang),
-  model: isModel(c),
-}));
 ---
 
-<section id="cases" aria-labelledby="cases-title" class="stage stage-bleed section-y flex min-h-svh flex-col justify-center overflow-clip">
-  <SectionHeader width="bleed" id="cases-title" title={copy.title}>
-    <a slot="aside" href={path('cases', lang)} class="type-body group inline-flex items-center gap-2 text-foreground underline-offset-4 hover:underline">
-      {t.common.allCases}
-      <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
-    </a>
-  </SectionHeader>
-
-  <CasesCarousel
-    client:visible
-    items={items}
-    labels={{ region: copy.label, prev: copy.prev, next: copy.next, seeCase: t.common.seeCase, model: t.common.model, of: copy.of }}
-  >
-    {
-      cases.map((c, i) => (
-        <div data-slide role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${cases.length}: ${c.data.client}`} class={slideClass}>
-          <a href={caseHref(c, lang)} tabindex="-1" draggable="false" class="block origin-center will-change-transform">
-            <Image
-              src={c.data.cover}
-              alt={c.data.coverAlt}
-              widths={[480, 720, 960, 1280]}
-              sizes="(min-width: 768px) 36vw, 82vw"
-              loading={i < 2 || i === cases.length - 1 ? 'eager' : 'lazy'}
-              draggable="false"
-              class="aspect-16/10 w-full rounded-[10px] object-cover object-top select-none"
-            />
-          </a>
-        </div>
-      ))
-    }
-  </CasesCarousel>
-</section>
+<CaseSlides id="cases" title={casesCopy[lang].title} lang={lang} cases={cases} />
