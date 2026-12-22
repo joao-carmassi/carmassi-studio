@@ -1,5 +1,5 @@
 ---
-// Home FAQ. Reference: Webflow pricing FAQ (categorized): labels left, accordion right. Glass = GlassAccordion.
+// Home FAQ. Reference: Morphin Smooth Expand Accordion, one numbered row per category.
 import { getEntry } from 'astro:content';
 import type { Lang } from '@/i18n/routes';
 import FaqBlock from './FaqBlock.astro';
@@ -15,4 +15,4 @@ if (!entry) throw new Error(`faq: missing content/faq/${lang}.json`);
 const c = copy[lang];
 ---
 
-<FaqBlock lang={lang} id="faq" title={c.title} intro={c.intro} groups={entry.data.groups} ghost={c.ghost} />
+<FaqBlock lang={lang} id="faq" title={c.title} intro={c.intro} groups={entry.data.groups} />

@@ -2,6 +2,7 @@
 // Service process (blueprint svc-processo): the home ProcessoSection, short version, with the service's steps.
 import type { CollectionEntry } from 'astro:content';
 import ProcessoSection from '@/components/sections/processo/ProcessoSection.astro';
+import { processoContent } from '@/components/sections/processo/content';
 import type { Lang } from '@/i18n/routes';
 import { contactAnchor, useTranslations } from '@/i18n/utils';
 
@@ -20,6 +21,7 @@ const { processTitle, steps, name } = service.data;
   steps={steps}
   ctaLabel={useTranslations(lang).nav.cta}
   ctaHref={contactAnchor}
+  visuals={processoContent[lang].visuals}
   ghost={name.toUpperCase()}
   compact
 />

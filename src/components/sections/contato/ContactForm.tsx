@@ -1,10 +1,12 @@
+// Contact form (Metalab "Say hey." form clone): hairline-underline 2 x 2 grid, full-width message,
+// consent checkbox left and a small pill Submit right whose label slides Enviar -> Enviando -> Recebido.
+// Sends to Web3Forms through the shared axios client.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Field, FieldLabel } from '@ui-sdk/react/field';
-import { GlassActionButton } from '@/components/liquid-glass';
-import { GlassInput, GlassInputError } from '@/components/liquid-glass/glass-input';
-import { GlassSelect } from '@/components/liquid-glass/glass-select';
+import { ChevronDown } from 'lucide-react';
+import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { http } from '@/lib/http';
+import { pillClass } from './pill';
 
 type Option = { value: string; label: string };
 
@@ -30,7 +32,6 @@ export type ContactFormProps = {
     namePlaceholder: string;
     emailPlaceholder: string;
     selectPlaceholder: string;
-    clearLabel: string;
     submit: string;
     pending: string;
     successLabel: string;
@@ -44,8 +45,14 @@ export type ContactFormProps = {
   };
 };
 
-const label = 'type-small text-muted-foreground';
-const errorText = 'type-small text-destructive';
+type Status = 'idle' | 'pending' | 'sent' | 'failed';
+type Errors = Partial<Record<'name' | 'email' | 'problem' | 'message' | 'consent', string>>;
+
+const label = 'type-body text-muted-foreground';
+const errorText = 'type-small mt-2 text-destructive';
+// Metalab's fields: no box, 1px line, 16 px text, placeholder in the label grey.
+const field =
+  'type-body h-10 border-foreground/30 bg-transparent py-0 focus-visible:border-foreground focus-visible:ring-0 aria-invalid:border-destructive aria-invalid:ring-0 dark:bg-transparent dark:aria-invalid:ring-0 md:text-[length:inherit]';
 
 /** "{email}" in a sentence -> the e-mail as a mailto link. */
 function withEmail(sentence: string, email: string): ReactNode {
@@ -61,15 +68,46 @@ function withEmail(sentence: string, email: string): ReactNode {
   );
 }
 
+function Select({ name, options, placeholder, value, onChange, invalid, describedBy }: {
+  name: string;
+  options: Option[];
+  placeholder: string;
+  value: string;
+  onChange: (v: string) => void;
+  invalid?: boolean;
+  describedBy?: string;
+}) {
+  // Native select, as on Metalab: underline, small chevron at the right end.
+  return (
+    <div className="relative">
+      <select
+        id={`contato-${name}`}
+        name={name}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        aria-invalid={invalid || undefined}
+        aria-describedby={describedBy}
+        className={`${field} w-full cursor-pointer appearance-none rounded-none border-0 border-b pr-8 outline-none ${value ? 'text-foreground' : 'text-muted-foreground'}`}
+      >
+        <option value="">{placeholder}</option>
+        {options.map((o) => (
+          <option key={o.value} value={o.value} className="bg-background text-foreground">
+            {o.label}
+          </option>
+        ))}
+      </select>
+      <ChevronDown aria-hidden="true" className="pointer-events-none absolute top-1/2 right-0 size-4 -translate-y-1/2 text-foreground" />
+    </div>
+  );
+}
+
 export default function ContactForm({ accessKey, email, privacyHref, problem: preset, serviceProblems, problems, deadlines, t }: ContactFormProps) {
   const form = useRef<HTMLFormElement>(null);
-  const [problem, setProblem] = useState<string | null>(preset ?? null);
-  const [deadline, setDeadline] = useState<string | null>(null);
-  const [checked, setChecked] = useState(false); // show the custom errors once a send was tried
-  const [invalid, setInvalid] = useState({ problem: false, message: false, consent: false });
-  const [status, setStatus] = useState<'idle' | 'sent' | 'failed'>('idle');
-  const [buttonError, setButtonError] = useState(t.errorLabel);
-  const [resetKey, setResetKey] = useState(0);
+  const [problem, setProblem] = useState(preset ?? '');
+  const [deadline, setDeadline] = useState('');
+  const [checked, setChecked] = useState(false); // show errors once a send was tried
+  const [errors, setErrors] = useState<Errors>({});
+  const [status, setStatus] = useState<Status>('idle');
 
   // /contato?servico=seo (static page: the query is only known in the browser).
   useEffect(() => {
@@ -83,32 +121,24 @@ export default function ContactForm({ accessKey, email, privacyHref, problem: pr
     if (!accessKey) console.warn('[contato] PUBLIC_WEB3FORMS_KEY is not set: the contact form cannot send (see .env.example).');
   }, [accessKey]);
 
-  const readInvalid = (el: HTMLFormElement) => ({
-    problem: !problem,
-    message: !(el.elements.namedItem('message') as HTMLTextAreaElement).validity.valid,
-    consent: !(el.elements.namedItem('consent') as HTMLInputElement).checked,
-  });
-
-  /** Runs before the button's own click: an invalid form never starts the send (no pending, no sweep). */
-  const validate = () => {
-    const el = form.current!;
-    const native = el.checkValidity(); // fires `invalid` on each bad field: GlassInput shakes and shows its pill
-    const custom = readInvalid(el);
-    setChecked(true);
-    setInvalid(custom);
-    const ok = native && !custom.problem;
-    if (!ok) {
-      const first = el.querySelector<HTMLElement>(':invalid:not(fieldset)') ?? el.querySelector<HTMLElement>('[role="combobox"]');
-      first?.focus();
-    }
-    return ok;
+  const readErrors = (el: HTMLFormElement, problemValue = problem): Errors => {
+    const get = (n: string) => el.elements.namedItem(n) as HTMLInputElement;
+    const e: Errors = {};
+    if (get('name').validity.valueMissing) e.name = t.errors.name;
+    const mail = get('email').validity;
+    if (mail.valueMissing) e.email = t.errors.email;
+    else if (mail.typeMismatch) e.email = t.errors.emailFormat;
+    if (!problemValue) e.problem = t.errors.problem;
+    if (!get('message').validity.valid) e.message = t.errors.message;
+    if (!get('consent').checked) e.consent = t.errors.consent;
+    return e;
   };
 
   const send = async () => {
     const el = form.current!;
     if (!accessKey) throw new Error('no-key');
     const data = new FormData(el);
-    const optionLabel = (list: Option[], value: string | null) => list.find((o) => o.value === value)?.label ?? '';
+    const optionLabel = (list: Option[], value: string) => list.find((o) => o.value === value)?.label ?? '';
     const res = await http.post<{ success?: boolean; message?: string }>('/submit', {
       access_key: accessKey,
       subject: t.subject,
@@ -124,147 +154,130 @@ export default function ContactForm({ accessKey, email, privacyHref, problem: pr
     if (!res.data?.success) throw new Error(res.data?.message ?? 'web3forms');
   };
 
+  const onSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (status === 'pending' || status === 'sent') return;
+    const el = e.currentTarget;
+    const found = readErrors(el);
+    setChecked(true);
+    setErrors(found);
+    const first = Object.keys(found)[0];
+    if (first) {
+      (el.elements.namedItem(first) as HTMLElement | null)?.focus();
+      return;
+    }
+    setStatus('pending');
+    try {
+      await send();
+      setStatus('sent');
+    } catch {
+      setStatus('failed');
+    }
+  };
+
+  const err = (k: keyof Errors) => (checked ? errors[k] : undefined);
+  const errId = (k: keyof Errors) => (err(k) ? `contato-${k}-error` : undefined);
+  const labels: Record<Status, string> = { idle: t.submit, pending: t.pending, sent: t.successLabel, failed: t.errorLabel };
+  const order: Status[] = ['idle', 'pending', 'sent', 'failed'];
+
   return (
     <form
       ref={form}
       noValidate
-      onSubmit={(e) => e.preventDefault()}
+      onSubmit={onSubmit}
       onChange={(e) => {
-        if (checked) setInvalid(readInvalid(e.currentTarget));
-        if (status === 'failed') {
-          setStatus('idle');
-          setResetKey((k) => k + 1);
-        }
+        if (checked) setErrors(readErrors(e.currentTarget));
+        if (status === 'failed') setStatus('idle');
       }}
-      className="dark grid grid-cols-1 gap-x-10 gap-y-10 text-foreground md:grid-cols-2"
+      className="grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2 md:gap-y-14"
     >
       {/* Honeypot (Web3Forms `botcheck`): hidden from people and screen readers. */}
       <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
 
-      <Field name="name" className="relative flex flex-col gap-2">
-        <FieldLabel className={label}>{t.name}*</FieldLabel>
-        <GlassInput name="name" required autoComplete="name" placeholder={t.namePlaceholder} clearLabel={t.clearLabel} className="w-full" />
-        <div className="absolute inset-x-0 top-full z-10 mt-2">
-          <GlassInputError match="valueMissing">{t.errors.name}</GlassInputError>
-        </div>
-      </Field>
-
-      <Field name="email" className="relative flex flex-col gap-2">
-        <FieldLabel className={label}>{t.email}*</FieldLabel>
-        <GlassInput name="email" type="email" required autoComplete="email" placeholder={t.emailPlaceholder} clearLabel={t.clearLabel} className="w-full" />
-        <div className="absolute inset-x-0 top-full z-10 mt-2">
-          <GlassInputError match="valueMissing">{t.errors.email}</GlassInputError>
-          <GlassInputError match="typeMismatch">{t.errors.emailFormat}</GlassInputError>
-        </div>
-      </Field>
-
-      <div className="relative">
-        <GlassSelect
-          name="problem"
-          label={`${t.problem}*`}
-          placeholder={t.selectPlaceholder}
-          options={problems}
-          value={problem}
-          onValueChange={(v) => {
-            setProblem(v);
-            if (checked) setInvalid((s) => ({ ...s, problem: !v }));
-          }}
-          className={`w-full [&>:first-child]:type-small [&>:first-child]:text-muted-foreground ${checked && invalid.problem ? '[&_[role=combobox]]:border-destructive' : ''}`}
-        />
-        {checked && invalid.problem && (
-          <p role="alert" className={`${errorText} absolute top-full mt-2`}>
-            {t.errors.problem}
-          </p>
-        )}
+      <div className="flex flex-col gap-1">
+        <label htmlFor="contato-name" className={label}>{t.name}*</label>
+        <Input id="contato-name" name="name" required autoComplete="name" placeholder={t.namePlaceholder} aria-invalid={!!err('name') || undefined} aria-describedby={errId('name')} className={field} />
+        {err('name') && <p id="contato-name-error" className={errorText}>{err('name')}</p>}
       </div>
 
-      <GlassSelect
-        name="deadline"
-        label={t.deadline}
-        placeholder={t.selectPlaceholder}
-        options={deadlines}
-        value={deadline}
-        onValueChange={setDeadline}
-        className="w-full [&>:first-child]:type-small [&>:first-child]:text-muted-foreground"
-      />
+      <div className="flex flex-col gap-1">
+        <label htmlFor="contato-email" className={label}>{t.email}*</label>
+        <Input id="contato-email" name="email" type="email" required autoComplete="email" placeholder={t.emailPlaceholder} aria-invalid={!!err('email') || undefined} aria-describedby={errId('email')} className={field} />
+        {err('email') && <p id="contato-email-error" className={errorText}>{err('email')}</p>}
+      </div>
 
-      <div className="relative flex flex-col gap-2 md:col-span-2">
-        <label htmlFor="contato-message" className={label}>
-          {t.message}*
-        </label>
-        {/* Long text: the library has no glass textarea (GlassInput is single-line), so it keeps the approved underline. */}
+      <div className="flex flex-col gap-1">
+        <label htmlFor="contato-problem" className={label}>{t.problem}*</label>
+        <Select
+          name="problem"
+          options={problems}
+          placeholder={t.selectPlaceholder}
+          value={problem}
+          onChange={(v) => {
+            setProblem(v);
+            if (checked) setErrors(readErrors(form.current!, v));
+          }}
+          invalid={!!err('problem')}
+          describedBy={errId('problem')}
+        />
+        {err('problem') && <p id="contato-problem-error" className={errorText}>{err('problem')}</p>}
+      </div>
+
+      <div className="flex flex-col gap-1">
+        <label htmlFor="contato-deadline" className={label}>{t.deadline}</label>
+        <Select name="deadline" options={deadlines} placeholder={t.selectPlaceholder} value={deadline} onChange={setDeadline} />
+      </div>
+
+      <div className="flex flex-col gap-1 md:col-span-2">
+        <label htmlFor="contato-message" className={label}>{t.message}*</label>
         <Textarea
           id="contato-message"
           name="message"
           required
           rows={4}
           placeholder={t.messagePlaceholder}
-          aria-invalid={checked && invalid.message ? true : undefined}
-          aria-describedby={checked && invalid.message ? 'contato-message-error' : undefined}
-          className="type-body min-h-28 border-foreground/25 bg-transparent focus-visible:ring-0 aria-invalid:ring-0 dark:bg-transparent dark:aria-invalid:ring-0"
+          aria-invalid={!!err('message') || undefined}
+          aria-describedby={errId('message')}
+          className={`${field} min-h-28 resize-none py-2 [field-sizing:fixed] md:min-h-[116px]`}
         />
-        {checked && invalid.message && (
-          <p id="contato-message-error" className={errorText}>
-            {t.errors.message}
-          </p>
-        )}
+        {err('message') && <p id="contato-message-error" className={errorText}>{err('message')}</p>}
       </div>
 
-      <div className="flex flex-col gap-6 md:col-span-2 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-col gap-1">
-          <label className="type-small flex cursor-pointer items-center gap-3 text-muted-foreground">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-5 md:col-span-2">
+        <div className="flex flex-col">
+          <label className="type-body flex cursor-pointer items-center gap-3 text-muted-foreground">
             <input
               type="checkbox"
               name="consent"
               required
-              aria-invalid={checked && invalid.consent ? true : undefined}
-              aria-describedby={checked && invalid.consent ? 'contato-consent-error' : undefined}
-              className="size-4 shrink-0 cursor-pointer accent-primary"
+              aria-invalid={!!err('consent') || undefined}
+              aria-describedby={errId('consent')}
+              className="size-3.5 shrink-0 cursor-pointer appearance-none rounded-[2px] border border-foreground/40 bg-transparent checked:border-primary checked:bg-primary"
             />
             {/* shortcut: links the last 3 words ("política de privacidade"), true in pt/en/es; give the link its own string when copy moves to ui.json. */}
             <span>
               {t.consent.replace(/\s*\S+\s+\S+\s+\S+$/, ' ')}
-              <a href={privacyHref} className="text-foreground underline underline-offset-4">
+              <a href={privacyHref} className="text-foreground underline underline-offset-4 hover:text-primary">
                 {t.consent.match(/\S+\s+\S+\s+\S+$/)?.[0]}
               </a>
             </span>
           </label>
-          {checked && invalid.consent && (
-            <p id="contato-consent-error" className={errorText}>
-              {t.errors.consent}
-            </p>
-          )}
+          {err('consent') && <p id="contato-consent-error" className={errorText}>{err('consent')}</p>}
         </div>
-        <div
-          className="self-start md:self-auto"
-          onClickCapture={(e) => {
-            const button = (e.target as HTMLElement).closest('button');
-            if (button?.getAttribute('data-state') !== 'idle') return;
-            if (!validate()) {
-              e.stopPropagation();
-              setButtonError(t.invalidLabel);
-              setStatus('idle');
-            }
-          }}
-        >
-          <GlassActionButton
-            size="lg"
-            material="tinted"
-            className="bg-primary text-primary-foreground"
-            pendingLabel={t.pending}
-            successLabel={t.successLabel}
-            errorLabel={buttonError}
-            resetKey={resetKey}
-            onAction={() => {
-              setButtonError(t.errorLabel);
-              return send();
-            }}
-            onActionError={() => setStatus('failed')}
-            sweep={{ from: 'center', colors: ['#2d3f0e', '#4e6a0b', '#8cb31d', '#b9d36a'], change: () => setStatus('sent') }}
-          >
-            {t.submit}
-          </GlassActionButton>
-        </div>
+        <button type="submit" aria-busy={status === 'pending'} className={`${pillClass} shrink-0`}>
+          {/* The label column slides to the current state (Metalab stacks Submit / Sending / Message received). */}
+          <span aria-hidden="true" className="relative block h-[1.65em] overflow-hidden">
+            <span
+              className="flex flex-col transition-transform duration-500 ease-[cubic-bezier(.65,0,.35,1)] motion-reduce:transition-none"
+              style={{ transform: `translateY(${-order.indexOf(status) * 1.65}em)` }}
+            >
+              {order.map((s) => (
+                <span key={s} className="block h-[1.65em]">{labels[s]}</span>
+              ))}
+            </span>
+          </span>
+          <span className="sr-only">{labels[status]}</span>
+        </button>
       </div>
 
       <div aria-live="polite" className="md:col-span-2 empty:hidden">
