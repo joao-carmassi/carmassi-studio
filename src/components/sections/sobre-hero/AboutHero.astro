@@ -1,0 +1,497 @@
+---
+// Sobre hero (blueprint "sobre-hero"). Reference: Dennis Snellenberg home header (dennissnellenberg.com #home),
+// timings copied from its index-new.js / style-new.css:
+// - greeting preloader on a graphite curtain (words 0.15 s each, curtain lifts 0.8 s power4.inOut with a curved
+//   bottom edge, content rises from 50vh with expo.out); here only on /sobre, once per session, never with reduced motion;
+// - full-bleed portrait (110% tall, parallax), "located" pill with a spinning globe on the left edge,
+//   arrow + H1 + lead + CTAs right of the face, giant name marquee (18 s per loop, flips with scroll direction);
+// - magnetic CTAs with the rising fill circle.
+// No liquid glass. Portrait = PLACEHOLDER (src/assets/sobre-hero/portrait-placeholder.svg) until the founder photo exists.
+import { ArrowDownRight } from 'lucide-react';
+import portrait from '@/assets/sobre-hero/portrait-placeholder.svg';
+import WhatsappIcon from '@/components/site/WhatsappIcon';
+import { buttonVariants } from '@/components/ui/button';
+import type { Lang } from '@/i18n/routes';
+import { contactAnchor, useTranslations, whatsappUrl } from '@/i18n/utils';
+import { aboutHeroCopy, greetings, marqueeName } from './copy';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const c = aboutHeroCopy[lang];
+const words = greetings.filter((g) => g !== c.greeting);
+---
+
+<div id="ah-loader" class="ah-loader" hidden aria-hidden="true">
+  <div class="ah-screen">
+    <div class="ah-words">
+      {words.map((w) => <p class="ah-word type-section">{w}</p>)}
+      <p class="ah-word ah-last type-section">{c.greeting}</p>
+    </div>
+    <div class="ah-curve"><div></div></div>
+  </div>
+</div>
+<script is:inline>
+  // Decide before first paint: play once per session, never with reduced motion. Safety net removes it after 7 s.
+  (function () {
+    var l = document.getElementById('ah-loader');
+    var html = document.documentElement;
+    var play = false;
+    try {
+      play = !sessionStorage.getItem('cs-about-greeting') && matchMedia('(prefers-reduced-motion: no-preference)').matches;
+    } catch (e) {}
+    if (!play) return l && l.remove();
+    l.hidden = false;
+    html.classList.add('ah-loading');
+    setTimeout(function () {
+      l.remove();
+      html.classList.remove('ah-loading');
+    }, 7000);
+  })();
+</script>
+
+<section id="sobre-hero" aria-labelledby="sobre-hero-title" class="ah stage relative isolate flex flex-col justify-end overflow-clip lg:block">
+  <div aria-hidden="true" class="ah-bg absolute inset-0 -z-20"></div>
+
+  <!-- Portrait: 110% tall, starts 10% above the top, moves down on scroll (Locomotive data-scroll-speed -3 on the reference). -->
+  <div data-ah-in class="absolute inset-0 -z-10">
+    <div data-ah-portrait class="absolute inset-x-0 -top-[10%] h-[110%]">
+      <img
+        src={portrait.src}
+        alt={c.portraitAlt}
+        width="1000"
+        height="1050"
+        fetchpriority="high"
+        data-placeholder="founder-portrait"
+        class="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-cover max-lg:h-[92%]"
+      />
+    </div>
+  </div>
+
+  <!-- "Located in" pill stuck to the left edge, with the hole for the spinning globe (desktop). -->
+  <div data-ah-in class="ah-hanger absolute top-1/2 left-0 isolate hidden -translate-y-1/2 items-center lg:flex">
+    <p class="type-body text-paper">
+      {c.located.map((l) => <span class="block">{l}</span>)}
+    </p>
+    <span class="ah-ball"><span class="ah-globe"><span class="ah-globe-wrap"><i></i><i></i><i></i><b></b><s></s></span></span></span>
+  </div>
+
+  <!-- Giant name marquee (decorative: the H1 is in the column). -->
+  <div data-ah-in aria-hidden="true" class="ah-name pointer-events-none relative z-10 mb-8 select-none lg:absolute lg:bottom-[15svh] lg:left-0 lg:mb-0 lg:w-full">
+    <div class="flex w-max">
+      <span data-ah-roll class="ah-name-wrap">{marqueeName}<span class="ah-spacer">—</span></span>
+      <span data-ah-roll class="ah-name-wrap">{marqueeName}<span class="ah-spacer">—</span></span>
+    </div>
+  </div>
+
+  <!-- Right of the face: arrow, H1, lead, CTAs (reference: arrow + role at x 70.8%, ~36% from the top). -->
+  <div data-ah-in class="relative z-10 px-(--gutter) pb-10 lg:absolute lg:top-[27svh] lg:left-[70.8%] lg:w-[min(25vw,380px)] lg:p-0">
+    <div data-ah-arrow class="mb-6 lg:mb-14">
+      <ArrowDownRight className="size-5 text-paper" strokeWidth={1.5} aria-hidden="true" />
+    </div>
+    <h1 id="sobre-hero-title" class="type-sub max-w-[22ch] text-paper">
+      {c.titleBefore}<span class="text-primary">{c.titleEm}</span>{c.titleAfter}
+    </h1>
+    <p class="type-body mt-4 max-w-[40ch] text-paper/75">{c.lead}</p>
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <a href={contactAnchor} data-ah-magnetic class={buttonVariants({ size: 'lg', className: 'ah-btn relative overflow-hidden' })}>
+        <span data-ah-fill class="ah-fill bg-paper" aria-hidden="true"></span>
+        <span data-ah-text class="relative">{t.nav.cta}</span>
+      </a>
+      <a
+        href={whatsappUrl(lang)}
+        target="_blank"
+        rel="noopener"
+        data-ah-magnetic
+        class={buttonVariants({ size: 'lg', variant: 'outline', className: 'ah-btn relative overflow-hidden border-paper/30 bg-transparent text-paper hover:bg-transparent dark:border-paper/30 dark:bg-transparent dark:hover:bg-transparent' })}
+      >
+        <span data-ah-fill class="ah-fill bg-primary" aria-hidden="true"></span>
+        <span data-ah-text class="relative inline-flex items-center gap-2"><WhatsappIcon />{t.whatsapp.label}</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Mobile: the globe alone, bottom right (reference at 375). -->
+  <span aria-hidden="true" class="ah-ball ah-ball-mobile block absolute right-(--gutter) bottom-10 z-10 lg:hidden"><span class="ah-globe"><span class="ah-globe-wrap"><i></i><i></i><i></i><b></b><s></s></span></span></span>
+</section>
+
+<style>
+  :global(html.ah-loading) {
+    overflow: hidden;
+    cursor: wait;
+  }
+
+  /* ---- Preloader ---- */
+  .ah-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .ah-loader[hidden] {
+    display: none;
+  }
+  .ah-screen {
+    position: relative;
+    height: 100%;
+    background: var(--color-graphite);
+    will-change: transform;
+  }
+  .ah-words {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    opacity: 0;
+  }
+  .ah-word {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    translate: -50% -50%;
+    margin: 0;
+    padding: 0 0.4em 0 0.6em;
+    white-space: nowrap;
+    color: var(--color-paper);
+    font-weight: 500; /* the reference greets in its regular weight, not the 800 display cut */
+    opacity: 0;
+  }
+  .ah-word::before {
+    /* the reference's dot before each word */
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 0.18em;
+    height: 0.18em;
+    border-radius: 50%;
+    background: var(--color-lime);
+    translate: 0 -50%;
+  }
+  .ah-curve {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 10vh;
+    overflow: hidden;
+  }
+  .ah-curve > div {
+    position: absolute;
+    left: -25%;
+    width: 150%;
+    height: 200%;
+    top: -100%;
+    border-radius: 50%;
+    background: var(--color-graphite);
+  }
+
+  /* ---- Hero ---- */
+  .ah {
+    min-height: 110svh;
+  }
+  @media (width >= 64rem) {
+    .ah {
+      min-height: 115svh;
+    }
+  }
+  .ah-bg {
+    /* plain studio backdrop for the cut-out portrait: lit centre, graphite edges */
+    background:
+      radial-gradient(60% 70% at 50% 38%, #3d4c2a 0%, transparent 100%),
+      linear-gradient(#262d22, #161a14);
+  }
+  .ah-name {
+    color: var(--color-paper);
+  }
+  .ah-name-wrap {
+    display: flex;
+    align-items: center;
+    font-family: var(--font-heading);
+    font-weight: 500;
+    /* decorative giant line, outside the type scale like ghost-word (reference: max(9em, 15vw)) */
+    font-size: max(9rem, 15vw);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .ah-spacer {
+    padding: 0 3vw;
+  }
+
+  /* Pill: rounded right end with a round hole that frames the globe (mask instead of the reference SVG, so it stretches). */
+  .ah-hanger {
+    --ball: 4.2em;
+    min-height: 6.5em;
+    padding: 1.25em calc(var(--ball) + 2em) 1.25em var(--gutter);
+  }
+  .ah-hanger::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 0 999px 999px 0;
+    background: var(--color-graphite);
+    mask: radial-gradient(circle at calc(100% - 0.9em - var(--ball) / 2) 50%, transparent calc(var(--ball) / 2), #000 calc(var(--ball) / 2 + 0.5px));
+  }
+  .ah-hanger p {
+    line-height: 1.2;
+  }
+  .ah-hanger .ah-ball {
+    position: absolute;
+    right: 0.9em;
+    top: 50%;
+    translate: 0 -50%;
+  }
+  .ah-ball {
+    width: 4.2em;
+    height: 4.2em;
+    border-radius: 50%;
+  }
+  .ah-ball-mobile {
+    width: 3.5em;
+    height: 3.5em;
+  }
+  .ah-ball::after {
+    /* the reference's hover colour pulse */
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--color-moss);
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+  }
+  .ah-hanger:hover .ah-ball::after {
+    opacity: 1;
+  }
+  .ah-globe {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    width: 2.5em;
+    height: 2.5em;
+    font-size: 0.8em;
+    translate: -50% -50%;
+    border-radius: 50%;
+    overflow: hidden;
+  }
+  .ah-globe-wrap {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    rotate: 30deg;
+    box-shadow: inset 0 0 0 0.125em var(--color-paper);
+    animation: ah-globe 5.4s cubic-bezier(0.35, 0, 0.65, 1) infinite;
+  }
+  .ah-globe-wrap i {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    translate: -50% -50%;
+    border-radius: 50%;
+    font-size: 0.75em;
+    box-shadow: inset 0.1em 0 0 0.08em var(--color-paper);
+    animation: ah-circle 2.7s linear infinite;
+  }
+  .ah-globe-wrap i:nth-child(1) {
+    animation-delay: -1.8s;
+  }
+  .ah-globe-wrap i:nth-child(2) {
+    animation-delay: -0.9s;
+  }
+  .ah-globe-wrap b {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 150%;
+    height: 55%;
+    translate: -50% -50%;
+    border-radius: 50%;
+    font-size: 0.75em;
+    box-shadow: inset 0 0 0 0.15em var(--color-paper);
+  }
+  .ah-globe-wrap s {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 150%;
+    height: 0.15em;
+    translate: -50% -50%;
+    font-size: 0.75em;
+    background: var(--color-paper);
+  }
+  @keyframes ah-globe {
+    0%,
+    100% {
+      rotate: 15deg;
+    }
+    50% {
+      rotate: -15deg;
+    }
+  }
+  @keyframes ah-circle {
+    0% {
+      border-radius: 50%;
+      box-shadow: inset 0.1em 0 0 0.08em var(--color-paper);
+      width: 100%;
+    }
+    49% {
+      border-radius: 50%;
+      box-shadow: inset 0.1em 0 0 0.08em var(--color-paper);
+      background: transparent;
+    }
+    50% {
+      border-radius: 0;
+      width: 0.175em;
+      background: var(--color-paper);
+    }
+    51% {
+      border-radius: 50%;
+      box-shadow: inset -0.1em 0 0 0.08em var(--color-paper);
+      background: transparent;
+    }
+    100% {
+      border-radius: 50%;
+      box-shadow: inset -0.1em 0 0 0.08em var(--color-paper);
+      width: 100%;
+    }
+  }
+
+  /* CTA fill circle: rises from below on enter, leaves upward (reference .btn-fill, 0.6 s power2.inOut). */
+  .ah-fill {
+    position: absolute;
+    left: -10%;
+    top: -50%;
+    width: 120%;
+    height: 200%;
+    border-radius: 50%;
+    visibility: hidden; /* shown and placed by the script (magnetic CTAs only) */
+  }
+  .ah.ah-fx .ah-btn:hover [data-ah-text] {
+    color: var(--color-graphite);
+  }
+  .ah-btn [data-ah-text] {
+    transition: color 0.3s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ah-globe-wrap,
+    .ah-globe-wrap i {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const hero = document.getElementById('sobre-hero');
+  const loader = document.getElementById('ah-loader');
+  const html = document.documentElement;
+
+  if (hero) {
+    const mm = gsap.matchMedia();
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      // Name marquee: each copy slides one own width left in 18 s, forever; scroll direction flips it (timeScale ±1).
+      const rolls = hero.querySelectorAll('[data-ah-roll]');
+      const roll = gsap.timeline({
+        repeat: -1,
+        onReverseComplete() {
+          this.totalTime(this.rawTime() + this.duration() * 10);
+        },
+      });
+      roll.to(rolls, { xPercent: -100, duration: 18, ease: 'none' }, 0);
+      roll.totalTime(18 * 0.3);
+      let dir = 1;
+      ScrollTrigger.create({
+        onUpdate(self) {
+          if (self.direction !== dir) {
+            dir = self.direction;
+            gsap.to(roll, { timeScale: dir, overwrite: true });
+          }
+        },
+      });
+
+      // Parallax: portrait drifts down as the hero scrolls away, the arrow a little up.
+      const st = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
+      gsap.to(hero.querySelector('[data-ah-portrait]'), { yPercent: 18, ease: 'none', scrollTrigger: st });
+      gsap.to(hero.querySelector('[data-ah-arrow]'), { y: -60, ease: 'none', scrollTrigger: { ...st } });
+
+      return () => roll.kill();
+    });
+
+    // Magnetic CTAs + fill circle (desktop pointer only, as the reference: > 540 px).
+    mm.add('(prefers-reduced-motion: no-preference) and (pointer: fine) and (min-width: 541px)', () => {
+      const off: Array<() => void> = [() => hero.classList.remove('ah-fx')];
+      hero.classList.add('ah-fx');
+      hero.querySelectorAll<HTMLElement>('[data-ah-magnetic]').forEach((btn) => {
+        const text = btn.querySelector('[data-ah-text]');
+        const fill = btn.querySelector('[data-ah-fill]');
+        gsap.set(fill, { yPercent: 76, visibility: 'visible' });
+        const move = (e: PointerEvent) => {
+          const r = btn.getBoundingClientRect();
+          const dx = (e.clientX - r.left) / r.width - 0.5;
+          const dy = (e.clientY - r.top) / r.height - 0.5;
+          gsap.to(btn, { x: dx * 20, y: dy * 20, duration: 1.5, ease: 'power4.out' });
+          gsap.to(text, { x: dx * 10, y: dy * 10, duration: 1.5, ease: 'power4.out' });
+        };
+        const enter = () => gsap.fromTo(fill, { yPercent: 76 }, { yPercent: 0, duration: 0.6, ease: 'power2.inOut' });
+        const leave = () => {
+          gsap.to([btn, text], { x: 0, y: 0, duration: 1.5, ease: 'elastic.out(1, 0.3)' });
+          gsap.to(fill, { yPercent: -76, duration: 0.6, ease: 'power2.inOut' });
+        };
+        btn.addEventListener('pointermove', move);
+        btn.addEventListener('pointerenter', enter);
+        btn.addEventListener('pointerleave', leave);
+        off.push(() => {
+          btn.removeEventListener('pointermove', move);
+          btn.removeEventListener('pointerenter', enter);
+          btn.removeEventListener('pointerleave', leave);
+        });
+      });
+      return () => off.forEach((f) => f());
+    });
+
+    // Preloader (only present when the inline script decided to play it).
+    if (loader && !loader.hidden) {
+      try {
+        sessionStorage.setItem('cs-about-greeting', '1');
+      } catch {}
+      const box = loader.querySelector('.ah-words');
+      const words = loader.querySelectorAll('.ah-word:not(.ah-last)');
+      const last = loader.querySelector('.ah-last');
+      const ins = hero.querySelectorAll('[data-ah-in]');
+      const wide = window.innerWidth > 540;
+      const done = () => {
+        loader.remove();
+        html.classList.remove('ah-loading');
+      };
+      gsap
+        .timeline({ onComplete: done })
+        .set(ins, { y: wide ? '50vh' : '10vh' })
+        .set(loader.querySelector('.ah-curve'), { height: wide ? '10vh' : '5vh' })
+        .to(box, { opacity: 1, duration: 0.8, ease: 'power4.out', delay: 0.5 })
+        .to(words, { opacity: 1, duration: 0.01, stagger: 0.15, ease: 'none' }, '-=0.4')
+        .to(words, { opacity: 0, duration: 0.01, stagger: 0.15, ease: 'none' }, '<0.15')
+        .to(last, { opacity: 1, duration: 0.01 })
+        .to(loader.querySelector('.ah-screen'), { yPercent: -100, duration: 0.8, ease: 'power4.inOut', delay: 0.2 })
+        .to(loader.querySelector('.ah-curve'), { height: 0, duration: 1, ease: 'power4.inOut' }, '<')
+        .to(box, { opacity: 0, duration: 0.3, ease: 'none' }, '<')
+        .call(() => html.classList.remove('ah-loading'))
+        .to(ins, { y: 0, duration: 1.5, stagger: 0.07, ease: 'expo.out', clearProps: 'transform' }, '-=0.8');
+    }
+  }
+</script>
