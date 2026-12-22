@@ -17,31 +17,32 @@ const minutes = t.common.readingTime.replace('{n}', String(readingMinutes(entry.
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
-<header id="post-header" class="pt-[calc(var(--nav-top)+var(--nav-h)+3rem)] pb-(--gap-intro-body)">
-  <div class="text-column flex flex-col gap-6">
+<!-- Linear Now post: crumb + centred H1, wide line-drawn cover (976 px), centred author line, then the reading column. -->
+<header id="post-header" class="pt-[calc(var(--nav-top)+var(--nav-h)+5rem)] pb-16 md:pb-19">
+  <div class="site-container flex flex-col items-center text-center">
     <nav aria-label={c.breadcrumb}>
-      <ol class="type-small flex flex-wrap items-center gap-2 text-muted-foreground">
-        <li><a href={path('blog', lang)} class="hover:text-foreground">{t.nav.blog}</a></li>
+      <ol class="type-small flex flex-wrap items-center justify-center gap-2 text-muted-foreground">
+        <li><a href={path('blog', lang)} class="transition-colors duration-200 hover:text-foreground">{t.nav.blog}</a></li>
         <li aria-hidden="true">/</li>
-        <li><a href={blogCategoryPath(category, lang)} class="hover:text-foreground">{t.blogCategories[category]}</a></li>
+        <li><a href={blogCategoryPath(category, lang)} class="text-foreground/80 transition-colors duration-200 hover:text-foreground">{t.blogCategories[category]}</a></li>
       </ol>
     </nav>
-    <h1 class="type-display w-[min(58rem,calc(100vw-2*var(--gutter)))]">{title}</h1>
-    <p class="type-lead">{description}</p>
-    <p class="type-small flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground">
-      <span>{c.by} <span class="text-foreground">{c.author}</span></span>
-      <span aria-hidden="true">·</span>
-      <time datetime={iso(date)}>{formatDate(date, lang)}</time>
-      {updated && (<><span aria-hidden="true">·</span><span>{c.updated} <time datetime={iso(updated)}>{formatDate(updated, lang)}</time></span></>)}
-      <span aria-hidden="true">·</span>
-      <span>{minutes}</span>
-    </p>
+    <h1 class="type-section mt-4 max-w-[56rem]">{title}</h1>
+    <p class="type-lead mt-6">{description}</p>
   </div>
-  <div class="site-container mt-10 md:mt-14">
-    <div data-draw role="img" aria-label={coverAlt} class="aspect-video overflow-hidden rounded-[12px] border border-border bg-card text-foreground [&>svg]:block [&>svg]:size-full">
+  <div class="site-container mt-12">
+    <div data-draw role="img" aria-label={coverAlt} class="mx-auto aspect-[327/178] max-w-[61rem] overflow-hidden rounded-2xl text-foreground [mask-image:radial-gradient(ellipse_at_center,black_55%,transparent_80%)] md:aspect-[61/30] [&>svg]:block [&>svg]:size-full">
       <Fragment set:html={coverSvg(cover)} />
     </div>
   </div>
+  <p class="site-container type-body mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-muted-foreground">
+    <span class="text-foreground">{c.author}</span>
+    <span aria-hidden="true">·</span>
+    <time datetime={iso(date)}>{formatDate(date, lang)}</time>
+    {updated && (<><span aria-hidden="true">·</span><span>{c.updated} <time datetime={iso(updated)}>{formatDate(updated, lang)}</time></span></>)}
+    <span aria-hidden="true">·</span>
+    <span>{minutes}</span>
+  </p>
 </header>
 
 <style is:global>

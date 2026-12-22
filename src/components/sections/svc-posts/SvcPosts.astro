@@ -1,10 +1,10 @@
 ---
-// Service posts (blueprint svc-posts): the blog PostCard grid with the service's relatedPosts (translationKeys).
+// Service posts (blueprint svc-posts): the home blog tiles (Netguru row) with the service's relatedPosts (translationKeys).
 import type { CollectionEntry } from 'astro:content';
 import SectionHeader from '@/components/site/SectionHeader.astro';
-import PostEntryCard from '@/components/sections/blog/PostEntryCard.astro';
+import PostTiles from '@/components/sections/blog/PostTiles';
 import { blogCopy } from '@/components/sections/blog/copy';
-import { postGridClass } from '@/components/sections/blog/util';
+import { postTile } from '@/components/sections/blog/util';
 import type { Lang } from '@/i18n/routes';
 import { path, useTranslations } from '@/i18n/utils';
 import { getLocalized } from '@/lib/content';
@@ -22,17 +22,10 @@ const posts = service.data.relatedPosts.flatMap((k) => all.filter((p) => p.data.
 
 {
   posts.length > 0 && (
-    <section id="svc-posts" aria-labelledby="svc-posts-title" class="section-y">
-      <SectionHeader id="svc-posts-title" title={blogCopy(lang).relatedTitle}>
-        <a slot="aside" href={path('blog', lang)} class="type-small inline-flex items-center gap-1.5 text-foreground underline-offset-4 hover:underline">
-          {t.common.allPosts}
-          <span aria-hidden="true">→</span>
-        </a>
-      </SectionHeader>
+    <section id="svc-posts" aria-labelledby="svc-posts-title" class="section-y overflow-x-clip">
+      <SectionHeader id="svc-posts-title" title={blogCopy(lang).relatedTitle} />
       <div class="site-container">
-        <div class={postGridClass}>
-          {posts.map((entry) => <PostEntryCard lang={lang} entry={entry} as="h3" />)}
-        </div>
+        <PostTiles client:load items={posts.map((p) => postTile(p, lang))} more={{ label: t.common.allPosts, href: path('blog', lang) }} />
       </div>
     </section>
   )
