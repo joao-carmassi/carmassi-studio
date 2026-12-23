@@ -232,6 +232,11 @@ const ticks = 'ps-ticks';
         const by = Number(gsap.getProperty(card, 'y'));
         return { x: b.left + b.width / 2 - (a.left - ax + a.width / 2), y: b.top - by + b.height / 2 - (a.top - ay + a.height / 2) };
       };
+      // Entrance (user, 2026-12-23): the green panel grows open while the stage scrolls in, instead of being there already.
+      gsap
+        .timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: stage, start: 'top bottom', end: 'top top', scrub: 0.6 } })
+        .fromTo(q('[data-panel]'), { clipPath: 'inset(22% 14% 0% 14% round 48px)' }, { clipPath: 'inset(0% 0% 0% 0% round 24px)' }, 0)
+        .fromTo(q('[data-problem]'), { y: 80 }, { y: 0 }, 0);
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: { trigger: stage, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true },

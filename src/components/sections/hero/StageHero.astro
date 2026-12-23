@@ -49,7 +49,7 @@ const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
   id={id}
   aria-labelledby={titleId}
   data-stage-hero
-  class="relative isolate flex min-h-[max(100svh,36rem)] flex-col overflow-clip bg-background text-foreground"
+  class="relative isolate flex min-h-[max(calc(100svh-9rem),36rem)] flex-col overflow-clip bg-background text-foreground"
 >
   <!-- Static frame first (no JS, reduced data, before the canvas paints); the React Bits canvas covers it once loaded. -->
   <div aria-hidden="true" class="sh-fallback absolute inset-0 -z-20"></div>
@@ -90,7 +90,7 @@ const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
       ))
     }
   </div>
-  <a href={next.href} aria-label={next.label} class="sh-arrow absolute right-(--gutter) bottom-[clamp(1.5rem,3vw,2.5rem)] hidden text-foreground/80 transition-colors hover:text-primary md:block">
+  <a data-sh-in href={next.href} aria-label={next.label} class="sh-arrow absolute right-(--gutter) bottom-[clamp(1.5rem,3vw,2.5rem)] hidden text-foreground/80 transition-colors hover:text-primary md:block">
     <svg viewBox="0 0 20 52" width="20" height="52" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M10 0v50M2 42l8 8 8-8" /></svg>
   </a>
 </section>
