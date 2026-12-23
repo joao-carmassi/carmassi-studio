@@ -1,5 +1,5 @@
 // Copy shared by the svc-* sections that is not in the shared ui json (draft, to review with the client).
-// badge: the hero pill tag, violet in HeadlineHero; it reads "Resolve · <problem>" so the violet marks the pain fixed, not a category label.
+// badge: the bold line of the hero foot column that names the problem the service fixes ("Resolve" + problem).
 import type { CollectionEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
 import type { Lang } from '@/i18n/routes';

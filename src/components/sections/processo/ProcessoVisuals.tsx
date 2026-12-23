@@ -46,7 +46,7 @@ function Chat({ c }: { c: ProcessVisualCopy['chat'] }) {
             <img src="/logo/mark-small-lime.svg" alt="" width="32" height="32" className="size-8 rounded-full bg-white/10 p-1.5" loading="lazy" />
             <div className="leading-tight">
               <p className="type-small">{c.contact}</p>
-              <p className="type-small text-lime">{c.status}</p>
+              <p className="dark type-small flex items-center gap-1.5 text-pop"><span className="size-1.5 rounded-full bg-pop" />{c.status}</p>
             </div>
           </div>
           <ol className="flex flex-1 flex-col justify-end gap-2 px-3 pb-4">
@@ -82,7 +82,7 @@ function Chat({ c }: { c: ProcessVisualCopy['chat'] }) {
 
 /* ---------- 1. Plan and budget ---------- */
 const shares = [0.3, 0.42, 0.18, 0.1];
-const tones = ['var(--color-lime)', 'var(--color-lime-deep)', 'var(--color-mist-2)', 'var(--color-moss)'];
+const tones = ['var(--color-lime)', 'var(--pop)', 'var(--color-mist-2)', 'var(--color-moss)'];
 const phases = [
   [0, 0.18],
   [0.12, 0.42],
@@ -171,11 +171,11 @@ function Plan({ c }: { c: ProcessVisualCopy['plan'] }) {
 const code = [
   [0, 0.55, 'bg-lime'],
   [1, 0.7, 'bg-foreground/40'],
-  [2, 0.45, 'bg-mist-2'],
+  [2, 0.45, 'dark bg-pop'],
   [2, 0.62, 'bg-foreground/40'],
   [1, 0.3, 'bg-lime'],
   [1, 0.66, 'bg-foreground/40'],
-  [2, 0.5, 'bg-mist-2'],
+  [2, 0.5, 'dark bg-pop'],
   [0, 0.35, 'bg-lime'],
 ] as const;
 

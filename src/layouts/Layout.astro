@@ -73,7 +73,7 @@ const languageAlternates = [
     <script is:inline>
       (() => {
         const s = localStorage.getItem('theme');
-        const dark = s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        const dark = s === 'dark'; // light is the default; only an explicit choice turns dark on
         document.documentElement.classList.toggle('dark', dark);
       })();
     </script>

@@ -1,0 +1,132 @@
+---
+// Shared stage hero (home "hero" + service "svc-hero"). Reference: monopo london home hero (references.md round 5,
+// candidate 3): full-bleed dark stage over a moving grain gradient, a big 3-line statement whose lines step in and out
+// from a centred block, and a foot row of three short two-line columns (bold + muted) with a down arrow at the right.
+// Person's notes: no fluid-glass bubble (on the reference the bubble is a lens showing the Japanese text, so that goes
+// with it); the backdrop is a React Bits background under test, chosen with ?bg= (HeroBackground).
+// Added: lead + the two CTAs under the statement (the brief needs them), and a load scramble on each line (GSAP ScrambleText).
+import { buttonVariants } from '@/components/ui/button';
+import WhatsappIcon from '@/components/site/WhatsappIcon';
+import { cn } from '@/lib/utils';
+import HeroBackground from './HeroBackground';
+
+interface Props {
+  id: string;
+  /** The H1. Split into 3 stepped lines; pass `lines` to choose the breaks yourself. */
+  title: string;
+  lines?: string[];
+  lead: string;
+  cols: { title: string; text: string }[];
+  cta: { label: string; href: string };
+  whatsapp: { label: string; href: string };
+  /** Target of the down arrow (the next section). */
+  next: { href: string; label: string };
+  /** Fill the whole first screen (home). Service pages keep the next section peeking. */
+  full?: boolean;
+}
+
+const { id, title, lines: given, lead, cols, cta, whatsapp, next, full = false } = Astro.props;
+const titleId = `${id}-title`;
+
+// Three lines of about the same length, never breaking a word.
+const split = (t: string) => {
+  const words = t.split(' ');
+  const target = t.length / 3;
+  const out: string[] = [''];
+  for (const w of words) {
+    const cur = out[out.length - 1];
+    if (cur && out.length < 3 && cur.length + w.length / 2 > target) out.push(w);
+    else out[out.length - 1] = cur ? `${cur} ${w}` : w;
+  }
+  return out;
+};
+const lines = given ?? split(title);
+// Steps measured on the reference at 1440 (88 px type): lines start 0, +2.67em and +1.67em from the block's left edge.
+const steps = ['md:ml-0', 'md:ml-[1.4em] lg:ml-[2.67em]', 'md:ml-[0.9em] lg:ml-[1.67em]'];
+
+const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
+---
+
+<section
+  id={id}
+  aria-labelledby={titleId}
+  data-stage-hero
+  class:list={['stage relative isolate flex flex-col overflow-clip bg-background text-foreground', full ? 'min-h-[max(100svh,36rem)]' : 'min-h-[max(calc(100svh-9rem),36rem)]']}
+>
+  <!-- Static frame first (no JS, reduced data, before the canvas paints); the React Bits canvas covers it once loaded. -->
+  <div aria-hidden="true" class="sh-fallback absolute inset-0 -z-20"></div>
+  <div aria-hidden="true" class="absolute inset-0 -z-10">
+    <HeroBackground client:only="react" />
+  </div>
+  <!-- Keeps the white statement readable over the bright parts of any backdrop. -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_55%_at_50%_48%,rgb(10_12_9/0.55),transparent_75%),linear-gradient(to_top,rgb(10_12_9/0.7),transparent_30%)]"></div>
+
+  <div class="bleed-container flex flex-1 flex-col items-center justify-center pt-[calc(var(--nav-top)+var(--nav-h)+clamp(2rem,4vw,3.5rem))] pb-[clamp(2rem,4vw,3rem)]">
+    <h1 id={titleId} aria-label={title} class="type-display text-center font-medium md:text-left md:whitespace-nowrap">
+      {lines.map((l, i) => <span aria-hidden="true" data-sh-line class:list={['block', steps[i]]}>{l}</span>)}
+    </h1>
+
+    <p data-sh-in class="type-lead mt-[clamp(1.5rem,3vw,2.5rem)] max-w-[46ch] text-center text-foreground/80">{lead}</p>
+
+    <div data-sh-in class="mt-[clamp(1.5rem,2.5vw,2rem)] flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
+      <a href={cta.href} class={cn(buttonVariants({ size: 'lg' }), ctaBase)}>{cta.label}</a>
+      <a href={whatsapp.href} target="_blank" rel="noopener" class={cn(buttonVariants({ variant: 'ghost', size: 'lg' }), ctaBase, 'gap-2 hover:bg-white/10')}>
+        <WhatsappIcon className="size-5" />
+        {whatsapp.label}
+      </a>
+    </div>
+  </div>
+
+  <!-- Foot row: mark | three columns on a 4-column grid | down arrow (reference: 56 / 392 / 728 / 1064 px at 1440). -->
+  <div data-sh-in class="bleed-container grid grid-cols-1 items-start gap-5 pb-[clamp(1.5rem,3vw,2.5rem)] md:grid-cols-4 md:gap-8">
+    <img src="/logo/mark-light.svg" alt="" width="28" height="28" class="hidden size-7 self-end md:block" />
+    {
+      cols.map((c) => (
+        <p class="type-body leading-snug">
+          <strong class="block font-semibold">{c.title}</strong>
+          <span class="text-foreground/70">{c.text}</span>
+        </p>
+      ))
+    }
+  </div>
+  <a href={next.href} aria-label={next.label} class="sh-arrow absolute right-(--gutter) bottom-[clamp(1.5rem,3vw,2.5rem)] hidden text-foreground/80 transition-colors hover:text-primary md:block">
+    <svg viewBox="0 0 20 52" width="20" height="52" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M10 0v50M2 42l8 8 8-8" /></svg>
+  </a>
+</section>
+
+<style>
+  .sh-fallback {
+    background:
+      radial-gradient(55% 70% at 18% 75%, #8cb31d 0%, transparent 60%),
+      radial-gradient(50% 60% at 85% 25%, #6a45f0 0%, transparent 65%),
+      radial-gradient(40% 40% at 60% 60%, #a48dff55 0%, transparent 70%),
+      #0a0c09;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sh-arrow svg {
+      animation: sh-nudge 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    }
+  }
+  @keyframes sh-nudge {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 6px; }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin';
+
+  gsap.registerPlugin(ScrambleTextPlugin);
+  for (const hero of document.querySelectorAll<HTMLElement>('[data-stage-hero]')) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
+    const lines = hero.querySelectorAll<HTMLElement>('[data-sh-line]');
+    lines.forEach((line, i) => {
+      const text = line.textContent ?? '';
+      // Each line starts as scrambled glyphs and resolves left to right; the lines follow each other.
+      gsap.fromTo(line, { opacity: 0 }, { opacity: 1, duration: 0.4, delay: 0.15 + i * 0.18 });
+      gsap.to(line, { duration: 1.4, delay: 0.15 + i * 0.18, ease: 'none', scrambleText: { text, chars: 'upperAndLowerCase', revealDelay: 0.35, speed: 0.5 } });
+    });
+    gsap.from(hero.querySelectorAll('[data-sh-in]'), { opacity: 0, y: 16, duration: 0.9, ease: 'power3.out', delay: 0.9, stagger: 0.12, clearProps: 'transform' });
+  }
+</script>

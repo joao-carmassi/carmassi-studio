@@ -1,13 +1,8 @@
 ---
-// Home hero (blueprint "hero"). Reference: Cal.com headline with inline media chips (see HeadlineHero).
-import { getImage } from 'astro:assets';
+// Home hero (blueprint "hero"). Reference: monopo london home hero (see StageHero).
 import type { Lang } from '@/i18n/routes';
 import { contactAnchor, useTranslations, whatsappUrl } from '@/i18n/utils';
-import refugio from '@/assets/cases/refugio.webp';
-import sabor from '@/assets/cases/sabor-com-arte.webp';
-import jean from '@/assets/cases/jean.webp';
-import mapa from '@/assets/cases/mapa.webp';
-import HeadlineHero from './HeadlineHero.astro';
+import StageHero from './StageHero.astro';
 import { heroCopy } from './copy';
 
 interface Props {
@@ -17,19 +12,16 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const c = heroCopy[lang];
-const photos = await Promise.all([refugio, sabor, jean, mapa].map(async (src) => (await getImage({ src, width: 320, format: 'webp' })).src));
 ---
 
-<HeadlineHero
+<StageHero
+  full
   id="hero"
   title={c.title}
-  em={c.em}
+  lines={c.lines}
   lead={c.subtitle}
-  badge={{ tag: c.badge, text: c.badgeText, href: contactAnchor }}
-  photos={photos}
-  flip={c.flip}
-  dial={c.dial}
+  cols={c.cols}
   cta={{ label: t.nav.cta, href: contactAnchor }}
   whatsapp={{ label: t.whatsapp.label, href: whatsappUrl(lang) }}
-  proof={c.proof}
+  next={{ href: '#problemas', label: c.next }}
 />

@@ -68,11 +68,10 @@ export default function PostTiles({ items, more, as: Title = 'h3' }: Props) {
                 >
                   {/* hover shadow (Netguru: ::before, 0 20px 40px rgba(0,0,0,.1), fades in) */}
                   <span aria-hidden="true" className="absolute inset-0 -z-10 opacity-0 shadow-[0_20px_40px_rgb(0_0_0/0.1)] transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 dark:shadow-[0_20px_40px_rgb(0_0_0/0.5)]" />
-                  {/* frame grows 1 -> 1.06 while the drawing inside counter-scales 1.06 -> 1 */}
-                  <div className="relative z-10 aspect-[2/1] overflow-hidden border-b border-border bg-background transition-[scale] duration-200 group-hover:scale-[1.06] group-focus-visible:scale-[1.06] motion-reduce:transition-none">
+                  <div className="relative z-10 aspect-[2/1] overflow-hidden border-b border-border bg-background">
                     <div
                       aria-hidden="true"
-                      className="size-full scale-[1.06] text-foreground transition-[scale] duration-200 group-hover:scale-100 group-focus-visible:scale-100 motion-reduce:transition-none [&>svg]:block [&>svg]:size-full"
+                      className="size-full text-foreground [&>svg]:block [&>svg]:size-full"
                       dangerouslySetInnerHTML={{ __html: item.cover }}
                     />
                   </div>

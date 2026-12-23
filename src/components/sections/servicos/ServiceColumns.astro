@@ -1,0 +1,112 @@
+---
+// Home "servicos": monopo london "Services" (references.md round 5, candidate 18).
+// A statement that stays pinned while 3 tall ruled columns slide up over it; each column has a giant number, the
+// service name, problem and outcome on top, and the deliverables list at the foot. Added motion (the reference
+// has none here): rules draw down, numbers roll up out of a mask, the lists stagger in.
+export interface ServiceColumn {
+  id: string;
+  title: string;
+  problem: string;
+  outcome: string;
+  chips: string[];
+  href: string;
+}
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  titleEm: string;
+  columns: ServiceColumn[];
+  link: string;
+}
+
+const { eyebrow, title, titleEm, columns, link } = Astro.props;
+const pad = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+<section id="servicos" aria-labelledby="servicos-title" class="section-y" data-svc-cols>
+  <div class="site-container">
+    <!-- Pinned statement: the columns below have an opaque background and cover it as they rise. -->
+    <div class="svc-head md:sticky md:top-[calc(var(--nav-top)*2+var(--nav-h))]">
+      <p class="type-small uppercase">{eyebrow}</p>
+      <h2 id="servicos-title" class="type-section mt-(--gap-title-intro) max-w-[22ch]">
+        {title} <span class="text-pop">{titleEm}</span>
+      </h2>
+    </div>
+
+    <ol class="relative z-10 mt-[clamp(4rem,10vw,12rem)] grid bg-background md:grid-cols-3">
+      {
+        columns.map((c, i) => (
+          <li class="svc-col relative flex flex-col pt-6 pb-10 md:min-h-[min(90svh,52rem)] md:px-5 md:pt-4 md:pb-0">
+            <span aria-hidden="true" data-svc-rule class="svc-rule absolute top-0 left-0 h-px w-full bg-foreground md:h-full md:w-px" />
+            <span aria-hidden="true" class="block overflow-hidden">
+              <span data-svc-num class="type-display block leading-none tabular-nums">{pad(i)}</span>
+            </span>
+            <h3 class="type-small mt-4 uppercase">{c.title}</h3>
+            <p class="type-body mt-6 max-w-[30ch] text-muted-foreground">{c.problem}</p>
+            <p class="type-body mt-2 max-w-[30ch]">{c.outcome}</p>
+
+            <ul data-svc-list class="type-sub mt-10 flex flex-col uppercase md:mt-auto md:pt-10">
+              {c.chips.map((chip) => <li>{chip}</li>)}
+            </ul>
+            <a href={c.href} class="svc-link type-body mt-6 inline-flex items-center gap-2 self-start border-b border-current pb-0.5 md:mb-6">
+              {link}
+              <span class="sr-only">: {c.title}</span>
+              <svg aria-hidden="true" viewBox="0 0 16 16" class="svc-arrow size-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .svc-arrow {
+    transition: transform 0.3s ease;
+  }
+  .svc-link:hover .svc-arrow,
+  .svc-link:focus-visible .svc-arrow {
+    transform: translateX(4px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .svc-arrow {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { SplitText } from 'gsap/SplitText';
+
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  const section = document.querySelector<HTMLElement>('[data-svc-cols]');
+  if (section) {
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      const cols = [...section.querySelectorAll<HTMLElement>('.svc-col')];
+      const desktop = matchMedia('(min-width: 48rem)').matches;
+      cols.forEach((col, i) => {
+        const st = { trigger: col, start: 'top 85%', once: true };
+        const delay = desktop ? i * 0.12 : 0;
+        // Rules draw down (desktop, vertical) or across (mobile, horizontal).
+        gsap.fromTo(
+          col.querySelector('[data-svc-rule]'),
+          desktop ? { scaleY: 0, transformOrigin: 'top' } : { scaleX: 0, transformOrigin: 'left' },
+          { scaleY: 1, scaleX: 1, duration: 1.1, ease: 'power3.inOut', delay, scrollTrigger: st },
+        );
+        gsap.fromTo(col.querySelector('[data-svc-num]'), { yPercent: 105 }, { yPercent: 0, duration: 1, ease: 'power4.out', delay: delay + 0.15, scrollTrigger: st });
+        const list = col.querySelector<HTMLElement>('[data-svc-list]')!;
+        SplitText.create(list.querySelectorAll('li'), {
+          type: 'lines',
+          mask: 'lines',
+          autoSplit: true,
+          onSplit: (s) =>
+            gsap.fromTo(s.lines, { yPercent: 100 }, { yPercent: 0, duration: 0.8, ease: 'power3.out', stagger: 0.06, scrollTrigger: { trigger: list, start: 'top 90%', once: true } }),
+        });
+      });
+    });
+  }
+</script>

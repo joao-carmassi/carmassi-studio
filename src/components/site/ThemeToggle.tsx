@@ -9,7 +9,8 @@ export const THEME_KEY = 'theme';
 /** Dispatch on window to toggle from elsewhere (e.g. a menu item). */
 export const THEME_TOGGLE_EVENT = 'theme:toggle';
 
-const systemTheme = (): Resolved => (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+// Light is the site default: "system" (no stored choice) resolves to light, not to the OS setting.
+const systemTheme = (): Resolved => 'light';
 
 export default function ThemeToggle({ label, className = '' }: { label: string; className?: string }) {
   const [theme, setThemeState] = useState<ThemeSelection>('system');

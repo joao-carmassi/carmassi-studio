@@ -1,9 +1,9 @@
 ---
-// Home "servicos": Cuberto "What we do" numbered cards (references.md ### servicos). Content from the `services` collection.
+// Home "servicos": monopo london "Services" ruled columns (references.md round 5). Content from the `services` collection.
 import type { Lang } from '@/i18n/routes';
 import { servicePath, useTranslations } from '@/i18n/utils';
 import { getLocalized } from '@/lib/content';
-import ServiceCards from './ServiceCards.astro';
+import ServiceColumns from './ServiceColumns.astro';
 
 interface Props {
   lang: Lang;
@@ -20,7 +20,7 @@ const copy = {
 }[lang];
 
 const services = (await getLocalized('services', lang)).sort((a, b) => a.data.order - b.data.order);
-const cards = services.map(({ data }) => ({
+const columns = services.map(({ data }) => ({
   id: data.translationKey,
   title: data.name,
   problem: data.problem,
@@ -30,13 +30,4 @@ const cards = services.map(({ data }) => ({
 }));
 ---
 
-<section id="servicos" aria-labelledby="servicos-title" class="section-y">
-  <div class="site-container">
-    <!-- Cuberto: small label left, statement right, both on the cards' 1000 px column. -->
-    <div class="mx-auto mb-(--gap-intro-body) grid max-w-250 gap-(--gap-title-intro) md:grid-cols-[minmax(0,0.28fr)_minmax(0,0.72fr)] md:gap-8">
-      <p class="type-small uppercase">{copy.eyebrow}</p>
-      <h2 id="servicos-title" class="type-sub max-w-[38ch]">{copy.title} <span class="text-pop">{copy.titleEm}</span></h2>
-    </div>
-    <ServiceCards cards={cards} link={t.common.seeService} />
-  </div>
-</section>
+<ServiceColumns eyebrow={copy.eyebrow} title={copy.title} titleEm={copy.titleEm} columns={columns} link={t.common.seeService} />

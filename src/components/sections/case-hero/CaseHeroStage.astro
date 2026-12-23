@@ -1,7 +1,6 @@
 ---
 // Case hero (Metalab "Midjourney" case study hero): full-bleed dark stage, giant client name top-left, a meta row of
-// labelled columns on a 6-column grid, then the cover full width: the client's site on a desktop monitor that rises
-// under the text as you scroll.
+// labelled columns on a 6-column grid, then the cover: the client's site as a full-width banner with a light parallax.
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import { ArrowUpRight } from 'lucide-react';
@@ -16,7 +15,9 @@ interface Props {
 
 const { lang, entry } = Astro.props;
 const copy = caseCopy[lang];
-const { client, cover, coverAlt, url, year, segment, kind } = entry.data;
+const { client, cover, coverAlt, url, year, segment, kind, screens } = entry.data;
+// Banner: the first captured screen (1440x900) is sharper than the 1200 px cover; the cover is the fallback.
+const banner = screens[0] ? { src: screens[0].src, alt: screens[0].alt } : { src: cover, alt: coverAlt };
 const host = new URL(url).hostname.replace(/^www\./, '');
 const meta = [
   { label: copy.segment, value: segment, span: 'lg:col-span-3' },
@@ -50,18 +51,10 @@ const meta = [
     </dl>
   </div>
 
-  <!-- Cover: the site on a monitor over a graphite light falloff (Metalab's monitor video, as a still). -->
-  <div class="relative flex h-[max(58vw,22rem)] justify-center overflow-clip bg-[radial-gradient(120%_90%_at_0%_0%,#3b4236_0%,#161a14_45%,#0a0c09_75%)] [perspective:1600px]">
-    <div class="absolute top-[14%] left-1/2 w-[min(78vw,980px)] max-md:-translate-x-1/2 md:w-[54vw] md:[transform:translateX(-50%)_rotateY(-16deg)_rotateX(2deg)]">
-     <div data-hero-device>
-      <div class="rounded-[clamp(8px,1vw,16px)] bg-[linear-gradient(160deg,#3a3f37,#0e100d_40%)] p-[1.1%] shadow-[0_60px_120px_-30px_rgba(0,0,0,0.9)] ring-1 ring-white/10">
-        <div class="overflow-hidden rounded-[clamp(3px,0.4vw,6px)] bg-black">
-          <Image src={cover} alt={coverAlt} widths={[640, 960, 1280, 1600]} sizes="(min-width: 768px) 54vw, 78vw" loading="eager" fetchpriority="high" class="block h-auto w-full" />
-        </div>
-      </div>
-      <div aria-hidden="true" class="mx-auto h-[clamp(3rem,9vw,8rem)] w-[18%] bg-[linear-gradient(90deg,#1c1f1a,#3a3f37_45%,#141612)]"></div>
-      <div aria-hidden="true" class="mx-auto h-[clamp(0.5rem,1vw,1rem)] w-[38%] rounded-t-md bg-[linear-gradient(180deg,#3a3f37,#111310)]"></div>
-     </div>
+  <!-- Cover: the client's site as a full-width banner (user asked to drop the monitor mock). -->
+  <div class="relative aspect-[16/5] overflow-clip max-md:aspect-[2/1]">
+    <div data-hero-device class="absolute inset-x-0 -top-[6%] h-[112%]">
+      <Image src={banner.src} alt={banner.alt} widths={[640, 960, 1280, 1440]} sizes="100vw" loading="eager" fetchpriority="high" class="block size-full object-cover object-[center_40%]" />
     </div>
   </div>
 </section>
@@ -74,7 +67,7 @@ const meta = [
   const device = root?.querySelector<HTMLElement>('[data-hero-device]');
   if (root && device && !reduced()) {
     gsap.from(root.querySelectorAll('[data-hero-in]'), { opacity: 0, y: 24, duration: 1, ease: 'power3.out', stagger: 0.1, clearProps: 'transform' });
-    // The monitor rises under the text while the hero scrolls away (no pin).
-    gsap.fromTo(device, { yPercent: 8 }, { yPercent: -10, ease: 'none', scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: true } });
+    // The banner image drifts inside its frame while the hero scrolls away (no pin).
+    gsap.fromTo(device, { yPercent: 0 }, { yPercent: -5, ease: 'none', scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: true } });
   }
 </script>

@@ -1,11 +1,12 @@
 ---
-// Service page hero (blueprint svc-hero). Person's comment: same as the new home hero -> HeadlineHero fed by the
-// service entry: h1, lead, chips (flip chip loops through them), segments (proof line), related case covers.
+// Service page hero (blueprint svc-hero). Person's comment: same as the new home hero -> StageHero fed by the
+// service entry: h1 (split into 3 stepped lines), lead, and the foot columns from the service (name + chips,
+// who it is for, the problem it fixes).
 import type { CollectionEntry } from 'astro:content';
 import type { Lang } from '@/i18n/routes';
 import { contactAnchor, useTranslations, whatsappUrl } from '@/i18n/utils';
-import HeadlineHero from '@/components/sections/hero/HeadlineHero.astro';
-import { relatedImages, svcCopy } from './copy';
+import StageHero from '@/components/sections/hero/StageHero.astro';
+import { svcCopy } from './copy';
 
 interface Props {
   lang: Lang;
@@ -13,22 +14,21 @@ interface Props {
 }
 
 const { lang, service } = Astro.props;
-const { name, h1, lead, problem, chips, segments, translationKey } = service.data;
+const { name, h1, lead, problem, chips, segments } = service.data;
 const t = useTranslations(lang);
 const c = svcCopy[lang];
-const photos = (await relatedImages(lang, service, 3, 320)).map((i) => i.src);
-const dial = { web: '4G', seo: 'SEO', apps: 'API' }[translationKey];
 ---
 
-<HeadlineHero
+<StageHero
   id="svc-hero"
   title={h1}
   lead={lead}
-  badge={{ tag: c.badge, text: problem, href: '#svc-sintomas' }}
-  photos={photos}
-  flip={{ title: name, slots: chips, done: c.done }}
-  dial={dial}
+  cols={[
+    { title: name, text: chips.slice(0, 2).join(' · ') },
+    { title: c.segments, text: segments.slice(0, 3).join(', ') },
+    { title: c.badge, text: problem },
+  ]}
   cta={{ label: t.nav.cta, href: contactAnchor }}
   whatsapp={{ label: t.whatsapp.label, href: whatsappUrl(lang) }}
-  proof={segments.join(' · ')}
+  next={{ href: '#svc-sintomas', label: c.solved }}
 />

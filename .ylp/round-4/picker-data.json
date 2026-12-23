@@ -1,0 +1,239 @@
+{
+  "project": "Carmassi Studio (rodada 4)",
+  "ui": {
+    "title": "Carmassi Studio — escolha de referências (rodada 4: hero, O que fazemos, guia dos serviços)",
+    "intro": [
+      "Três seções, com 5 referências novas cada, de sites diferentes, e a nota do juiz. Nenhuma repete os sites que você já viu nas rodadas 2 e 3. A opção 0 é a seção como está hoje: marque \"Manter\" nela se quiser ficar com a atual.",
+      "Marque uma ou mais por seção (a primeira marcada é a principal) e escreva o que quer de cada uma. No fim, clique em \"Copiar escolhas\" e cole no chat."
+    ],
+    "keep": "Manter",
+    "kept": "Mantida",
+    "copy": "Copiar escolhas",
+    "primary": "principal",
+    "detail": "detalhe",
+    "primaryWord": "principal",
+    "detailWord": "detalhe",
+    "commentWord": "comentário",
+    "noPick": "(sem escolha)",
+    "notePlaceholder": "O que você quer desta?",
+    "freeTitle": "Outra / comentário",
+    "freeHint": "Nenhuma serve, ou viu o que quer em outro site? Escreva aqui.",
+    "freePlaceholder": "Link ou descrição",
+    "open": "Abrir o site ao vivo ↗",
+    "zoom": "Ampliar captura de",
+    "shotAlt": "Captura da seção em",
+    "layout": "Layout",
+    "motion": "Movimento",
+    "why": "Por quê",
+    "build": "Como construir",
+    "none": "Nenhuma escolha ainda",
+    "progress": "{n} de {t} seções escolhidas",
+    "copied": "Copiado",
+    "copyFail": "Selecione e copie",
+    "close": "Fechar",
+    "header": "Escolhas de referência"
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "title": "Hero da home (e das páginas de serviço)",
+      "desc": "A primeira tela. Promete resolver o problema do cliente, mostra para quem é e leva para \"Conte seu problema\" ou para o WhatsApp. O mesmo modelo serve de hero nas 3 páginas de serviço.",
+      "cands": [
+        {
+          "n": 0,
+          "site": "Atual (seção do site hoje)",
+          "thumb": "screenshots/r4-hero-0.png",
+          "url": "http://localhost:4321/",
+          "layout": "Contido e centralizado. Título de 3 linhas com chips de mídia entre as palavras (estilo Cal.com), 2 CTAs e uma linha de prova social.",
+          "motion": "Os chips são vivos: a reserva muda de estado, o relógio gira e a foto troca.",
+          "why": "Manter como está.",
+          "build": "Já construído (HeadlineHero.astro)."
+        },
+        {
+          "n": 4,
+          "site": "Squarespace",
+          "thumb": "screenshots/r4-hero-4.png",
+          "url": "https://www.squarespace.com/",
+          "layout": "Largura total, 1 tela. Foto grande de fundo, frase curta centralizada (\"A website makes it real\"), 1 CTA e uma linha de apoio. Na base da tela começa um carrossel de sites de exemplo (cards com a página inteira de cada site) com botão \"Next\". Em 375 px a frase fica no topo e o carrossel desliza com o dedo.",
+          "motion": "Ao carregar: o carrossel de sites passa a ser a parte viva do hero e há pontos animados em loop · Na rolagem: o carrossel sobe por cima da foto · No hover: os itens do menu e o CTA mudam de fundo e deslocam a seta · Cursor: nenhum.",
+          "why": "9.25 — fit 9 · craft 9 · motion 8 · build 9 · +0.5 área vizinha (sites para pequenos negócios). A frase vira a promessa (\"Um site que traz cliente\") e o carrossel na base mostra os nossos sites no ar (pousada, portfólio, app). A prova fica dentro do hero, sem precisar de logos.",
+          "build": "Layout com Button do shadcn e Carousel do shadcn (regra dos carrosséis) para a faixa de sites; o tempo e o \"Next\" vêm de reverse-engineer (reanimate). As capturas dos cases já existem."
+        },
+        {
+          "n": 9,
+          "site": "Agência Mestre",
+          "thumb": "screenshots/r4-hero-9.png",
+          "url": "https://www.agenciamestre.com/#conteudo",
+          "layout": "Largura total, 0,83 tela, fundo escuro. À esquerda: título de 60 px em 3 linhas, uma linha de apoio e 3 números grandes (18 anos · 500+ empresas · 4× eleita). À direita: um formulário \"Solicite um orçamento\" (nome, telefone, e-mail, empresa, mensagem) com botão amarelo. Em 375 px o formulário vai para baixo do texto.",
+          "motion": "Ao carregar: nenhuma · Na rolagem: nenhuma · No hover: os números ganham sublinhado e o botão muda de fundo, de borda e desloca a seta · Cursor: nenhum.",
+          "why": "8.75 — fit 9 · craft 7 · motion 5 · build 10 · +1 mesma área (agência de SEO, Brasil). É o hero mais direto para conversão: a promessa, os números e o formulário já na primeira tela. Os números viram os nossos (\"9 sites no ar\", \"1 dia útil para responder\"). É estático: o movimento entra por nossa conta.",
+          "build": "Layout com Input, Textarea e Button do shadcn e o formulário que já existe (Web3Forms). Movimento adicionado: contador nos números e entrada do título por linha, de componentes pequenos do catálogo."
+        },
+        {
+          "n": 7,
+          "site": "Fueled",
+          "thumb": "screenshots/r4-hero-7.png",
+          "url": "https://fueled.com/",
+          "layout": "Largura total, 0,9 tela. Fundo em vídeo com gradiente escuro azul e roxo. Centralizados: uma linha de tags dos serviços (\"AI · Mobile · Web · Growth\"), título de 52 px (\"Digital Done Right\") e uma linha de apoio. Na base, uma régua de logos de clientes. Em 375 px o título quebra em 2 linhas e a régua desliza.",
+          "motion": "Ao carregar: o vídeo de fundo roda em loop, com botão de pausa · Na rolagem: o fundo se desloca um pouco · No hover: o botão de pausa muda de opacidade · Cursor: nenhum.",
+          "why": "8.75 — fit 8 · craft 8 · motion 7 · build 8 · +1 mesma área (agência de apps e web). A linha de tags vira os nossos 3 serviços (Sites · SEO · Apps) acima da promessa, e a régua mostra os clientes. O vídeo vira um gradiente lima e grafite em movimento.",
+          "build": "Reverse-engineer (reanimate) o fundo em movimento (vídeo curto ou gradiente em CSS) e a régua de logos. Layout com Badge do shadcn."
+        },
+        {
+          "n": 5,
+          "site": "Semrush",
+          "thumb": "screenshots/r4-hero-5.png",
+          "url": "https://www.semrush.com/",
+          "layout": "Largura total, 0,58 tela, fundo claro. Centralizados: um título de 84 px em 2 linhas (\"Be found and chosen everywhere search happens\"), uma linha de apoio e um campo \"Enter your website\" com seletor de país e botão \"Get insights\". Em 375 px tem 0,79 tela e o campo ocupa a largura toda.",
+          "motion": "Ao carregar: o cursor pisca dentro do campo · Na rolagem: nenhuma · No hover: o botão e o seletor mudam de fundo e de borda · Cursor: nenhum.",
+          "why": "8.5 — fit 8 · craft 8 · motion 6 · build 10 · +0.5 área vizinha (SEO). O campo vira \"Cole o link do seu site\" e leva a um diagnóstico grátis pelo WhatsApp: é a porta de entrada para SEO. Funciona melhor no hero da página de SEO que no da home.",
+          "build": "Input e Button do shadcn, enviando o link pelo formulário que já existe. O cursor piscando vem de reverse-engineer (reanimate)."
+        },
+        {
+          "n": 6,
+          "site": "Mailchimp",
+          "thumb": "screenshots/r4-hero-6.png",
+          "url": "https://mailchimp.com/",
+          "layout": "Largura total, 0,8 tela. Foto de fundo de um pequeno negócio (oficina), escurecida. Centralizados: título serifado de 64 px com a segunda metade em itálico (\"Turn ideas into emails that connect\"), lead de 2 linhas e um botão amarelo. Na base, uma linha de prova com estrelas e selos de avaliação (Capterra, TrustRadius, G2). Em 375 px a foto fica atrás e o título quebra.",
+          "motion": "Ao carregar: nenhuma · Na rolagem: nenhuma · No hover: nenhum medido · Cursor: nenhum.",
+          "why": "8.0 — fit 8 · craft 9 · motion 4 · build 9 · +0.5 área vizinha (marketing para pequenos negócios). A foto de um dono de negócio fala com o nosso público, e as estrelas viram a nota do Google dos clientes. É estático e depende de uma boa foto.",
+          "build": "Layout com Button do shadcn sobre uma foto de banco (Unsplash). Movimento adicionado: entrada do título e da prova, de componentes pequenos do catálogo."
+        }
+      ]
+    },
+    {
+      "id": "servicos",
+      "title": "O que fazemos (serviços na home)",
+      "desc": "Os 3 serviços (Desenvolvimento web, SEO, Apps front-end), cada um com o problema que resolve, o resultado e o link para a página do serviço. A ideia é \"escolha pelo problema\".",
+      "cands": [
+        {
+          "n": 0,
+          "site": "Atual (seção do site hoje)",
+          "thumb": "screenshots/r4-servicos-0.png",
+          "url": "http://localhost:4321/#servicos",
+          "layout": "Rótulo à esquerda e frase à direita, na largura do container. Abaixo, 3 cards numerados que abrem na rolagem (estilo Cuberto).",
+          "motion": "Na rolagem: os cards abrem quando entram na tela · No hover: a seta do link se move.",
+          "why": "Manter como está.",
+          "build": "Já construído (ServiceCards.astro)."
+        },
+        {
+          "n": 1,
+          "site": "Squarespace \"Grow your business\"",
+          "thumb": "screenshots/r4-servicos-1.png",
+          "url": "https://www.squarespace.com/#grow-your-business",
+          "layout": "Largura total, 1,2 tela. Título centralizado e uma linha de apoio. Abaixo, uma fileira de abas em pílula (Services, Online Store, Invoicing…). Depois, um carrossel de cards grandes com foto e mock da tela; cada card tem um título (\"Offer services\"), uma linha de texto e uma seta. Em 375 px as abas deslizam e o carrossel mostra 1 card por vez.",
+          "motion": "Ao carregar: nenhuma · Na rolagem: o título e as abas aparecem (reveal) · No hover/clique: a pílula ativa desliza e muda de largura até a aba escolhida, e o carrossel anda até o card dela · Cursor: nenhum.",
+          "why": "9.25 — fit 9 · craft 9 · motion 8 · build 9 · +0.5 área vizinha (sites para pequenos negócios). As abas viram os problemas (\"Site lento\", \"Não aparece no Google\", \"Preciso de um app\") e cada card mostra a solução com a captura de um site nosso. A pílula que desliza é um detalhe forte.",
+          "build": "Tabs do shadcn com a pílula animada, e o Carousel do shadcn ligado às abas (regra dos carrosséis). O tempo vem de reverse-engineer (reanimate)."
+        },
+        {
+          "n": 5,
+          "site": "Agência Mestre \"Que tipo de ajuda sua empresa precisa?\"",
+          "thumb": "screenshots/r4-servicos-5.png",
+          "url": "https://www.agenciamestre.com/#:~:text=Que%20tipo%20de%20ajuda%20sua%20empresa%20precisa",
+          "layout": "Largura total, 0,6 tela. Título, uma linha de apoio e uma grade de 3 colunas por 3 linhas de botões largos. Cada botão tem um ícone e uma frase na voz do cliente (\"Preciso Posicionar Meu Site no Google\", \"Quero Mais Vendas no E-commerce\") com uma seta. Em 375 px vira 1 coluna.",
+          "motion": "Ao carregar: nenhuma · Na rolagem: nenhuma · No hover: o botão inteiro muda de fundo, de cor e de borda, e a seta desliza · Cursor: nenhum.",
+          "why": "9.25 — fit 10 · craft 7 · motion 6 · build 10 · +1 mesma área (agência de SEO, Brasil). É \"escolha pelo problema\" ao pé da letra: o cliente clica na própria frase (\"Meu site não aparece no Google\", \"Meu site é lento\", \"Preciso de um app\") e vai para o serviço. É curto e muito claro.",
+          "build": "Grade de links com Button do shadcn (variante outline). O hover vem de reverse-engineer (reanimate). Ícones Lucide."
+        },
+        {
+          "n": 7,
+          "site": "COLLINS \"Programs\"",
+          "thumb": "screenshots/r4-servicos-7.png",
+          "url": "https://www.wearecollins.com/#:~:text=Eleven%20ways%20we%20help%20brands",
+          "layout": "Largura total, 0,95 tela, painel escuro (marrom quase preto). No topo, um rótulo, uma frase serifada (\"Eleven ways we help brands…\") e um botão. Abaixo, uma lista de linhas finas: nome à esquerda (\"Brand Refresh\") e uma frase curta à direita (\"Stay Relevant. Stay Valuable.\"). No fim, \"All Programs (11)\". Em 375 px a frase vai para baixo do nome.",
+          "motion": "Ao carregar: nenhuma · Na rolagem: nenhuma · No hover: a linha muda de cor e de borda e o texto desliza para o lado · Cursor: nenhum.",
+          "why": "9.0 — fit 7 · craft 9 · motion 6 · build 10 · +1 mesma área (agência). É elegante e curta: 3 linhas, uma por serviço, com o problema à esquerda e o resultado à direita, num painel grafite. Fica faltando espaço para as entregas e as capturas.",
+          "build": "Lista de links simples. O hover vem de reverse-engineer (reanimate). Painel com o utilitário stage (grafite)."
+        },
+        {
+          "n": 2,
+          "site": "Semrush \"Solutions\"",
+          "thumb": "screenshots/r4-servicos-2.png",
+          "url": "https://www.semrush.com/#:~:text=GET%20SEEN.%20GET%20CITED.",
+          "layout": "Largura total, 1,1 tela. No topo, um rótulo e um título em caixa alta (\"GET SEEN. GET CITED. BE THE ANSWER.\") com o botão \"Explore all features\" à direita. Abaixo, duas colunas: à esquerda, um accordion com 4 itens (o aberto mostra uma frase e \"Try for free\"); à direita, um painel com a tela do produto que muda conforme o item. Em 375 px a tela vai para baixo de cada item.",
+          "motion": "Ao carregar: nenhuma · Na rolagem: nenhuma · No hover: os itens fechados mudam de cor e de borda · Ao clicar: o item abre e a tela à direita troca · Cursor: nenhum.",
+          "why": "8.75 — fit 9 · craft 8 · motion 7 · build 9 · +0.5 área vizinha (SEO). Os 3 serviços viram 3 itens. O aberto mostra o problema, o resultado e \"Ver o serviço\", e a tela à direita mostra um site nosso ou um gráfico de SEO.",
+          "build": "Accordion do shadcn ligado a um painel de imagem. A troca da tela vem de reverse-engineer (reanimate)."
+        },
+        {
+          "n": 3,
+          "site": "Mailchimp \"Recommended for your business\"",
+          "thumb": "screenshots/r4-servicos-3.png",
+          "url": "https://mailchimp.com/#:~:text=Recommended%20for%20your%20business",
+          "layout": "Largura total, 1,5 tela. Título à esquerda e uma grade de 2×2 cards cinza-claros. Cada card tem um ícone, um título, um parágrafo, uma checklist de 3 itens, uma imagem do produto à direita e um link com seta no pé. Um botão \"See pricing\" fecha a seção. Em 375 px os cards ficam empilhados.",
+          "motion": "Ao carregar: nenhuma · Na rolagem: nenhuma · No hover: nenhum medido · Cursor: nenhum.",
+          "why": "8.0 — fit 8 · craft 8 · motion 4 · build 10 · +0.5 área vizinha (marketing para pequenos negócios). Cada card tem o serviço, o problema, a checklist de entregas e a captura. O 4º card vira \"Não sei o que preciso → Conte seu problema\". É estático.",
+          "build": "Card do shadcn em grade. Movimento adicionado: entrada dos cards por scroll (scroll-craft) e hover com sombra."
+        }
+      ]
+    },
+    {
+      "id": "svc-guia",
+      "title": "Guia dos serviços (texto longo de SEO)",
+      "desc": "O texto longo de cada página de serviço (\"O que é criação de sites profissionais\", \"Quais páginas um site institucional precisa\"…), com cerca de 1.100 a 1.250 palavras, H2, listas e passos numerados. Precisa ser fácil de ler e de navegar, e levar ao contato.",
+      "cands": [
+        {
+          "n": 0,
+          "site": "Atual (seção do site hoje)",
+          "thumb": "screenshots/r4-svc-guia-0.png",
+          "url": "http://localhost:4321/servicos/desenvolvimento-web#svc-guia",
+          "layout": "Uma coluna de texto (cerca de 730 px) centralizada, H2 em Bricolage, listas com marcador lima e listas numeradas. Sem índice, sem notas laterais.",
+          "motion": "Nenhuma.",
+          "why": "Manter como está.",
+          "build": "Já construído (SvcGuia.astro)."
+        },
+        {
+          "n": 10,
+          "site": "Nielsen Norman Group (artigo)",
+          "thumb": "screenshots/r4-svc-guia-10.png",
+          "url": "https://www.nngroup.com/articles/ten-usability-heuristics/#:~:text=Match%20Between%20the%20System",
+          "layout": "Contido. Coluna de texto de 868 px à esquerda, em serifa 20/37 px (muito legível), H2 numerados (\"2: Match Between the System and the Real World\") em sans 30 px, cada um aberto por uma frase-resumo em negrito. Caixas \"Tips\" com ilustração e lista. À direita, um trilho fixo de 384 px (downloads, cursos e tópicos relacionados). Em 375 px o trilho vai para o fim.",
+          "motion": "Ao carregar: nenhuma · Na rolagem: o trilho da direita fica fixo (sticky) · No hover: os links do trilho ganham sublinhado · Cursor: nenhum.",
+          "why": "9.25 — fit 9 · craft 9 · motion 7 · build 10 · +0.5 área vizinha (pesquisa de UX). É a melhor leitura do grupo: H2 numerados com resumo em negrito, caixas de dicas e um trilho fixo. No trilho entram \"Conte seu problema\", os cases e os outros serviços. Para texto longo, pouco movimento é o certo.",
+          "build": "Layout em grid (texto + aside sticky) no site-container, com as classes de texto que já existem (post-body). As caixas de dica são Card do shadcn. Sem movimento clonado."
+        },
+        {
+          "n": 8,
+          "site": "Google Search Central (guia)",
+          "thumb": "screenshots/r4-svc-guia-8.png",
+          "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide#:~:text=How%20does%20Google%20Search%20work",
+          "layout": "Layout de documentação: à esquerda, uma árvore de capítulos recolhível e fixa; no centro, o artigo (cerca de 990 px) com H2 de 24 px, callouts com ícone (\"Short on time or not feeling adventurous?\"), tabelas e exemplos de código. Em 375 px a árvore vira um menu.",
+          "motion": "Ao carregar: nenhuma · Na rolagem: a árvore fica fixa e marca o capítulo · No clique: os grupos da árvore abrem e fecham · Cursor: nenhum.",
+          "why": "8.25 — fit 9 · craft 7 · motion 6 · build 9 · +0.5 área vizinha (guia oficial de SEO). Passa autoridade: parece um manual. A árvore pode juntar os guias das 3 páginas de serviço, e os callouts viram \"Resumo para quem tem pressa\". O visual é de documentação e é o menos editorial.",
+          "build": "Aside sticky com Collapsible do shadcn, artigo em post-body e callouts com Alert do shadcn. Sem movimento clonado."
+        },
+        {
+          "n": 1,
+          "site": "Moz \"What is SEO?\"",
+          "thumb": "screenshots/r4-svc-guia-1.png",
+          "url": "https://moz.com/learn/seo/what-is-seo#:~:text=How%20does%20SEO%20work",
+          "layout": "Contido. Coluna de texto de cerca de 880 px em sans 18/27 px, H2 de 36 px. Cada conceito tem um diagrama desenhado no estilo da marca (o mascote, setas, páginas, sitemap). À esquerda, uma coluna estreita de links (\"Additional Resources\"). Em 375 px a coluna de links vai para o fim.",
+          "motion": "Ao carregar: nenhuma · Na rolagem: nenhuma · No hover: os links ganham sublinhado · Cursor: nenhum.",
+          "why": "8.0 — fit 9 · craft 8 · motion 5 · build 8 · +0.5 área vizinha (SEO). Os diagramas explicam o que o texto diz (\"como o Google lê o site\", \"quais páginas um site precisa\"), o que quebra o texto longo e ajuda quem não é técnico. Precisa de um diagrama por H2.",
+          "build": "Artigo em post-body com figuras SVG desenhadas no traço do site (lima e grafite). Aside com links. Sem movimento clonado; os diagramas podem entrar desenhando-se (scroll-craft)."
+        },
+        {
+          "n": 5,
+          "site": "Linear Method",
+          "thumb": "screenshots/r4-svc-guia-5.png",
+          "url": "https://linear.app/method/introduction",
+          "layout": "Coluna estreita (cerca de 690 px) centralizada, fundo escuro. Seções curtas, cada uma com um H2 de 24 px em peso médio e 1 ou 2 parágrafos de 17/27 px. Sem imagens, sem sidebar: muito espaço em branco entre as seções. Em 375 px fica igual.",
+          "motion": "Ao carregar: nenhuma · Na rolagem: nenhuma · No hover: nenhum medido · Cursor: nenhum.",
+          "why": "8.0 — fit 7 · craft 10 · motion 5 · build 10 · outra área. É o mais elegante: texto curto por H2 e muito respiro, no tema grafite. Exige reescrever o guia em blocos mais curtos e não tem lugar para CTA no meio.",
+          "build": "Artigo em post-body com o espaçamento entre H2 aumentado, dentro do utilitário stage. Sem movimento."
+        },
+        {
+          "n": 6,
+          "site": "Analog Blog \"SEO: 104 Tips\"",
+          "thumb": "screenshots/r4-svc-guia-6.png",
+          "url": "https://analoghq.ai/blog/en/seo-104/#:~:text=Think%20Like%20Your%20Target%20Audience",
+          "layout": "Contido, fundo escuro. À esquerda, um índice fixo de 240 px (\"SUMMARY\") com os passos; no centro, a coluna de texto de 720 px em 18/31 px. Os itens são numerados em negrito (\"21. Think Like Your Target Audience —\"), seguidos do texto. Em 375 px o índice vai para o topo.",
+          "motion": "Ao carregar: nenhuma · Na rolagem: o índice fica fixo e marca o passo da leitura · No hover: os links do índice mudam de cor · Cursor: nenhum.",
+          "why": "8.0 — fit 9 · craft 8 · motion 6 · build 9 · outra área. O índice fixo à esquerda deixa navegar um texto longo, e os itens numerados combinam com os nossos passos (\"1. Home, 2. Serviços…\"). É o padrão mais comum de artigo, então tem menos personalidade.",
+          "build": "Grid com aside sticky e scroll-spy (IntersectionObserver) marcando o H2 ativo, como já faz o índice do post-corpo. Artigo em post-body."
+        }
+      ]
+    }
+  ]
+}

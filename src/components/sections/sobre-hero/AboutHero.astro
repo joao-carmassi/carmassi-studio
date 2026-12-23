@@ -6,9 +6,9 @@
 // - full-bleed portrait (110% tall, parallax), "located" pill with a spinning globe on the left edge,
 //   arrow + H1 + lead + CTAs right of the face, giant name marquee (18 s per loop, flips with scroll direction);
 // - magnetic CTAs with the rising fill circle.
-// No liquid glass. Portrait = PLACEHOLDER (src/assets/sobre-hero/portrait-placeholder.svg) until the founder photo exists.
+// No liquid glass. Portrait = founder photo cut out with rembg (isnet-general-use), src/assets/sobre-hero/founder.webp.
 import { ArrowDownRight } from 'lucide-react';
-import portrait from '@/assets/sobre-hero/portrait-placeholder.svg';
+import portrait from '@/assets/sobre-hero/founder.webp';
 import WhatsappIcon from '@/components/site/WhatsappIcon';
 import { buttonVariants } from '@/components/ui/button';
 import type { Lang } from '@/i18n/routes';
@@ -62,11 +62,10 @@ const words = greetings.filter((g) => g !== c.greeting);
       <img
         src={portrait.src}
         alt={c.portraitAlt}
-        width="1000"
-        height="1050"
+        width={portrait.width}
+        height={portrait.height}
         fetchpriority="high"
-        data-placeholder="founder-portrait"
-        class="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-cover max-lg:h-[92%]"
+        class="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-cover max-lg:h-[92%] lg:h-[84%]"
       />
     </div>
   </div>

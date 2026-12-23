@@ -1,6 +1,6 @@
 ---
-// Home "cases": Halo Lab full-bleed pinned case slideshow (references.md ### cases), every case (indexOnly ones too).
-import CaseSlides from './CaseSlides.astro';
+// Home "cases": Rejouice "Highlights" grid (references.md round 3, cases candidate 3), every case (indexOnly ones too).
+import CaseHighlights from './CaseHighlights.astro';
 import { casesCopy, getCases } from './case-meta';
 import type { Lang } from '@/i18n/routes';
 
@@ -12,4 +12,4 @@ const { lang } = Astro.props;
 const cases = await getCases(lang);
 ---
 
-<CaseSlides id="cases" title={casesCopy[lang].title} lang={lang} cases={cases} />
+<CaseHighlights id="cases" title={casesCopy[lang].title} lang={lang} cases={cases} />

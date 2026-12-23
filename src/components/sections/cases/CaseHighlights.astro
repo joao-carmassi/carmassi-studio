@@ -1,0 +1,249 @@
+---
+// Home "cases": Rejouice "Highlights" (rejouice.com div.featured-works, references.md round 3 candidate 3).
+// Measured at 1440: full-bleed black stage, 40 px gutter, 20 px gaps; one case full width (1360x873) then two halves
+// (670x870, portrait); client mark centred near the bottom of the media. Hover (clone): the mark fades out (0.5 s)
+// and a portrait preview card (~21% of the width) follows the cursor, opening with clip-path inset(40%) -> inset(0)
+// and its media settling from scale 1.2 -> 1 (1.2 s, cubic-bezier(0.19, 1, 0.22, 1)); its "Case study" label fades in
+// after 0.35 s. Rejouice plays videos; we have none, so each tile cycles the case's captured screens (crossfade) and
+// the portrait halves pan across the landscape screen (add). Added too: the case line (result, else summary) under
+// the client name, since our visitors pick by problem, not by brand logo; and a one-shot media reveal on entry.
+// Rhythm for any count: full, half, half, repeat (9 cases = 3 rows of full + pair).
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { ArrowUpRight } from 'lucide-react';
+import SectionHeader from '@/components/site/SectionHeader.astro';
+import ModelBadge from './ModelBadge';
+import { caseHref, caseLine, casesCopy, isModel } from './case-meta';
+import type { Lang } from '@/i18n/routes';
+import { path, useTranslations } from '@/i18n/utils';
+
+interface Props {
+  /** The <section id>. */
+  id: string;
+  title: string;
+  lang: Lang;
+  cases: CollectionEntry<'cases'>[];
+}
+
+const { id, title, lang, cases } = Astro.props;
+const t = useTranslations(lang);
+const copy = casesCopy[lang];
+const shots = (c: CollectionEntry<'cases'>) => (c.data.screens.length ? c.data.screens.map((s) => s.src) : [c.data.cover]);
+---
+
+<section id={id} aria-labelledby={`${id}-title`} class="stage stage-bleed section-y">
+  <SectionHeader width="bleed" id={`${id}-title`} title={title}>
+    <a slot="aside" href={path('cases', lang)} class="type-body group inline-flex items-center gap-1.5 text-foreground underline-offset-4 hover:underline">
+      {t.common.allCases}
+      <ArrowUpRight size={18} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+    </a>
+  </SectionHeader>
+
+  <ul class="bleed-container grid gap-5 md:grid-cols-2" data-hl-list>
+    {
+      cases.map((c, i) => {
+        const full = i % 3 === 0;
+        const imgs = shots(c);
+        const preview = c.data.screens[1]?.src ?? c.data.cover;
+        return (
+          <li class:list={[full && 'md:col-span-2']}>
+            <a
+              href={caseHref(c, lang)}
+              data-hl
+              data-full={full ? '' : undefined}
+              class="hl group relative block outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+            >
+             <div data-hl-box class:list={['relative overflow-clip bg-graphite text-paper', full ? 'aspect-[4/3] md:aspect-[1360/873]' : 'aspect-[4/5] md:aspect-[670/870]']}>
+              <div data-hl-media class="absolute inset-0">
+                <div data-hl-inner class="absolute inset-0">
+                  {imgs.map((src, k) => (
+                    <Image
+                      src={src}
+                      alt={k === 0 ? (c.data.screens[0]?.alt ?? c.data.coverAlt) : ''}
+                      widths={full ? [640, 960, 1440] : [480, 720, 1080]}
+                      sizes={full ? '100vw' : '(min-width: 768px) 50vw, 100vw'}
+                      loading="lazy"
+                      decoding="async"
+                      data-on={k === 0 ? '' : undefined}
+                      class:list={['hl-img absolute inset-0 size-full object-cover', full ? 'object-top' : 'hl-pan']}
+                    />
+                  ))}
+                </div>
+              </div>
+              {/* Top shade keeps the navbar (light mark) readable over bright screens; bottom shade carries the text. */}
+              <div aria-hidden="true" class="absolute inset-x-0 top-0 h-1/4 bg-linear-to-b from-graphite/60 to-transparent" />
+              <div aria-hidden="true" class="absolute inset-x-0 bottom-0 hidden h-1/2 bg-linear-to-t md:block from-graphite/90 via-graphite/45 to-transparent" />
+
+              {isModel(c) && <ModelBadge label={t.common.model} className="absolute top-4 left-4 md:top-6 md:left-6" />}
+
+
+              <div data-hl-card aria-hidden="true" class="hl-card pointer-events-none absolute top-0 left-0 hidden w-[clamp(13rem,21vw,19rem)] flex-col items-center gap-1.5">
+                <span class="hl-card-label type-small rounded-full bg-graphite/85 px-2.5 py-1 whitespace-nowrap">{copy.view} {c.data.client}</span>
+                <div class="hl-card-media relative aspect-[3/4] w-full overflow-hidden bg-graphite">
+                  <Image src={preview} alt="" widths={[320, 480, 640]} sizes="19rem" loading="lazy" decoding="async" class="hl-card-img size-full object-cover object-top" />
+                </div>
+              </div>
+             </div>
+              {/* Mobile: under the media, so it never sits on the screenshot's own text. Desktop: over it, centred (Rejouice logo slot). */}
+              <div class="hl-meta flex flex-col gap-1.5 pt-4 md:absolute md:inset-x-0 md:bottom-0 md:items-center md:gap-2 md:px-6 md:pt-0 md:pb-[clamp(1.5rem,4vw,3.5rem)] md:text-center md:text-paper">
+                <h3 class="type-sub">{c.data.client}</h3>
+                <p class="type-body max-w-[48ch] text-muted-foreground line-clamp-2 md:text-paper/75">{caseLine(c)}</p>
+              </div>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>
+
+<style>
+  /* Screen cycle: the next screen wipes up over the previous one (no crossfade ghosting of two layouts). */
+  .hl-img {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+  .hl-img[data-prev] {
+    clip-path: inset(0);
+    z-index: 1;
+    transition: none;
+  }
+  .hl-img[data-on] {
+    clip-path: inset(0);
+    z-index: 2;
+  }
+  .hl-meta {
+    transition: opacity 0.5s;
+  }
+  /* Rejouice timing: clip 1.2 s expo-out, media scale 1.2 -> 1, label after 0.35 s. */
+  .hl-card-media {
+    opacity: 0;
+    clip-path: inset(40%);
+    transition:
+      opacity 0.3s,
+      clip-path 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+  .hl-card-img {
+    scale: 1.2;
+    transition: scale 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+  .hl-card-label {
+    opacity: 0;
+    translate: 1.5rem 0;
+    transition:
+      opacity 0.2s,
+      translate 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+  .hl[data-hover] .hl-meta {
+    opacity: 0;
+  }
+  .hl[data-hover] .hl-card-media {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+  .hl[data-hover] .hl-card-img {
+    scale: 1;
+  }
+  .hl[data-hover] .hl-card-label {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 0.5s 0.35s,
+      translate 0.8s 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .hl-card {
+      display: flex;
+    }
+  }
+  /* Portrait halves travel across the landscape screen while in view (stands in for Rejouice's videos). */
+  @keyframes hl-pan {
+    from {
+      object-position: 0% 0%;
+    }
+    to {
+      object-position: 100% 0%;
+    }
+  }
+  .hl[data-play] .hl-pan {
+    animation: hl-pan 14s ease-in-out infinite alternate;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hl-img,
+    .hl-meta,
+    .hl-card-media,
+    .hl-card-img,
+    .hl-card-label {
+      transition: none !important;
+    }
+    .hl[data-play] .hl-pan {
+      animation: none;
+      object-position: 50% 0%;
+    }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  for (const tile of document.querySelectorAll<HTMLElement>('[data-hl]')) {
+    const imgs = [...tile.querySelectorAll<HTMLImageElement>('.hl-img')];
+    let timer = 0;
+    let k = 0;
+
+    // Play (screen cycle + pan) only while the tile is on screen.
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        if (reduce) return;
+        tile.dataset.play = '';
+        imgs.forEach((img) => (img.loading = 'eager'));
+        if (imgs.length > 1 && !timer)
+          timer = window.setInterval(() => {
+            imgs.forEach((img) => img.removeAttribute('data-prev'));
+            imgs[k].removeAttribute('data-on');
+            imgs[k].setAttribute('data-prev', '');
+            k = (k + 1) % imgs.length;
+            imgs[k].setAttribute('data-on', '');
+          }, 3600);
+      } else {
+        delete tile.dataset.play;
+        clearInterval(timer);
+        timer = 0;
+      }
+    }).observe(tile);
+
+    if (!reduce) {
+      // Added: media opens from a small inset while the image settles, once, as the tile enters.
+      const media = tile.querySelector('[data-hl-media]');
+      const inner = tile.querySelector('[data-hl-inner]');
+      gsap
+        .timeline({ scrollTrigger: { trigger: tile, start: 'top 88%', once: true } })
+        .fromTo(media, { clipPath: 'inset(6% 6% 6% 6%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'expo.out' }, 0)
+        .fromTo(inner, { scale: 1.15 }, { scale: 1, duration: 1.4, ease: 'expo.out' }, 0);
+    }
+
+    if (!fine) continue;
+    const box = tile.querySelector<HTMLElement>('[data-hl-box]')!;
+    const card = tile.querySelector<HTMLElement>('[data-hl-card]')!;
+    const xTo = gsap.quickTo(card, 'x', { duration: reduce ? 0 : 0.6, ease: 'power3.out' });
+    const yTo = gsap.quickTo(card, 'y', { duration: reduce ? 0 : 0.6, ease: 'power3.out' });
+    const place = (ev: PointerEvent, instant = false) => {
+      const r = box.getBoundingClientRect();
+      const x = ev.clientX - r.left - card.offsetWidth / 2;
+      const y = ev.clientY - r.top - card.offsetHeight / 2;
+      if (instant) gsap.set(card, { x, y });
+      else (xTo(x), yTo(y));
+    };
+    tile.addEventListener('pointerenter', (ev) => {
+      place(ev, true);
+      tile.dataset.hover = '';
+    });
+    tile.addEventListener('pointermove', (ev) => place(ev));
+    tile.addEventListener('pointerleave', () => delete tile.dataset.hover);
+  }
+</script>

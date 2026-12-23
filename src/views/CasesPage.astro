@@ -13,7 +13,8 @@ const { title, description } = useTranslations(lang).pages.cases;
 ---
 
 <Layout lang={lang} nav="cases" alternates={alternates('cases')} {...pageSeo(title, description, path('cases', lang))}>
-  <main id="main">
+  <!-- Cases pages run a wider side gutter than the rest of the site (user request). -->
+  <main id="main" class="[--gutter:clamp(24px,5vw,80px)]">
     <CasesLista lang={lang} />
   </main>
 </Layout>

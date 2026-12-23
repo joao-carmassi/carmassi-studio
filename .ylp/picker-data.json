@@ -1,1365 +1,239 @@
 {
- "project": "Carmassi Studio",
- "ui": {
-  "title": "Carmassi Studio — escolha de referências (rodada 2, sem liquid glass)",
-  "intro": [
-   "Cada seção tem 5 referências novas de sites diferentes, com nota do juiz. A opção 0 é a seção como está hoje no site: marque \"Manter\" nela se quiser ficar com a atual.",
-   "Marque uma ou mais por seção (a primeira marcada é a principal) e escreva o que quer de cada uma. No fim, \"Copiar escolhas\" e cole no chat."
-  ],
-  "keep": "Manter",
-  "kept": "Mantida",
-  "copy": "Copiar escolhas",
-  "primary": "principal",
-  "detail": "detalhe",
-  "primaryWord": "principal",
-  "detailWord": "detalhe",
-  "commentWord": "comentário",
-  "noPick": "(sem escolha)",
-  "notePlaceholder": "O que você quer desta?",
-  "freeTitle": "Outra / comentário",
-  "freeHint": "Nenhuma serve, ou viu o que quer em outro site? Escreva aqui.",
-  "freePlaceholder": "Link ou descrição"
- },
- "sections": [
-  {
-   "id": "navbar",
-   "title": "Navbar",
-   "desc": "Logo, Serviços (3), Cases, Sobre, Blog, idioma, tema e CTA \"Conte seu problema\".",
-   "cands": [
-    {
-     "n": 0,
-     "site": "Atual (seção do site hoje)",
-     "thumb": "screenshots/navbar-atual.png",
-     "url": "",
-     "layout": "Como está construída agora no site.",
-     "motion": "",
-     "build": "Já existe: manter, só tirando o liquid glass.",
-     "why": "Marque se quiser manter esta seção como está."
-    },
-    {
-     "n": 10,
-     "site": "Halo Lab (agency dark nav, Services + Industries)",
-     "thumb": "screenshots/navbar-10.png",
-     "url": "https://www.halo-lab.com",
-     "layout": "full-bleed dark bar over the hero, content ~1300 px. Logo left; 4 uppercase items (3 with chevrons) centred; outlined pill CTA \"Contact us\" with a white round icon right. The Services panel is a white card ~1210 px: a left half with 4 core services (icon + title + one-liner) and a wide image promo tile (\"Product Discovery, 1–2 weeks\", arrow); a right half with 2 link lists (Design / Development). The Industries dropdown follows the same pattern. 375 px: hamburger menu, 8 links in the drawer.",
-     "motion": "load none · scroll: the header hides on scroll down (`is-header-hide` class, moved -403 px) and comes back on scroll up · hover: the trigger turns white and its chevron rotates; the panel fades in; the CTA hover is in the video (not measured in detail) · cursor/ambient none. The site runs GSAP + ScrollTrigger + Lenis (Webflow).",
-     "build": "reverse-engineer (reanimate) the panel, the hide-on-scroll header and the CTA hover. Layout in shadcn NavigationMenu.",
-     "why": "9.5 — fit 9 · craft 8 · motion 8 · build 9 · +1.0 same — studio mega panel with icon services + promo tile, Industries menu maps to our segments, hide-on-scroll header."
-    },
-    {
-     "n": 7,
-     "site": "Liveblocks (dark bar, dropdown panel that morphs between triggers)",
-     "thumb": "screenshots/navbar-7.png",
-     "url": "https://liveblocks.io",
-     "layout": "full-bleed transparent bar over a black hero, content max 1200 px, 80 px high. Logo left; 6 items; \"Sign in\" text + white solid \"Get started\" right. The dropdown is a dark rounded panel (#111, 1 px border) with a small caret pointing up at the active trigger. Product = 2 columns (3 icon rows \"Products\" + 3 text rows \"Platform\"); Solutions = a wider 3-column panel (Industries × 2 + Users) split by a vertical rule. 375 px: 64 px bar + \"Open menu\".",
-     "motion": "load none · scroll: the header is `position: fixed`, transparent, no blur · hover/click: the panel opens on click or hover. Moving to another trigger morphs one shared panel to the new size (measured 1440x374 → 1440x436 container, inner panel ~640 → ~960 px wide, `transition: all`), and the caret slides to the new trigger. The other top-level items dim to grey while a panel is open · cursor/ambient none.",
-     "build": "reverse-engineer (reanimate) the shared-panel morph + caret slide. shadcn NavigationMenu already has the shared `NavigationMenuViewport` that resizes between items; copy Liveblocks' timing, caret and dimming onto it.",
-     "why": "9.25 — fit 8 · craft 9 · motion 9 · build 9 · +0.5 adjacent — one shared dark panel that resizes and slides its caret between triggers. It is a different motion idea from Halo Lab's static panel, and the shadcn NavigationMenu viewport already does the resize."
-    },
-    {
-     "n": 9,
-     "site": "Humaan (floating pill, sliding indicator)",
-     "thumb": "screenshots/navbar-9.png",
-     "url": "https://www.humaan.com",
-     "layout": "logo wordmark top-left, centred white pill (~440 px) with 6 text items, animated smiley mascot top-right. Cream background (#F3F2EA-like) with dark green text, very close to our off-white + graphite. 375 px: header stays 165 px tall, no hamburger was found (the pill items stay visible).",
-     "motion": "load the mascot is animated · scroll: the logo and mascot scroll away while the pill stays fixed at the top centre over the content, with a light translucent fill · hover: the active page is a dark filled pill that sits behind the current item. Hovered items get a light grey pill (colour transition 0.3 s), and the Expertise dropdown items animate background/colour/padding over 0.15 s · cursor/ambient none.",
-     "build": "reverse-engineer (reanimate) the pill + sliding active indicator (Motion `layoutId` pattern). Animate UI Tabs (https://animate-ui.com/docs/components/tabs) has the same moving highlight; Services dropdown via shadcn NavigationMenu.",
-     "why": "9.0 — fit 7 · craft 9 · motion 8 · build 9 · +1.0 same — calm floating pill with sliding active indicator, colours already near \"Lima sobre grafite\"; no services dropdown shown."
-    },
-    {
-     "n": 12,
-     "site": "Morphin \"Stacked Drawer Navigation Menu\" (premium, mobile / menu)",
-     "thumb": "screenshots/navbar-12.png",
-     "url": "https://morphin.dev/components/stacked-drawer-navigation-menu-in-react-tailwind-and-gsap",
-     "layout": "minimal bar (logo left, dark \"Menu\" pill right). Clicking it opens a right-side drawer (~480 px of 1440, full height) that dims the page. The drawer holds big links (What's new, Components >, Templates >, Docs >, Pricing), a featured card at the bottom (image + title + text + link) and small footer links. Items with \">\" push a stacked sub-panel with a \"Back to Menu\" control.",
-     "motion": "load none · scroll none · click: the drawer slides in from the right over the page, and sub-menus stack in as a layered panel (GSAP per the library). No hover change was measured on the big links in headless · cursor/ambient none.",
-     "build": "premium section Morphin (the page says \"Free to copy\"; use its code) — https://morphin.dev/components/stacked-drawer-navigation-menu-in-react-tailwind-and-gsap. Restyle to brand tokens.",
-     "why": "8.75 — fit 8 · craft 8 · motion 7 · build 10 · +0.5 adjacent — the only drawer pattern; free code; solves mobile with a stacked \"Serviços >\" panel."
-    },
-    {
-     "n": 3,
-     "site": "Clerk (floating rounded bar + icon-tile dropdown)",
-     "thumb": "screenshots/navbar-3.png",
-     "url": "https://clerk.com",
-     "layout": "a thin dark announcement strip (40 px) sits above a floating contained bar: ~1228 px wide, 12 px radius, light fill, hairline border, no blur. Logo + vertical divider on the left, 6 items (5 with chevrons), and plain \"Sign in\" / \"Sign up\" on the right. The Products dropdown is a compact white card (~390 px) under its trigger: a small caps label, 7 rows (rounded-square icon tile + title + one-line \"For …\" description, \"New\" badges on 2 rows), a divider, and one more row. 375 px: 42 px bar + \"Open navigation\" button.",
-     "motion": "load none · scroll: the header is `position: sticky` and the bar settles 8 px from the top while content passes under it · hover: the dropdown opens on hover (a click toggles it closed again) and the chevron flips up. Links change colour; \"Sign in\" gets a background + border on hover · cursor/ambient none.",
-     "build": "reverse-engineer (reanimate) the hover-open timing and the bar sticking. Base: shadcn NavigationMenu (https://ui.shadcn.com/docs/components/navigation-menu) with one small content card per trigger; icons from lucide.",
-     "why": "8.25 — fit 8 · craft 8 · motion 6 · build 9 · +0.5 adjacent — contained floating bar + a compact per-trigger icon dropdown. Our 3 services fit as \"Para quem…\" rows. The motion is plain hover-open."
-    }
-   ]
+  "project": "Carmassi Studio (rodada 5)",
+  "ui": {
+    "title": "Carmassi Studio — escolha de referências (rodada 5: hero e O que fazemos mais ousados, guia em várias seções)",
+    "intro": [
+      "Hero e \"O que fazemos\" agora vêm de sites de estúdio premiados, com bastante movimento (tipografia grande, rolagem animada, WebGL, cursor). O guia dos serviços agora é uma sequência de 3 a 5 seções do mesmo site: cada captura mostra a série inteira, com o nome de cada seção. Nenhum site repete as rodadas anteriores da mesma seção. A opção 0 é a seção como está hoje: marque \"Manter\" se quiser ficar com a atual.",
+      "Cada referência tem um vídeo curto (o arquivo .webm na pasta .ylp/screenshots). Marque uma ou mais por seção (a primeira marcada é a principal), escreva o que quer de cada uma e clique em \"Copiar escolhas\" para colar no chat."
+    ],
+    "keep": "Manter",
+    "kept": "Mantida",
+    "copy": "Copiar escolhas",
+    "primary": "principal",
+    "detail": "detalhe",
+    "primaryWord": "principal",
+    "detailWord": "detalhe",
+    "commentWord": "comentário",
+    "noPick": "(sem escolha)",
+    "notePlaceholder": "O que você quer desta?",
+    "freeTitle": "Outra / comentário",
+    "freeHint": "Nenhuma serve, ou viu o que quer em outro site? Escreva aqui.",
+    "freePlaceholder": "Link ou descrição",
+    "open": "Abrir o site ao vivo ↗",
+    "zoom": "Ampliar captura de",
+    "shotAlt": "Captura da seção em",
+    "layout": "Layout",
+    "motion": "Movimento",
+    "why": "Por quê",
+    "build": "Como construir",
+    "none": "Nenhuma escolha ainda",
+    "progress": "{n} de {t} seções escolhidas",
+    "copied": "Copiado",
+    "copyFail": "Selecione e copie",
+    "close": "Fechar",
+    "header": "Escolhas de referência"
   },
-  {
-   "id": "hero",
-   "title": "Hero da home",
-   "desc": "Promessa focada no problema, 2 CTAs (formulário + WhatsApp) e linha de prova.",
-   "cands": [
+  "sections": [
     {
-     "n": 0,
-     "site": "Atual (seção do site hoje)",
-     "thumb": "screenshots/hero-atual.png",
-     "url": "",
-     "layout": "Como está construída agora no site.",
-     "motion": "",
-     "build": "Já existe: manter, só tirando o liquid glass.",
-     "why": "Marque se quiser manter esta seção como está."
+      "id": "hero",
+      "title": "Hero da home (e das páginas de serviço): mais ousado e animado",
+      "desc": "A primeira tela, agora com cara de estúdio premiado: tipografia grande, movimento já ao abrir e reação ao cursor ou à rolagem. Continua levando para \"Conte seu problema\" e para o WhatsApp.",
+      "cands": [
+        {
+          "n": 0,
+          "site": "Atual (seção do site hoje)",
+          "thumb": "screenshots/r5-hero-0.png",
+          "url": "http://localhost:4321/",
+          "layout": "Contido e centralizado. Título de 3 linhas com chips de mídia entre as palavras, 2 CTAs e uma linha de prova.",
+          "motion": "Os chips são vivos: a reserva muda de estado, o relógio gira e a foto troca.",
+          "why": "Manter como está.",
+          "build": "Já construído (HeadlineHero.astro)."
+        },
+        {
+          "n": 5,
+          "site": "Antinomy Studio",
+          "thumb": "screenshots/r5-hero-5.png",
+          "url": "https://www.antinomy.studio/",
+          "layout": "Largura total, 1 tela. Uma frase curta no topo à esquerda (\"Antinomy is an independent design studio…\") e, abaixo, mídia em tela cheia com uma pilha de palavras gigantes em caixa alta (CULTURE · FILM · ART · FASHION) rolando na vertical. A mídia troca entre cortes de vídeo e animações dos projetos. Em 375 px a pilha de palavras ocupa a tela.",
+          "motion": "Ao carregar: as palavras gigantes rolam na vertical em loop e a mídia de fundo troca de corte a cada poucos segundos (12 vídeos e 3 canvas na página) · Na rolagem: a mídia desliza para dar lugar aos cases · No hover: os links do menu mudam de opacidade · Cursor: a mídia responde ao movimento.",
+          "why": "9.5 — fit 8 · craft 9 · motion 9 · build 8 · +1 mesma área (estúdio). A pilha de palavras rolando vira o nosso público e os serviços (\"POUSADAS · RESTAURANTES · CONSULTÓRIOS · SITES · SEO · APPS\") sobre os nossos sites no ar. Movimento forte, com tipografia que já é nossa (Bricolage 800).",
+          "build": "Reverse-engineer (reanimate) a rolagem de palavras (GSAP, loop vertical com SplitText) e a troca de mídia (vídeos curtos dos cases). Sem WebGL obrigatório: risco baixo."
+        },
+        {
+          "n": 3,
+          "site": "monopo london",
+          "thumb": "screenshots/r5-hero-3.png",
+          "url": "https://monopo.london/",
+          "layout": "Largura total, 1 tela, fundo preto. No centro, uma frase grande em 3 linhas (\"We are a brand of collective creativity\") sobre um gradiente fluido laranja e azul. No pé, três colunas curtas (cidade, posicionamento, serviços) e uma seta. Em 375 px a frase ocupa a largura e o gradiente fica atrás.",
+          "motion": "Ao carregar: as letras da frase se embaralham em caracteres japoneses e se resolvem em inglês (scramble); o gradiente fluido se move sem parar (canvas WebGL) · Na rolagem: o gradiente acompanha e a página passa aos cases (Lenis) · No hover: nenhum medido no headless · Cursor: um círculo segue o ponteiro e deforma o gradiente.",
+          "why": "9.25 — fit 7 · craft 10 · motion 10 · build 6 · +1 mesma área (agência). O efeito mais marcante do grupo: o gradiente vira lima e violeta sobre grafite, e o scramble resolve a nossa frase (\"Sites que resolvem o problema do seu negócio\"). Fica faltando CTA, que entra abaixo da frase.",
+          "build": "Reverse-engineer (reanimate) o scramble (GSAP ScrambleText ou SplitText) e o gradiente. Risco de build: o gradiente é WebGL (shader); dá para fazer com um shader leve em canvas ou, mais seguro, com manchas em CSS blur animadas."
+        },
+        {
+          "n": 8,
+          "site": "darkroom.engineering",
+          "thumb": "screenshots/r5-hero-8.png",
+          "url": "https://darkroom.engineering/",
+          "layout": "Largura total, 1 tela, fundo preto. Título gigante em caixa alta, condensado, em vermelho, de lado a lado (\"WHERE THINGS GET DEVELOPED\", 200 px). Abaixo, colunas curtas em fonte mono (localização, lista, manifesto) e um botão \"Manifesto\". Em 375 px o título quebra em várias linhas e ocupa a tela.",
+          "motion": "Ao carregar: o texto mono entra digitado e as colunas aparecem · Na rolagem: o título sobe e a página passa a vídeos dos projetos em tela cheia · No hover: os links ganham sublinhado · Cursor: nenhum medido.",
+          "why": "8.75 — fit 7 · craft 9 · motion 6 · build 9 · +1 mesma área (estúdio de desenvolvimento). É ousado pela tipografia: uma frase nossa gigante em lima, de borda a borda (\"SITES QUE TRAZEM CLIENTE\"), com a explicação em fonte mono. O movimento é menor que nos outros; ele vem da entrada do texto.",
+          "build": "Tipografia com SplitText (entrada por letra) e efeito de digitação no texto mono, via GSAP. Sem WebGL: risco baixo."
+        },
+        {
+          "n": 2,
+          "site": "14islands",
+          "thumb": "screenshots/r5-hero-2.png",
+          "url": "https://14islands.com/",
+          "layout": "Largura total. Uma frase grande à esquerda (\"We harness design, engineering, and AI to craft brands that stand out…\") e, abaixo, um painel de vídeo largo com os projetos. Na rolagem o painel cresce até a tela cheia. Em 375 px a frase quebra e o painel fica abaixo.",
+          "motion": "Ao carregar: o painel de vídeo troca de projeto · Na rolagem: o painel cresce até a tela cheia; a página usa um canvas WebGL por cima do DOM (ScrollRig) para distorcer as imagens · No hover: os links do menu deslocam e mudam de opacidade · Cursor: nenhum medido.",
+          "why": "8.5 — fit 7 · craft 9 · motion 8 · build 6 · +1 mesma área (agência). A frase vira a nossa promessa, e o painel mostra os nossos sites rodando e cresce na rolagem até virar a seção de cases. Risco de build: a distorção das imagens é WebGL.",
+          "build": "Reverse-engineer (reanimate) o painel que cresce na rolagem (ScrollTrigger com scale e clip-path). A distorção WebGL é opcional; sem ela, o risco é baixo."
+        },
+        {
+          "n": 9,
+          "site": "Dogstudio",
+          "thumb": "screenshots/r5-hero-9.png",
+          "url": "https://dogstudio.co/",
+          "layout": "Largura total, 1 tela. Um lobo 3D gigante em cena escura e azul, com galhos e partículas. Sobre ele, o título serifado em 4 linhas (\"We Make Good Shit\") e uma linha curta no canto. Em 375 px a cena 3D fica atrás do título.",
+          "motion": "Ao carregar: um preloader em sprite, depois a cena 3D aparece e respira (pulsing UI) · Na rolagem: a câmera se move pela cena · No hover: o botão do menu se desloca · Cursor: a cena 3D gira um pouco seguindo o ponteiro.",
+          "why": "8.5 — fit 6 · craft 10 · motion 10 · build 4 · +1 mesma área (estúdio). É o mais impressionante, mas depende de um modelo 3D próprio (o lobo é a marca deles). O nosso seria o \"C crescente\" em 3D. Risco de build alto.",
+          "build": "Reverse-engineer (reanimate) da câmera e do giro com o cursor. Risco de build alto: precisa de um modelo 3D (Three.js / R3F), que não está na stack. Alternativa: o logo em SVG com parallax de camadas."
+        }
+      ]
     },
     {
-     "n": 4,
-     "site": "Lazarev.agency (statement + proof stats + logo rail)",
-     "thumb": "screenshots/hero-4.png",
-     "url": "https://www.lazarev.agency",
-     "layout": "full-bleed, 1.22 vh, light grey background. Top to bottom: a small kicker line; a 4-line condensed statement (Pragati Narrow / Archivo); a single proof row of 3 stats (\"2015 founded…\", ★★★★★ \"trusted by 600…\", \"$500M+ in funding…\") + an outlined \"View all outcomes ↗\" pill; a solid \"Book a session ↗\" CTA; two big laurel branches framing the centre; a full-bleed client-logo rail; then a full-bleed row of article cards cropped at both screen edges. 375 px: 1.19 vh, the stats stack.",
-     "motion": "load none measured · scroll none measured on the block · hover: nothing changed on the CTAs in headless (some hovers timed out because elements were overlapped) · cursor/ambient: the logo/card rail is an infinite CSS marquee (`c-rail-scroll`, 15 s per loop) running edge to edge.",
-     "build": "reverse-engineer (reanimate) the rail timing. Layout from shadcn; the marquee from Magic UI Marquee (https://magicui.design/docs/components/marquee) set to 15 s and placed full-bleed outside the container.",
-     "why": "9.0 — fit 9 · craft 8 · motion 6 · build 9 · +1.0 same — studio promise + proof stats + CTA, with an edge-to-edge marquee rail."
+      "id": "servicos",
+      "title": "O que fazemos (serviços na home): mais ousado e animado",
+      "desc": "Os 3 serviços (Desenvolvimento web, SEO, Apps front-end), com o problema e o resultado de cada um, agora com mais impacto visual e movimento.",
+      "cands": [
+        {
+          "n": 0,
+          "site": "Atual (seção do site hoje)",
+          "thumb": "screenshots/r5-servicos-0.png",
+          "url": "http://localhost:4321/#servicos",
+          "layout": "Rótulo à esquerda e frase à direita. Abaixo, 3 cards numerados que abrem na rolagem (estilo Cuberto).",
+          "motion": "Na rolagem: os cards abrem quando entram na tela · No hover: a seta do link se move.",
+          "why": "Manter como está.",
+          "build": "Já construído (ServiceCards.astro)."
+        },
+        {
+          "n": 18,
+          "site": "monopo london \"Services\"",
+          "thumb": "screenshots/r5-servicos-18.png",
+          "url": "https://monopo.london/services#:~:text=COMMUNICATIONS",
+          "layout": "Largura total, 1,4 tela, fundo claro. Uma frase grande no topo e um botão. Abaixo, 3 colunas altas separadas por fios, cada uma com um número gigante (01 · 02 · 03), o nome do serviço (BRANDING · COMMUNICATIONS · DIGITAL) e, no pé da coluna, a lista de entregas em caixa alta. Em 375 px as colunas ficam empilhadas.",
+          "motion": "Ao carregar: nenhuma · Na rolagem: a frase do topo fica fixa enquanto as colunas sobem (1 elemento sticky) · No hover: o botão muda de cor e de borda · Cursor: o círculo que segue o ponteiro, igual ao do site todo.",
+          "why": "9.25 — fit 9 · craft 9 · motion 6 · build 9 · +1 mesma área (agência). São exatamente 3 colunas para os nossos 3 serviços: número gigante, nome e a lista de entregas no pé. A ousadia vem da tipografia. O movimento é discreto e dá para reforçar com os números contando ou subindo na rolagem.",
+          "build": "Grade de 3 colunas no container, com o utilitário de tipo display nos números. Movimento: o sticky vem de reverse-engineer (reanimate); a entrada dos números e das listas é adicionada com SplitText e ScrollTrigger."
+        },
+        {
+          "n": 3,
+          "site": "ENVOY \"Connected Customer Experiences\"",
+          "thumb": "screenshots/r5-servicos-3.png",
+          "url": "https://www.weareenvoy.com/#:~:text=Connected%20Customer%20Experiences.",
+          "layout": "Largura total, 1,8 tela, fundo grafite. À esquerda, um título de 55 px em 3 linhas e um parágrafo. À direita, uma lista numerada (01 Brand Innovation · 02 Digital Transformation · 03 Growth Acceleration). Abaixo, uma grade de 6 cards com a imagem do trabalho e o nome da área (Brand & Strategy, Commerce, Websites…). Em 375 px tudo fica empilhado.",
+          "motion": "Ao carregar: nenhuma · Na rolagem: os cards aparecem em sequência (reveal) · No hover: nenhum medido no headless · Cursor: nenhum. O hero do mesmo site troca vídeos de fundo em crossfade.",
+          "why": "9.0 — fit 9 · craft 8 · motion 7 · build 8 · +1 mesma área (agência). A lista numerada traz os 3 serviços, e a grade abaixo mostra os nossos sites de cada área. No tema grafite fica forte. É mais \"agência\" que animado: o movimento é de entrada.",
+          "build": "Reverse-engineer (reanimate) o reveal dos cards. A lista e a grade são links simples no container, com as capturas dos cases."
+        },
+        {
+          "n": 6,
+          "site": "Skiper UI 52 \"ExpandOnHover\"",
+          "thumb": "screenshots/r5-servicos-6.png",
+          "url": "https://skiper-ui.com/v1/skiper52",
+          "layout": "Uma faixa horizontal de painéis de imagem altos e estreitos, lado a lado. O painel em foco se abre e fica largo, e os outros encolhem. Na demo são 11 painéis com capas de projetos. Em 375 px a faixa fica vertical.",
+          "motion": "Ao carregar: nenhuma · Na rolagem: nenhuma · No hover: o painel sob o cursor se expande em largura com mola (framer-motion) e os vizinhos encolhem; o conteúdo do painel aparece · Cursor: o próprio hover guia a faixa.",
+          "why": "8.5 — fit 8 · craft 8 · motion 9 · build 9 · 0. Com 3 painéis, cada serviço é uma capa grande (o site da pousada, o gráfico de SEO, o app). O painel em foco abre e mostra o problema, o resultado e \"Ver o serviço\". É bem tátil no desktop.",
+          "build": "Componente grátis do Skiper UI (pnpm dlx shadcn add @skiper-ui/skiper52; depende de framer-motion, que já temos como motion/react). Adaptar para 3 painéis e conteúdo de texto."
+        },
+        {
+          "n": 9,
+          "site": "Morphin \"Pinned Scroll Motion Showcase\" (premium)",
+          "thumb": "screenshots/r5-servicos-9.png",
+          "url": "https://morphin.dev/components/pinned-scroll-motion-showcase",
+          "layout": "Uma tela fixa (pinned) com duas frases grandes nos cantos (\"Still by design\" à esquerda, \"Moving by choice\" à direita) e dezenas de imagens pequenas espalhadas, que voam e se reorganizam com a rolagem. Em 375 px a mesma tela fixa.",
+          "motion": "Ao carregar: as imagens ficam espalhadas em profundidade · Na rolagem: a seção fica fixa (GSAP) e as imagens voam, giram e se agrupam enquanto o texto troca (de estático a \"motion\"); é a cena com mais movimento do grupo · No hover: nenhum · Cursor: nenhum.",
+          "why": "8.25 — fit 7 · craft 9 · motion 10 · build 7 · 0. As frases viram os serviços (\"Sites que vendem\" · \"Google que encontra\" · \"Apps que funcionam\") e as imagens são capturas dos nossos sites voando até formar cada serviço. Muito animado, mas o texto de cada serviço fica curto.",
+          "build": "Premium section Morphin. O código é só Pro: reverse-engineer (reanimate) pela demo https://cdn.morphin.dev/camellia/screens/a77be38b-3915-4925-8e04-f3a699cb469b/index.html (pin + timeline com ScrollTrigger). Sem WebGL: risco médio."
+        },
+        {
+          "n": 13,
+          "site": "14islands \"Services\"",
+          "thumb": "screenshots/r5-servicos-13.png",
+          "url": "https://14islands.com/services#:~:text=Strategy",
+          "layout": "Largura total, 1,6 tela, fundo preto. Um rótulo \"SERVICES\" à esquerda e, à direita, grupos de listas (Strategy, Branding, Design, Development), cada um com o nome do grupo em cinza e 5 a 7 itens brancos. Antes disso, uma frase grande com fotos da equipe. Em 375 px vira 1 coluna.",
+          "motion": "Ao carregar: nenhuma · Na rolagem: os grupos aparecem e a página usa o canvas WebGL (ScrollRig) nas imagens · No hover: nenhum medido · Cursor: nenhum.",
+          "why": "8.5 — fit 8 · craft 8 · motion 5 · build 9 · +1 mesma área (agência). Os 3 grupos viram os 3 serviços, com as entregas em lista, num painel preto. É o mais sóbrio dos cinco: vale se você quiser o ousado no hero e um \"O que fazemos\" mais calmo.",
+          "build": "Lista simples no container, com o utilitário stage. Movimento adicionado: entrada dos grupos com SplitText e ScrollTrigger."
+        }
+      ]
     },
     {
-     "n": 10,
-     "site": "Cal.com (headline with inline media chips)",
-     "thumb": "screenshots/hero-10.png",
-     "url": "https://cal.com",
-     "layout": "contained, max 1320 px, 0.81 vh, centred. Elements: a small \"NEW\" badge pill; a 2-line 80 px heading (Cal Sans 700, -0.8 px tracking) with rounded media chips set between the words (a photo, an \"Intro call 30m\" booking widget, a clock showing a city code); a grey subline; 2 large equal-width CTAs (dark solid + white outlined); a small proof line under them. A product screenshot starts at the fold. 375 px: 0.96 vh, heading wraps, CTAs stack, hamburger nav.",
-     "motion": "load: the inline widgets are live. The booking chip changes to \"✓ Booked\" after a few seconds, the clock hands tick and the photo chip cycles (compared at 3 s and 6 s) · scroll none measured · hover: CTAs only change box-shadow (0.15 s `cubic-bezier(0.4,0,0.2,1)`) · cursor/ambient: the chips loop.",
-     "build": "reverse-engineer (reanimate) the chip timings and state changes from the live URL. Layout from shadcn Button + Badge; the inline chips are small custom components.",
-     "why": "8.75 — fit 9 · craft 9 · motion 9 · build 8 · 0 — heavy H1 with live inline chips + 2 CTAs + proof line; highest craft and motion."
-    },
-    {
-     "n": 5,
-     "site": "Halo Lab (same-industry H1 + row of 3 service links)",
-     "thumb": "screenshots/hero-5.png",
-     "url": "https://www.halo-lab.com",
-     "layout": "full-bleed, 0.89 vh, deep navy starfield. Centre: a large 3D hand holding a glowing orb (canvas 754x419, over a full-screen 1440x810 star canvas). Below it a centred 2-line 71 px H1 (Suisse 500) and, at the bottom edge, a row of 3 equal service links split by thin rules. Each link has a glossy 3D icon, a bold title (\"Design team\" / \"Development team\" / \"Marketing team\"), a grey sub-list (\"UX/UI, Websites, Branding\") and a \"↗\" arrow at the right. The nav (candidate 4 of navbar) sits on top. 375 px: 0.64 vh, the links stack.",
-     "motion": "load: the star field and hand are canvases (needs GPU check); stars twinkle · scroll: scroll-linked, the star canvas scales down as you scroll (`matrix(0.91…)` after 400 px) while the hand canvas moves up with the page. GSAP + ScrollTrigger + Lenis · hover: the service links sit in `.hero-link-anim` wrappers (hover animation on title/arrow; a forced hover showed no colour change in headless, so check the video) · cursor/ambient: twinkling stars; the hand did not react to the mouse.",
-     "build": "reverse-engineer (reanimate) the layout, the scroll scale of the background and the service-row hover. The 3D hand is their asset: replace it with our own image/loop. Service row from shadcn primitives + lucide arrows.",
-     "why": "8.75 — fit 9 · craft 9 · motion 7 · build 6 · +1.0 same — its bottom row is exactly 3 service links with sub-lists and arrows (problem to service from the first screen). The 3D hand and star canvases must be replaced with our own visual, so it ranks below Cal.com on build."
-    },
-    {
-     "n": 11,
-     "site": "Morphin \"Animated Text Hero Section\" (kinetic type, premium)",
-     "thumb": "screenshots/hero-11.png",
-     "url": "https://morphin.dev/components/animated-text-hero-section-motion-react",
-     "layout": "full-bleed, 1 vh, cream background, centred 2-line display heading (Anton 154 px, caps). Line 2 swaps its last word, and a hand-drawn orange icon replaces one letter (the \"I\") of each word. No CTA in the demo. 375 px: 1 vh, the heading scales down.",
-     "motion": "load: the line-2 word cycles about every 1.5 s (GIVING → SHARING → CREATING → INSPIRING → BELIEVING), each with its own icon stamped into the word with a small rotation (Motion transforms). No mouse reaction was measured · scroll none · hover none · cursor/ambient: the word loop runs continuously.",
-     "build": "premium section Morphin — https://morphin.dev/components/animated-text-hero-section-motion-react (Motion + React; use its code), restyled to brand. CTAs from shadcn Button.",
-     "why": "8.5 — fit 7 · craft 7 · motion 8 · build 10 · +0.5 adjacent — the word cycle runs through our segments; the demo has no CTA or subline yet."
-    },
-    {
-     "n": 8,
-     "site": "Dub (centred promise + 2 CTAs + tabbed product preview)",
-     "thumb": "screenshots/hero-8.png",
-     "url": "https://dub.co",
-     "layout": "centred over a faint full-bleed grid of lines (contained max ~1080 px). Elements: an announcement pill (with \"Learn more ↗\"); a 48 px heading (Satoshi 500); a 2-line subline; 2 CTAs (black solid \"Start for free\" + white outlined \"Get a demo\"). Under the fold line sits a raised tab bar with 3 tabs (icon + label), on a curved notch, above a large product screenshot. 375 px: the text block is 0.55 vh; the CTA stacking was not measured.",
-     "motion": "load: the product preview plays a scripted cursor that moves and clicks inside the UI (rows checked, \"Approve\") · scroll none measured · hover: the announcement pill and CTAs change background + shadow; \"Get a demo\" also changes border · click: a tab swaps the preview · cursor/ambient: the demo cursor loops.",
-     "build": "reverse-engineer (reanimate) the scripted cursor + tab swap. Tabs from Animate UI Tabs (https://animate-ui.com/docs/components/tabs); the grid background from pattern.css or Animate UI Backgrounds.",
-     "why": "8.25 — fit 8 · craft 8 · motion 8 · build 7 · +0.5 adjacent — calm centred promise on grid lines; 3 tabs = 3 services with a client screen each."
+      "id": "svc-guia",
+      "title": "Guia dos serviços: o texto longo quebrado em várias seções",
+      "desc": "O conteúdo de SEO de cada página de serviço (\"O que é\", \"Quais páginas\", \"Quanto custa\", \"Como funciona\", perguntas), agora dividido em 3 a 5 seções diferentes em vez de um artigo só. Cada captura mostra a série de seções de um site, numeradas.",
+      "cands": [
+        {
+          "n": 0,
+          "site": "Atual (seção do site hoje)",
+          "thumb": "screenshots/r5-svc-guia-0.png",
+          "url": "http://localhost:4321/servicos/desenvolvimento-web#svc-guia",
+          "layout": "Uma coluna de texto centralizada com H2, listas e listas numeradas, tudo numa seção só.",
+          "motion": "Nenhuma.",
+          "why": "Manter como está.",
+          "build": "Já construído (SvcGuia.astro)."
+        },
+        {
+          "n": 2,
+          "site": "Netguru \"Web Development Services\"",
+          "thumb": "screenshots/r5-svc-guia-2.png",
+          "url": "https://www.netguru.com/services/web-development#:~:text=Web%20development%20services%20for%20every%20part",
+          "layout": "Uma série de 5 seções claras, cada uma com o título à esquerda e uma linha de apoio à direita: (1) grade de cards dos tipos de serviço, com ícone, título e texto; (2) 4 números grandes (18+ anos, 2000+ projetos, NPS, nota no Clutch); (3) os 6 passos do projeto em cards numerados 01–06 em escada; (4) 4 cards de princípios técnicos (Core Web Vitals, WCAG, segurança, IA); (5) FAQ em accordion com o título fixo à esquerda.",
+          "motion": "Ao carregar: nenhuma · Na rolagem: os cards de cada seção entram em sequência (reveal medido em 6 elementos) · No hover: os cards mudam levemente · Cursor: nenhum. O título do FAQ fica fixo (sticky).",
+          "why": "9.5 — fit 10 · craft 8 · motion 6 · build 10 · +1 mesma área (agência de desenvolvimento). É o nosso texto já quebrado: \"O que entregamos\" vira a grade, os números viram prova, \"Como funciona\" vira os passos em escada, \"O que todo site precisa\" vira os princípios e as perguntas vão para o FAQ. Cada bloco tem um formato diferente, então a leitura não cansa.",
+          "build": "Cada seção com componentes que já temos (SectionHeader, Card do shadcn, Accordion). Movimento adicionado: entrada em sequência com ScrollTrigger e os números contando. O texto sai do Markdown atual dividido por H2."
+        },
+        {
+          "n": 8,
+          "site": "Hostinger \"Website Builder\"",
+          "thumb": "screenshots/r5-svc-guia-8.png",
+          "url": "https://www.hostinger.com/website-builder#:~:text=Finally%2C%20build%20that%20website",
+          "layout": "Uma série de 4 seções com um menu de pílulas fixo no topo (Pricing · How it works · Templates · Marketing · FAQ) que marca a seção atual: (1) título centralizado + abas + bento de cards com foto e UI; (2) bloco escuro roxo com título enorme à esquerda e mock da ferramenta à direita; (3) título + 4 cards com imagem e legenda; (4) bloco escuro com 3 cards ilustrados (visibilidade, integrações, e-mail).",
+          "motion": "Ao carregar: nenhuma · Na rolagem: o menu de pílulas fica fixo e a pílula ativa acompanha a seção; os blocos escuros e claros se alternam · No hover: nenhum medido · Cursor: nenhum. Os cards têm mini UIs animadas (campo de prompt, botão \"Generate\").",
+          "why": "9.0 — fit 9 · craft 9 · motion 8 · build 8 · +0.5 área vizinha (sites para pequenos negócios). O menu de pílulas fixo vira o índice do guia (\"O que é · Páginas · Preço · Como funciona · Perguntas\"), e cada H2 ganha um bloco próprio, alternando grafite e claro. É o mais \"divertido\" de navegar.",
+          "build": "Menu de pílulas sticky com scroll-spy (o post-corpo já tem um). Cada bloco com Card do shadcn e o utilitário stage para os escuros. Mini UIs são ilustrações SVG simples."
+        },
+        {
+          "n": 1,
+          "site": "Webflow \"SEO\"",
+          "thumb": "screenshots/r5-svc-guia-1.png",
+          "url": "https://webflow.com/seo#:~:text=All%20the%20power%20you%20need",
+          "layout": "Uma série de 5 seções: (1) uma frase de abertura curta; (2) e (3) blocos de recurso alternados, cada um com título e texto à esquerda e um mock escuro da ferramenta à direita (schema, metadados, sitemap, redirects, alt text: um bloco por tema); (4) uma frase grande centralizada com uma ilustração da pontuação e \"Your top 3 priorities\"; (5) FAQ com o título grande à esquerda.",
+          "motion": "Ao carregar: nenhuma · Na rolagem: o mock de cada bloco fica fixo (1 sticky por bloco) enquanto o texto passa · No hover: os links mudam · Cursor: nenhum.",
+          "why": "9.0 — fit 9 · craft 9 · motion 7 · build 9 · +0.5 área vizinha (SEO de sites). Cada tópico de SEO vira um bloco com um mock que mostra a ideia (\"como o Google lê o título\", \"o sitemap\", \"o redirecionamento\"). Explica sem parecer artigo, e casa com o desenho técnico do site.",
+          "build": "Blocos alternados no container, com mocks em HTML/SVG (como os do processo). O sticky vem de reverse-engineer (reanimate). FAQ com o Accordion que já existe."
+        },
+        {
+          "n": 3,
+          "site": "WebFX \"SEO\"",
+          "thumb": "screenshots/r5-svc-guia-3.png",
+          "url": "https://www.webfx.com/seo/#:~:text=SEO%20Services%20for%20Agentic%20Search",
+          "layout": "Uma série de 4 seções: (1) grade de 2×2 cards de serviço, com etiqueta, texto, tempo de leitura e \"View Full Story\"; (2) faixa de 3 números grandes com ícone pontilhado (1.8x, 200+, $2B); (3) \"See what's possible with SEO\": grade de 3×2 cards de case com o serviço, as tecnologias, o resultado em destaque e o logo; (4) FAQ em accordion com links laterais (glossário, estatísticas, blog).",
+          "motion": "Ao carregar: nenhuma · Na rolagem: nenhuma medida · No hover: os cards ganham sombra · Cursor: nenhum.",
+          "why": "8.5 — fit 8 · craft 7 · motion 5 · build 10 · +1 mesma área (agência de SEO). Mostra como juntar o guia com a prova: números de resultado e mini cases no meio do texto, e o FAQ com links para o blog. É o menos animado e o mais \"vendedor\".",
+          "build": "Seções com Card do shadcn e Accordion. Movimento adicionado: números contando e entrada dos cards com ScrollTrigger."
+        },
+        {
+          "n": 6,
+          "site": "Wix \"SEO\"",
+          "thumb": "screenshots/r5-svc-guia-6.png",
+          "url": "https://www.wix.com/seo#:~:text=Personalized%20SEO%20Setup%20Checklist",
+          "layout": "Uma página longa com ritmo variado, em 4 trechos: (1) depoimento grande em itálico sobre fundo lilás (John Mueller, do Google) e a checklist de SEO; (2) mock da checklist e uma faixa azul-escura com 3 colunas (\"Optimize your SEO workflow\"); (3) blocos alternados de recurso com capturas da ferramenta (\"Get control of your SEO settings\", \"Flexible URL redirect manager\"); (4) régua de integrações (Google, Semrush…) e FAQ em duas colunas.",
+          "motion": "Ao carregar: nenhuma · Na rolagem: nenhuma medida · No hover: os links mudam · Cursor: nenhum. O depoimento é um carrossel com setas.",
+          "why": "8.25 — fit 8 · craft 8 · motion 6 · build 9 · +0.5 área vizinha (sites para pequenos negócios). Mostra como alternar formatos para quebrar o texto: citação, checklist, faixa colorida, blocos com imagem, logos e FAQ. Dá variedade, mas cada trecho é bem comum sozinho.",
+          "build": "Seções com Card, Carousel (depoimento) e Accordion do shadcn, alternando fundo claro, mist e stage. Sem movimento clonado."
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "problemas",
-   "title": "Problemas que resolvemos",
-   "desc": "7 problemas do cliente, cada um levando ao serviço que resolve. Melhor encontrado: 7.75.",
-   "cands": [
-    {
-     "n": 0,
-     "site": "Atual (seção do site hoje)",
-     "thumb": "screenshots/problemas-atual.png",
-     "url": "",
-     "layout": "Como está construída agora no site.",
-     "motion": "",
-     "build": "Já existe: manter, só tirando o liquid glass.",
-     "why": "Marque se quiser manter esta seção como está."
-    },
-    {
-     "n": 13,
-     "site": "Spade \"…but most of that data is hard to use\" (problem chaos that resolves on scroll)",
-     "thumb": "screenshots/problemas-13.png",
-     "url": "https://spade.com/#:~:text=but%20most%20of%20that%20data%20is%20hard%20to%20use",
-     "layout": "a pinned 1 vh stage inside a 3,420 px (3.8 vh) scroll track. Problem state: a dark forest-green panel (1376 px, corners clipped diagonally, 32 px from the edges). It holds a centred 48 px problem sentence (white, with the second half in lime: \"…but most of that data is hard to use.\") and about 10 scattered chips around it: transaction rows with an icon and amount, plus \"CATEGORY / LOCATION / MERCHANT\" mono cards with corner ticks, some faded. Solution state: a light grid background where the chips snap into neat structured cards (JSON panel, API key, latency meter, merchant / location cards) around the solution sentence. 375 px: the same 1 vh pinned stage.",
-     "motion": "load: the chips drift gently and fade at different depths · scroll: scrubbed, the stage is `sticky; top: 0` and the scroll first fades the dark panel and the problem text out (washed to pale grey). The background grid lines then draw in, and the chips re-form as ordered cards with the solution sentence (captured at +1,200 and +2,400 px) · hover: none measured · cursor/ambient: the drifting chips.",
-     "build": "reverse-engineer (reanimate) the pinned scrubbed timeline (ScrollTrigger: panel fade → grid draw → chip re-layout). Chips and cards are simple divs (shadcn Card / Badge); no WebGL (no canvas in the stage).",
-     "why": "9.25 — fit 9 · craft 9 · motion 10 · build 7 · +0.5 adjacent — scattered problem chips on dark green that snap into order on scroll: \"solving the problem\" made visible, already in lime on graphite. The pinned scrub is real work, but no WebGL."
-    },
-    {
-     "n": 1,
-     "site": "Cal.com \"Finding a time took a week of emails\" (problem headline + auto-advancing steps)",
-     "thumb": "screenshots/problemas-1.png",
-     "url": "https://cal.com/#:~:text=Finding%20a%20time%20took%20a%20week%20of%20emails",
-     "layout": "contained, max 1320 px, 1.14 vh, 2 columns. Left: a 56 px problem→solution headline (Cal Sans 700); 3 stacked accordion buttons (the active one is white with a border, title + one-line pain; the others are grey with the title only); a one-line proof stat under them (\"Deel spends 35% less time…\"). Right: a large rounded photo with a UI card on top (an inbox full of \"Re: Re:\" threads, which shows the pain). 375 px: 1.11 vh, the columns stack.",
-     "motion": "load none · scroll: strong reveal (59 nodes change opacity/transform as it enters) plus scroll-linked transforms (16 nodes keep moving over +300 px) · auto: the steps advance by themselves about every 6 s (step 1 → step 2 measured; the active button grows from 65 to 95 px). A progress line runs along the active card's bottom edge, and the right-hand visual swaps · hover: inactive buttons change background and colour (0.15 s); a click jumps to that step · cursor/ambient: the auto-advance loop.",
-     "build": "reverse-engineer (reanimate) the 6 s auto-advance, progress line and visual swap. Base: shadcn Accordion (https://ui.shadcn.com/docs/components/accordion) driven by a timer; visuals are custom cards.",
-     "why": "8.75 — fit 9 · craft 9 · motion 9 · build 8 · 0 — problem-named headline + auto-advancing steps with progress line and swapping visual."
-    },
-    {
-     "n": 12,
-     "site": "Lazarev.agency \"Industries our UX design studio works in\" (problem cards by segment)",
-     "thumb": "screenshots/problemas-12.png",
-     "url": "https://www.lazarev.agency/#:~:text=Industries%20our%20UX%20design%20studio%20works%20in",
-     "layout": "full-bleed light grey section, content 1344 px, 1.97 vh. A centred kicker line + a 3-line condensed statement (Pragati Narrow). Below it a 2x2 grid of white cards (~664 x 625, 8 px radius, 16 px gaps). Each card has a 40 px title top-left, a 4-line description, an outlined \"More ↗\" pill on the right, and a large image filling the lower half. 375 px: the cards stack (1 column).",
-     "motion": "load none · scroll none measured (no reveal/scrub nodes) · hover: no change measured on cards or \"More\" pills in headless · cursor/ambient none.",
-     "build": "static. Layout from shadcn Card + Button. Motion from a small component: Magic UI Blur Fade (https://magicui.design/docs/components/blur-fade) for entrances and an image-zoom hover; or scroll-craft.",
-     "why": "8.25 — fit 8 · craft 8 · motion 4 · build 9 · +1.0 same — \"your problem, by segment\" 2x2 cards (pousadas, restaurants…). Static, so it needs an entrance and an image hover added."
-    },
-    {
-     "n": 9,
-     "site": "Stripe \"Flexible solutions for every business model\" (bento of outcome cards)",
-     "thumb": "screenshots/problemas-9.png",
-     "url": "https://stripe.com/en-us#:~:text=Flexible%20solutions%20for%20every%20business%20model",
-     "layout": "full-bleed section; content in a ~1266 px frame with side rules. A 2-tone intro sentence, then a bento grid: row 1 = one wide card + one narrow card; row 2 = 3 equal cards; then a wide card. Each card has a one-line outcome title top-left, a small square expand button top-right, and an illustrative visual (gradient art, UI mocks, a card, a dotted globe). 2.44 vh. 375 px: stacks to 1 column (not measured precisely).",
-     "motion": "load: SVG spinners and grid paths loop inside cards · scroll none measured · hover: on the cards the inner visuals animate (child transforms, clip-path and opacity change; 43 nodes swap on the first card); the expand icon is the click target · cursor/ambient: looping SVG details.",
-     "build": "reverse-engineer (reanimate) the card hover animations. Grid from shadcn Card; the visuals as small Motion pieces (Magic UI / Animate UI components when one fits).",
-     "why": "8.0 — fit 8 · craft 10 · motion 8 · build 6 · 0 — the 2+3+2 bento holds 7 problems as outcomes with hover visuals. It differs from Lazarev's uniform static 2x2 in grid and motion, so both stay."
-    },
-    {
-     "n": 10,
-     "site": "Skiper UI skiper104 \"Scroll reveal grid cards\" (numbered cards revealed one by one on scroll, premium)",
-     "thumb": "screenshots/problemas-10.png",
-     "url": "https://skiper-ui.com/v1/skiper104",
-     "layout": "the preview is a tall scroll track (~3,350 px inside an inner scroller) with a sticky stage. Each card is ~440 px wide: a type/illustration block on top, an orange numbered square (\"1\") with an orange rule running right, a 22 px title and a 3-line text. Cards appear in a row (3 per set; the demo repeats the set twice). 375 px: cards stack in a single column.",
-     "motion": "load none · scroll: the stage is sticky, and as you scroll each card's illustration, index line and text reveal in sequence (scrubbed: 4 nodes keep moving with the scroll). The orange index rule draws out from the number · hover: none on the cards · cursor/ambient none. Built with Motion + React (Pro component).",
-     "build": "premium section Skiper UI — https://skiper-ui.com/v1/skiper104 (Pro, via the shadcn CLI with a licence key; otherwise reverse-engineer (reanimate) from the demo). Replace the placeholder copy and recolour the index to lime.",
-     "why": "7.75 — fit 7 · craft 7 · motion 8 · build 7 · +0.5 adjacent — numbered cards whose lime index line draws out on scroll. Placeholder content and a Pro licence keep it below 8. [REPLACE]"
-    }
-   ]
-  },
-  {
-   "id": "servicos",
-   "title": "Serviços",
-   "desc": "3 serviços com problema → resultado, tags de entregáveis e CTA.",
-   "cands": [
-    {
-     "n": 0,
-     "site": "Atual (seção do site hoje)",
-     "thumb": "screenshots/servicos-atual.png",
-     "url": "",
-     "layout": "Como está construída agora no site.",
-     "motion": "",
-     "build": "Já existe: manter, só tirando o liquid glass.",
-     "why": "Marque se quiser manter esta seção como está."
-    },
-    {
-     "n": 1,
-     "site": "Cuberto \"What we do\" (numbered service cards that open as you scroll)",
-     "thumb": "screenshots/servicos-1.png",
-     "url": "https://cuberto.com/#features",
-     "layout": "contained, max ~1000 px, centred column of 5 rounded cards, 1.91 vh. An open card is black: a 40 px title, a \"01\" index top-right, a 4-line description, an \"Explore ↗\" link with a white round arrow button, and an abstract layered shape art (gradient bars, triangles, arcs) on the right half. A closed card is light grey with title + index only (~150 px). 375 px: 1.6 vh, cards full width, art below the text.",
-     "motion": "load none · scroll: cards switch from closed (light) to open (dark, taller, text + art revealed) as they reach the viewport. At first capture cards 1–3 were open and 4–5 closed; after scrolling, card 4 was open too. Lenis smooth scroll · hover: the \"Explore\" arrow circle moves (child transform) · cursor/ambient none.",
-     "build": "reverse-engineer (reanimate) the scroll-triggered open/close (height + background + content reveal) with ScrollTrigger. Cards in shadcn Card; the art as simple SVG gradients in lime.",
-     "why": "9.5 — fit 9 · craft 9 · motion 8 · build 8 · +1.0 same — numbered service cards that open light to graphite on scroll. Carry Lazarev's Outcomes/Deliverables slots into the open card."
-    },
-    {
-     "n": 13,
-     "site": "Deepgram \"The whole voice AI stack in one platform.\" (big-type service list, scroll-pinned, media swaps)",
-     "thumb": "screenshots/servicos-13.png",
-     "url": "https://deepgram.com/#:~:text=THE%20WHOLE%20VOICE%20AI%20STACK",
-     "layout": "contained 1344 px, 0.84 vh section pinned by GSAP (`pin-spacer` 2,106 px = ~2.3 vh of scroll). Left: a white rounded card with a mono kicker, a stacked list of 6 items in 48 px type (the active item solid, the others at 30 % opacity), and 2 pill CTAs (bright \"SIGN UP\" + grey \"EXPLORE THE PLATFORM\"). Right: a same-height rounded media card (halftone photo + an overlay visual such as a waveform) with a one-line caption at the bottom that describes the active item. 375 px: 1.15 vh, the list sits above the media.",
-     "motion": "load none · scroll: while pinned, scrolling advances the active item down the list (Audio input → Speech-to-text → …), and the right card's visual + caption swap to match (scrubbed, ScrollTrigger pin) · hover/click: no change on the list items themselves (the active state is scroll-driven); the CTAs change inner background on hover · cursor/ambient: the media visuals animate.",
-     "build": "reverse-engineer (reanimate) the pin + active-item scrub. For a lighter build, make it hover/click tabs with Animate UI Tabs (https://animate-ui.com/docs/components/tabs) and keep the 30 % opacity + media swap timing from the reference.",
-     "why": "9.0 — fit 9 · craft 9 · motion 8 · build 8 · +0.5 adjacent — big-type list where the active service lights up and the media + \"problema → resultado\" caption swap; one fixed stage, not a card stack."
-    },
-    {
-     "n": 5,
-     "site": "Instrument \"We make brands, products, websites, and campaigns.\" (copy + CTA left, story slideshow right)",
-     "thumb": "screenshots/servicos-5.png",
-     "url": "https://www.instrument.com",
-     "layout": "contained 1360 px, 0.75 vh, 6/6 diptych on a lime (#D4DE5B-like) band. Left: a 28 px 2-line statement, a 2-line description and a black pill CTA \"See our offerings →\". Right: a black rounded panel (~676 px) with a phone mock playing a story-style slideshow, a round pause button bottom-left, and 6 segmented progress bars bottom-right (viewed / active / upcoming). 375 px: 0.76 vh, the panel stacks under the copy.",
-     "motion": "load none · scroll none measured · auto: the slideshow autoplays like Instagram stories (Swiper), each bar fills while its slide plays, then it advances; clicking a bar (\"Go to slide n\") jumps to that slide · hover: the CTA's arrow/inner background changes (child bg); the pause button changes state · cursor/ambient: the autoplay loop.",
-     "build": "reverse-engineer (reanimate) the story autoplay + progress bars. The slideshow goes through the shadcn/ui Carousel (Embla) with autoplay; timing and bar behaviour come from the reference. Layout from shadcn.",
-     "why": "8.75 — fit 7 · craft 8 · motion 8 · build 8 · +1.0 same — lime band, copy + CTA left, story slideshow right. It has the same column split and right-hand swapping media as Deepgram, only autoplay instead of a scroll pin. [REPLACE]"
-    },
-    {
-     "n": 3,
-     "site": "Fantasy \"Intelligent Systems / Digital Products / Brand Experiences\" (full-screen service chapters)",
-     "thumb": "screenshots/servicos-3.png",
-     "url": "https://fantasy.co/#:~:text=Digital%20Products",
-     "layout": "full-bleed, one viewport per service over a full-screen product video (TV/phone mock, blurred at the edges). A huge 116 px 2-line service name top-left (the first line blurs in), a 2-line result sentence bottom-left (\"used daily by billions\") and a dark \"Explore →\" button. A \"VIEW\" label sits mid-screen near the media. 375 px: 0.51 vh title block, video behind.",
-     "motion": "load none · scroll: each chapter's title reveals with a blur → sharp per line (20 nodes change between far and in view), and each chapter brings its own background video. Lenis smooth scroll · hover: a \"VIEW\" label sits over the media (cursor-follow not confirmed) · cursor/ambient: looping product videos.",
-     "build": "reverse-engineer (reanimate) the blur-in title and per-chapter video swap (ScrollTrigger). Media = our own screen recordings of client sites.",
-     "why": "8.5 — fit 7 · craft 9 · motion 8 · build 6 · +1.0 same — a full-bleed chapter per service with blur-in titles; needs our own screen-recording videos."
-    },
-    {
-     "n": 12,
-     "site": "Supabase products bento (cards with live hover demos)",
-     "thumb": "screenshots/servicos-12.png",
-     "url": "https://supabase.com/#products",
-     "layout": "contained 1280 px, 1.05 vh. Bento: one wide card (title with icon, 3-line description, check-list of 3 benefits, an icon illustration) + 2 narrow cards on top; 4 cards below. Each card shows its feature as a live mini-visual (email list, globe lines, file grid, multiplayer cursors, 3D cube, API rows). A closing line sits under the grid. 375 px: not measured reliably (the mobile read returned a collapsed block).",
-     "motion": "load: marquee strips and pulse dots loop inside cards · scroll none measured · hover: every card animates its visual (child shadow/opacity/transform change; the first card swaps ~1,500 nodes for its demo). The \"Realtime\" card swaps the mouse cursor for a custom multiplayer cursor image · cursor/ambient: looping marquees and pulses.",
-     "build": "reverse-engineer (reanimate) the per-card hover demos. Grid from shadcn Card; the mini-visuals from Magic UI / Animate UI pieces where they fit (e.g. Magic UI Animated List https://magicui.design/docs/components/animated-list, Number Ticker).",
-     "why": "8.0 — fit 7 · craft 8 · motion 9 · build 6 · +0.5 adjacent — a bento with live hover demos per card. With 3 services the bento has few cells, and every mini-demo is custom."
-    }
-   ]
-  },
-  {
-   "id": "cases",
-   "title": "Cases (home)",
-   "desc": "Vitrine de 6–8 cases com capa, cliente, segmento e resultado. Você pediu carrossel de largura total.",
-   "cands": [
-    {
-     "n": 0,
-     "site": "Atual (seção do site hoje)",
-     "thumb": "screenshots/cases-atual.png",
-     "url": "",
-     "layout": "Como está construída agora no site.",
-     "motion": "",
-     "build": "Já existe: manter, só tirando o liquid glass.",
-     "why": "Marque se quiser manter esta seção como está."
-    },
-    {
-     "n": 13,
-     "site": "Lazarev.agency hero card rail (full-bleed draggable strip, cards cut at the right edge)",
-     "thumb": "screenshots/cases-13.png",
-     "url": "https://www.lazarev.agency",
-     "layout": "the wrapper `.c-hero__carousel` is full-bleed (1440 px, `overflow: hidden`). The track starts at the container's left edge (48 px) and runs past the right screen edge, so the 5th card is cut. There are 10 cards of 312 x 367 px with 8 px gaps. Each card is white with 8 px radius: a tag line + date in small caps, a 2–3-line title, and an image at the bottom. Above it, the client-logo marquee fades at both edges (mask 96 px). 375 px: the same strip, ~1 card + a cut card visible.",
-     "motion": "load none · drag: grab-and-throw with inertia (a 400 px drag moved the track 1,072 px, then it eased to rest); horizontal wheel/trackpad also scrolls it (another 480 px); no arrows · hover: pointer cursor, and the card inverts to a black background (footer stays light) · cursor/ambient: the logo marquee above loops every 15 s.",
-     "build": "shadcn/ui Carousel (Embla) with `dragFree` momentum and wheel gestures, placed full-bleed with left padding = container offset. Reverse-engineer (reanimate) the inertia feel and the black hover inversion from the reference.",
-     "why": "9.75 — fit 9 · craft 8 · motion 8 · build 10 · +1.0 same — the edge-cropped full-width strip the person asked for: it starts at the container and bleeds off the right edge, with drag inertia and a black hover inversion. Embla `dragFree` covers it directly."
-    },
-    {
-     "n": 10,
-     "site": "Morphin \"GSAP 3D Bending Image Carousel\" (full-bleed strip, premium)",
-     "thumb": "screenshots/cases-10.png",
-     "url": "https://morphin.dev/components/gsap-3d-bending-image-carousel-with-react",
-     "layout": "full-bleed, 1 vh, dark #141414. One horizontal strip of ~16 tall narrow image slices (~78 x 288 px visible each, 20 px gaps) runs edge to edge through the middle, cropped at both screen edges. A tick-mark progress ruler sits top-centre; corner labels top and bottom. 375 px: the same full-bleed strip (1 vh).",
-     "motion": "load none · scroll / wheel: the wheel moves the strip sideways (no vertical page scroll), and the slices shift on a curve. Each image carries a translate (e.g. `matrix(1,0,0,1,-38,-144)`), so the row bends while it moves, then eases to rest. The ruler marker tracks the position · hover: the slice under the pointer goes full colour and brighter (`grayscale(0) brightness(1.15)`); all others stay `grayscale(1) brightness(0.5)` · cursor/ambient none.",
-     "build": "premium section Morphin — https://morphin.dev/components/gsap-3d-bending-image-carousel-with-react (Pro; GSAP + React). Per the skill, carousels go through the shadcn/ui Carousel (Embla): apply this demo's bend, timing, grayscale hover and wheel control to that component, full-bleed outside the container.",
-     "why": "9.25 — fit 9 · craft 9 · motion 10 · build 7 · +0.5 adjacent — a full-bleed strip cropped at both edges that bends on wheel, with grayscale-to-colour hover. A different motion idea from the Lazarev rail; port it to the shadcn Carousel."
-    },
-    {
-     "n": 7,
-     "site": "Halo Lab case slides (full-bleed pinned slideshow)",
-     "thumb": "screenshots/cases-7.png",
-     "url": "https://www.halo-lab.com/#:~:text=OmniBuds",
-     "layout": "full-bleed, 1 vh slide pinned inside a 2,700 px (3 vh) scroll track. Each slide is a full-screen darkened photo. On the left: client name (32 px), service tags (\"Rebranding · Website · Mobile app\") and a one-line result. On the right edge: a mouse-scroll hint icon. A centred card with a \"VIEW CASE STUDY\" label and a counter (\"02 / 04\") appears mid-screen. 4 cases. 375 px: 1 vh, the same full-screen slide.",
-     "motion": "load none · scroll: the section pins (GSAP ScrollTrigger + Lenis), and scrolling moves through slides 01 → 04 (background, name, tags and result swap; counter updates). The centre preview card loads a video (spinner seen) · hover: the case link's inner media transforms and its clip-path changes (child transform + clip) · cursor/ambient: an animated scroll-wheel icon.",
-     "build": "reverse-engineer (reanimate) the pin + slide swap + counter with ScrollTrigger. Covers are full-screen live-site screenshots or photos per case.",
-     "why": "9.0 — fit 8 · craft 8 · motion 8 · build 8 · +1.0 same — a full-bleed pinned slideshow with client, tags, result and a counter; full width, but it swaps slides one at a time."
-    },
-    {
-     "n": 3,
-     "site": "Koto \"Our work\" (sticky case story + media column + VIEW CASE cursor)",
-     "thumb": "screenshots/cases-3.png",
-     "url": "https://koto.studio",
-     "layout": "nearly full width (16 px gutters), 3.13 vh, black. Left third: a sticky column with \"Our work\" + the current client name (grey), a paragraph telling that project's story, and a small thumbnail + project line + \"2026, SOCIAL MEDIA\" meta. Right two-thirds: a stack of large 16:9 video/image cards, one per client, with the client wordmark over the media. A \"[ VIEW ALL PROJECTS ]\" link closes it. 375 px: 2.13 vh, 1 column.",
-     "motion": "load: card media are autoplay videos (10 in the block) · scroll: the left column is sticky and its client name + story swap as each card passes; non-active cards are dimmed (4 reveal, 4 scrub nodes) · hover: the system cursor is hidden over media (`cursor: none`), and a \"↗ VIEW CASE\" label follows the pointer · cursor/ambient: custom cursor label; a blend-mode (`mix-blend-exclusion`) fixed nav.",
-     "build": "reverse-engineer (reanimate) the sticky story swap, active-card dimming and cursor-follow label. Cursor from Skiper UI \"Mouse follow animations\" (https://skiper-ui.com/v1/skiper61) if its behaviour matches; otherwise custom.",
-     "why": "8.75 — fit 6 · craft 9 · motion 9 · build 7 · +1.0 same — sticky story column + video cards + \"View case\" cursor. Great craft, but not a carousel and no edge effect."
-    },
-    {
-     "n": 14,
-     "site": "Conduit \"See how hospitality teams use Conduit\" (customer-story strip cut at the screen edge)",
-     "thumb": "screenshots/cases-14.png",
-     "url": "https://conduit.ai",
-     "layout": "the heading (48 px serif \"Season\" font) left + a dark \"↗ Customer stories\" button right, in a 1200 px container. The strip starts at the container's left edge (140 px) and runs off the right edge of the screen (the 5th card is cut), with 16 cards of 280 px: a photo of the property (2:1.7) with the client logo in white over it, then a light grey footer with a 3-line result/story line and a \"CUSTOMER\" label. Small ‹ › arrows sit under the strip on the left. 375 px: 0.92 vh, ~1.3 cards visible.",
-     "motion": "load none · click: \"›\" shifts the strip by one card (304 px; the first card went from x 140 to x -164, so cards are then cut at both edges) · hover: the card footer turns dark (rgb(41,37,30)) with light text, and the photo eases (`transform 0.3s cubic-bezier(0.16,1,0.3,1)`, a slight scale) · cursor/ambient none.",
-     "build": "shadcn/ui Carousel (Embla) with prev/next buttons, align start, full-bleed to the right. Reverse-engineer (reanimate) the hover footer inversion + image ease and the one-card step.",
-     "why": "8.5 — fit 9 · craft 8 · motion 7 · build 10 · 0 — hospitality photo + logo + result cards in an edge-cropped strip with arrows. It is the same pattern as the Lazarev rail and scores lower. Its arrows and dark hover footer can be merged into the Lazarev rail. [REPLACE]"
-    }
-   ]
-  },
-  {
-   "id": "processo",
-   "title": "Processo",
-   "desc": "4–5 passos com prazo e CTA. Melhor encontrado: 8.1.",
-   "cands": [
-    {
-     "n": 0,
-     "site": "Atual (seção do site hoje)",
-     "thumb": "screenshots/processo-atual.png",
-     "url": "",
-     "layout": "Como está construída agora no site.",
-     "motion": "",
-     "build": "Já existe: manter, só tirando o liquid glass.",
-     "why": "Marque se quiser manter esta seção como está."
-    },
-    {
-     "n": 4,
-     "site": "Brainhub (software house, home)",
-     "thumb": "screenshots/processo-4.png",
-     "url": "https://www.brainhub.eu/#:~:text=Expect%20the%20first%20pull%20request",
-     "layout": "contained, about 1344 px wide inside the 1440 frame, dark band. Two columns at 1440: on the left a sticky-feel heading (\"first pull request in 10 days\"), a short paragraph and a \"Get a proposal\" CTA. On the right, 4 steps on a vertical timeline, each with a \"Day 1 / Day 6 / Day 10\" label on a 2 px rail. At 375 it is 1 column, 1487 px tall. Height 1.17 vh at 1440. Edges: none, only the rail.",
-     "motion": "load none · scroll: the rail fills as you scroll. Each segment between day labels holds a 2 px x 64 px bar that slides down (translateY 0 to 64 px) as its step enters. GSAP 3.12 + ScrollTrigger on the page, with CSS scroll-driven animations (`getAnimations()` reports `scroll` timelines). · hover: the CTA background goes from `#49FFE6` to `#39C6B3` · cursor/ambient: none in the section (the page has a portfolio-card cursor elsewhere).",
-     "build": "reverse-engineer (reanimate) from the live URL, for the rail fill and the 2-column timeline. Layout uses shadcn primitives, and the CTA uses the project's Button.",
-     "why": "9.4 — fit 9 · craft 8.5 · motion 8.5 · build 7.5 · +1.0 same (dev studio) — day-labelled 4-step rail with one CTA maps 1:1 onto the brief's steps; real scroll rail fill"
-    },
-    {
-     "n": 14,
-     "site": "Framer Marketplace \"Sticky Process Timeline\" (component preview)",
-     "thumb": "screenshots/processo-14.png",
-     "url": "https://tactical-exercise-347467.framer.app/",
-     "layout": "full-bleed dark (`#111`), inner 1392 px. A top row with a \"• Process\" eyebrow, the H2 \"How We Work\", a 2-line intro in the middle and a \"Get in touch\" pill CTA with an arrow box at the right. A giant outlined step number (\"01\") sits under it. Then a horizontal track of 4 equal columns (Discover, Plan, Build, Launch), each with a \"Step 0N\" label, a title and 3 lines of text, divided by faint vertical rules, with a progress dot on a hairline above each column. A footer row has \"Book a call ↗ / Email ↗\". The pinned range is 2508 px (2.8 vh of scroll). At 375 it shows 2 columns per row, 2152 px tall. Edges: faint vertical grid lines between columns.",
-     "motion": "load none · scroll: the section is sticky. Scroll was sampled every 314 px: the active step's title goes from 20 % grey to white and its description from opacity 0 to 1, one step per about 314 px (Discover is active at 0, Plan at 628, Build at 942, Launch at 1256). The big number and the progress dot follow the active step. It is a Framer scroll-transform, about 2 entering elements. · hover: \"Book a call ↗\" and \"Email ↗\" fade from white to 60 % · cursor/ambient: none.",
-     "build": "reverse-engineer (reanimate) from the preview URL (sticky container, per-step opacity/colour keyed to scroll progress, and the active number swap), built with a scroll-progress hook in Motion or GSAP ScrollTrigger. Do not use Framer code. The layout uses shadcn primitives.",
-     "why": "9.3 — fit 9.5 · craft 8.5 · motion 9 · build 8 · +0.5 adjacent (design tool) — pinned 4-column track with the active step lit by scroll and a giant step number; the brief's Discover/Plan/Build/Launch word for word, dark with grid lines"
-    },
-    {
-     "n": 7,
-     "site": "Designjoy (design subscription, home)",
-     "thumb": "screenshots/processo-7.png",
-     "url": "https://www.designjoy.co/#:~:text=been%20done%20in%20the%20first%20place",
-     "layout": "contained, 1120 px. A centred serif/italic-mix H2, then 3 equal tall cards in vivid gradients (Subscribe, Request, Receive). Each has a collage image on top and a title + 2-line text at the bottom, followed by a client logo row. At 1440 it is 706 px tall (0.78 vh). At 375 it is 1 column. Edges: none.",
-     "motion": "load none · scroll: 7 descendants change opacity/transform on entry, so there is a fade-up reveal · hover: the card image scales 1 to 1.2 (transform) inside the card mask, and the card children shift · cursor/ambient: none.",
-     "build": "reverse-engineer (reanimate) for the reveal timing and the image-zoom hover. Layout uses shadcn Card.",
-     "why": "8.5 — fit 7 · craft 9 · motion 7 · build 7 · +1.0 same (design studio) — strongest craft, big colour cards with zoom hover; only 3 cards, so a 4th step has to be added"
-    },
-    {
-     "n": 12,
-     "site": "Kiwi Web Design (web design studio, Auckland, /our-process)",
-     "thumb": "screenshots/processo-12.png",
-     "url": "https://kiwiwebdesign.co.nz/our-process/#:~:text=Six%20steps%20from%20conversation%20to%20launch",
-     "layout": "contained, 1280 px (inner 1232 px), on warm off-white. A centred H2 with a one-line intro, then a row of numbered steps: a small round number badge in a gold tint on top, a bold title (Discovery Call, Scope & Quote, Design, Build, Review & Launch) and a 5–6-line paragraph. The 6th step (Training & Support) wraps to a second row. At 1440 it is 746 px tall (0.83 vh). At 375 it stacks into 1 column, 1677 px tall. Edges: none, no lines between steps.",
-     "motion": "load none · scroll: none (no element changed opacity or transform on entry) · hover: none on the steps (computed-style diff) · cursor/ambient: none. No animation library on the page.",
-     "build": "shadcn/Animate UI layout (a 4/5-column grid of plain blocks). It is static, so motion comes from a small catalog component: Animate UI counting numbers for the badges and a staggered fade-in. Only if wanted, scroll-craft for a connector line between the badges.",
-     "why": "8.1 — fit 9.5 · craft 6 · motion 4 · build 9 · +1.0 same (web studio) — exact small-studio content, but a static template-level row of numbered columns, the same horizontal column split as Framer 14 [REPLACE]"
-    },
-    {
-     "n": 1,
-     "site": "ManyPixels (design subscription, home)",
-     "thumb": "screenshots/processo-1.png",
-     "url": "https://www.manypixels.co/#:~:text=Design%20made%20easy",
-     "layout": "contained, 1180 px, light. Eyebrow \"How we work\", 2-line H2, then a bento of 4 numbered step cards: 3 in row one, and one wide card in row two. Each card has a UI mock on top (request form, avatars + \"Ongoing\" chip, comment box, app icons + Download), then number, title and one line. At 1440 it is 982 px tall (1.09 vh). At 375 the cards sit in a row of about 4 columns, 713 px tall, so it is likely a swipe row (Swiper 11 is loaded on the page). Edges: soft rounded cards, no lines.",
-     "motion": "load none · scroll: no reveal measured · hover: no change on the cards · cursor/ambient: none in the section. The marquee animations reported on the page belong to other sections.",
-     "build": "shadcn/Animate UI (Card grid). The step mocks are hand-built mini UIs. On mobile, the shadcn/ui Carousel with ManyPixels' swipe sizing. Optional small motion: Animate UI counters/text for the step numbers.",
-     "why": "8.1 — fit 8 · craft 7.5 · motion 5 · build 8 · +1.0 same (design service) — bento with mini UIs shows what the client sees per step; no motion"
-    }
-   ]
-  },
-  {
-   "id": "faq",
-   "title": "FAQ",
-   "desc": "12 perguntas em 5 categorias.",
-   "cands": [
-    {
-     "n": 0,
-     "site": "Atual (seção do site hoje)",
-     "thumb": "screenshots/faq-atual.png",
-     "url": "",
-     "layout": "Como está construída agora no site.",
-     "motion": "",
-     "build": "Já existe: manter, só tirando o liquid glass.",
-     "why": "Marque se quiser manter esta seção como está."
-    },
-    {
-     "n": 9,
-     "site": "Designjoy (design subscription, home)",
-     "thumb": "screenshots/faq-9.png",
-     "url": "https://www.designjoy.co/#:~:text=Frequently%20asked%20questions",
-     "layout": "contained, 1120 px. Two columns at 1440: on the left a big serif-italic-mix H1 (\"*Frequently* asked questions\") over 14 question rows with chevrons. On the right a sticky-looking gradient card with an emoji avatar, \"Book a 15-min intro call\", a white \"Book a call\" button and an email row. At 1440 it is 854 px tall (0.95 vh). At 375 the card and list stack (2 blocks). Edges: hairline dividers between rows.",
-     "motion": "load none · scroll: 4 elements fade/slide in on entry · hover: the \"Book a call\" button inverts (black text on white becomes white on black, border flips) · click: a question opens in place (section 854 to 904 px). Webflow interaction, no CSS animation reported, so it is a height tween · cursor/ambient: none.",
-     "build": "reverse-engineer (reanimate) for the open/close timing and the button inversion. The accordion is shadcn/ui Accordion, the side card is a shadcn Card + Button.",
-     "why": "9.5 — fit 9 · craft 9 · motion 7 · build 9 · +1.0 same (design studio) — questions next to a \"book a call\" card puts the contact conversion right beside the FAQ"
-    },
-    {
-     "n": 1,
-     "site": "Webstacks (composable web agency, home)",
-     "thumb": "screenshots/faq-1.png",
-     "url": "https://www.webstacks.com/#:~:text=Questions%20about%20Webstacks",
-     "layout": "contained, 1280 px on a black page, with the questions in a narrow centred column (about 720 px). A tiny mono eyebrow \"FREQUENTLY ASKED QUESTIONS\", a centred H2, then 6 rows with \"+\" at the right and hairline dividers. At 1440 it is 582 px tall (0.65 vh). At 375 it is 1 column, 816 px tall. Edges: hairlines only.",
-     "motion": "load none · scroll: 1 element reveals · hover: each question goes from grey `#878787` to white (colour + border) · click: the row opens (582 to 788 px), with colour, translate and opacity transitions on the answer · cursor/ambient: the page has an AI-launcher gleam and a \"breathe\" loop elsewhere, not in this section.",
-     "build": "shadcn/ui Accordion (it already animates height). Small motion: grey-to-white hover and an answer fade/translate taken from the live transitions.",
-     "why": "9.0 — fit 8 · craft 8 · motion 7 · build 9 · +1.0 same (web agency) — clean dark single column whose questions are the brief's own"
-    },
-    {
-     "n": 8,
-     "site": "Huemor (B2B web design agency, home)",
-     "thumb": "screenshots/faq-8.png",
-     "url": "https://www.huemor.rocks/#Row2ColAccordionImageLeft",
-     "layout": "full-bleed light band (1440), inner 1354 px. Two columns at 1440: on the left the H2 \"You're probably wondering...\" with 2 short paragraphs. On the right 4 accordion rows, each with a \"+\" icon. At 1440 it is 578 px tall (0.64 vh). At 375 it stacks (1 column). Edges: thin dividers.",
-     "motion": "load: GSAP + ScrollTrigger + SplitText on the page, and the heading area reveals (3 elements change on entry) · scroll: fade-up reveal · hover: question text turns from plum `#311846` to crimson `#B31847`, and the \"Expand\" icon goes from opacity 0.5 to 1 · click: the first row opens and the section grows from 578 to 957 px, with a 7 s background transform loop and a `glowing-stars` keyframe running in the band · cursor/ambient: a slow ambient \"glowing stars\" animation in the band.",
-     "build": "reverse-engineer (reanimate) for the SplitText heading reveal and the open timing. The accordion is shadcn/ui Accordion.",
-     "why": "8.9 — fit 8 · craft 7.5 · motion 8 · build 8 · +1.0 same (web agency) — heading/pitch left, questions right; the left column can host the categories; SplitText reveal"
-    },
-    {
-     "n": 13,
-     "site": "Framer Marketplace \"Categorized FAQ\" (component preview)",
-     "thumb": "screenshots/faq-13.png",
-     "url": "https://precious-platform-255466.framer.app/",
-     "layout": "full-bleed black, the component a centred column about 691 px wide, one viewport tall. A row of 4 category tabs (General, Account & Billing, Product & Services, Technical Support), a \"Search FAQs...\" field under them, then 5 question rows in dark rounded bars, each with a \"+\". At 375 the marketplace lists a separate mobile version. The tabs were not found by text at 375, so they probably collapse into a dropdown or scroll row; check in a real browser.",
-     "motion": "load none · scroll: none · hover: none on the tabs (colour unchanged on hover) · click: tested. The active tab becomes a white pill with black text, the others grey `#CCC`, and the list swaps to that category's 5 questions (General: \"What is this website about?\"…; Billing: \"How do I create an account?\", \"Can I request a refund?\"…). Clicking a question opens its answer in place. No Web Animations were reported, so it is a Framer layout transition. · cursor/ambient: none.",
-     "build": "shadcn/ui Tabs + Accordion + Input (search filters the list on the client). Small motion: Animate UI Tabs for the sliding active pill and the list cross-fade. Do not use Framer code. Search is optional with only 12 questions.",
-     "why": "8.5 — fit 9.5 · craft 7 · motion 6.5 · build 9 · +0.5 adjacent (design tool) — the only one with real category tabs + search, so the 5 categories map directly onto it; plain styling, simple tab swap"
-    },
-    {
-     "n": 11,
-     "site": "Morphin \"Smooth Expand Accordion\" (premium library)",
-     "thumb": "screenshots/faq-11.png",
-     "url": "https://morphin.dev/components/smooth-expand-accordion",
-     "layout": "contained, about 672 px wide column, light. A small heading \"What we do\" with one line under it, then numbered rows: \"01 Design\" is open with a dark number dot and a paragraph, and \"02 Development\", \"03 Strategy\", \"04 Growth\" are closed with \"+\". At 375 it is 1 column. Edges: hairlines.",
-     "motion": "load none · scroll: none · hover: the row children change on hover (the number dot and text tint) · click: a smooth height expand, and the opened row's number dot fills dark. It is the component's purpose (Framer Motion) · cursor/ambient: none.",
-     "build": "premium section Morphin https://morphin.dev/components/smooth-expand-accordion. It is free: the page shows a CLI command and the manual code. Restyle it with brand tokens, with the inner questions as shadcn Accordion.",
-     "why": "8.3 — fit 8 · craft 7 · motion 7 · build 9 · +0.5 adjacent (dev tool) — numbered groups give a two-level FAQ; free code, smooth expand"
-    }
-   ]
-  },
-  {
-   "id": "contato",
-   "title": "Contato + footer",
-   "desc": "Formulário, WhatsApp e e-mail; embaixo o footer. Também é a página /contato.",
-   "cands": [
-    {
-     "n": 0,
-     "site": "Atual (seção do site hoje)",
-     "thumb": "screenshots/contato-atual.png",
-     "url": "",
-     "layout": "Como está construída agora no site.",
-     "motion": "",
-     "build": "Já existe: manter, só tirando o liquid glass.",
-     "why": "Marque se quiser manter esta seção como está."
-    },
-    {
-     "n": 1,
-     "site": "Cuberto (digital agency, /contacts)",
-     "thumb": "screenshots/contato-1.png",
-     "url": "https://cuberto.com/contacts/#:~:text=Tell%20us%20all%20the%20things",
-     "layout": "full-bleed white page, with the form column about 1214 px wide and the fields themselves narrow and left-aligned. A big centred H1 (\"Hey! Tell us all the things\"), then \"I'm interested in…\" with 8 pill chips (Website design, Redesign, UI/UX, Product, Branding, Web development, Mobile, Motion/3D). Then underline-only fields (name, email, project), \"Project budget\" with 5 pill chips, \"Add attachment\", a pill \"Send request\" button and a consent line. The black footer sits under it (473 px tall, 13 links): email and phone in pills on the left, addresses, a 2-column nav on the right, socials and privacy. The section is 2467 px tall (2.7 vh). At 375 it is 1 column, 2375 px tall. Edges: none.",
-     "motion": "load: Lenis smooth scroll on the page · scroll: none in the form · hover: each chip label rolls up (an inner span moves translateY −37 px, so the text swaps with a copy, at 0.5 s cubic-bezier(0.4,0,0,1) with a border-radius tween). The email/phone pills stretch horizontally (scaleX 1.03 and 1.02), the footer nav labels roll the same way, and privacy/terms links fade to 60 % · cursor/ambient: none measured in headless (Cuberto is known for a custom cursor; check in a real browser).",
-     "build": "reverse-engineer (reanimate) for the chip text-roll, the pill stretch and the Lenis feel. Fields are shadcn Input/Textarea, and the chips are shadcn ToggleGroup (single select).",
-     "why": "9.8 — fit 9 · craft 9 · motion 9 · build 8 · +1.0 same (digital agency) — service chips plus underline fields are the \"pick your problem\" form, with a complete footer and text-roll hovers"
-    },
-    {
-     "n": 8,
-     "site": "Webstacks (composable web agency, /contact)",
-     "thumb": "screenshots/contato-8.png",
-     "url": "https://www.webstacks.com/contact#main-content",
-     "layout": "full-bleed black, inner 1280 px. Two columns at 1440: on the left a small \"CONTACT US\" eyebrow, the H1 \"Connect with us\" and one line. On the right a box of 3 intent rows (Sales: \"Tell us about your project…\", Partnerships, Careers), each with an arrow, separated by hairlines. Below that, \"Offices\" with 2 office cards (San Diego, London): a photo, an analogue clock face with the local time, the address and the phone. The global site footer follows; it is not a `footer` element (links for Development, Design, SEO, AI, Solutions, Industries…). At 1440 it is 1230 px tall (1.37 vh). At 375 it is 1 column, 1979 px tall. Edges: hairline boxes around the intent rows.",
-     "motion": "load none · scroll: 4 elements reveal on entry · hover: the Sales row's arrow chip inverts (white icon on transparent becomes black on white), and Partnerships and Careers rows get a `#1A1A1A` background fill. Addresses brighten from `#E6E6E6` to white, and phones underline · cursor/ambient: the page has the AI-launcher gleam/breathe loops and a tooltip cursor class, not in this block.",
-     "build": "shadcn/Animate UI (rows as links/buttons, Card for the office block). Small motion: the row fill and arrow-chip invert from the live transitions. The clock is `Intl.DateTimeFormat` with an SVG face.",
-     "why": "9.1 — fit 8.5 · craft 8.5 · motion 7 · build 8.5 · +1.0 same (web agency) — intent rows (Novo site / SEO / App) before the form, plus an office card with a live clock for \"São Paulo, reply in 24 h\"; crisp dark band"
-    },
-    {
-     "n": 6,
-     "site": "basement.studio (/contact)",
-     "thumb": "screenshots/contato-6.png",
-     "url": "https://www.basement.studio/contact",
-     "layout": "full-bleed black, exactly one viewport (100svh), inner 1408 px. Two columns: on the left a huge \"Contact us\" with \"hello@basement.studio\" set very large at the bottom left. On the right a stack of giant borderless fields (Name, Company, Email, Budget (optional), Message), each one a full-width line with a hairline under it, and \"Submit Message ↗\" in the same giant size at the bottom. The small footer row (socials, legal) runs along the bottom edge (404 px block). At 375 it is 1 column, 812 px tall. Edges: hairlines between fields.",
-     "motion": "load none measured · scroll: none (the section is one screen) · hover: none detected by the style diff. The cursor block class hints at a custom caret/cursor box in the fields (`h-8 w-full border … transition`), which was not seen in headless · cursor/ambient: a `pulse` keyframe runs (status dot).",
-     "build": "reverse-engineer (reanimate) for the field focus/caret states and the submit arrow. Fields are shadcn Input with custom sizing. Check the cursor in a real browser.",
-     "why": "8.8 — fit 8 · craft 9 · motion 6 · build 8 · +1.0 same (studio) — giant-type form plus a huge email in one viewport; motion thin/unverified"
-    },
-    {
-     "n": 7,
-     "site": "UX studio (UX agency, /contact)",
-     "thumb": "screenshots/contato-7.png",
-     "url": "https://www.uxstudioteam.com/contact#:~:text=What%20to%20expect",
-     "layout": "contained, 1224 px, on a light-grey band. Two columns at 1440: on the left a white form card (name + company, email, message, \"where did you hear about us\", consent, captcha, submit pill). On the right two stacked cards: \"What to expect\" (3 icon rows: response time, a 30-min call, partnership) and \"We will get back to you\", with 2 named people and a green \"in 24 hours\" badge. Under that a row of \"Reach us even faster / Schedule a call\" links, then \"Let's solve your SaaS setbacks\" proof and a testimonial slider. The footer is 762 px with \"HQ / Budapest\" and \"Want to learn more?\". The section is 2825 px tall (3.1 vh). At 375 it is 1 column. Edges: rounded cards.",
-     "motion": "load: GSAP + ScrollTrigger · scroll: 5 elements reveal, and 2 sticky elements · hover: buttons and pills fill green (`#118646` to white text on green), and client-name links underline · cursor/ambient: none.",
-     "build": "shadcn/Animate UI (Card, Input, Textarea, Select, Badge). Small motion: Animate UI button fill and fade-in on scroll. The reference only has basic reveals.",
-     "why": "8.6 — fit 9 · craft 6.5 · motion 6 · build 9 · +1.0 same (UX agency) — the \"What to expect / reply in 24 h\" cards answer a small client's fear; template-level look"
-    },
-    {
-     "n": 2,
-     "site": "Halo Lab (design & dev agency, home closing CTA + footer)",
-     "thumb": "screenshots/contato-2.png",
-     "url": "https://www.halo-lab.com/#:~:text=Ready%20to%20discuss",
-     "layout": "contained, 1299 px, on a light-blue gradient band. An arc of tilted project screenshots fans around a centred H2 (\"Ready to discuss your project with us?\"), with one line of text and a blue pill \"GET IN TOUCH\". At 1440 it is 858 px tall (0.95 vh). The 375 layout was not measured (the finder missed it on mobile). Below it is a large footer (932 px, 89 links) with columns for services, industries and company. Edges: the card arc bleeds off both sides.",
-     "motion": "load: GSAP 3.15 + ScrollTrigger + SplitText + Lenis on the page · scroll: 3 elements reveal (the card arc and heading) · hover: the CTA text rolls up (two stacked labels, translateY −29 px, 0.3 s) and the background deepens · cursor/ambient: `button-glow-spin` (a rotating glow on the CTA border), `trial-keycap-float` and a `scroll-wheel` loop.",
-     "build": "reverse-engineer (reanimate) for the card-arc entrance, the glow-spin border and the label roll. The footer layout uses shadcn primitives. The form itself comes from candidate 1 or 7.",
-     "why": "8.4 — fit 7 · craft 8.5 · motion 8 · build 6 · +1.0 same (design & dev agency) — fanned case screens around the CTA as proof; no form, and the arc needs real case assets"
-    }
-   ]
-  },
-  {
-   "id": "blog",
-   "title": "Blog na home",
-   "desc": "3 últimos posts com capas ilustradas. Melhor encontrado: 7.4.",
-   "cands": [
-    {
-     "n": 0,
-     "site": "Atual (seção do site hoje)",
-     "thumb": "screenshots/blog-atual.png",
-     "url": "",
-     "layout": "Como está construída agora no site.",
-     "motion": "",
-     "build": "Já existe: manter, só tirando o liquid glass.",
-     "why": "Marque se quiser manter esta seção como está."
-    },
-    {
-     "n": 5,
-     "site": "Netguru (software agency, home \"Explore insights for acceleration\")",
-     "thumb": "screenshots/blog-5.png",
-     "url": "https://www.netguru.com/#:~:text=Explore%20insights%20for%20acceleration",
-     "layout": "contained, 1240 px (inner 1140 px), white. An H2 with one bold word, then 3 cards of different heights placed at staggered vertical offsets, like a loose masonry. Each card has a cover (product screen / portrait / city photo), a type label (Blog, Podcast), a 2-line title and an author avatar + name + date with an arrow, and \"More disruptive insights →\" sits under the row. At 1440 it is 639 px tall (0.71 vh). At 375 the cards sit side by side in a row, 624 px tall, so it is a horizontal swipe. Edges: none.",
-     "motion": "load none · scroll: the 3 cards enter with translateY, opacity and translateX animations (3 elements change on entry), and the staggered offsets also drift: card 2 moves from y +5.7 to +1.2 px and card 3 from +1.8 to −7.8 px between states, a light parallax · hover: the cover frame scales 1 to 1.06 while the image inside counter-scales 1.06 to 1, so the frame grows and the picture stays put. \"More disruptive insights\" fades to grey `#878787` · cursor/ambient: none.",
-     "build": "reverse-engineer (reanimate) for the stagger offsets, the entry translate and the frame/image counter-scale hover. Cards are shadcn Card + Avatar. On mobile, the shadcn/ui Carousel (Netguru's swipe row).",
-     "why": "9.3 — fit 8.5 · craft 8 · motion 8.5 · build 8 · +1.0 same (software agency) — staggered offset cards with entry parallax and a frame/image counter-scale hover; swap the photos for drawn covers"
-    },
-    {
-     "n": 4,
-     "site": "UX studio (UX agency, home \"Fresh insights by our team\")",
-     "thumb": "screenshots/blog-4.png",
-     "url": "https://www.uxstudioteam.com/#:~:text=Fresh%20insights%20by%20our%20team",
-     "layout": "full-bleed band (1440), cards row about 1224 px wide. A centred H2, then 3 cards with flat illustrated covers: a light card with small icon art, a black card and a bright green card. Each cover carries the post title in its top-left corner and the author avatar + name at the bottom, with the date under the card. At 1440 it is 544 px tall (0.6 vh). At 375 it shows 1 card per view at 559 px tall, so it is a horizontal swipe row. Edges: none.",
-     "motion": "load none · scroll: none · hover: the cover image zooms (`.featured-img` transform), and the link and text turn green `#118646` · cursor/ambient: none in the section (page-level marquee elsewhere).",
-     "build": "shadcn/Animate UI (Card). On mobile, the shadcn/ui Carousel (UX studio's one-card swipe). Small motion: image zoom on hover (CSS) plus colour change.",
-     "why": "9.3 — fit 9 · craft 8 · motion 7 · build 9 · +1.0 same (UX agency) — title-on-cover illustrated cards, nearly the Carmassi palette as is"
-    },
-    {
-     "n": 3,
-     "site": "Huemor (B2B web design agency, home \"Featured Insights\")",
-     "thumb": "screenshots/blog-3.png",
-     "url": "https://www.huemor.rocks/#:~:text=Featured%20Insights",
-     "layout": "contained, 1354 px, on a light band. A heading row with a \"View All Resources\" pill on the right, then 3 cards. The covers are illustrated, neon line art on deep purple, with \"Blog\" / \"Featured\" tag pills on the cover. Each card has a crimson title and category tags under it. At 1440 it is 622 px tall (0.69 vh). At 375 it is 1 column. Edges: none.",
-     "motion": "load: GSAP + ScrollTrigger + SplitText · scroll: fade-up reveal (`fl-fade-up`, 3 elements) · hover: card titles shift from `#E01F59` to `#B31847`, and the \"View All Resources\" pill gains a two-colour glow (purple + crimson box-shadow) and a crimson border · cursor/ambient: a `glowing-stars` loop in the band.",
-     "build": "reverse-engineer (reanimate) for the reveal and the glowing pill. The cards are shadcn Card.",
-     "why": "9.0 — fit 9 · craft 7.5 · motion 7.5 · build 8 · +1.0 same (web agency) — 3 latest + \"view all\" with line-art covers and tags; reveal plus glow hover"
-    },
-    {
-     "n": 15,
-     "site": "Figma blog \"Shortcut\" (\"All about agent\" carousel)",
-     "thumb": "screenshots/blog-15.png",
-     "url": "https://www.figma.com/blog/#:~:text=All%20about%20agent",
-     "layout": "full-bleed black (1440, inner 1416 px). A heading row with the H2 at the left and a \"1 of 8\" counter, plus round prev/next arrow buttons at the right. Then 3 cards visible at a time: a wide cover (product shot / collage / gradient art), a bold title, the date, \"By author\", a 3-line summary and a row of mono tag pills (INSIDE FIGMA, PRODUCT UPDATES, MOTION). A centred \"All Figma agent stories\" pill sits under it. At 1440 it is 978 px tall (1.09 vh). At 375 it is 891 px tall with one card per view. Edges: none.",
-     "motion": "load none · scroll: 1 element reveals · hover: arrow buttons fill `#222`, the first tag pill inverts (white text on black becomes black on white), and the other tag pills fill `#222` with their border going from 40 % to 100 % white · click: the next-arrow selector did not match in headless, so the slide step was not measured · cursor/ambient: none.",
-     "build": "shadcn/ui Carousel (the rule for carousels). Reanimate supplies only Figma's card width (3 visible), arrow style, \"1 of N\" counter and tag-pill hovers, from the live URL.",
-     "why": "8.3 — fit 7.5 · craft 8.5 · motion 6.5 · build 8.5 · +0.5 adjacent (design tool) — dark carousel with a \"1 of N\" counter and tag pills; room to grow past 3 posts; covers not illustrated"
-    },
-    {
-     "n": 14,
-     "site": "Duolingo Blog \"Most recent posts\"",
-     "thumb": "screenshots/blog-14.png",
-     "url": "https://blog.duolingo.com",
-     "layout": "3 equal flat-illustrated cards plus an \"All posts\" pill, the same 3-up grid as UX studio (candidate 4).",
-     "motion": "",
-     "build": "shadcn/ui layout; motion by reanimate from the live URL.",
-     "why": "8.1 — fit 9 · craft 9 · motion 6.5 · build 8 · 0 — as melhores capas ilustradas (o que você pediu); o layout repete o do Huemor (3 cards iguais)."
-    }
-   ]
-  },
-  {
-   "id": "blog-lista",
-   "title": "Página do blog",
-   "desc": "H1, filtro por categoria e grade de posts. Melhor encontrado: 7.9.",
-   "cands": [
-    {
-     "n": 0,
-     "site": "Atual (seção do site hoje)",
-     "thumb": "screenshots/blog-lista-atual.png",
-     "url": "",
-     "layout": "Como está construída agora no site.",
-     "motion": "",
-     "build": "Já existe: manter, só tirando o liquid glass.",
-     "why": "Marque se quiser manter esta seção como está."
-    },
-    {
-     "n": 4,
-     "site": "Halo Lab blog (design & dev agency)",
-     "thumb": "screenshots/blog-lista-4.png",
-     "url": "https://www.halo-lab.com/blog",
-     "layout": "full-bleed dark navy page, content about 1331 px. A 2-line H1 (\"Insights to build and scale your digital product\"), then a row of category chips (Case Studies, Design, Development, Industries, News, Pricing and Engagement, Technologies) with a search field at the right. Then a 3-column grid of cards: glossy 3D/illustrated icon covers on light-blue tiles, a \"category · date · read time\" meta line, and a title. Many rows. At 1440 it is 3824 px tall (4.2 vh). At 375 it is 5738 px tall, with the cards stacked (the chips scroll sideways). Edges: none.",
-     "motion": "load: GSAP 3.15 + ScrollTrigger + Lenis · scroll: none measured on the grid · hover: chip text goes from white to navy (chip fill), and the card cover zooms from scale 1.01 to 1.1 over 0.6 s while the card fades 0.2 s · cursor/ambient: a custom cursor is present (`cursor-fixed`, `cursor-move`, `cursor-icons`), so check it in a real browser. `button-glow-spin` runs on the CTA.",
-     "build": "reverse-engineer (reanimate) for the cover zoom timing and the custom cursor. Chips are shadcn ToggleGroup or links, and the cards are shadcn Card.",
-     "why": "9.1 — fit 9 · craft 8.5 · motion 8 · build 7 · +1.0 same (design & dev agency) — every brief field (H1, chips + search, cover, category · date); do not copy its glass-icon covers"
-    },
-    {
-     "n": 5,
-     "site": "Webstacks blog (composable web agency)",
-     "thumb": "screenshots/blog-lista-5.png",
-     "url": "https://www.webstacks.com/blog#main-content",
-     "layout": "full-bleed black, content about 1292 px. A small H1 \"Blog\" with a subline on the left. On the right a numbered topic list as filters (\"01 Design, 02 Development, 03 Strategy, 04 Insider Insights, 05 SEO, 06 Guides\"), with an arrow per row in a 2-column box. Then a featured row of 4 text cards, then a left sidebar of filter checkboxes (topic, industry, tag) with search and a sort dropdown next to a 3-column card grid (grey cover, title, summary, category pill). At 1440 it is 2550 px tall (2.8 vh). At 375 it is 6435 px tall, stacked. Edges: hairline boxes around the topic list and the cards.",
-     "motion": "load none · scroll: 1 element reveals · hover: the cover scales to 1.05 (0.5 s cubic-bezier(0.4,0,0.2,1)), the card body goes from `#000` to `#1A1A1A`, and the category pill inverts (grey text on dark becomes white on black) · cursor/ambient: none in the grid (an AI-launcher gleam on the page).",
-     "build": "shadcn/Animate UI (Card, Badge). Small motion: the cover scale and the pill invert, using the live transitions as given.",
-     "why": "8.9 — fit 8 · craft 8.5 · motion 7 · build 8 · +1.0 same (web agency) — numbered topic grid as an SEO-friendly filter; cover-scale and pill-invert hovers"
-    },
-    {
-     "n": 2,
-     "site": "Todoist \"Inspiration\" (Doist blog index)",
-     "thumb": "screenshots/blog-lista-2.png",
-     "url": "https://doist.com/blog/",
-     "layout": "contained, about 1360 px (main 1425 px), warm off-white. A huge \"inspiration\" wordmark H1 with a hand-drawn illustration (plant and typewriter) behind it. Then a row of text category chips (AI and Work, Compare, Productivity, Teams, Time Management, Todoist Tips), a one-line newsletter pitch with a red \"Subscribe\" button, \"Featured Articles\" as 2 wide cards per row, and \"More inspiring articles this way…\" as a long grid. Every card has a hand-drawn editorial illustration cover, a title, a 2-line summary and a small category tag. At 1440 it is 5178 px tall. At 375 it is 1 column, 10690 px tall. Edges: hairline card borders.",
-     "motion": "load none · scroll: none · hover: the chips get a 7 % warm-ink fill (`rgba(37,34,30,.07)`). Cards lift with a soft shadow (0 1px 0 becomes 0 1px 1px + 0 1px 4px −1px) and a slightly darker border, the cover image shifts, and the category tag underlines. \"Subscribe\" darkens (oklch 0.61 to 0.56) · cursor/ambient: none. It is an Astro site with no animation library.",
-     "build": "shadcn/Animate UI (ToggleGroup or links for the chips, Card grid). Small motion: the shadow lift and border darkening from the live values. Covers are per-post illustrations.",
-     "why": "8.1 — fit 9 · craft 9 · motion 6.5 · build 8 · 0 — hand-drawn covers, text chips and a warm off-white close to #F6F8F1; calm shadow-lift hover"
-    },
-    {
-     "n": 11,
-     "site": "Notion blog (\"Tools & Craft\")",
-     "thumb": "screenshots/blog-lista-11.png",
-     "url": "https://www.notion.com/blog",
-     "layout": "contained, 1267 px, white. On the left a sticky sidebar with a serif-italic \"Tools & Craft\" title, a one-line intro and a vertical category list (Latest, Notion HQ, For Teams, Inspiration, Pioneers, Tech, First Block). On the right a 2-column grid of cards (987 px). Each cover is a hand-drawn ink illustration on a pastel tile (lilac, coral, sky), followed by a category label, title, 2-line summary, author avatar + name. At 1440 it is 2531 px tall (2.8 vh). At 375 it is 1 column, 4998 px tall. Edges: none.",
-     "motion": "load none · scroll: the sidebar is sticky (1 sticky element) · hover: category links go from grey (54 % black) to blue `#0075DE`, the card title dims to 75 %, and the cover gets a 3 % dark wash (0.15 s) · cursor/ambient: none.",
-     "build": "shadcn/Animate UI (CSS sticky sidebar, Card, Avatar). Static apart from the colour hovers. The covers are per-post illustrations.",
-     "why": "8.0 — fit 8.5 · craft 9 · motion 6.5 · build 8 · 0 — hand-drawn ink covers on pastel tiles with a sticky category sidebar; only colour hovers"
-    },
-    {
-     "n": 1,
-     "site": "Ahrefs blog",
-     "thumb": "screenshots/blog-lista-1.png",
-     "url": "https://ahrefs.com/blog/",
-     "layout": "9 (judge, round 1). Blue hero with SEO proof stats, author + date list rows, orange hovers, no covers in the list.",
-     "motion": "",
-     "build": "shadcn/ui layout; motion by reanimate from the live URL.",
-     "why": "7.9 — fit 7.5 · craft 7 · motion 6 · build 9 · +0.5 (SEO) — o único layout em lista: números de prova no topo, linhas com autor e data, sem capas. Melhor encontrado."
-    }
-   ]
-  },
-  {
-   "id": "post",
-   "title": "Página de post",
-   "desc": "Breadcrumb, H1, autor, capa, sumário fixo, FAQ e relacionados. Melhor encontrado: 7.5.",
-   "cands": [
-    {
-     "n": 0,
-     "site": "Atual (seção do site hoje)",
-     "thumb": "screenshots/post-atual.png",
-     "url": "",
-     "layout": "Como está construída agora no site.",
-     "motion": "",
-     "build": "Já existe: manter, só tirando o liquid glass.",
-     "why": "Marque se quiser manter esta seção como está."
-    },
-    {
-     "n": 6,
-     "site": "Halo Lab blog, financial website designs (gradient header, sticky TOC card with progress line, \"Have a question?\" card, AI sum-up rail, FAQ, related)",
-     "thumb": "screenshots/post-6.png",
-     "url": "https://www.halo-lab.com/blog/the-best-financial-website-designs-to-inspire-you#article",
-     "layout": "full-bleed header with a blue gradient band: breadcrumb \"Blog / Industries\", H1 71/78 Suisse 600 (-0.01em), updated date left + \"14 MIN READ\" right on a hairline; then 3 columns: left rail (348 px at x 70) with a \"Table of contents\" card (`position: sticky; top: 39.6px`, numbered items, a thin coloured progress line under the label) and a \"Have a question? Ask our experts\" CTA card below it; body 697 px (17.8/28.5 px Suisse, 70% ink) with captioned screenshots on tinted panels; right rail \"SUM UP\" with round ChatGPT / Perplexity buttons. FAQ H2 (8 items) then \"You may also like\" cards. JSON-LD: BreadcrumbList, BlogPosting, ImageObject. 375: one column, H1 33 px, body 337 px, rails hidden.",
-     "motion": "load none · scroll sticky TOC card; its progress line fills as you read (blue segment under the label); active item darker · hover TOC links: colour; related cards: transform (lift); FAQ items not clickable in headless · cursor/ambient none (GSAP + Webflow loaded, 6 running animations elsewhere).",
-     "build": "reverse-engineer (reanimate) from the live URL for the TOC progress line and related-card hover; layout shadcn/ui (`Breadcrumb`, `Card`, `Accordion`) + Tailwind Typography.",
-     "why": "9.1 — fit 9.5 · craft 8 · motion 7 · build 8 · +1.0 same (design + dev agency) — sticky TOC with a progress line + a \"Have a question?\" CTA card, FAQ and related"
-    },
-    {
-     "n": 5,
-     "site": "Ramotion blog, \"Website Redesign Process\" (breadcrumb, author + reviewer, key takeaways, TOC card, FAQ, related)",
-     "thumb": "screenshots/post-5.png",
-     "url": "https://www.ramotion.com/blog/website-redesign/#section-introduction",
-     "layout": "contained 1280 px (x 80); breadcrumb \"Home / Blog / Website Redesign Process\"; H1 48/57.6 Graphik 600; byline row: \"Written by\" avatar + name, \"Reviewed by\" 2 avatars + names; meta line \"Web Design · Last updated Sep 24, 2026 · 13 min read\". Below, 2 columns: body 868 px (18/27 px, #262626) starting with a grey \"Key Takeaways\" box, and a right \"Table of Contents\" card (241 px, 9 numbered items, \"Show all\" expander) that is `position: sticky; top: 80px`. Figures with captions inside the body; \"FAQ\" H2 near the end then \"Related posts\". JSON-LD: BreadcrumbList, BlogPosting, Person, FAQPage + Question. ~33 viewports. 375: one column, TOC moves below the body area (still sticky, 239 px), body 311 px.",
-     "motion": "load none · scroll sticky TOC card; no active-item highlight detected; no progress bar · hover TOC links: underline; FAQ question: no hover change; click FAQ question: answer opens (page grows 432 px) · cursor/ambient none.",
-     "build": "static: shadcn/ui layout + `Breadcrumb`, `Card`, `Accordion` (FAQ), Tailwind Typography `prose` for the body; JSON-LD from the Astro layout. Motion added: active TOC item via IntersectionObserver + Skiper UI `skiper89` scroll progress (https://skiper-ui.com/v1/skiper89).",
-     "why": "9.0 — fit 10 · craft 7.5 · motion 5 · build 9.5 · +1.0 same (design agency) — matches the brief item by item (breadcrumb, summary, author, sticky TOC, FAQPage, related)"
-    },
-    {
-     "n": 8,
-     "site": "Linear Now, \"Best practices for large workspaces\" (centred H1, line-drawn cover diagram, dark reading column) - replacement round 1, from pool 8",
-     "thumb": "screenshots/post-8.png",
-     "url": "https://linear.app/now/best-practices-large-workspaces-teams#:~:text=Create%20teams%20around%20meaningful%20boundaries",
-     "layout": "contained on near-black: small \"Now / From the team\" crumb above a centred H1 (48/48 Inter 590, -0.022em, 2 lines, 900 px box); a wide cover (976 x 480 at x 232): a white line-drawn tree/network diagram on black with small labels, framed by thin corner marks; author + date line centred under it (\"Tyler Black · November 10, 2026\"); body column 624 px (17/27.2 px Inter, #D0D6E0) centred at x 408, H3-level subheads in white; further line-drawn figures (976 px) through the post. No TOC, FAQ or related block. 375: H1 32 px, cover full width, body 15/24 at 327 px.",
-     "motion": "load none · scroll none (no sticky elements, no progress) · hover body links: no change detected · cursor/ambient none.",
-     "build": "static: shadcn/ui layout + Tailwind Typography (`prose-invert`), SVG line-drawn cover with corner marks. Motion added: Motion `pathLength` draw-on for the cover lines (https://animate-ui.com).",
-     "why": "8.1 — fit 8 · craft 9 · motion 4 · build 9.5 · +0.5 adjacent (dev tool) — the blueprint's own post-header reference: centred H1 + a line-drawn cover; no TOC, FAQ or related; add a draw-on for the cover"
-    },
-    {
-     "n": 14,
-     "site": "Maggie Appleton, \"A Brief History & Ethos of the Digital Garden\" (wide margins, far-left sticky TOC, drawn cover and drawings) - replacement round 1, new search",
-     "thumb": "screenshots/post-14.png",
-     "url": "https://maggieappleton.com/garden-history#:~:text=A%20Brief%20History%20of%20Digital%20Gardens",
-     "layout": "wide-margin editorial layout: warm off-white header with type labels (\"ESSAYS · EVERGREEN\"), H1 56/61.6 Canela Deck serif 600, a serif subtitle, topic tags left and \"Planted / Last tended\" dates right on a hairline; a large hand-drawn cover illustration (750 x 774) centred; body in a serif at 22/44 px (Canela Text, #353534), 792 px measure at x 324, with big white margins; the table of contents sits in the far-left margin (158 px at x 19, 14 links, tiny text) and is `position: sticky; top: 33px`; inline hand-drawn illustrations break the text; section dividers are a short coloured rule. JSON-LD Article + Person. No FAQ or related block found. 375: TOC moves above the body (not sticky), body 20/32 px at 344 px.",
-     "motion": "load none · scroll the margin TOC highlights the current section (active state changes between 30% and 60% of the page) · hover TOC links: opacity · cursor/ambient none.",
-     "build": "static: shadcn/ui layout (3-zone grid: margin TOC / body / empty margin) + Tailwind Typography; sticky margin TOC with IntersectionObserver for the active item; drawn SVG cover per post. Motion added: Animate UI fade-in for the inline drawings.",
-     "why": "8.0 — fit 8 · craft 9.5 · motion 6.5 · build 8 · 0 — wide margins, a sticky margin TOC with live highlight, a drawn cover and drawn figures, big serif body; no FAQ, related or breadcrumb"
-    },
-    {
-     "n": 7,
-     "site": "Tailwind CSS blog, \"Tailwind CSS v4.0\" (date + H1, author rail, cover art, linked summary list) - replacement round 1, from pool 7",
-     "thumb": "screenshots/post-7.png",
-     "url": "https://tailwindcss.com/blog/tailwindcss-v4#new-high-performance-engine",
-     "layout": "contained; small mono date line (\"JANUARY 22, 2025\") above the H1 (60/60 Inter 400, -0.025em) at x 440; author rail on the far left (avatar, name, @handle) at the H1's height; cover art 768 x 403 (dark rounded card with line-art 3D logo and a \"4.0\" counter); then the intro and a bulleted summary where every item is a bold link to its H2 section, which works as an inline table of contents (not sticky); body column 768 px; H2 18 px 600 with ids on every heading; generous line height (28 px). No breadcrumb, FAQ or related block. 375: author rail moves under the H1, column 343 px, H1 40 px.",
-     "motion": "load none · scroll none (no sticky TOC, no progress bar) · hover summary and body links: no computed change in the census (underline colour shift only on some) · cursor/ambient none.",
-     "build": "static: shadcn/ui layout + Tailwind Typography `prose`; summary list generated from the post headings (Astro `getHeadings()`); cover as an SVG/line drawing in a `Card`. Motion added: Skiper UI `skiper89` scroll progress (https://skiper-ui.com/v1/skiper89).",
-     "why": "7.5 — fit 7 · craft 8.5 · motion 3 · build 9.5 · +0.5 adjacent (dev tool) — the linked summary list works as an inline TOC; but it has no sticky TOC, FAQ or related, no motion, and its left-rail + column + cover layout repeats Maggie Appleton's [REPLACE]"
-    }
-   ]
-  },
-  {
-   "id": "svc-hero",
-   "title": "Serviço: hero",
-   "desc": "Breadcrumb, H1 do serviço, lead, chips de segmento e 2 CTAs.",
-   "cands": [
-    {
-     "n": 0,
-     "site": "Atual (seção do site hoje)",
-     "thumb": "screenshots/svc-hero-atual.png",
-     "url": "",
-     "layout": "Como está construída agora no site.",
-     "motion": "",
-     "build": "Já existe: manter, só tirando o liquid glass.",
-     "why": "Marque se quiser manter esta seção como está."
-    },
-    {
-     "n": 11,
-     "site": "Conversion \"Consultoria em SEO\" (BR, same industry)",
-     "thumb": "screenshots/svc-hero-11.png",
-     "url": "https://www.conversion.com.br/seo",
-     "layout": "full-bleed dark navy band, content contained to ~1276 px, one left-aligned column: small pill chip (\"SEO CONSULTIVO\") above a wide 2-line H1 (~44 px), a 3-line lead (~560 px), one solid CTA (\"Fale com nossos consultores\"); along the bottom of the band a \"Nossos clientes\" label + a row of client logos with arrows. 0.61 viewport. At 375: same stack, 0.83 viewport.",
-     "motion": "load the client-logo row runs as a marquee (`marquee` keyframes on `.flex.w-max`, infinite) · scroll none · hover the CTA background, border and filter (brightness) change · cursor/ambient the logo marquee.",
-     "build": "static layout from shadcn/ui (Badge, Button x2); the logo/segment strip from Magic UI \"Marquee\" (https://magicui.design/docs/components/marquee); restyle navy to graphite + lime.",
-     "why": "9.25 — fit 9 · craft 7 · motion 7 · build 10 · +1.0 same — a pt-BR pattern our buyer knows: a service chip over an outcome H1, a lead and a CTA. The client-logo marquee strip becomes our 5 segment chips. A second CTA (WhatsApp) must be added, and the navy restyled to graphite + lime."
-    },
-    {
-     "n": 4,
-     "site": "Webflow \"SEO\" feature page",
-     "thumb": "screenshots/svc-hero-4.png",
-     "url": "https://webflow.com/feature/seo",
-     "layout": "contained, content max ~1328 px inside 1440; 2 columns at 1440 (text left ~520 px: small dropdown chip \"SEO\" above the H1, 3-line H1 ~72 px, lead, one CTA; product UI collage right: SERP preview, score dial \"100\", OG-image card); 0.88 viewport tall. At 375: 1 column, text first, collage below as a 2-col grid, 1.23 viewports. No edge lines.",
-     "motion": "load heading, paragraph and CTA rows scale/fade in (GSAP + SplitText on the page, `scale` animations on `.heading-component`, `.rich-text-component`) · scroll none inside the hero · hover the \"SEO\" chip opens a dropdown of other features (background change) - this is the \"switch service\" pattern; CTA button background shift · cursor/ambient a `fluted-glass` THREE canvas with a looping noise animation is on the page (needs GPU check; skip it, not needed).",
-     "build": "reverse-engineer (reanimate) the entrance timing from the live URL; layout from shadcn/ui (Badge + DropdownMenu for the service chip, Button x2); collage = our own case screenshots.",
-     "why": "9.0 — fit 9 · craft 9 · motion 8 · build 8 · +0.5 adjacent — the service chip doubles as a switcher, and the proof collage on the right takes our Lighthouse/SERP screens."
-    },
-    {
-     "n": 10,
-     "site": "Lazarev.agency \"Services\" page",
-     "thumb": "screenshots/svc-hero-10.png",
-     "url": "https://www.lazarev.agency/services",
-     "layout": "contained, max ~1344 px; centred: breadcrumb (Home / Services) on top, small eyebrow H1 (\"Product design services for AI and B2B teams\"), then a big condensed statement paragraph (~40 px, 6 lines) as the lead, then a 4-column grid of small uppercase service links with an arrow icon (= chips). 1.05 viewports. At 375: 1 column, the link list runs long (2.97 viewports).",
-     "motion": "load button/cookie CSS transitions only · scroll none · hover each service link turns green (color 0.4s cubic-bezier(0.25,1,0.5,1)) and its arrow icon slides out up-right (translate 8,-8 + fade) while a second arrow slides in (slot swap) · cursor/ambient none.",
-     "build": "shadcn/ui Breadcrumb + Badge/links; reverse-engineer (reanimate) the arrow slot-swap hover from the live URL. Keep the chip list short (5 segments), not 60 links.",
-     "why": "8.75 — fit 8 · craft 7 · motion 7 · build 9 · +1.0 same — a centred breadcrumb + chip-link stack with the arrow slot-swap hover. The lead and link wall must be cut down."
-    },
-    {
-     "n": 1,
-     "site": "Vercel \"for Web Apps\" solution page",
-     "thumb": "screenshots/svc-hero-1.png",
-     "url": "https://vercel.com/for/web-apps",
-     "layout": "contained, max ~1392 px with 24 px gutters; 2 columns at 1440: big 2-line H1 (64 px) left, short lead + 2 pill CTAs (dark \"Deploy now\", light outline \"Get a demo\") right; below, a 4-column proof row (client logo, big number \"100%\", one-line label) ~370 px. Hero + proof ~0.9 viewport. At 375: 1 column, H1, lead, CTAs, proof stacks 1 per row.",
-     "motion": "load floating cursor badges (`float` keyframes) in the visual; H1 shows a pill-shaped SVG displacement \"lens\" that sits on one word (\"features\") and follows the pointer along the line · scroll none in the hero · hover CTAs change background only · cursor/ambient the lens follows the cursor over the H1. Note: the lens is a glass-like refraction effect; for round 2 drop it and keep the plain type.",
-     "build": "reverse-engineer (reanimate) for spacing, sizes and the proof row; shadcn/ui Button x2; counters from Animate UI / Motion-Primitives \"Animated number\" (https://motion-primitives.com/docs/animated-number) if the numbers should count up. Skip the lens.",
-     "why": "8.5 — fit 8 · craft 9 · motion 6 · build 9 · +0.5 adjacent — split layout: H1 left, lead and 2 CTAs right, with a 4-number proof row under it. Scored without the lens."
-    },
-    {
-     "n": 7,
-     "site": "Significa \"Services\" (same industry)",
-     "thumb": "screenshots/svc-hero-7.png",
-     "url": "https://significa.co/services",
-     "layout": "contained, text max ~1145 px on a 1440 page with ~96 px side margins, light; a giant 3-line, 2-tone H1 (~44 px: line 1-2 ink \"Custom digital products built to grow with your business.\", line 3 muted grey \"Strategy-led. Design-driven.\") runs nearly full width; below, an \"Our services. / The full list!\" 2-tone H2 + lead, then 3 columns on hairlines (Strategy / Design / Development) with sub-items (Discovery, Interface, Front-end...). H1 block 0.27 viewport; first screen ~1 viewport with the columns. At 375: H1 wraps to ~8 lines, columns stack. No CTA in the first view except the nav \"Get a quote\".",
-     "motion": "load none · scroll none detected · hover nav \"Get a quote\" pill only; no hovers in the H1 block · cursor/ambient none.",
-     "build": "static layout from shadcn/ui (Breadcrumb, Badge chips, Button x2 to add); add an entrance from Motion-Primitives \"Text Effect\" (https://motion-primitives.com/docs/text-effect) on the H1 lines, or scroll-craft.",
-     "why": "8.25 — fit 7 · craft 8 · motion 4 · build 10 · +1.0 same — full-width 2-tone type over hairline service columns, a pure-type hero. It has no breadcrumb, chips or CTA, and no motion, so all of those must be added. Its pattern differs from Conversion's (type + columns vs dark band + marquee)."
-    }
-   ]
-  },
-  {
-   "id": "svc-entregaveis",
-   "title": "Serviço: o que você recebe",
-   "desc": "6 entregáveis com o porquê, com tela de case real.",
-   "cands": [
-    {
-     "n": 0,
-     "site": "Atual (seção do site hoje)",
-     "thumb": "screenshots/svc-entregaveis-atual.png",
-     "url": "",
-     "layout": "Como está construída agora no site.",
-     "motion": "",
-     "build": "Já existe: manter, só tirando o liquid glass.",
-     "why": "Marque se quiser manter esta seção como está."
-    },
-    {
-     "n": 1,
-     "site": "Webflow \"All the power you need, without plugins\" (SEO feature page)",
-     "thumb": "screenshots/svc-entregaveis-1.png",
-     "url": "https://webflow.com/feature/seo#learn-more",
-     "layout": "contained, rows max 1296 px; intro H2 + lead on top, then one row per deliverable (~720 px each): text left (~520 px: H3 + 2-line why + small link), product screen right (~527 x 612) that stays in place while the rows pass; 4.5 viewports for the whole block. At 375: 1 column, each row text then image, 4.3 viewports.",
-     "motion": "load heading/paragraph scale-in (GSAP + SplitText) · scroll the right image stays put while the text rows scroll by and the screen swaps per row with a `clip-path` wipe (0.45s cubic-bezier(0.77,0,0.175,1)) + opacity 0.3s (GSAP ScrollTrigger) · hover row links only · cursor/ambient none.",
-     "build": "reverse-engineer (reanimate) the sticky-media + clip-path swap from the live URL (GSAP ScrollTrigger); text rows from shadcn/ui primitives; at 375 drop the sticky.",
-     "why": "9.25 — fit 9 · craft 9 · motion 9 · build 8 · +0.5 adjacent — each deliverable is a row next to a sticky screen that swaps with a clip-path wipe."
-    },
-    {
-     "n": 2,
-     "site": "Netguru \"Web development services for every part of your build\"",
-     "thumb": "screenshots/svc-entregaveis-2.png",
-     "url": "https://www.netguru.com/services/web-development#next-section",
-     "layout": "contained, max 1240 px; header row = H2 left + lead right; below a 3-column grid of exactly 6 tiles (icon, H3, 3-line why, arrow) with columns offset vertically (staggered: col 2 starts ~50 px lower, col 3 ~100 px lower). 1.26 viewports. At 375: tiles in a single sideways row (scroll-x carousel), 0.83 viewport.",
-     "motion": "load none · scroll the 6 tiles parallax at different speeds per column (`translateY` driven by scroll, background and wrapper too) so the stagger shifts as you scroll · hover the tile nudges (translateY change) and its arrow icon slides 7 px right · cursor/ambient none.",
-     "build": "reverse-engineer (reanimate) the column parallax + arrow nudge; cards from shadcn/ui Card; mobile row = shadcn/ui Carousel.",
-     "why": "9.0 — fit 9 · craft 7 · motion 7 · build 9 · +1.0 same — exactly 6 staggered tiles with column parallax. The grey icon tiles look template-like."
-    },
-    {
-     "n": 4,
-     "site": "Significa \"Deliverables.\" (same industry)",
-     "thumb": "screenshots/svc-entregaveis-4.png",
-     "url": "https://significa.co/services#:~:text=Deliverables",
-     "layout": "contained, light; 2 parts: left a sticky heading (\"Deliverables.\" in grey + \"Including but not limited to.\" in ink, ~48 px) that stays while the list scrolls; right a 2-column grid (gap-x 160 px, gap-y 64 px, content ~633 px wide) of deliverables, each a 2-tone pair: bold title in ink + 2-3 line why in grey at the same size (~20 px), then a small outline \"See more\" pill linking to the detail page. 1.18 viewports. At 375: 1 column, heading on top (not sticky), 2.1 viewports.",
-     "motion": "load none · scroll the left heading is sticky while the right grid scrolls (3 non-uniform moves) · hover \"See more\" pills gain a shadow + border change · cursor/ambient none.",
-     "build": "static layout from shadcn/ui (Button variant outline for \"See more\", CSS sticky); add a stagger-in with Motion-Primitives \"In View\" (https://motion-primitives.com/docs/in-view) or scroll-craft.",
-     "why": "9.0 — fit 9 · craft 8 · motion 5 · build 10 · +1.0 same — a sticky heading on the left and 2-tone title + why pairs on the right. Each \"See more\" pill links to a case or post. It ties Netguru and ranks above it on craft."
-    },
-    {
-     "n": 3,
-     "site": "Digital Silk \"What Is Included in Every Web Design Project\" (same industry)",
-     "thumb": "screenshots/svc-entregaveis-3.png",
-     "url": "https://www.digitalsilk.com/web-design/#:~:text=What%20Is%20Included%20in%20Every%20Web%20Design%20Project",
-     "layout": "contained, max ~1164 px, centred kicker (\"WHAT YOU RECEIVE\") + 2-line H2; then a 2-col row of cards: a light card \"Project Deliverables\" with a 10-item checklist (check icon + bold lead-in + short why), and a dark navy card \"After Launch\" with a one-line intro and 4 checklist items (handover document, recorded training, warranty period, ongoing support). 1.02 viewports. At 375: cards stack, 1.6 viewports.",
-     "motion": "load none in this block (the page runs list/tab keyframes elsewhere: `ds_list_v1_*`, `tabs-animation`) · scroll none · hover none on checklist items · cursor/ambient none.",
-     "build": "static layout from shadcn/ui (Card x2, lucide Check icons); a stagger-in from Motion-Primitives \"In View\" (https://motion-primitives.com/docs/in-view). Restyle the navy/purple to graphite + lime.",
-     "why": "8.25 — fit 9 · craft 6 · motion 4 · build 10 · +1.0 same — a deliverables checklist card plus an \"After launch\" card (handover, training, warranty, support), reassurance no other candidate gives. Dated navy craft and no motion."
-    },
-    {
-     "n": 5,
-     "site": "Supabase \"Everything you need from your database\" (Database product page)",
-     "thumb": "screenshots/svc-entregaveis-5.png",
-     "url": "https://supabase.com/database#features",
-     "layout": "contained, max 1280 px, framed by hairline borders (border-top on every section, grid lines on the card edges); header = H2 left + lead right; then 3 tall cards in a row (illustration top: line-art elephant, code snippet, chat bubble; caption bottom: bold one-liner + grey why). 0.88 viewport. At 375: 1 column, 2.1 viewports.",
-     "motion": "load the illustrations fade in, SVG lines with a looping dash flow (`rlDashFlow`, infinite) · scroll none · hover none on the cards · cursor/ambient the looping line animation.",
-     "build": "shadcn/ui Card in a CSS grid with border lines; the dash-flow loop via reanimate (SVG stroke-dashoffset keyframes) or Animate UI background; mini UIs drawn by us.",
-     "why": "8.0 — fit 8 · craft 9 · motion 6 · build 7 · +0.5 adjacent — hairline cards with line-art mini UIs. We must draw the 6 mini UIs ourselves."
-    }
-   ]
-  },
-  {
-   "id": "cases-lista",
-   "title": "Página de cases",
-   "desc": "H1, filtro por serviço/segmento e grade de 8 cases.",
-   "cands": [
-    {
-     "n": 0,
-     "site": "Atual (seção do site hoje)",
-     "thumb": "screenshots/cases-lista-atual.png",
-     "url": "",
-     "layout": "Como está construída agora no site.",
-     "motion": "",
-     "build": "Já existe: manter, só tirando o liquid glass.",
-     "why": "Marque se quiser manter esta seção como está."
-    },
-    {
-     "n": 3,
-     "site": "Clay \"Work\"",
-     "thumb": "screenshots/cases-lista-3.png",
-     "url": "https://clay.global/work",
-     "layout": "contained, max ~1404 px with small gutters; H1 left (2 lines, ~44 px) and a small vertical filter list with counts at the top-right (All Work 40 / Digital Products 16 / Websites 22 / Branding 12, each its own URL); then a 2-column grid of big covers (~690 px wide, 4:3) with client name + one-line description under each and service tags. Very long page (30 viewports, 40 items). At 375: 1 column.",
-     "motion": "load nav underline animation · scroll covers move at a slightly different speed (parallax-like, 231 elements changed while scrolling) · hover cover scales to 1.029, a muted video fades in over the still (opacity 0 -> 1), a canvas noise layer fades to 0.5, service tags fade in (opacity 0 -> 1); pointer turns into a custom cursor (`cursor: none` on the image) · cursor/ambient custom cursor over covers; 32 videos, 41 canvases.",
-     "build": "reverse-engineer (reanimate) the hover (scale + video/second-screenshot fade + tags fade + cursor label) and the scroll offset; grid from shadcn/ui. Use a second screenshot (mobile view) instead of video.",
-     "why": "9.25 — fit 8 · craft 9 · motion 9 · build 7 · +1.0 same — big 2-column covers and a filter list with counts. On hover the cover zooms, a second screen fades in and the tags appear."
-    },
-    {
-     "n": 2,
-     "site": "Linear \"Customers\"",
-     "thumb": "screenshots/cases-lista-2.png",
-     "url": "https://linear.app/customers",
-     "layout": "contained, max 1344 px, dark theme; H1 \"Customers\" top-left, a row of 8 text tabs right under it (Featured, SaaS, AI, Fintech, Consumer, Hardware, Health, Enterprise - each is its own URL, e.g. /customers/saas); 3-column grid of story cards: cover (client logo over a photo/colour), one-line headline result (\"The coding agent behind 75% of Ramp's merged PRs\"), small \"Read story / Watch video\" link; then a 4-col customers table with logo + segment tags. 4.5 viewports. At 375: tabs scroll sideways, cards 1 column, 8.3 viewports.",
-     "motion": "load none · scroll none · hover tab text brightens (colour + border); card cover brightness 0.95 -> 1 and the title / \"Read story\" text goes from grey to white; table rows brighten logo (filter) · cursor/ambient a few covers are muted looping videos.",
-     "build": "shadcn/ui Tabs (as links) + Card grid; hover timing via reanimate (brightness + text colour transitions).",
-     "why": "9.0 — fit 10 · craft 8 · motion 6 · build 10 · +0.5 adjacent — segment tabs as URLs over a 3-column grid of cover + one-line result: our anatomy as is."
-    },
-    {
-     "n": 8,
-     "site": "Digital Silk \"Case Studies\" (same industry)",
-     "thumb": "screenshots/cases-lista-8.png",
-     "url": "https://www.digitalsilk.com/case-studies/#case-studies-list-service-1",
-     "layout": "contained, max ~1380 px on a dark navy-to-purple gradient; breadcrumb (Home / Case Studies), centred kicker \"CASE STUDIES\" + result-led H1 (\"We Focus On Driving Measurable Results\"), one CTA; then a filter bar of 3 labelled dropdown buttons (Services / Categories / Industries, each showing \"All ...\") + a search button; below a dense 4-column grid of case cards (cover photo with client logo, title = result line); pagination row (6 items). 5.7 viewports. At 375: filters stack, grid 2 cols, 13.5 viewports.",
-     "motion": "load a looping blurred gradient blob (`gradientMove`, infinite) and a `glow` on highlighted words · scroll none · hover filter buttons change bg + border + colour and nudge (transform); a card gets a 1.5 px cyan inset ring (box-shadow 0.3s ease-out) and its cover zooms out from scale 1.12 to 1 · cursor/ambient the gradient blob loop.",
-     "build": "shadcn/ui Breadcrumb + Select / DropdownMenu filters + Card grid; reverse-engineer (reanimate) the card ring + zoom-out timing. Drop the gradient blob and the purple.",
-     "why": "9.0 — fit 10 · craft 6 · motion 7 · build 9 · +1.0 same — everything is above the fold: breadcrumb, result-led H1, a Service/Segment filter bar and a 4-up grid that shows all 8 cases in 2 rows. The card hover adds a ring and a zoom-out. Restyle the gradient and purple. It is close to Linear (covers on top, result title below), but the 4-column dense grid and dropdown filters differ, so I kept both."
-    },
-    {
-     "n": 4,
-     "site": "Locomotive \"Work\"",
-     "thumb": "screenshots/cases-lista-4.png",
-     "url": "https://locomotive.ca/en/work#work-filters-content",
-     "layout": "contained, max 1360 px on a 12-col grid, light, Lenis smooth scroll; top: \"All projects 47\" filter button left + intro paragraph right; below a table-like list: client name | industry | location, one row per case, hairline under the active row. 3.6 viewports. At 375: 4-col grid, name + industry, 8.8 viewports.",
-     "motion": "load none · scroll Lenis smooth scroll · hover the row gets a black underline, a small cover thumbnail (~210 x 130) appears floating next to the name, and the location text shuffles into \"(+)\" (`data-hover-shuffle`) · click \"Open Preview\" expands the row into a 2-col preview (image + text) · cursor/ambient none.",
-     "build": "reverse-engineer (reanimate) the hover thumbnail, text shuffle and row expand (shadcn/ui Collapsible / Accordion for the expand); filter from shadcn/ui DropdownMenu.",
-     "why": "8.5 — fit 7 · craft 8 · motion 7 · build 8 · +1.0 same — a text-first table index with a floating thumbnail on hover and the row expanding in place."
-    },
-    {
-     "n": 6,
-     "site": "Lazarev.agency \"Cases\"",
-     "thumb": "screenshots/cases-lista-6.png",
-     "url": "https://www.lazarev.agency/cases#case-suite",
-     "layout": "contained, max 1344 px, light; breadcrumb (Home / Cases), small eyebrow H1, a big centred statement lead (~36 px), then a centred filter bar of 4 dropdown pills (Industry, Services, Result, Stage) with checkbox lists inside + a list/grid view toggle; cases below as wide rows (tags \"SaaS | AI | 2025\" + headline + large cover image right), pagination (16 pages). 6.3 viewports. At 375: filter pills scroll sideways, rows stack.",
-     "motion": "load cookie / button CSS transitions · scroll none notable · hover filter pills invert (bg + colour + border, slight transform), cover images change opacity / border on hover (0.4s cubic-bezier(0.25,1,0.5,1)) · cursor/ambient 12 muted covers are looping videos.",
-     "build": "shadcn/ui Breadcrumb + DropdownMenu with checkboxes (or Popover + Checkbox) + ToggleGroup for list/grid; card hover via reanimate. Skip pagination (8 cases).",
-     "why": "8.25 — fit 8 · craft 7 · motion 6 · build 8 · +1.0 same — breadcrumb, Industry/Services/Result filters and a list/grid toggle. The statement lead pushes the filters below the first screen."
-    }
-   ]
-  },
-  {
-   "id": "case-hero",
-   "title": "Case: hero",
-   "desc": "Cliente, segmento, serviços, resultado e capa grande do site.",
-   "cands": [
-    {
-     "n": 0,
-     "site": "Atual (seção do site hoje)",
-     "thumb": "screenshots/case-hero-atual.png",
-     "url": "",
-     "layout": "Como está construída agora no site.",
-     "motion": "",
-     "build": "Já existe: manter, só tirando o liquid glass.",
-     "why": "Marque se quiser manter esta seção como está."
-    },
-    {
-     "n": 2,
-     "site": "Lazarev.agency \"Cracken\"",
-     "thumb": "screenshots/case-hero-2.png",
-     "url": "https://www.lazarev.agency/cases/cracken",
-     "layout": "contained, max 1344 px; breadcrumb (Home / Cases / Cracken) top-centre, a centred 4-line result-led H1 in a condensed face (~44 px), then two large side-by-side cover screens (the client's dark site, desktop) filling the width; a tag row (SAAS, UI/UX DESIGN, WEB DESIGN, REDESIGN, BRANDING, GROWTH, REVENUE, STARTUPS) as links. 2.1 viewports. At 375: 1 column, 1.6 viewports.",
-     "motion": "load button CSS transitions only · scroll none notable · hover each tag turns green and its arrow slides out up-right while a new one slides in (same slot swap as their services page, 0.4s cubic-bezier(0.25,1,0.5,1)) · cursor/ambient 8 looping videos on the page.",
-     "build": "shadcn/ui Breadcrumb + Badge links; reverse-engineer (reanimate) the tag arrow slot swap; covers = two of our screenshots (desktop + mobile).",
-     "why": "9.25 — fit 9 · craft 8 · motion 7 · build 9 · +1.0 same — a breadcrumb over a centred result H1, two full-width client screens and service tags that link back to the index."
-    },
-    {
-     "n": 8,
-     "site": "Metalab \"Midjourney\"",
-     "thumb": "screenshots/case-hero-8.png",
-     "url": "https://www.metalab.com/work/midjourney#midjourney-case-study-hero",
-     "layout": "full-bleed dark stage (cover spans the 1440 width), text in a 6-col grid with small gutters: client name as a giant serif wordmark (~110 px) top-left, then a meta row of 3 labelled columns (Project Type / Stage / Deliverables) in small type, then the big cover: the client's product on a black desktop monitor (looping video). 1.43 viewports. At 375: same order, meta wraps to 2 cols, 1.32 viewports.",
-     "motion": "load cover video autoplays · scroll Lenis smooth scroll; the cover sits under the text and comes up as you scroll (no pin) · hover the pointer over the cover is a custom cursor (body `cursor: none`, a `Cursor_Cursor` span follows the mouse) · cursor/ambient custom cursor on the whole site; looping product video.",
-     "build": "reverse-engineer (reanimate) the custom cursor and the type scale from the live URL; meta row as a plain CSS grid; cover = our screenshot in a browser/device frame (no video needed).",
-     "why": "9.0 — fit 7 · craft 10 · motion 7 · build 8 · +1.0 same — a giant wordmark, a 3-column meta row and a full-bleed device cover. It needs a result line, which can take thoughtbot's callout card."
-    },
-    {
-     "n": 4,
-     "site": "Halo Lab \"Found Your Place\"",
-     "thumb": "screenshots/case-hero-4.png",
-     "url": "https://www.halo-lab.com/projects/found-your-place",
-     "layout": "full-bleed navy band; text contained ~1300 px: small client chip (logo + \"Found Your Place\") above a 3-line H1 that states what was built for whom (\"Branding and building a CRM-synced website for an NYC housing brokerage\"), a short client blurb + pill CTA (\"Show me presentation\") on the right; below, a full-width photo cover of the site on a device. Hero 0.63 viewport + cover. At 375: 1 column, 0.7 viewport.",
-     "motion": "load the CTA has a spinning glow ring (`button-glow-spin`, infinite) and a fade-in custom cursor (`.cursor-fixed`) · scroll Lenis smooth scroll; the cover moves at a different speed (parallax, 14 non-uniform moves) · hover CTA background + transform change · cursor/ambient custom cursor follower.",
-     "build": "reverse-engineer (reanimate) the cover parallax and cursor; CTA glow ring only if wanted (Magic UI \"Shine Border\" https://magicui.design/docs/components/shine-border as a lighter option); chip = shadcn/ui Badge with avatar.",
-     "why": "8.75 — fit 9 · craft 7 · motion 7 · build 8 · +1.0 same — client chip, a \"what we built for whom\" H1, a blurb + CTA and a full-bleed parallax cover."
-    },
-    {
-     "n": 3,
-     "site": "Digital Silk \"Royal Business Bank\" (same industry)",
-     "thumb": "screenshots/case-hero-3.png",
-     "url": "https://www.digitalsilk.com/case-studies/royal-business-bank/",
-     "layout": "full-bleed purple-to-navy band, contained ~1164 px, 2 columns at 1440: left (~536 px) a deep breadcrumb (Home / Case Studies / Digital Marketing / Banking & Financial / Royal Business Bank), client kicker (\"ROYAL BUSINESS BANK\"), 2-line H1, then 3 arrow bullets = problem / what was done / result with numbers (\"contact page views rose about 65%\"), then 2 CTAs (\"Request a quote\" solid, \"Launch the website\" link); right a stacked desktop + mobile collage of the client site with a round client badge. 0.94 viewport. At 375: 1 column, collage below, 1.32 viewports.",
-     "motion": "load a `glow` keyframe on highlighted words · scroll none · hover \"Request a quote\" bg + border, \"Launch the website\" colour + border; bullets and collage none · cursor/ambient one video on the page.",
-     "build": "static layout from shadcn/ui (Breadcrumb, Button x2); collage = our desktop + mobile screenshots in device frames; a small entrance from Motion-Primitives \"In View\" (https://motion-primitives.com/docs/in-view). Restyle the dated purple.",
-     "why": "8.25 — fit 10 · craft 6 · motion 4 · build 9 · +1.0 same — the whole brief in one screen: a deep breadcrumb, problem/solution/result bullets with numbers, 2 CTAs (one is \"see the live site\") and a desktop + mobile collage. Dated purple, crowded text and no motion. It ties Supabase and ranks above it because it has the cover."
-    },
-    {
-     "n": 12,
-     "site": "Supabase \"How Dreambase shipped a mobile app in a weekend\"",
-     "thumb": "screenshots/case-hero-12.png",
-     "url": "https://supabase.com/customers/dreambase",
-     "layout": "contained, 720 px column centred in a 12-col grid with a sticky side column (logos, About, Contact sales); \"< Back\" link + \"Customer Stories\" kicker, result-led H1 (3 lines), lead, then a bordered \"Key results\" box with 4 numbers in a 2 x 2 grid (number in ink, one-line explanation in grey), then client logos (Dreambase x Expo) and an \"About\" block. At 375: 1 column, the side column moves below.",
-     "motion": "load small `fadeIn` on the nav row · scroll the side column is sticky (54 elements move non-uniformly against it) · hover body links change colour; section headings show a \"Copy link to section\" button (bg + opacity) · cursor/ambient none.",
-     "build": "static layout from shadcn/ui (Card + grid for key results, Button link \"Back\"); numbers can count up with Motion-Primitives \"Animated number\" (https://motion-primitives.com/docs/animated-number); sticky side via CSS.",
-     "why": "8.25 — fit 8 · craft 8 · motion 5 · build 10 · +0.5 adjacent — Back link, result H1 and a 2x2 key-results box. It has no cover of the client's site."
-    }
-   ]
-  },
-  {
-   "id": "case-historia",
-   "title": "Case: história",
-   "desc": "Problema → Solução → Resultado → O que foi feito.",
-   "cands": [
-    {
-     "n": 0,
-     "site": "Atual (seção do site hoje)",
-     "thumb": "screenshots/case-historia-atual.png",
-     "url": "",
-     "layout": "Como está construída agora no site.",
-     "motion": "",
-     "build": "Já existe: manter, só tirando o liquid glass.",
-     "why": "Marque se quiser manter esta seção como está."
-    },
-    {
-     "n": 3,
-     "site": "Halo Lab \"Found Your Place\" (Challenge / Our process / Results)",
-     "thumb": "screenshots/case-historia-3.png",
-     "url": "https://www.halo-lab.com/projects/found-your-place#case-challenge",
-     "layout": "contained, max 1299 px, light; \"Challenge\": label left (~390 px column) + paragraph right, then a wide photo with a floating chip (\"A clearer path home\"); \"Our process\": one `sticky-section` per workstream (Branding, Website design, Website development, Marketing materials), each a 2-col grid: sticky left column (388 px, top 79 px) with the stage title and a numbered step list (\"01 · Brand research\", \"02 · Logo design\"...) each with bullet sub-items, right column with large images that scroll past; \"Results\" at the end. 10.9 viewports. At 375: 1 column, no sticky.",
-     "motion": "load CTA glow ring spin, custom cursor fades in · scroll Lenis smooth scroll; left column pinned (sticky) while images scroll; a `case-stage-preview` thumbnail is sticky too (534 elements move against the page) · hover each numbered step turns blue (colour + border) and nudges (transform, width) · cursor/ambient custom cursor follower.",
-     "build": "reverse-engineer (reanimate) the sticky step column + image scroll and the step hover; Lenis optional; step list from shadcn/ui primitives.",
-     "why": "9.5 — fit 9 · craft 8 · motion 9 · build 8 · +1.0 same — the Challenge, process and Results arc, with a numbered step list pinned next to scrolling site screens."
-    },
-    {
-     "n": 7,
-     "site": "Locomotive \"FinalFinal\" (Context / Approach chapters)",
-     "thumb": "screenshots/case-historia-7.png",
-     "url": "https://locomotive.ca/en/work/finalfinal#:~:text=Context",
-     "layout": "contained, max 1360 px on a 4-col grid (`.o-grid.-col-4`), light, Lenis smooth scroll; each chapter: a small overline label in column 1 (\"Context\"), a large paragraph (~22 px, ~12 lines) in columns 3-4; then 2-up site images (a desktop crop and a phone screen) under it, edge to edge of the grid. Text band 0.36 viewport + image row ~0.8 viewport per chapter. At 375: label above the text, still a 4-col grid, 0.43 viewport per band.",
-     "motion": "load none · scroll Lenis smooth scroll; images fade in as they enter (opacity 0 -> 1) · hover none on text or images · cursor/ambient one looping video on the page.",
-     "build": "static layout from shadcn/ui; motion from Motion-Primitives \"In View\" (https://motion-primitives.com/docs/in-view) for the image fade-ins; Lenis optional.",
-     "why": "9.0 — fit 8 · craft 9 · motion 5 · build 10 · +1.0 same — each chapter is an overline label (renamed Problema / Solução / Resultado / O que foi feito), a large paragraph and 2-up desktop + phone screens. Editorial, not sticky, and easy to build. It differs from thoughtbot: label-left/text-right with 2-up images, against a centred column with a full-bleed strip."
-    },
-    {
-     "n": 2,
-     "site": "Digital Silk \"Royal Business Bank\" (The Challenge / The Solution) - same industry",
-     "thumb": "screenshots/case-historia-2.png",
-     "url": "https://www.digitalsilk.com/case-studies/royal-business-bank/#:~:text=The%20Challenge",
-     "layout": "contained, max ~1164 px; H2 \"The Challenge\" centred, then 2 columns: accordion of 4 problems left (\"Behind Competitors In Search\", \"Short Visits, Shallow Exploration\"...), a sticky media panel right (556 px) with the site screen for the open item; \"The Solution\" follows as a numbered list of 8 fixes with a site image per item; results numbers in the page hero. 1.04 viewports for the challenge block. At 375: 1 column, 0.64 viewport.",
-     "motion": "load a `glow` animation on highlighted words · scroll the media panel is sticky · click an accordion item opens it (69 -> 186 px) to show the 1-2 sentence explanation and swaps the image · hover none on the image · cursor/ambient one video on the page.",
-     "build": "shadcn/ui Accordion + a sticky image panel; reverse-engineer (reanimate) the image swap on open; restyle (their purple/blue craft is dated).",
-     "why": "8.75 — fit 9 · craft 6 · motion 7 · build 9 · +1.0 same — an accordion of problems, with a sticky screen that swaps per item. Restyle the dated purple."
-    },
-    {
-     "n": 1,
-     "site": "thoughtbot \"CloseKnit Health\" (The Result / challenge / What We Did) - same industry",
-     "thumb": "screenshots/case-historia-1.png",
-     "url": "https://thoughtbot.com/case-studies/closeknit-health#the-result",
-     "layout": "contained, text column ~666 px on a 1368 px 12-col `text-and-image-grid`; dark brown bands alternate with full-width image sections: \"The Result\" (H3 + paragraph) -> a strip of app screens overflowing the edges (full-bleed, cropped left and right) -> the challenge as a question heading (\"How do you create a product that...\") -> \"What We Did\" text + image/video. Each text band ~0.5-0.7 viewport, image bands ~1 viewport. At 375: 1 column, 0.96 viewport per band.",
-     "motion": "load none · scroll a small fade on enter (1 element) · hover only the video Unmute / Pause buttons (colour + border) · cursor/ambient 4 muted looping videos of the product.",
-     "build": "static layout from shadcn/ui; motion from Motion-Primitives \"In View\" (https://motion-primitives.com/docs/in-view) for the band fades; the edge-to-edge screen strip as a CSS overflow row (or shadcn/ui Carousel if it should scroll).",
-     "why": "8.5 — fit 9 · craft 7 · motion 5 · build 9 · +1.0 same — Result / problem-as-question / What We Did bands, with an edge-to-edge strip of screens."
-    },
-    {
-     "n": 6,
-     "site": "Metalab \"Midjourney\" Outcomes",
-     "thumb": "screenshots/case-historia-6.png",
-     "url": "https://www.metalab.com/work/midjourney#midjourney-outcomes",
-     "layout": "full-bleed black band, content max ~1156 px on a 12-col grid: \"Outcomes\" label left + a one-sentence result right, then 3 stat rows separated by hairlines: a large serif number (~48 px: \"6\", \"10k+\", \"20M+\") aligned to the centre line and a small label beside it (\"Months of collaboration\", \"Users impacted\"). 1.16 viewports. At 375: same rows, 1.39 viewports. The story above uses section pairs (`#midjourney-vision` text, then `#midjourney-vision-visuals-1` full-width visuals).",
-     "motion": "load none · scroll Lenis smooth scroll; no counters detected headless · hover none on the rows (site-wide custom cursor stays) · cursor/ambient custom cursor (`Cursor_Cursor` follower, body `cursor: none`), 11 looping videos on the page.",
-     "build": "reverse-engineer (reanimate) the stat-row grid and the custom cursor; numbers can count up with Motion-Primitives \"Animated number\" (https://motion-primitives.com/docs/animated-number).",
-     "why": "8.25 — fit 6 · craft 9 · motion 5 · build 9 · +1.0 same — 3 big numbers on hairlines. It is a Result chapter only, so use it inside another pattern."
-    }
-   ]
-  },
-  {
-   "id": "case-telas",
-   "title": "Case: telas",
-   "desc": "3–5 telas do site (desktop e celular) com legenda.",
-   "cands": [
-    {
-     "n": 0,
-     "site": "Atual (seção do site hoje)",
-     "thumb": "screenshots/case-telas-atual.png",
-     "url": "",
-     "layout": "Como está construída agora no site.",
-     "motion": "",
-     "build": "Já existe: manter, só tirando o liquid glass.",
-     "why": "Marque se quiser manter esta seção como está."
-    },
-    {
-     "n": 14,
-     "site": "Webflow home, hero screen marquee (full-bleed strip of screens with captions, cut and faded at both edges) - replacement round 1",
-     "thumb": "screenshots/case-telas-14.png",
-     "url": "https://webflow.com/#:~:text=Build%20and%20launch%20websites",
-     "layout": "full-bleed: the track is 2184 px wide inside a 1425 px wrapper with no side padding, so cards run edge to edge and are cut by both viewport edges (first visible card at x -352); 31 cards (5 visible at 1440), each ~312 px wide, 330 px tall, no gap between card boxes (spacing is inside the card); card types alternate: a site screen or UI shot on a tinted rounded panel with a 1-2 line caption under it (\"Build and launch websites without filing a ticket\"), or a photo card with a big number (\"$200M\") over it. The cards near the edges are washed out by a white fade, which gives the \"edge\" effect the person asked for (no CSS mask on the track or its parents, so the fade is an overlay or per-card opacity; check the method live). Sits right under the hero H1, ~0.4 viewport. 375: same strip, 280 px cards, 2 visible, still cut at the edges.",
-     "motion": "load none · scroll the strip keeps moving while the page scrolls (positions change on wheel) · ambient: continuous auto-scroll marquee to the left, ~28 px/s (first cards moved -352 to -409 px in 2 s) · drag: `cursor: grab`, a mouse drag moves the track · hover cards: no style change in the census; every card is a button (\"Open Dialog\") that opens a dialog on click (click not tested) · cursor/ambient as above.",
-     "build": "carousel rule: shadcn/ui Carousel (Embla) with `loop` + the Embla AutoScroll plugin (https://www.embla-carousel.com/plugins/auto-scroll/), full-bleed container (`w-screen`, no padding), edge fade with `mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)`; reanimate supplies the speed (~28 px/s), card size (312 x 330) and drag behaviour from the live URL.",
-     "why": "9.1 — fit 9.5 · craft 8 · motion 8 · build 9 · +0.5 adjacent (website SaaS) — the only full-bleed strip of screens cut and faded at both edges, which is the carousel the person asked for; each card has a caption slot, and Embla AutoScroll + a mask fade builds it"
-    },
-    {
-     "n": 5,
-     "site": "Locomotive, Dulcedo case \"Unify to shine brighter\" (screens over full-bleed art)",
-     "thumb": "screenshots/case-telas-5.png",
-     "url": "https://locomotive.ca/en/work/dulcedo#:~:text=Unify%20to%20shine%20brighter",
-     "layout": "full-bleed (media span 0 to 1440): a colourful brand-art backdrop edge to edge with a large desktop screen (browser chrome off) centred on it at ~1130 px; padding 200 px 40 px; below, a strip of smaller tiles starts (2 columns). ~1.2 viewports per screen. 375: screens full width (335 px), backdrop 375.",
-     "motion": "load none · scroll Lenis smooth scroll (`html.lenis`); opacity fade-in of the band and a small parallax offset of the screen vs backdrop (2 elements change opacity/doc position) · hover none on screens · cursor/ambient: one autoplay muted loop `<video>` in the band. Swiper present on the page (not in this band).",
-     "build": "reverse-engineer (reanimate) from the live URL for the fade + parallax timing (Lenis); layout shadcn/ui; parallax with scroll-craft if reanimate is skipped.",
-     "why": "8.9 — fit 8.5 · craft 9 · motion 7 · build 7 · +1.0 same (web agency) — the client's site set on its own full-bleed photo; premium for pousadas and restaurants"
-    },
-    {
-     "n": 9,
-     "site": "Work & Co, Aesop case (numbered chapter + editorial screen grid)",
-     "thumb": "screenshots/case-telas-9.png",
-     "url": "https://work.co/clients/aesop/#:~:text=Bringing%20the%20in-store%20experience%20online",
-     "layout": "contained ~1080 px (x 180 to 1260); 12-col grid: left rail with small label (\"Digital Extension\"), chapter number \"01.\" and a serif H1-size title, long paragraph in the right 2/3; below a gallery grid: one wide desktop screen (on a tinted product photo background) then 2 columns (a mobile screen on tinted panel + a store photo). Mixed desktop/mobile, every screen sits on a solid colour panel, no device frames. ~1.5 viewports per chapter. 375: single column, images full width (320 px).",
-     "motion": "load none · scroll none (static; no transform/opacity changes) · hover none on gallery images · cursor/ambient none.",
-     "build": "static: shadcn/ui layout (CSS grid 12 col, label rail + gallery), plain `<figure>`/`<figcaption>`. Motion added: Animate UI / Motion fade-up on each figure (https://animate-ui.com) or scroll-craft for a light parallax on the panels.",
-     "why": "8.8 — fit 9 · craft 9 · motion 4 · build 9 · +1.0 same (digital agency) — a numbered chapter + an editorial desktop/mobile grid on tinted panels; static"
-    },
-    {
-     "n": 6,
-     "site": "Clay, Slack case \"Iterative Design\" (desktop + mobile side by side)",
-     "thumb": "screenshots/case-telas-6.png",
-     "url": "https://clay.global/work/slack#componentProjectDevices-10",
-     "layout": "full-bleed band (1440, bg #F5F8FA) with an \"overflown\" modifier: H2 + 4-line paragraph top-left (contained ~520 px at x 72), below a phone frame (~150 px wide at 1440 in the census, about 1/4 of the desktop frame) left and a big desktop browser frame that bleeds off the right edge (media span 86 to 1847 px, so the desktop screen is cropped by the viewport). ~1.5 viewports tall. At 375: still 2 columns (phone 148 px + desktop 564 px cropped off the right), no horizontal page scroll (scrollW 375). Edges: no borders, the crop on the right edge is the effect.",
-     "motion": "load none in the section · scroll none (no transform/opacity/position change across 4 scroll positions) · hover none on the frames (images are not links) · cursor/ambient none here; other bands of the same page use autoplay looped `<video>` screen recordings in device frames.",
-     "build": "static: shadcn/ui layout (`section` with `overflow-x-clip`, CSS grid 1fr/3fr, the desktop frame `w-[120%]`); device frames as plain bordered divs. Motion added: Animate UI / Motion `whileInView` fade-up per frame (https://animate-ui.com), autoplay muted loop `<video>` inside the frames optional.",
-     "why": "8.5 — fit 9 · craft 8 · motion 4 · build 9 · +1.0 same (UI/UX agency) — phone + a desktop frame cropped at the right edge; a different idea from Webflow's moving strip; static"
-    },
-    {
-     "n": 1,
-     "site": "Refokus, Chargeflow case (scattered collage, scroll zoom into one screen)",
-     "thumb": "screenshots/case-telas-1.png",
-     "url": "https://www.refokus.com/projects/chargeflow",
-     "layout": "full-bleed dark band (#161616); 7 tiles of mixed sizes and ratios (landscape screens, a square, a tall card) scattered asymmetrically over ~1020 px in the middle (x 193 to 1216); no captions. Pinned for ~1.5 viewports. At 375 the collage is replaced by stacked full-width media (widths 343 / 240 / 135...), no pin.",
-     "motion": "load none · scroll GSAP ScrollTrigger (loaded, `window.ScrollTrigger`): the wrap is pinned and scrubbed; the centre tile scales up until it fills most of the frame while the outer tiles scale/translate out (22 elements change transform and doc position; frames at scrollY 1600 / 2200 / 2800 show the zoom) · hover none on tiles (images, no links) · cursor/ambient none. Webflow IX also present (7 `data-w-id`).",
-     "build": "reverse-engineer (reanimate) from the live URL: GSAP ScrollTrigger pin + scrub, centre tile `scale` to fit, outer tiles translate out; 375 fallback = stacked list.",
-     "why": "8.4 — fit 6 · craft 8.5 · motion 9 · build 6 · +1.0 same (web agency) — pinned scrub zoom into a collage; the best motion, but the tiles are brand art and it needs ~7 of them"
-    }
-   ]
-  },
-  {
-   "id": "sobre-hero",
-   "title": "Sobre: hero",
-   "desc": "Quem está por trás (João) e a abordagem problema primeiro. Melhor encontrado: 7.9.",
-   "cands": [
-    {
-     "n": 0,
-     "site": "Atual (seção do site hoje)",
-     "thumb": "screenshots/sobre-hero-atual.png",
-     "url": "",
-     "layout": "Como está construída agora no site.",
-     "motion": "",
-     "build": "Já existe: manter, só tirando o liquid glass.",
-     "why": "Marque se quiser manter esta seção como está."
-    },
-    {
-     "n": 3,
-     "site": "Refokus, About (blur-in serif H1, lead + \"Start a Project\" line link, arrow-pattern marquee)",
-     "thumb": "screenshots/sobre-hero-3.png",
-     "url": "https://www.refokus.com/about#top",
-     "layout": "full-bleed (36 px gutters, content 1368 px); top band of the brand arrow pattern (purple) edge to edge; H1 in a serif display at ~80 px across the full width, 2 lines; under it, a 3-line lead bottom-left and a \"Start a Project ->\" link right with a hairline under it (a CTA styled as a rule). ~0.95 viewport. 375: H1 wraps, lead and link stack (343 px).",
-     "motion": "load GSAP: the H1 reveals word by word from a heavy blur to sharp (frames 300 / 1000 / 2500 ms: blurred \"Refokus\" first, then the rest), lead fades in after · scroll none in the hero (ScrollTrigger is loaded for later sections) · hover \"Start a Project\": arrow translates and the hairline width grows (transform + width) · cursor/ambient: the arrow pattern band is a looping CSS marquee (`marquise-left`).",
-     "build": "reverse-engineer (reanimate) from the live URL: split H1 into words, GSAP `filter: blur()` + opacity stagger on load, CSS marquee band, link hover (arrow translate + `scaleX` underline).",
-     "why": "9.5 — fit 8.5 · craft 9 · motion 8.5 · build 8 · +1.0 same (web agency) — statement H1, lead and underline CTA with a blur-in word reveal"
-    },
-    {
-     "n": 13,
-     "site": "Dennis Snellenberg (one-person freelance hero: full-bleed portrait, giant name marquee, multilingual greeting preloader) - replacement round 1, new search",
-     "thumb": "screenshots/sobre-hero-13.png",
-     "url": "https://dennissnellenberg.com/#home",
-     "layout": "full-bleed, 1 viewport: grey studio background edge to edge with a cut-out portrait of the person centred (img ~1087 x 1138, bleeding off the bottom); top bar small \"© Code by Dennis\" left + Work / About / Contact right; a black pill \"Located in the Netherlands\" with a spinning globe icon stuck to the left edge; a small arrow + \"Freelance Designer & Developer\" right of the face; the name runs as one giant white line across the bottom, wider than the screen and cut at both edges. 375: portrait stays centred, name line smaller, pill and role stack.",
-     "motion": "load preloader on black that cycles \"Hello / Bonjour / स्वागत हे / Ciao / Olá / おい / Hallå / Guten tag\" (~0.2 s each) then the page slides in · ambient: the name line is a continuous marquee (~117 px/s, x -814 to -989 in 1.5 s) and the scroll wheel pushes it further (x -1133 after a 600 px wheel), the globe spins (CSS `globe`/`digitalball` animations) · hover: nav links and the \"Code by Dennis\" mark change (magnetic shift / roll) · cursor: a custom cursor follows the pointer (fixed element moves with the mouse). Locomotive Scroll + GSAP.",
-     "build": "reverse-engineer (reanimate) from the live URL: greeting preloader (GSAP timeline), name marquee with scroll-velocity boost (GSAP ticker or Motion `useScroll` + `useVelocity`), magnetic links, cursor follower; drop Locomotive Scroll (use Lenis if smooth scroll is wanted).",
-     "why": "9.4 — fit 8.5 · craft 9 · motion 9 · build 7 · +1.0 same (freelance web designer/developer, the same business as João) — the one-person hero: cut-out portrait, name marquee cut at both edges, \"Located in…\" pill, and a greeting preloader that fits pt/en/es; it needs a cut-out photo of João (not provided yet), and the H1, lead and CTAs must be added"
-    },
-    {
-     "n": 6,
-     "site": "thoughtbot, Our Company (H1 + lead + pill CTA, line-art illustration right)",
-     "thumb": "screenshots/sobre-hero-6.png",
-     "url": "https://thoughtbot.com/our-company#small-teams-of-designers-and-developers-collaborating-closely-with-clients",
-     "layout": "2 columns on a basic grid: text left (x 36, 684 px: H1 4 lines ~48 px, 3-line lead, red pill button \"Meet the thoughtbot team\"), illustration right bleeding to the viewport edge (756 to 1440, 684 x 642: circuit-like line drawing with dots and arrows on a dark red radial gradient). ~0.9 viewport. 375: 1 column, illustration below (311 px); page has 11 px horizontal overflow at 375 (scrollW 386).",
-     "motion": "load none · scroll none · hover CTA: background colour shift + shadow · cursor/ambient none (illustration static SVG/PNG, background is a static radial gradient).",
-     "build": "static: shadcn/ui layout (2-col grid, `Button`), drawn SVG illustration. Motion added: scroll-craft or Motion `pathLength` draw-on for the SVG lines on load (https://animate-ui.com for the button hover).",
-     "why": "8.5 — fit 9 · craft 7.5 · motion 5 · build 8.5 · +1.0 same (dev + design studio) — the classic split: H1, lead and CTA left, line art bleeding off the right edge"
-    },
-    {
-     "n": 1,
-     "site": "Linear, About (H1 + lead over a founder video)",
-     "thumb": "screenshots/sobre-hero-1.png",
-     "url": "https://linear.app/about#:~:text=Building%20tools%20for%20the%20next",
-     "layout": "contained ~1290 px (x 78) for text, video wider at 1342 px (x 49 to 1391, 16:9, rounded); H1 two lines left-aligned at ~56 px, one-line lead under it in muted grey, no CTA in the hero (the nav carries \"Sign up\"); dark #08090A. ~1.4 viewports (text + full video). 375: H1 wraps to 4 lines, video full width (373 px).",
-     "motion": "load none (text and poster already in place at 300 ms) · scroll none (no transform/opacity change) · hover none in the hero; video shows native controls (play, timeline, mute, fullscreen) on hover · cursor/ambient none; video is click-to-play with a founder talking to camera.",
-     "build": "static: shadcn/ui layout + native `<video controls preload=\"metadata\" poster>` (or Skiper UI `skiper67` video player 001, free: https://skiper-ui.com/v1/skiper67). Motion added: Animate UI / Motion fade-up for H1 + lead (https://animate-ui.com).",
-     "why": "8.0 — fit 8.5 · craft 8.5 · motion 4 · build 9 · +0.5 adjacent (dev tool) — H1 + lead over a founder video; static"
-    },
-    {
-     "n": 2,
-     "site": "Resend, About (centred mark + serif H1 + lead on a dot grid) - replacement round 1, from pool 2",
-     "thumb": "screenshots/sobre-hero-2.png",
-     "url": "https://resend.com/about#:~:text=Building%20the%20modern%20email%20sending%20platform",
-     "layout": "full-bleed black, one centred column (H1 1232 px box at x 104, text centred): a 3D app-icon mark (~170 px, rounded square, metallic \"R\") above, H1 2 lines in a light serif (~56 px, white with a soft grey gradient on the second line), 2-line lead in muted grey at ~15 px; a faint dot grid fills the band behind (absolute, 100vh). No CTA in the hero (nav carries \"Get started\"). ~1 viewport. 375: H1 wraps to 4 lines, mark ~120 px, same centring.",
-     "motion": "load none visible (frames at 300 / 1000 / 2500 ms identical; 2 Web Animations run on hero divs, a subtle loop on the grid/mark) · scroll none (no transform/opacity change) · hover none in the hero · cursor/ambient: no cursor effect (background gradient static when the mouse moves).",
-     "build": "static: shadcn/ui layout (centred stack, `Button` pair added), dot grid from Animate UI Backgrounds or pattern.css (https://animate-ui.com/docs/backgrounds, https://bansal.io/pattern-css). Motion added: Animate UI / Motion fade-up for mark, H1 and lead.",
-     "why": "7.9 — fit 7.5 · craft 9 · motion 4 · build 9 · +0.5 adjacent (dev tool) — the only centred composition (the mark replaces the 3D logo); calm and brand-led, but it says nothing about the person, has no CTA and does not move"
-    }
-   ]
-  },
-  {
-   "id": "sobre-historia",
-   "title": "Sobre: história",
-   "desc": "História em 4 parágrafos curtos ao lado de um vídeo 16:9. Melhor encontrado: 7.9.",
-   "cands": [
-    {
-     "n": 0,
-     "site": "Atual (seção do site hoje)",
-     "thumb": "screenshots/sobre-historia-atual.png",
-     "url": "",
-     "layout": "Como está construída agora no site.",
-     "motion": "",
-     "build": "Já existe: manter, só tirando o liquid glass.",
-     "why": "Marque se quiser manter esta seção como está."
-    },
-    {
-     "n": 1,
-     "site": "Refokus, About (scroll-lit statement left, portrait video right)",
-     "thumb": "screenshots/sobre-historia-1.png",
-     "url": "https://www.refokus.com/about#:~:text=pretty%20mixed%20bunch",
-     "layout": "full-bleed dark band, 36 px gutters; 2 columns: text left (824 px: one big ~40 px paragraph-as-heading + a second paragraph, both in the display sans), autoplay video right (528 x 726, portrait, rounded, people at work), video top aligned with the text. ~0.9 viewport. A client-logo strip starts right below. 375: one column, text then video full width (343 px).",
-     "motion": "load none (below the fold) · scroll GSAP ScrollTrigger scrub: the paragraph text starts dimmed and lights up word by word as you scroll (82 elements change opacity across scroll positions; recorded in the webm) · hover none in the section · cursor/ambient: the video is an autoplay muted loop.",
-     "build": "reverse-engineer (reanimate) from the live URL: split paragraphs into words, GSAP ScrollTrigger `scrub` on each word's opacity (0.2 to 1); video: native `<video>` or Skiper UI `skiper67` (https://skiper-ui.com/v1/skiper67).",
-     "why": "9.9 — fit 9.5 · craft 9 · motion 9 · build 8 · +1.0 same (web agency) — story left, video right; the scroll lights the paragraphs up word by word"
-    },
-    {
-     "n": 14,
-     "site": "Locomotive, Agency (statement, centred \"Manifesto\" film with duration, two text columns below) - replacement round 1, new search",
-     "thumb": "screenshots/sobre-historia-14.png",
-     "url": "https://locomotive.ca/en/agency#:~:text=Manifesto",
-     "layout": "full-bleed red band, 40 px gutters; a large statement in a condensed serif across the full width (\"...Locomotive is an uncommon kind of studio. We're a small, nimble team...\"); below, a 3-part row: \"Manifesto\" label left, a centred 16:9 video (670 x 376) with a \"[01:11]\" duration label top-right and a \"Watch film ↓\" link under it, \"©2026\" right; under that, the story in 2 short text columns (mission / how we work), 3 lines each. ~1.6 viewports. 375: statement wraps, video full width (335 px), text columns stack.",
-     "motion": "load none · scroll Lenis smooth scroll; 7 elements shift document position (light parallax between statement, video and text) · hover \"Watch film\" and the video: no style change in the census (the film opens on click; not tested) · cursor/ambient: the inline video is a muted looping preview.",
-     "build": "reverse-engineer (reanimate) from the live URL for the parallax and the preview-to-full-film behaviour; layout shadcn/ui; player Skiper UI `skiper67` (https://skiper-ui.com/v1/skiper67) or a shadcn `Dialog` with a native `<video controls>` for the full film.",
-     "why": "9.1 — fit 8.5 · craft 9.5 · motion 6.5 · build 8 · +1.0 same (web agency) — statement, a small labelled 16:9 film (\"[01:11]\", \"Watch film\"), then two short columns; the muted preview plus a full film on click respects the blueprint's \"no autoplay with sound\""
-    },
-    {
-     "n": 7,
-     "site": "Framer, About (story paragraph + founders + year timeline, autoplay clips)",
-     "thumb": "screenshots/sobre-historia-7.png",
-     "url": "https://www.framer.com/about/#:~:text=Framer%20launched%20in%202014",
-     "layout": "contained (x 120 to 1320) on black; top: H2-sized story sentence left (480 px), founder cards right (2 photos with name, role and social links); below, a timeline: year column (\"2014\", \"2022\") left, milestone title + 2-line text right, with small autoplay clips (220 x 140) beside some milestones; hairline rows. ~2 viewports. 375: stacks; year above text, clips 335 px.",
-     "motion": "load none · scroll a sticky/parallax offset on the clip column (3 elements change transform and doc position) · hover founder social links: background change; links in timeline: none · cursor/ambient: milestone clips are autoplay muted loops.",
-     "build": "static: shadcn/ui layout (grid timeline with `border-t` rows), native `<video autoplay muted loop playsinline>`. Motion added: Framer Motion / Animate UI fade-up; sticky clip with CSS `position: sticky`.",
-     "why": "8.3 — fit 7.5 · craft 8.5 · motion 6.5 · build 8.5 · +0.5 adjacent (website builder) — the story as a year timeline with clips; the start year is still a draft"
-    },
-    {
-     "n": 12,
-     "site": "Descript, About (centred H1 + CTA, autoplay 16:9 video, story column below) - replacement round 1, new search",
-     "thumb": "screenshots/sobre-historia-12.png",
-     "url": "https://www.descript.com/about#stacked-wistia-i9e92xzes6",
-     "layout": "one centred stack, no columns: serif display H1 \"About Descript\" (gamuthDisplay) + small red \"Open positions\" pill, then a 16:9 video at 1200 x 675 (x 120, rounded, pale pink page bg #FFF7FD), then the story in a narrow centred column (~470 px) of 6 short paragraphs in first person plural (\"Descript is a video editing app that does it all...\"). ~2 viewports. 375: video full width (337 px), text column 337 px.",
-     "motion": "load none · scroll the video block is a \"stacked\" Wistia section: 88 elements change opacity/transform/position across the scroll positions (video and captions move in as you scroll) · hover \"Click for sound\" pill widens and fades in its label (width + opacity); player buttons (pause, captions, unmute, fullscreen) change background; CTA pill changes background · cursor/ambient: the video autoplays muted on loop with a sound toggle in the corner.",
-     "build": "static: shadcn/ui layout (centred stack, prose column) + native `<video autoplay muted loop playsinline>` with a sound-toggle button, or Skiper UI `skiper67` video player (https://skiper-ui.com/v1/skiper67). Motion added: Animate UI / Motion scale-in of the video on scroll (https://animate-ui.com).",
-     "why": "7.9 — fit 8.5 · craft 8 · motion 6.5 · build 8.5 · 0 — a big 16:9 video under the H1 with a mute pill, then a reading column; it is close to Locomotive's stacked pattern (video between heading and text), so it is kept only because nothing better is left"
-    },
-    {
-     "n": 2,
-     "site": "Resend, About \"Our story\" (centred narrow column, bold key words) - replacement round 1, from pool 2",
-     "thumb": "screenshots/sobre-historia-2.png",
-     "url": "https://resend.com/about#:~:text=Our%20story",
-     "layout": "contained 1024 px box (x 208), content centred in a narrow ~470 px column on black: centred H2 \"Our story\", then 3 short paragraphs in first person plural, grey text with key phrases in bold white (\"open source\", \"frustrated\", \"reach the inbox\"); 128 px top / 96 px bottom padding. ~0.8 viewport. 375: column full width.",
-     "motion": "load none · scroll none (no transform/opacity change) · hover none in the block · cursor/ambient none (2 Web Animations run elsewhere on the page).",
-     "build": "static: shadcn/ui layout + Tailwind Typography `prose` with `strong` styled as foreground on muted text; video above with native `<video>` or Skiper UI `skiper67`. Motion added: Morphin scroll text reveal (https://morphin.dev/components/scroll-text-reveal-animation) or Animate UI fade-up per paragraph.",
-     "why": "7.9 — fit 7.5 · craft 8.5 · motion 4 · build 9.5 · +0.5 adjacent (dev tool) — centred column with bold key words; no video slot (add one above it); static"
-    }
-   ]
-  },
-  {
-   "id": "sobre-principios",
-   "title": "Sobre: princípios",
-   "desc": "4 jeitos de trabalhar.",
-   "cands": [
-    {
-     "n": 0,
-     "site": "Atual (seção do site hoje)",
-     "thumb": "screenshots/sobre-principios-atual.png",
-     "url": "",
-     "layout": "Como está construída agora no site.",
-     "motion": "",
-     "build": "Já existe: manter, só tirando o liquid glass.",
-     "why": "Marque se quiser manter esta seção como está."
-    },
-    {
-     "n": 2,
-     "site": "Refokus, About \"Refokus Thinking\" (serif title left, + accordion list right)",
-     "thumb": "screenshots/sobre-principios-2.png",
-     "url": "https://www.refokus.com/about#:~:text=Refokus%20Thinking",
-     "layout": "full width with 36 px gutters, white band; 2 columns: big serif H2 left (456 px, 2 lines), list right (912 px) of 6 rows, each a small icon bullet + one-sentence principle as H3 + a \"+\" at the far right, hairline between rows. ~0.75 viewport closed. 375: title above, list full width.",
-     "motion": "load none · scroll GSAP present; the band enters as you scroll (title not sticky) · click a row: accordion opens with an eased height animation (list height 666 to 833 px after one click), the \"+\" rotates to a close mark · hover rows: no visible change in the census · cursor/ambient none.",
-     "build": "shadcn/ui `Accordion` (Radix) restyled (hairlines, \"+\" rotate 45 deg); for the eased height use Animate UI Accordion (https://animate-ui.com/docs/components/radix/accordion) or Skiper UI `skiper103` bouncy accordion.",
-     "why": "9.6 — fit 9.5 · craft 8.5 · motion 7 · build 9.5 · +1.0 same (web agency) — numbered rows that open: the blueprint exactly"
-    },
-    {
-     "n": 3,
-     "site": "Clay, About \"Why Clay\" (numbered list, image that swaps on hover/scroll)",
-     "thumb": "screenshots/sobre-principios-3.png",
-     "url": "https://clay.global/about#:~:text=Why%20Clay",
-     "layout": "contained 1290 px (x 75); H2 full width; then a list of 3 items (big grey number \"01\", H3, 2 paragraphs) in the left half; one photo column right (516 px, x 849) that changes with the active item; each item ~0.6 viewport tall, total ~1.8 viewports. 375: one column, image above each item.",
-     "motion": "load none · scroll each item's image reveals with a clip-path + transform + opacity transition as the item enters (7 elements change transform/opacity/clip) · hover an item: its image animates in (transform, opacity, clip-path) · cursor/ambient none (43 Web Animations running on the page).",
-     "build": "reverse-engineer (reanimate) from the live URL: IntersectionObserver for the active item, clip-path reveal (`inset(100% 0 0 0)` to `inset(0)`) on the image; layout shadcn/ui.",
-     "why": "8.9 — fit 8 · craft 8 · motion 8 · build 7.5 · +1.0 same (UI/UX agency) — numbered items with a clip-path image swap, where the drawn covers can go"
-    },
-    {
-     "n": 8,
-     "site": "Metalab, About (big serif statement over hairline rows) - replacement round 1, from pool 8",
-     "thumb": "screenshots/sobre-principios-8.png",
-     "url": "https://www.metalab.com/about#who-we-are-text-with-stat-rows",
-     "layout": "full-bleed black band (701 px, ~0.8 viewport); a statement set as H1 in a light display serif (PP Eiko, ~64 px, 6 lines, 1160 px box at x 140), then 3 full-width rows with a 1 px hairline above each: label left in small serif (\"Countries represented\", \"Global employees\", \"Time zones\"), value right-aligned (\"17\", \"150\", \"14\"). 375: statement wraps to ~12 lines, rows keep label left / value right.",
-     "motion": "load none · scroll none in the band (Lenis smooth scroll on the page) · hover rows: no change · cursor: native cursor hidden (`cursor: none`) and a custom follower moves with the pointer across the page.",
-     "build": "static: shadcn/ui layout (`Separator` rows, grid label/value), Bricolage for the statement. Motion added: scroll-craft or Morphin scroll text reveal on the statement (https://morphin.dev/components/scroll-text-reveal-animation), Animate UI fade-in for each row.",
-     "why": "8.8 — fit 7.5 · craft 9.5 · motion 5 · build 9 · +1.0 same (design agency) — award-level serif statement over hairline rows; the 4 principles must be squeezed into label/short-answer rows, and there is no open state"
-    },
-    {
-     "n": 6,
-     "site": "Linear Method (serif H1, line-drawn diagram, numbered index of practices) - replacement round 1, from pool 6",
-     "thumb": "screenshots/sobre-principios-6.png",
-     "url": "https://linear.app/method#:~:text=Practices%20for%20building",
-     "layout": "contained 736 px centred column on near-black: serif H1 \"Practices for building\" (Tiempos Headline, 4 lines at ~64 px), a one-paragraph intro, a large line drawing (two thin overlapping circles, a Venn, ~980 px wide, breaking out of the column), then the index: small caps group labels (INTRODUCTION, DIRECTION, BUILDING) each with numbered rows (title left, \"2.1 / 2.2...\" right) on hairlines. ~2.3 viewports. 375: one column; drawing scales to width.",
-     "motion": "load none · scroll the line drawing moves as you scroll (21 elements change transform and position: circles drift / draw) · hover each practice row: text colour brightens (row and link) · cursor/ambient none.",
-     "build": "static: shadcn/ui layout (rows with `border-t`, numbers right), SVG line drawing. Motion added: Motion `useScroll` + `pathLength`/`rotate` for the drawing (https://animate-ui.com), Tailwind hover colour on rows.",
-     "why": "8.6 — fit 8 · craft 9 · motion 7.5 · build 8 · +0.5 adjacent (dev tool) — numbered index under a line drawing that drifts on scroll; matches the drawn style; each row needs its 2 sentences added"
-    },
-    {
-     "n": 1,
-     "site": "Resend, About \"What we believe\" (4 signed principle cards, staggered)",
-     "thumb": "screenshots/sobre-principios-1.png",
-     "url": "https://resend.com/about#what-we-believe",
-     "layout": "contained 1024 px (x 208 to 1232) on black; centred H2 + one-line subtitle; then exactly 4 cards, each ~590 px wide, offset left / right / centre in a zig-zag (x 426, 285, 567, 426) so they overlap the column edges; every card is a dark \"window\" (three dots top-left, a date top-right), an author row (avatar + name + email), the principle as H2 and a 5-line paragraph with key words in bold. ~2 viewports. 375: cards stack full width (~330 px), no offset.",
-     "motion": "load none · scroll none detected (no transform/opacity change across positions; 2 running CSS animations elsewhere on the page) · hover author links and avatars: no change · cursor/ambient none.",
-     "build": "static: shadcn/ui `Card` with a window-chrome header, zig-zag via `translate-x` per index. Motion added: Animate UI / Motion `whileInView` slide-up + slight rotate per card (https://animate-ui.com), or scroll-craft for a staggered entrance.",
-     "why": "8.1 — fit 9 · craft 9 · motion 4 · build 8.5 · +0.5 adjacent (dev tool) — 4 signed zig-zag cards, a natural \"signed by João\" device; static"
-    }
-   ]
-  }
- ]
+  ]
 }

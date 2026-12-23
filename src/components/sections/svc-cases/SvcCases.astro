@@ -1,7 +1,7 @@
 ---
 // Service cases (blueprint svc-cases): the home Halo Lab slideshow fed with the service's related cases (2-3 slides).
 import type { CollectionEntry } from 'astro:content';
-import CaseSlides from '@/components/sections/cases/CaseSlides.astro';
+import CaseHighlights from '@/components/sections/cases/CaseHighlights.astro';
 import { relatedCases } from '@/components/sections/svc-hero/copy';
 import type { Lang } from '@/i18n/routes';
 
@@ -14,4 +14,4 @@ const { lang, service } = Astro.props;
 const cases = await relatedCases(lang, service);
 ---
 
-{cases.length > 0 && <CaseSlides id="svc-cases" title={service.data.casesTitle} lang={lang} cases={cases} />}
+{cases.length > 0 && <CaseHighlights id="svc-cases" title={service.data.casesTitle} lang={lang} cases={cases} />}

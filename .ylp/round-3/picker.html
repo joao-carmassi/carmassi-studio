@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reference picker</title>
+<style>
+/* Layout: sticky numbered section index on the left, candidates as a wrapping grid per section, fixed copy bar at the bottom.
+   Swap the tokens below for the brand's (brand.md) before publishing. */
+:root {
+  --paper: #F6F8F1; --ink: #0A0C09; --muted: #5A6355; --line: #0A0C0914;
+  --accent: #8CB31D; --accent-ink: #4E6A0B; --card: #ffffff; --kept: #DFE8C4;
+  --display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --text: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #0A0C09; --ink: #F1F5EA; --muted: #A3AD9C; --line: #FFFFFF1C; --accent: #8CB31D; --accent-ink: #8CB31D; --card: #1B1F1A; --kept: #2D3F0E; color-scheme: dark } }
+:root[data-theme="dark"] { --paper: #1b1916; --ink: #f4f0ea; --muted: #b3aba0; --line: #36312b; --accent: #eb9a45; --accent-ink: #eb9a45; --card: #24211d; --kept: #3a2b1a; color-scheme: dark }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 var(--text); }
+img { max-width: 100%; }
+.wrap { display: grid; grid-template-columns: 240px minmax(0,1fr); gap: 32px; max-width: 1500px; margin: 0 auto;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 120px max(16px, env(safe-area-inset-left, 0px)); }
+nav { position: sticky; top: 16px; align-self: start; display: grid; gap: 2px; max-height: calc(100vh - 120px); overflow: auto; }
+nav a { color: var(--ink); text-decoration: none; padding: 6px 10px; border-radius: 6px; display: grid; grid-template-columns: 2ch 1fr auto; gap: 8px; font-size: 14px; }
+nav a:hover, nav a:focus-visible { background: var(--kept); outline: none; }
+nav a b { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+nav a span { color: var(--muted); font-variant-numeric: tabular-nums; }
+nav a.done span { color: var(--accent-ink); font-weight: 600; }
+header h1 { font: 600 clamp(28px, 4vw, 40px)/1.1 var(--display); margin: 0 0 8px; text-wrap: balance; }
+header p { margin: 0 0 6px; max-width: 70ch; color: var(--muted); }
+section { padding-top: 40px; }
+section h2 { font: 600 24px/1.2 var(--display); margin: 0 0 4px; }
+section h2 code { font: 500 13px var(--text); color: var(--muted); margin-left: 8px; }
+.sub { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.cand { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.cand.kept { border-color: var(--accent); background: var(--kept); }
+.shot { display: block; height: 260px; overflow: hidden; background: var(--line); cursor: zoom-in; padding: 0; border: 0; border-bottom: 1px solid var(--line); width: 100%; }
+.shot img { width: 100%; display: block; }
+.body { padding: 12px 14px 14px; display: grid; gap: 8px; flex: 1; align-content: start; min-width: 0; }
+.top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.top h3 { font: 600 17px/1.25 var(--display); margin: 0; }
+.badge { font-size: 12px; font-weight: 600; color: var(--accent-ink); white-space: nowrap; }
+dl { margin: 0; display: grid; gap: 6px; font-size: 13px; }
+dt { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+dd { margin: 0; overflow-wrap: anywhere; }
+a.live { color: var(--accent-ink); font-weight: 500; font-size: 13px; overflow-wrap: anywhere; }
+.pick { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+.pick button { font: 600 13px var(--text); padding: 8px 12px; border-radius: 6px; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+.cand.kept .pick button { background: var(--ink); color: var(--paper); }
+.pick input { flex: 1; min-width: 0; font: 13px var(--text); padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); }
+.pick input[hidden] { display: none; }
+.cand.free { border-style: dashed; }
+.cand.free.kept { border-style: solid; }
+.free textarea { width: 100%; min-height: 160px; resize: vertical; font: 13px/1.5 var(--text); padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); }
+.free p { margin: 0; font-size: 13px; color: var(--muted); }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--ink); color: var(--paper);
+  padding: 12px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; z-index: 5; }
+.bar button { font: 600 14px var(--text); padding: 10px 16px; border-radius: 6px; border: 0; background: var(--accent); color: #1d1206; cursor: pointer; }
+.bar textarea { position: absolute; left: -9999px; }
+dialog { border: 0; padding: 0; max-width: min(1100px, 96vw); max-height: 92vh; background: var(--card); border-radius: 10px; }
+dialog::backdrop { background: rgb(0 0 0 / .7); }
+dialog img { display: block; width: 100%; }
+dialog button { position: sticky; top: 8px; float: right; margin: 8px; font: 600 13px var(--text); padding: 6px 10px; border-radius: 6px; border: 0; background: var(--ink); color: var(--paper); cursor: pointer; }
+@media (max-width: 800px) { .wrap { grid-template-columns: minmax(0,1fr); } nav { position: static; max-height: none; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav id="index" aria-label="Sections"></nav>
+  <main>
+    <header><h1 id="h1"></h1><div id="intro"></div></header>
+    <div id="sections"></div>
+  </main>
+</div>
+<div class="bar"><span id="count"></span><button id="copy" type="button"></button><textarea id="out" aria-hidden="true" tabindex="-1"></textarea></div>
+<dialog id="zoom"><button type="button" id="close"></button><img id="zimg" alt=""></dialog>
+
+<script>
+// Filled by scripts/build-picker.mjs from .ylp/picker-data.json. Shape in the skill's step 5.
+const DATA = /*YLP_DATA*/{"project":"Carmassi Studio (rodada 3)","ui":{"title":"Carmassi Studio — escolha de referências (rodada 3: hero, O que fazemos, cases)","intro":["Três seções, com 5 referências novas cada, de sites diferentes, e a nota do juiz. Nenhuma repete as referências que você já viu na rodada 2. A opção 0 é a seção como está hoje no site: marque \"Manter\" nela se quiser ficar com a atual.","Marque uma ou mais por seção (a primeira marcada é a principal) e escreva o que quer de cada uma. No fim, clique em \"Copiar escolhas\" e cole no chat."],"keep":"Manter","kept":"Mantida","copy":"Copiar escolhas","primary":"principal","detail":"detalhe","primaryWord":"principal","detailWord":"detalhe","commentWord":"comentário","noPick":"(sem escolha)","notePlaceholder":"O que você quer desta?","freeTitle":"Outra / comentário","freeHint":"Nenhuma serve, ou viu o que quer em outro site? Escreva aqui.","freePlaceholder":"Link ou descrição","open":"Abrir o site ao vivo ↗","zoom":"Ampliar captura de","shotAlt":"Captura da seção em","layout":"Layout","motion":"Movimento","why":"Por quê","build":"Como construir","none":"Nenhuma escolha ainda","progress":"{n} de {t} seções escolhidas","copied":"Copiado","copyFail":"Selecione e copie","close":"Fechar","header":"Escolhas de referência"},"sections":[{"id":"hero","title":"Hero da home (e das páginas de serviço)","desc":"A primeira tela. Promete resolver o problema do cliente, mostra para quem é (pousadas, restaurantes, profissionais, agências, startups) e leva para \"Conte seu problema\" ou para o WhatsApp. O mesmo modelo serve de hero nas 3 páginas de serviço.","cands":[{"n":0,"site":"Atual (seção do site hoje)","thumb":"screenshots/r3-hero-0.png","url":"http://localhost:4321/","layout":"Contido e centralizado. Título de 3 linhas com chips de mídia entre as palavras (estilo Cal.com), 2 CTAs e uma linha de prova social. A próxima seção aparece uns 144 px no fim da tela.","motion":"Os chips são vivos: a reserva muda de estado, o relógio gira e a foto troca.","why":"Manter como está.","build":"Já construído (HeadlineHero.astro)."},{"n":3,"site":"Stripe","thumb":"screenshots/r3-hero-3.png","url":"https://stripe.com/en-br#:~:text=Financial%20infrastructure%20to%20grow%20your%20revenue","layout":"Largura total, 0,76 da altura da tela. Título de 48 px alinhado à esquerda, escrito em duas cores (a frase de abertura forte, o resto mais claro). 2 CTAs: botão sólido e um com contorno. Uma faixa de gradiente animada corta o canto direito. Uma régua de logos de clientes fecha a seção. Em 375 px tem 0,6 da altura, o gradiente fica atrás e o menu vira hambúrguer.","motion":"Ao carregar: o gradiente (canvas WebGL) ondula sem parar · Na rolagem: o gradiente se desloca um pouco (parallax) · No hover: o CTA muda de fundo e a seta desliza; o botão com contorno muda de cor e de borda · Cursor: nenhum.","why":"8.75 — fit 9 · craft 10 · motion 9 · build 7 · outra área. Título em duas cores com problema e resultado, 2 CTAs e régua de logos dos clientes. O gradiente vira uma faixa lima e grafite. É o hero mais polido do grupo.","build":"Reverse-engineer (reanimate) o gradiente animado da URL ao vivo. O gradiente da Stripe é uma malha em canvas, e uma versão leve dá conta. Layout com Button e Badge do shadcn."},{"n":8,"site":"Relume","thumb":"screenshots/r3-hero-8.png","url":"https://www.relume.io/#:~:text=Fastest%20AI%20website%20builder","layout":"Largura total, 0,65 da altura da tela, centralizado. Um selo pequeno acima, título de 56 px em 2 linhas e uma linha de apoio. No centro, uma caixa grande de texto (\"Describe your business…\") com anexo e botão \"Generate Website\". Abaixo, a prévia de um app começa na dobra. Em 375 px tem 0,82 da altura e a caixa ocupa a largura toda.","motion":"Ao carregar: o cursor pisca na caixa e uma luz percorre a borda em loop (\"trail run\") · Na rolagem: a prévia sobe um pouco (GSAP ScrollTrigger) · No hover: o botão principal se move (transform) · Cursor: nenhum.","why":"8.75 — fit 9 · craft 8 · motion 7 · build 9 · +0.5 área vizinha (sites para pequenos negócios). A caixa vira \"Conte seu problema\" já no hero: o texto digitado segue para o WhatsApp ou para o formulário. É a conversão do site na primeira tela.","build":"Reverse-engineer (reanimate) o loop de luz na borda e o cursor piscando. O campo usa Textarea e Button do shadcn, e o envio usa o formulário que já existe (Web3Forms / link do WhatsApp)."},{"n":12,"site":"AREA 17","thumb":"screenshots/r3-hero-12.png","url":"https://area17.com/#:~:text=We%20partner%20with%20the%20world","layout":"Largura total. A frase de efeito fica alinhada à esquerda (\"We partner with the world's most influential organizations…\"), com o nome do cliente trocando no meio da frase. Logo abaixo, um vídeo de trabalhos sangra até as bordas da tela. Em 375 px a frase quebra em várias linhas e o vídeo fica abaixo.","motion":"Ao carregar: o nome do cliente gira dentro da frase (ElevenLabs → Fondation Cartier → OpenAI…) e o vídeo roda sozinho · Na rolagem: o vídeo cresce até a largura total · No hover: o fundo dos links muda · Cursor: nenhum.","why":"8.75 — fit 7 · craft 9 · motion 7 · build 8 · +1 mesma área (agência). A palavra que gira vira o público: \"Sites que trazem cliente para [pousadas | restaurantes | médicos | startups]\". O vídeo mostra nossos sites no ar. Precisa de uma gravação de tela dos cases.","build":"Reverse-engineer (reanimate) o rotador de palavras e o vídeo que cresce na rolagem (ScrollTrigger). O vídeo sai de gravações de tela dos cases."},{"n":9,"site":"Ahrefs","thumb":"screenshots/r3-hero-9.png","url":"https://ahrefs.com/#:~:text=Make%20your%20business%20discoverable","layout":"Painel de cor chapada (azul na referência), conteúdo contido em cerca de 1080 px e alinhado à esquerda, 0,71 da altura da tela. Título de 60 px em 3 linhas (\"Make your business discoverable—in search, AI, and beyond\"), lead de 2 linhas, 2 CTAs (sólido + contorno) e uma prova ao lado (\"29,498 users joined in the last 7 days\"). Em 375 px tem 0,86 da altura e os CTAs ficam empilhados.","motion":"Ao carregar: nenhuma · Na rolagem: nenhuma · No hover: os CTAs mudam de fundo, cor e borda · Cursor: nenhum.","why":"8.5 — fit 9 · craft 8 · motion 5 · build 10 · +0.5 área vizinha (SEO). É a promessa de SEO mais direta e com prova numérica ao lado dos botões. O painel chapado vira grafite com o título em lima. É estático: o movimento entra por nossa conta.","build":"Layout com Button do shadcn. Movimento adicionado: um contador animado na prova (\"pousadas atendidas\") e a entrada do título por linha. Ambos vêm de componentes pequenos do catálogo."},{"n":5,"site":"Locomotive","thumb":"screenshots/r3-hero-5.png","url":"https://locomotive.ca/en","layout":"Largura total, 1 tela. Vídeo de fundo desfocado em vermelho, com tipografia gigante sobreposta. No canto inferior esquerdo, o nome do estúdio e a linha \"Digital-first Design Agency\". Navegação mínima no topo. Em 375 px também ocupa a tela toda.","motion":"Ao carregar: o vídeo roda sozinho e as letras piscam (featuredProjectsAllFlash) · Na rolagem: rolagem suave (Lenis) · No hover: os links do menu ganham sublinhado · Cursor: nenhum.","why":"8.25 — fit 6 · craft 9 · motion 8 · build 6 · +1 mesma área (agência). Muita presença de marca, mas não tem CTA nem prova: teríamos que acrescentar. Vale se você quiser um hero mais \"estúdio\" que \"serviço\".","build":"Reverse-engineer (reanimate) o vídeo de fundo com o tipo sobreposto. O vídeo precisa ser produzido (gravação de tela dos sites, desfocada e tingida de lima)."}]},{"id":"servicos","title":"O que fazemos (serviços na home)","desc":"Os 3 serviços (Desenvolvimento web, SEO, Apps front-end), cada um com o problema que resolve, o resultado e o link para a página do serviço. A ideia é \"escolha pelo problema\".","cands":[{"n":0,"site":"Atual (seção do site hoje)","thumb":"screenshots/r3-servicos-0.png","url":"http://localhost:4321/#servicos","layout":"Rótulo à esquerda e frase à direita, na largura do container (1200 px). Abaixo vêm 3 cards numerados (estilo Cuberto). O card aberto é grafite e traz problema, resultado, chips e \"Ver o serviço\". Os fechados são cinza e mostram só o título.","motion":"Na rolagem: os cards abrem quando entram na tela (ScrollTrigger) · No hover: a seta do link se move.","why":"Manter como está.","build":"Já construído (ServiceCards.astro)."},{"n":9,"site":"Morphin \"Stacked Scroll Cards with 3D Tilt\" (premium)","thumb":"screenshots/r3-servicos-9.png","url":"https://morphin.dev/components/stacked-scroll-cards-with-3d-tilt-animation-react-gsap","layout":"Contido. Título centralizado (\"What kind of website do you need\") e uma pilha de cards escuros. Cada card tem título à esquerda, problema e uso em uma linha à direita, e uma janela de navegador com a captura de um site real. Um botão \"Discuss the project\" flutua no rodapé do card. Os cards grudam (sticky) e se empilham. Em 375 px fica igual, com o card na largura total.","motion":"Ao carregar: nenhuma · Na rolagem: cada card gruda no topo e o próximo sobe por cima. O de trás inclina para trás em 3D e encolhe, e a pilha mostra as bordas dos anteriores (sticky + perspectiva, 4.580 px de trilho para 5 cards) · No hover: nenhum medido · Cursor: nenhum.","why":"9.5 — fit 10 · craft 9 · motion 9 · build 8 · +0.5 área vizinha (o conteúdo da demo é de agência web). O conteúdo da demo já é o nosso: tipo de site + o problema que resolve + a captura de um site real. Nossos 3 serviços entram com as capturas dos cases (pousada, portfólio, app) e o CTA vira \"Conte seu problema\".","build":"Premium section Morphin. O código é só para Pro: reverse-engineer (reanimate) pela demo https://cdn.morphin.dev/camellia/screens/56e3d0bb-5965-4e1d-b6c4-ae4b4ade901b/index.html (sticky + scrub do rotateX e do scale com ScrollTrigger)."},{"n":7,"site":"AREA 17 \"Browse industries\"","thumb":"screenshots/r3-servicos-7.png","url":"https://area17.com/#browse-industries","layout":"Contido (cerca de 1408 px). À esquerda, uma lista grande de itens em texto (a referência tem 12 setores, em cerca de 28 px). À direita, um quadro de mídia que mostra o item em foco. Em 375 px vira só a lista, em 1 coluna.","motion":"Ao carregar: nenhuma · Na rolagem: os itens aparecem em sequência · No hover: o item em foco escurece e os outros clareiam, e o quadro troca a imagem e o logo do cliente · Cursor: nenhum.","why":"9.0 — fit 8 · craft 8 · motion 7 · build 9 · +1 mesma área (agência). É a forma mais literal de \"escolha pelo problema\": a lista traz os problemas (\"Site lento\", \"Não aparece no Google\", \"Precisa de um app\"…) e o hover mostra o serviço que resolve, com a captura do case.","build":"Reverse-engineer (reanimate) o hover da lista com a troca de mídia. A lista é feita de links simples. No mobile, cada item vira um Accordion do shadcn com a imagem dentro."},{"n":11,"site":"Ahrefs \"Your marketing intelligence platform\"","thumb":"screenshots/r3-servicos-11.png","url":"https://ahrefs.com/#:~:text=Your%20marketing%20intelligence%20platform","layout":"Largura total, 1,17 da altura da tela. Título de 64 px em 2 linhas e uma fileira de pílulas (abas) com 8 ferramentas. Abaixo, um painel azul grande: à esquerda, o título da aba com texto e uma checklist; à direita, a captura do produto; embaixo, um botão de play e os pontos de paginação. Em 375 px as pílulas quebram em linhas e o painel empilha.","motion":"Ao carregar: as abas avançam sozinhas · Na rolagem: o painel aparece (reveal) · No hover: a pílula muda de cor e de borda · Cursor: nenhum.","why":"8.75 — fit 9 · craft 8 · motion 7 · build 9 · +0.5 área vizinha (SEO). As 3 abas viram os 3 serviços. Cada painel traz o problema, a checklist de entregas e a captura de um site nosso. Ocupa pouco espaço e cabe bem no tema grafite.","build":"Tabs do shadcn com troca automática. O tempo de troca e a entrada do painel vêm de reverse-engineer (reanimate) da URL ao vivo."},{"n":4,"site":"Attio (lista fixa + artigos)","thumb":"screenshots/r3-servicos-4.png","url":"https://attio.com/#home-2026-generate-pipeline","layout":"Largura total, trilho longo (7,2 telas). Uma frase de abertura em duas cores e, abaixo, duas colunas: à esquerda, uma lista curta fixa (Build pipeline, Convert leads…), com o item ativo destacado; à direita, um artigo por item (cerca de 1043 px), cada um com título em duas cores e um mock do produto. Em 375 px a lista vira abas no topo.","motion":"Ao carregar: anéis de radar e pontos flutuam nos mocks · Na rolagem: a lista acompanha a leitura (scroll-spy) e o item ativo escurece; os mocks entram com fade e deslocamento · No hover: os itens da lista mudam de cor · Cursor: nenhum.","why":"8.25 — fit 8 · craft 9 · motion 8 · build 8 · outra área. A lista fixa com os 3 serviços acompanha a leitura, e cada serviço ganha seu bloco com o mock do resultado. É boa para quem lê tudo, mas fica mais longa que as outras opções.","build":"Reverse-engineer (reanimate) o scroll-spy com o destaque e a entrada dos mocks (ScrollTrigger). A lista é feita de links de âncora."},{"n":3,"site":"Stripe \"Flexible solutions for every business model\"","thumb":"screenshots/r3-servicos-3.png","url":"https://stripe.com/en-br#:~:text=Flexible%20solutions%20for%20every%20business%20model","layout":"Largura total, 2,4 telas. Frase de abertura em duas cores e um bento de 5 cards brancos. Cada card tem um título curto, um ícone \"+\" no canto e uma arte de produto (telas, gráficos, cartão) sobre um gradiente. Em 375 px os cards ficam empilhados.","motion":"Ao carregar: radar e grade animados em loop dentro dos cards · Na rolagem: nenhuma medida · No hover: o card revela mais da arte (clip-path, transform e opacidade nos filhos) · Cursor: nenhum.","why":"8.0 — fit 7 · craft 10 · motion 8 · build 7 · outra área. É o acabamento mais alto do grupo, mas o formato bento lembra o Supabase que você já descartou na rodada 2, e 3 serviços preenchem pouco um bento de 5.","build":"Reverse-engineer (reanimate) o hover com revelação da arte. Os cards são Card do shadcn em grid, e a arte é feita com capturas dos nossos sites e gradiente lima."}]},{"id":"cases","title":"Problemas reais, sites no ar (cases na home)","desc":"Os 9 projetos: cliente, segmento ou serviço, o problema e o resultado em uma linha, com a captura do site e o link para o case.","cands":[{"n":0,"site":"Atual (seção do site hoje)","thumb":"screenshots/r3-cases-0.png","url":"http://localhost:4321/#cases","layout":"Título contido e, abaixo, slides em largura total, cada um com uma tela inteira (estilo Halo Lab). Cada slide mostra a captura do site escurecida, o nome, as tags e o resultado à esquerda, o ícone de rolagem à direita e o contador.","motion":"Na rolagem: a seção fica fixa e troca de slide, com as imagens pré-carregadas.","why":"Manter como está.","build":"Já construído (CaseSlides.astro)."},{"n":2,"site":"basement.studio \"Featured Projects\"","thumb":"screenshots/r3-cases-2.png","url":"https://basement.studio/#:~:text=Featured%20Projects","layout":"Largura total, fundo preto, 2,35 telas para 4 projetos. Cada projeto é uma linha: imagem grande à esquerda (cerca de 2/3), e à direita um parágrafo do resultado, o nome do cliente no topo e as tags de serviço (\"Websites & Features · Marketing Execution\") no pé. As linhas são separadas por fios finos. Em 375 px vira 1 coluna: imagem, depois o texto.","motion":"Ao carregar: nenhuma · Na rolagem: o texto de cada linha fica fixo (sticky) enquanto a imagem passa · No hover: a imagem muda de escala e opacidade e aparece um rótulo \"View\" · Cursor: nenhum.","why":"9.5 — fit 9 · craft 9 · motion 7 · build 9 · +1 mesma área (estúdio digital). Tem exatamente as nossas informações: cliente, serviços como tags e o resultado em um parágrafo, com a captura grande do site. Funciona com 9 projetos, no tema escuro, sem fixar a tela inteira.","build":"Reverse-engineer (reanimate) o texto fixo e o hover da imagem. As linhas usam a grade do container, e as imagens são as capturas que já existem."},{"n":1,"site":"Dogstudio \"Featured Projects\"","thumb":"screenshots/r3-cases-1.png","url":"https://dogstudio.co/#:~:text=FEATURED%20PROJECTS","layout":"Largura total, 1,87 tela. Lista de nomes grandes (cerca de 56 px, serifada), cada um com o período ao lado (\"2018 – TODAY\"). Atrás fica uma imagem de fundo que muda conforme o item, e à direita vai uma linha curta sobre o projeto em foco. Em 375 px sobra só a lista, sem a imagem.","motion":"Ao carregar: nenhuma · Na rolagem: a lista entra com scrub (posição dos itens) · No hover: o item vai de cinza a branco, ganha borda, e a imagem de fundo troca com fade · Cursor: nenhum.","why":"9.25 — fit 8 · craft 9 · motion 9 · build 7 · +1 mesma área (agência). É compacta: os 9 nomes cabem em uma tela, e o hover mostra a captura do site atrás. O segmento entra no lugar do período (\"Pousada · Web\"). A arte 3D da referência vira a captura do case.","build":"Reverse-engineer (reanimate) o hover com a troca de fundo e o scrub da lista. A lista é feita de links. No mobile, a imagem fica dentro de cada item."},{"n":14,"site":"Instrument \"Recent work\"","thumb":"screenshots/r3-cases-14.png","url":"https://www.instrument.com/#:~:text=RECENT%20WORK","layout":"Contido (1360 px), 0,57 da tela. Um rótulo \"RECENT WORK\" com pílulas de filtro (All · Brand · Marketing · Product) e uma fileira de 4 cards: imagem quadrada com cantos arredondados, nome do projeto e tag (#PRODUCT). Em 375 px a fileira vira carrossel.","motion":"Ao carregar: nenhuma · Na rolagem: nenhuma · No hover: a imagem do card muda de escala (transform), e a pílula muda de cor e de borda · Ao clicar no filtro: a fileira troca os cards · Cursor: nenhum.","why":"9.25 — fit 9 · craft 8 · motion 7 · build 9 · +1 mesma área (agência). Os filtros viram os nossos serviços (Todos · Web · SEO · Apps), o mesmo \"escolha pelo problema\" da home, e cabe numa altura curta. Fica mais discreta que as outras.","build":"ToggleGroup do shadcn nos filtros e Carousel do shadcn na fileira (regra dos carrosséis). O tempo do hover vem de reverse-engineer (reanimate)."},{"n":13,"site":"Pentagram \"See latest projects\"","thumb":"screenshots/r3-cases-13.png","url":"https://www.pentagram.com/#:~:text=See%20latest%20projects","layout":"Largura total, cerca de 2 telas. Grade editorial assimétrica: um card pequeno ao lado de um grande na primeira linha e 3 colunas iguais nas seguintes. Cada card tem a imagem, o nome do projeto, uma linha de descrição e as tags (\"Publishing · Arts & Culture\"). Em 375 px vira 1 coluna.","motion":"Ao carregar: nenhuma · Na rolagem: a imagem se desloca um pouco (scrub leve) · No hover: a imagem muda de escala e opacidade · Cursor: nenhum.","why":"9.0 — fit 9 · craft 9 · motion 5 · build 9 · +1 mesma área (design). Cada case aparece com descrição e tags, todos visíveis de uma vez, sem rolagem fixa. A assimetria destaca 1 ou 2 cases principais. É a mais simples de manter com 9 projetos.","build":"Grade CSS no container, com Card do shadcn. Movimento: o hover vem de reverse-engineer (reanimate); a entrada por scroll é adicionada com scroll-craft."},{"n":3,"site":"Rejouice \"Highlights\"","thumb":"screenshots/r3-cases-3.png","url":"https://rejouice.com/#:~:text=Highlights","layout":"Largura total, 2,2 telas. Um rótulo \"Highlights\" e \"See the work ↗\" no topo. Depois, um case em destaque com vídeo na largura toda e, abaixo, 2 cases em metades. Só imagem e vídeo, com o logo do cliente sobre a mídia. Em 375 px os 3 ficam empilhados.","motion":"Ao carregar: os vídeos rodam sozinhos · Na rolagem: rolagem suave (Lenis) e a mídia entra com reveal · No hover: nenhum medido · Cursor: nenhum.","why":"9.0 — fit 7 · craft 10 · motion 8 · build 7 · +1 mesma área (agência). É a mais cinematográfica e dá peso a 3 cases principais. Ficam faltando o resultado e as tags sobre a mídia, e precisamos de gravações de tela dos sites.","build":"Reverse-engineer (reanimate) o reveal da mídia e o ritmo da grade. Os vídeos saem de gravações de tela dos cases, e o resto do layout é grade CSS."}]}]}/*END*/;
+const UI = Object.assign({
+  title: 'Choose your references',
+  intro: ['Mark <strong>Keep</strong> on the candidates you like. The first one kept is the primary. On each kept card, write what you want from it.',
+          'None fits, or you saw it on another site? Use the last card of the section to describe it (paste the link).',
+          'When you are done, press <strong>Copy choices</strong> and paste the result in the chat.'],
+  keep: 'Keep', kept: 'Kept', primary: 'Primary', detail: 'Detail', notePlaceholder: 'What you want from this one',
+  freeTitle: 'Other / comment', freeHint: 'None fits, or you saw it on another site? Describe what you want, with the link.', freePlaceholder: 'E.g. like candidate 2, but with the button of https://…', commentWord: 'comment',
+  open: 'Open the live site ↗', zoom: 'Enlarge screenshot of', shotAlt: 'Screenshot of the section on',
+  layout: 'Layout', motion: 'Motion', why: 'Why', build: 'Build from',
+  none: 'No choices yet', progress: (n, t) => `${n} of ${t} sections chosen`,
+  copy: 'Copy choices', copied: 'Copied', copyFail: 'Select and copy', close: 'Close',
+  header: 'Reference choices', noPick: '(no choice)', primaryWord: 'primary', detailWord: 'detail',
+}, DATA.ui);
+const sections = DATA.sections;
+const KEY = 'ylp-picks:' + (DATA.project || location.pathname);
+let picks = {}, notes = {}; // notes: free-text comment per section, kept apart so old saved picks still load
+try { picks = JSON.parse(localStorage.getItem(KEY) || '{}'); notes = JSON.parse(localStorage.getItem(KEY + ':notes') || '{}'); } catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(picks)); localStorage.setItem(KEY + ':notes', JSON.stringify(notes)); } catch {} };
+const has = (id) => (picks[id] || []).length || (notes[id] || '').trim();
+const oneLine = (t) => String(t || '').trim().replace(/\s*\n\s*/g, ' / ');
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+const progress = (n, t) => typeof UI.progress === 'function' ? UI.progress(n, t) : UI.progress.replace('{n}', n).replace('{t}', t);
+
+document.title = UI.title;
+document.getElementById('h1').textContent = UI.title;
+document.getElementById('intro').innerHTML = [].concat(UI.intro).map((p) => `<p>${p}</p>`).join('');
+document.getElementById('copy').textContent = UI.copy;
+document.getElementById('close').textContent = UI.close;
+
+function renderIndex() {
+  document.getElementById('index').innerHTML = sections.map((s, i) => { const k = (picks[s.id] || []).length, c = (notes[s.id] || '').trim();
+    return `<a href="#${esc(s.id)}" class="${has(s.id) ? 'done' : ''}"><b>${i + 1}</b>${esc(s.title || s.id)}<span>${k ? k + ' ✓' : c ? '✎' : s.cands.length}</span></a>`; }).join('');
+  const total = sections.filter((s) => has(s.id)).length;
+  document.getElementById('count').textContent = total ? progress(total, sections.length) : UI.none;
+}
+function render() {
+  renderIndex();
+  document.getElementById('sections').innerHTML = sections.map((s, i) => {
+    const kept = picks[s.id] || [];
+    return `<section id="${esc(s.id)}"><h2>${i + 1}. ${esc(s.title || s.id)}<code>${esc(s.id)}</code></h2>${s.desc ? `<p class="sub">${esc(s.desc)}</p>` : ''}<div class="grid">` +
+      s.cands.map((c) => { const pos = kept.findIndex((k) => k.n === c.n), on = pos !== -1;
+        return `<article class="cand ${on ? 'kept' : ''}">
+          ${c.thumb ? `<button class="shot" type="button" data-img="${esc(c.thumb)}" aria-label="${esc(UI.zoom)} ${esc(c.site)}"><img loading="lazy" src="${esc(c.thumb)}" alt="${esc(UI.shotAlt)} ${esc(c.site)}"></button>` : ''}
+          <div class="body">
+            <div class="top"><h3>${c.n}. ${esc(c.site)}</h3>${on ? `<span class="badge">${pos === 0 ? esc(UI.primary) : esc(UI.detail)}</span>` : ''}</div>
+            ${c.url ? `<a class="live" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(UI.open)}</a>` : ''}
+            <dl>${['layout', 'motion', 'why', 'build'].filter((f) => c[f]).map((f) => `<div><dt>${esc(UI[f])}</dt><dd>${esc(c[f])}</dd></div>`).join('')}</dl>
+            <div class="pick"><button type="button" data-s="${esc(s.id)}" data-n="${c.n}" aria-pressed="${on}">${on ? esc(UI.kept) : esc(UI.keep)}</button>
+            <input data-s="${esc(s.id)}" data-n="${c.n}" aria-label="${esc(UI.notePlaceholder)}" placeholder="${esc(UI.notePlaceholder)}" value="${on ? esc(kept[pos].note || '') : ''}" ${on ? '' : 'hidden'}></div>
+          </div></article>`; }).join('') +
+      `<article class="cand free ${(notes[s.id] || '').trim() ? 'kept' : ''}"><div class="body">
+        <div class="top"><h3>${esc(UI.freeTitle)}</h3></div><p>${esc(UI.freeHint)}</p>
+        <textarea data-free="${esc(s.id)}" aria-label="${esc(UI.freeTitle)}: ${esc(s.title || s.id)}" placeholder="${esc(UI.freePlaceholder)}">${esc(notes[s.id] || '')}</textarea>
+      </div></article></div></section>`;
+  }).join('');
+}
+
+document.addEventListener('click', (e) => {
+  const shot = e.target.closest('.shot');
+  if (shot) { document.getElementById('zimg').src = shot.dataset.img; document.getElementById('zoom').showModal(); return; }
+  const b = e.target.closest('.pick button');
+  if (!b) return;
+  const s = b.dataset.s, n = +b.dataset.n, list = picks[s] || [];
+  const i = list.findIndex((k) => k.n === n);
+  if (i === -1) list.push({ n, note: '' }); else list.splice(i, 1);
+  picks[s] = list; save();
+  const y = window.scrollY; render(); window.scrollTo(0, y);
+});
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t.matches('textarea[data-free]')) { notes[t.dataset.free] = t.value; save(); t.closest('.cand').classList.toggle('kept', !!t.value.trim()); renderIndex(); return; }
+  if (!t.matches('.pick input')) return;
+  const k = (picks[t.dataset.s] || []).find((k) => k.n === +t.dataset.n); if (k) { k.note = t.value; save(); }
+});
+document.getElementById('close').onclick = () => document.getElementById('zoom').close();
+
+// One line per section, parsed back by the agent:
+// "<id>: primary <n> (<site>): <note>; detail <n> (<site>): <note>; comment: <text>" — or "<id>: (no choice)"
+document.getElementById('copy').onclick = async () => {
+  const lines = sections.map((s) => { const kept = picks[s.id] || [], free = oneLine(notes[s.id]);
+    const parts = kept.map((k, i) => { const c = s.cands.find((c) => c.n === k.n), note = oneLine(k.note);
+      return `${i === 0 ? UI.primaryWord : UI.detailWord} ${k.n} (${c.site})${note ? ': ' + note : ''}`; });
+    if (free) parts.push(`${UI.commentWord}: ${free}`);
+    return `${s.id}: ` + (parts.length ? parts.join('; ') : UI.noPick); });
+  const text = UI.header + '\n' + lines.join('\n');
+  const btn = document.getElementById('copy');
+  try { await navigator.clipboard.writeText(text); btn.textContent = UI.copied; }
+  catch { const ta = document.getElementById('out'); ta.value = text; ta.select(); try { document.execCommand('copy'); btn.textContent = UI.copied; } catch { btn.textContent = UI.copyFail; } }
+  setTimeout(() => (btn.textContent = UI.copy), 2000);
+};
+
+render();
+</script>
+</body>
+</html>
