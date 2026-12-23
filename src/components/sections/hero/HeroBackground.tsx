@@ -6,7 +6,7 @@ import { lazy, Suspense, useEffect, useState, type ComponentType } from 'react';
 const lime = '#8cb31d';
 const violet = '#a48dff';
 const graphite = '#0a0c09';
-const paper = '#ffffff';
+const paper = '#f6f8f1'; // = --background (light), so the hero melts into the next section
 
 // Base tone follows the theme: white in light (user, 2026-12-23: "deixe ele branco"), graphite in dark.
 const makeBackgrounds = (base: string, dark: boolean): Record<string, () => Promise<{ default: ComponentType }>> => ({

@@ -21,11 +21,9 @@ interface Props {
   whatsapp: { label: string; href: string };
   /** Target of the down arrow (the next section). */
   next: { href: string; label: string };
-  /** Fill the whole first screen (home). Service pages keep the next section peeking. */
-  full?: boolean;
 }
 
-const { id, title, lines: given, lead, cols, cta, whatsapp, next, full = false } = Astro.props;
+const { id, title, lines: given, lead, cols, cta, whatsapp, next } = Astro.props;
 const titleId = `${id}-title`;
 
 // Three lines of about the same length, never breaking a word.
@@ -51,15 +49,17 @@ const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
   id={id}
   aria-labelledby={titleId}
   data-stage-hero
-  class:list={['relative isolate flex flex-col overflow-clip bg-background text-foreground', full ? 'min-h-[max(100svh,36rem)]' : 'min-h-[max(calc(100svh-9rem),36rem)]']}
+  class="relative isolate flex min-h-[max(100svh,36rem)] flex-col overflow-clip bg-background text-foreground"
 >
   <!-- Static frame first (no JS, reduced data, before the canvas paints); the React Bits canvas covers it once loaded. -->
   <div aria-hidden="true" class="sh-fallback absolute inset-0 -z-20"></div>
-  <div aria-hidden="true" class="absolute inset-0 -z-10">
+  <div aria-hidden="true" data-sh-bg class="absolute inset-0 -z-10">
     <HeroBackground client:only="react" />
   </div>
   <!-- Keeps the statement readable over the saturated parts of any backdrop (paper wash in light, graphite in dark). -->
-  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_55%_at_50%_48%,rgb(255_255_255/0.6),transparent_75%),linear-gradient(to_top,rgb(255_255_255/0.75),transparent_30%)] dark:bg-[radial-gradient(60%_55%_at_50%_48%,rgb(10_12_9/0.55),transparent_75%),linear-gradient(to_top,rgb(10_12_9/0.7),transparent_30%)]"></div>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_55%_at_50%_48%,rgb(255_255_255/0.6),transparent_75%)] dark:bg-[radial-gradient(60%_55%_at_50%_48%,rgb(10_12_9/0.55),transparent_75%),linear-gradient(to_top,rgb(10_12_9/0.7),transparent_30%)]"></div>
+  <!-- Melts the hero into the next section: the bottom fades to the page background, no visible edge. -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[38%] bg-linear-to-t from-background via-background/70 to-transparent"></div>
 
   <div class="bleed-container flex flex-1 flex-col items-center justify-center pt-[calc(var(--nav-top)+var(--nav-h)+clamp(2rem,4vw,3.5rem))] pb-[clamp(2rem,4vw,3rem)]">
     <h1 id={titleId} aria-label={title} class="type-display text-center font-medium md:text-left md:whitespace-nowrap">
@@ -95,16 +95,25 @@ const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
   </a>
 </section>
 
+<noscript><style is:inline>[data-sh-line], [data-sh-in] { opacity: 1 !important; }</style></noscript>
+
 <style>
+  /* Before the canvas paints: plain page background, then the canvas fades in (no static frame popping). */
   .sh-fallback {
-    background:
-      radial-gradient(55% 70% at 18% 75%, #8cb31d 0%, transparent 60%),
-      radial-gradient(50% 60% at 85% 25%, #6a45f0 0%, transparent 65%),
-      radial-gradient(40% 40% at 60% 60%, #a48dff55 0%, transparent 70%),
-      #ffffff;
+    background: var(--background);
   }
-  :global(.dark) .sh-fallback {
-    background-color: #0a0c09;
+  [data-sh-bg] :global(canvas) {
+    animation: sh-bg-in 1.4s ease-out both;
+  }
+  @keyframes sh-bg-in {
+    from { opacity: 0; }
+  }
+  /* Start states in CSS so nothing shows before the script animates it in (no show-hide-show flash). */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-sh-line],
+    [data-sh-in] {
+      opacity: 0;
+    }
   }
   @media (prefers-reduced-motion: no-preference) {
     .sh-arrow svg {
@@ -131,6 +140,6 @@ const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
       gsap.fromTo(line, { opacity: 0 }, { opacity: 1, duration: 0.4, delay: 0.15 + i * 0.18 });
       gsap.to(line, { duration: 1.4, delay: 0.15 + i * 0.18, ease: 'none', scrambleText: { text, chars: 'upperAndLowerCase', revealDelay: 0.35, speed: 0.5 } });
     });
-    gsap.from(hero.querySelectorAll('[data-sh-in]'), { opacity: 0, y: 16, duration: 0.9, ease: 'power3.out', delay: 0.9, stagger: 0.12, clearProps: 'transform' });
+    gsap.fromTo(hero.querySelectorAll('[data-sh-in]'), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', delay: 0.9, stagger: 0.12, clearProps: 'transform' });
   }
 </script>
