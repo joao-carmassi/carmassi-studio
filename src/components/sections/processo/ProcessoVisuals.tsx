@@ -57,7 +57,7 @@ function Chat({ c }: { c: ProcessVisualCopy['chat'] }) {
                 animate={on ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 12, scale: 0.96 }}
                 transition={at(reduce, 0.4 + k * step, 0.45)}
                 style={{ transformOrigin: m.from === 'client' ? 'bottom right' : 'bottom left' }}
-                className={`type-small max-w-[80%] rounded-2xl px-3 py-2 ${m.from === 'client' ? 'self-end rounded-br-sm bg-lime text-graphite' : 'self-start rounded-bl-sm bg-white/10'}`}
+                className={`type-small max-w-[80%] rounded-[14px] px-3 py-2 ${m.from === 'client' ? 'self-end rounded-br-[4px] bg-lime text-graphite' : 'self-start rounded-bl-[4px] bg-white/10'}`}
               >
                 {m.text}
               </motion.li>
@@ -67,7 +67,7 @@ function Chat({ c }: { c: ProcessVisualCopy['chat'] }) {
               initial={false}
               animate={on && !reduce ? { opacity: 1 } : { opacity: 0 }}
               transition={at(reduce, typingAt, 0.3)}
-              className="flex gap-1 self-start rounded-2xl rounded-bl-sm bg-white/10 px-3 py-2.5"
+              className="flex gap-1 self-start rounded-[14px] rounded-bl-[4px] bg-white/10 px-3 py-2.5"
             >
               {[0, 1, 2].map((d) => (
                 <span key={d} className="size-1.5 animate-bounce rounded-full bg-paper/70" style={{ animationDelay: `${d * 120}ms` }} />

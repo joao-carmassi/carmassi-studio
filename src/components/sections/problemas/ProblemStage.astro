@@ -188,6 +188,16 @@ const ticks = 'ps-ticks';
     border-radius: var(--radius-panel, 24px);
     overflow: clip;
   }
+  /* On load the peeking panel rises from below together with the hero headline scramble (StageHero: starts at 0.15 s).
+     Only `translate` is animated: GSAP owns opacity/clip-path, and an animation would override its inline styles. */
+  .ps.ps-anim .ps-panel {
+    animation: ps-rise 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  }
+  @keyframes ps-rise {
+    from {
+      translate: 0 180px;
+    }
+  }
   .ps-pos {
     left: var(--mx);
     top: var(--my);
@@ -235,7 +245,7 @@ const ticks = 'ps-ticks';
       // Entrance (user, 2026-12-23): the green panel grows open while the stage scrolls in, instead of being there already.
       gsap
         .timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: stage, start: 'top bottom', end: 'top top', scrub: 0.6 } })
-        .fromTo(q('[data-panel]'), { clipPath: 'inset(22% 14% 0% 14% round 48px)' }, { clipPath: 'inset(0% 0% 0% 0% round 24px)' }, 0)
+        .fromTo(q('[data-panel]'), { clipPath: 'inset(0% 14% 0% 14% round 48px)' }, { clipPath: 'inset(0% 0% 0% 0% round 24px)' }, 0)
         .fromTo(q('[data-problem]'), { y: 80 }, { y: 0 }, 0);
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
