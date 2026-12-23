@@ -51,15 +51,15 @@ const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
   id={id}
   aria-labelledby={titleId}
   data-stage-hero
-  class:list={['stage relative isolate flex flex-col overflow-clip bg-background text-foreground', full ? 'min-h-[max(100svh,36rem)]' : 'min-h-[max(calc(100svh-9rem),36rem)]']}
+  class:list={['relative isolate flex flex-col overflow-clip bg-background text-foreground', full ? 'min-h-[max(100svh,36rem)]' : 'min-h-[max(calc(100svh-9rem),36rem)]']}
 >
   <!-- Static frame first (no JS, reduced data, before the canvas paints); the React Bits canvas covers it once loaded. -->
   <div aria-hidden="true" class="sh-fallback absolute inset-0 -z-20"></div>
   <div aria-hidden="true" class="absolute inset-0 -z-10">
     <HeroBackground client:only="react" />
   </div>
-  <!-- Keeps the white statement readable over the bright parts of any backdrop. -->
-  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_55%_at_50%_48%,rgb(10_12_9/0.55),transparent_75%),linear-gradient(to_top,rgb(10_12_9/0.7),transparent_30%)]"></div>
+  <!-- Keeps the statement readable over the saturated parts of any backdrop (paper wash in light, graphite in dark). -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_55%_at_50%_48%,rgb(255_255_255/0.6),transparent_75%),linear-gradient(to_top,rgb(255_255_255/0.75),transparent_30%)] dark:bg-[radial-gradient(60%_55%_at_50%_48%,rgb(10_12_9/0.55),transparent_75%),linear-gradient(to_top,rgb(10_12_9/0.7),transparent_30%)]"></div>
 
   <div class="bleed-container flex flex-1 flex-col items-center justify-center pt-[calc(var(--nav-top)+var(--nav-h)+clamp(2rem,4vw,3.5rem))] pb-[clamp(2rem,4vw,3rem)]">
     <h1 id={titleId} aria-label={title} class="type-display text-center font-medium md:text-left md:whitespace-nowrap">
@@ -70,7 +70,7 @@ const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
 
     <div data-sh-in class="mt-[clamp(1.5rem,2.5vw,2rem)] flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
       <a href={cta.href} class={cn(buttonVariants({ size: 'lg' }), ctaBase)}>{cta.label}</a>
-      <a href={whatsapp.href} target="_blank" rel="noopener" class={cn(buttonVariants({ variant: 'ghost', size: 'lg' }), ctaBase, 'gap-2 hover:bg-white/10')}>
+      <a href={whatsapp.href} target="_blank" rel="noopener" class={cn(buttonVariants({ variant: 'ghost', size: 'lg' }), ctaBase, 'gap-2 hover:bg-foreground/5')}>
         <WhatsappIcon className="size-5" />
         {whatsapp.label}
       </a>
@@ -79,7 +79,8 @@ const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
 
   <!-- Foot row: mark | three columns on a 4-column grid | down arrow (reference: 56 / 392 / 728 / 1064 px at 1440). -->
   <div data-sh-in class="bleed-container grid grid-cols-1 items-start gap-5 pb-[clamp(1.5rem,3vw,2.5rem)] md:grid-cols-4 md:gap-8">
-    <img src="/logo/mark-light.svg" alt="" width="28" height="28" class="hidden size-7 self-end md:block" />
+    <img src="/logo/mark.svg" alt="" width="28" height="28" class="hidden size-7 self-end md:block dark:md:hidden" />
+    <img src="/logo/mark-light.svg" alt="" width="28" height="28" class="hidden size-7 self-end dark:md:block" />
     {
       cols.map((c) => (
         <p class="type-body leading-snug">
@@ -100,7 +101,10 @@ const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
       radial-gradient(55% 70% at 18% 75%, #8cb31d 0%, transparent 60%),
       radial-gradient(50% 60% at 85% 25%, #6a45f0 0%, transparent 65%),
       radial-gradient(40% 40% at 60% 60%, #a48dff55 0%, transparent 70%),
-      #0a0c09;
+      #ffffff;
+  }
+  :global(.dark) .sh-fallback {
+    background-color: #0a0c09;
   }
   @media (prefers-reduced-motion: no-preference) {
     .sh-arrow svg {

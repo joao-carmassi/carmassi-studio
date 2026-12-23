@@ -31,7 +31,8 @@ const copy = casesCopy[lang];
 const shots = (c: CollectionEntry<'cases'>) => (c.data.screens.length ? c.data.screens.map((s) => s.src) : [c.data.cover]);
 ---
 
-<section id={id} aria-labelledby={`${id}-title`} class="stage stage-bleed section-y">
+<!-- Same side gutter as the /cases pages (CasesPage/CasePage main). -->
+<section id={id} aria-labelledby={`${id}-title`} class="stage stage-bleed section-y [--gutter:clamp(24px,5vw,80px)]">
   <SectionHeader width="bleed" id={`${id}-title`} title={title}>
     <a slot="aside" href={path('cases', lang)} class="type-body group inline-flex items-center gap-1.5 text-foreground underline-offset-4 hover:underline">
       {t.common.allCases}
@@ -97,7 +98,15 @@ const shots = (c: CollectionEntry<'cases'>) => (c.data.screens.length ? c.data.s
   </ul>
 </section>
 
+<noscript><style is:inline>[data-hl-media] { clip-path: none !important; }</style></noscript>
+
 <style>
+  /* Reveal start state in CSS, so the photo is hidden from first paint (no flash before the script runs). */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-hl-media] {
+      clip-path: inset(100% 0 0 0);
+    }
+  }
   /* Screen cycle: the next screen wipes up over the previous one (no crossfade ghosting of two layouts). */
   .hl-img {
     clip-path: inset(100% 0 0 0);
@@ -218,12 +227,12 @@ const shots = (c: CollectionEntry<'cases'>) => (c.data.screens.length ? c.data.s
     }).observe(tile);
 
     if (!reduce) {
-      // Added: media opens from a small inset while the image settles, once, as the tile enters.
+      // Added: media wipes up from hidden (start state set in CSS) while the image settles, once, as the tile enters.
       const media = tile.querySelector('[data-hl-media]');
       const inner = tile.querySelector('[data-hl-inner]');
       gsap
         .timeline({ scrollTrigger: { trigger: tile, start: 'top 88%', once: true } })
-        .fromTo(media, { clipPath: 'inset(6% 6% 6% 6%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'expo.out' }, 0)
+        .fromTo(media, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'expo.out' }, 0)
         .fromTo(inner, { scale: 1.15 }, { scale: 1, duration: 1.4, ease: 'expo.out' }, 0);
     }
 
