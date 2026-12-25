@@ -83,8 +83,6 @@ faq:
     a: "En la mayoría de los casos, sí. Solo sugerimos rehacerlo cuando la plataforma impide correcciones básicas, como la velocidad, los títulos o las direcciones de las páginas."
 relatedCases:
   - "refugio-da-pedra"
-  - "sabor-com-arte"
-  - "dr-jean-almeida"
 relatedPosts:
   - "seo-para-pequenas-empresas"
   - "site-para-pousada-e-restaurante"

@@ -82,8 +82,6 @@ faq:
     a: "No. We build business websites, landing pages and portfolios. To sell products with a cart and checkout, the way to go is an e-commerce platform."
 relatedCases:
   - "refugio-da-pedra"
-  - "sabor-com-arte"
-  - "dr-jean-almeida"
   - "forno-boemio"
   - "serra-muda"
   - "portfolio"

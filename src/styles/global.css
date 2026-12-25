@@ -124,6 +124,8 @@
   html {
     @apply font-sans;
     color-scheme: light;
+    /* Keep the scrollbar slot when the menu locks scroll (overflow: hidden), so the page does not jump 15 px wide. */
+    scrollbar-gutter: stable;
     scroll-padding-top: calc(var(--nav-h) + var(--nav-top) * 2);
   }
   html.dark {

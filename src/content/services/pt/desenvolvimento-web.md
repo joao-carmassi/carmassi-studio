@@ -82,8 +82,6 @@ faq:
     a: "Não. Fazemos sites institucionais, landing pages e portfólios. Para vender produtos com carrinho e pagamento, o caminho é uma plataforma de e-commerce."
 relatedCases:
   - "refugio-da-pedra"
-  - "sabor-com-arte"
-  - "dr-jean-almeida"
   - "forno-boemio"
   - "serra-muda"
   - "portfolio"

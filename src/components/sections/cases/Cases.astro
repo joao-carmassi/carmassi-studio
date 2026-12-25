@@ -1,5 +1,6 @@
 ---
-// Home "cases": Rejouice "Highlights" grid (references.md round 3, cases candidate 3), every case (indexOnly ones too).
+// Home "cases": Rejouice "Highlights" grid (references.md round 3, cases candidate 3). Only the cases the person picked
+// (2026-12-23), in this order; the /cases index still lists every case.
 import CaseHighlights from './CaseHighlights.astro';
 import { casesCopy, getCases } from './case-meta';
 import type { Lang } from '@/i18n/routes';
@@ -9,7 +10,9 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const cases = await getCases(lang);
+const featured = ['refugio-da-pedra', 'forno-boemio', 'serra-muda', 'portfolio', 'prisma-ui', 'mapa-turistico-sao-bento'];
+const all = await getCases(lang);
+const cases = featured.flatMap((k) => all.filter((c) => c.data.translationKey === k));
 ---
 
 <CaseHighlights id="cases" title={casesCopy[lang].title} lang={lang} cases={cases} />

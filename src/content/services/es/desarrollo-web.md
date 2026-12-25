@@ -82,8 +82,6 @@ faq:
     a: "No. Hacemos sitios institucionales, landing pages y portafolios. Para vender productos con carrito y pago, el camino es una plataforma de e-commerce."
 relatedCases:
   - "refugio-da-pedra"
-  - "sabor-com-arte"
-  - "dr-jean-almeida"
   - "forno-boemio"
   - "serra-muda"
   - "portfolio"

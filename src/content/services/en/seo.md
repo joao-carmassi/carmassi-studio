@@ -83,8 +83,6 @@ faq:
     a: "In most cases, yes. We only suggest rebuilding when the platform blocks basic fixes, like speed, titles or page addresses."
 relatedCases:
   - "refugio-da-pedra"
-  - "sabor-com-arte"
-  - "dr-jean-almeida"
 relatedPosts:
   - "seo-para-pequenas-empresas"
   - "site-para-pousada-e-restaurante"

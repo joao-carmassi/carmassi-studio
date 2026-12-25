@@ -83,8 +83,6 @@ faq:
     a: "Na maioria dos casos, sim. Só sugerimos refazer quando a plataforma impede correções básicas, como velocidade, títulos ou endereços das páginas."
 relatedCases:
   - "refugio-da-pedra"
-  - "sabor-com-arte"
-  - "dr-jean-almeida"
 relatedPosts:
   - "seo-para-pequenas-empresas"
   - "site-para-pousada-e-restaurante"

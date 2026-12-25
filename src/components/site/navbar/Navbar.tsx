@@ -305,7 +305,7 @@ function Panel({
       <div
         data-panel-content
         inert={!active}
-        className="flex h-full flex-col overflow-y-auto overscroll-contain px-6 pt-[100px] pb-7 sm:px-8 sm:pb-8"
+        className="flex h-full flex-col overflow-x-hidden overflow-y-auto overscroll-contain px-6 pt-[100px] pb-7 sm:px-8 sm:pb-8"
       >
         {children}
       </div>
