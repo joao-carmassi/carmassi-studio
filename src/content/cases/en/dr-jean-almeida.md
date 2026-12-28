@@ -27,6 +27,9 @@ solution: "Single-page landing page with the clinical approach, areas of practic
 result: "To be confirmed with the client (and permission to use the name)."
 resultConfirmed: false
 tags:
+  - "Astro"
+  - "React"
+  - "GSAP"
   - "Landing page"
   - "Booking"
   - "Blog"

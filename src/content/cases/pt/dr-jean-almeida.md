@@ -27,6 +27,9 @@ solution: "Landing page de página única com abordagem clínica, áreas de atua
 result: "A confirmar com o cliente (e permissão para citar o nome)."
 resultConfirmed: false
 tags:
+  - "Astro"
+  - "React"
+  - "GSAP"
   - "Landing page"
   - "Agendamento"
   - "Blog"

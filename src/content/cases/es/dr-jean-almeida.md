@@ -27,6 +27,9 @@ solution: "Landing page de una sola página con enfoque clínico, áreas de aten
 result: "A confirmar con el cliente (y permiso para citar el nombre)."
 resultConfirmed: false
 tags:
+  - "Astro"
+  - "React"
+  - "GSAP"
   - "Landing page"
   - "Agendamiento"
   - "Blog"

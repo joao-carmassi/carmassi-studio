@@ -16,6 +16,7 @@ result: "Sample project, no results. It has a cart, close to e-commerce: include
 resultConfirmed: false
 tags:
   - "Next.js"
+  - "GSAP"
   - "Catalog"
   - "Filter"
 order: 8

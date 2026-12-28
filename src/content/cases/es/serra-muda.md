@@ -16,6 +16,7 @@ result: "Proyecto modelo, sin resultados. Tiene carrito, cercano al e-commerce: 
 resultConfirmed: false
 tags:
   - "Next.js"
+  - "GSAP"
   - "Catálogo"
   - "Filtro"
 order: 8
