@@ -48,6 +48,8 @@ export default function VideoPanel({ kind, lang }: { kind: VisualKind; lang: Lan
           clickToPlay={false}
           doubleClickToFullscreen={false}
           spaceKeyToPlayOrPause={false}
+          numberOfSharedAudioTags={0}
+          initiallyMuted
           acknowledgeRemotionLicense
           style={{ width: '100%', height: '100%' }}
         />
