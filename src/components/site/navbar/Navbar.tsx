@@ -415,7 +415,7 @@ export default function Navbar({
         ref={headerRef}
         className={`fixed inset-x-0 top-0 z-50 pt-(--nav-top) transition-[background-color,border-color] duration-200 `}
       >
-        <div className="flex h-(--nav-h) bleed-container items-center gap-2">
+        <div className="flex h-(--nav-h) wide-container items-center gap-2">
           <a
             ref={logoRef}
             href={homeHref}
