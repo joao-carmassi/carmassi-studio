@@ -43,7 +43,8 @@ function Chat({ c }: { c: ProcessVisualCopy['chat'] }) {
         <div className="relative flex h-full flex-col overflow-hidden rounded-[36px] bg-[#0f130e] text-paper">
           <div aria-hidden="true" className="absolute top-2 left-1/2 h-5 w-20 -translate-x-1/2 rounded-full bg-black" />
           <div className="flex items-center gap-3 border-b border-white/10 px-4 pt-10 pb-3">
-            <img src="/logo/mark-small-lime.svg" alt="" width="32" height="32" className="size-8 rounded-full bg-white/10 p-1.5" loading="lazy" />
+            {/* Uneven top/bottom padding lifts the mark ~0.6px: optical centring, its mass sits low (same offset as the favicon). */}
+            <img src="/logo/mark-small-lime.svg" alt="" width="32" height="32" className="size-8 rounded-full bg-white/10 px-1.5 pt-[5.4px] pb-[6.6px]" loading="lazy" />
             <div className="leading-tight">
               <p className="type-small">{c.contact}</p>
               <p className="dark type-small flex items-center gap-1.5 text-pop"><span className="size-1.5 rounded-full bg-pop" />{c.status}</p>
