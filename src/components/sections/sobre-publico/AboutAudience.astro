@@ -10,7 +10,7 @@
 import { Image } from 'astro:assets';
 import type { Lang } from '@/i18n/routes';
 import refugio from '@/assets/cases/refugio-da-pedra/tela-1.jpg';
-import sabor from '@/assets/cases/sabor-com-arte/tela-1.jpg';
+import forno from '@/assets/cases/forno-boemio/tela-1.jpg';
 import { aboutAudienceCopy } from './copy';
 
 interface Props {
@@ -35,7 +35,7 @@ const img = 'ap-inner size-full object-cover';
       </div>
       <div class="flex flex-col gap-7 md:col-span-5 md:col-start-8 md:gap-20 md:pt-3">
         <div class={`${frame} aspect-[570/329]`}>
-          <Image src={sabor} alt={c.alts[1]} widths={[400, 700, 1000]} sizes="(min-width: 768px) 42vw, 100vw" class={img} />
+          <Image src={forno} alt={c.alts[1]} widths={[400, 700, 1000]} sizes="(min-width: 768px) 42vw, 100vw" class={img} />
         </div>
         <p class="ap-text type-lead text-foreground md:ml-[20%]" data-ap-text>{c.paras[1]}</p>
       </div>
