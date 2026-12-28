@@ -1,24 +1,331 @@
 ---
-// Mount point for svc-escolha (round 6). Stub: renders the "escolha" part of the service body as plain text until the section is built.
+// Service "Como escolher" (round 6, Unikorns Work "See how Unikorns Work fits your business needs", #market-comparison).
+// Reference: centred overline + H2, then a full-bleed comparison table: column 1 (~27%) = option name + 2-line text,
+// then equal criterion columns with a lime check / grey X; hairline under every row; the studio is the first row,
+// shown with its logo. At 375 the table keeps its width and scrolls sideways inside the section (reference behaviour).
+// Data: service.data.comparacao (draft). Below the table, the guide's "escolha" part (guiaPart) stays as HTML text,
+// one row per H2 on the table's column grid (H2 left, text right), then the site CTA pair (as in svc-hero).
+// Motion (the reference is static; added, scroll-craft): rows rise in a stagger as the table enters, then the checks
+// draw in (stroke-dashoffset); hover tints the row and the criterion column. Reduced motion: all static.
 import type { CollectionEntry } from 'astro:content';
+import SectionHeader from '@/components/site/SectionHeader.astro';
+import WhatsappIcon from '@/components/site/WhatsappIcon';
+import { buttonVariants } from '@/components/ui/button';
 import type { Lang } from '@/i18n/routes';
+import { contactAnchor, useTranslations, whatsappUrl } from '@/i18n/utils';
 import { guiaPart } from '@/lib/guia';
+import { cn } from '@/lib/utils';
+import { escolhaCopy } from './copy';
 
 interface Props {
   lang: Lang;
   service: CollectionEntry<'services'>;
 }
 
-const { service } = Astro.props;
-const { html } = guiaPart(service, 'escolha');
+const { lang, service } = Astro.props;
+const { topics } = guiaPart(service, 'escolha');
+const table = service.data.comparacao;
+const c = escolhaCopy[lang];
+const t = useTranslations(lang);
+const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
 ---
 
-{
-  html && (
-    <section id="svc-escolha" aria-label={service.data.name} class="section-y">
-      <div class="site-container">
-        <div class="post-body text-column mx-auto" set:html={html} />
+<section id="svc-escolha" aria-labelledby="svc-escolha-title" class="section-y" data-se>
+  <SectionHeader id="svc-escolha-title" eyebrow={c.eyebrow} title={c.title} intro={c.intro} align="center" width="bleed" class="se-head" />
+
+  {
+    table && (
+      <div class="bleed-container">
+        <div class="se-scroll" role="region" aria-label={c.caption} tabindex="0">
+          <table class="se-table" style={`--n: ${table.criteria.length}`} data-se-table>
+            <caption class="sr-only">{c.caption}</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="se-corner">
+                  <span class="sr-only">{c.option}</span>
+                </th>
+                {table.criteria.map((label) => (
+                  <th scope="col" class="se-crit type-small md:type-body">
+                    {label}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {table.options.map((o, i) => (
+                <tr class:list={['se-row', i === 0 && 'se-us']} data-se-row>
+                  <th scope="row" class="se-name">
+                    {i === 0 ? (
+                      <span class="se-logo">
+                        <img src="/logo/lockup-light.svg" alt={o.name} width="929" height="240" class="logo-light" />
+                        <img src="/logo/lockup-dark.svg" alt={o.name} width="929" height="240" class="logo-dark" />
+                      </span>
+                    ) : (
+                      <span class="type-sub block">{o.name}</span>
+                    )}
+                    <span class="type-small md:type-body mt-3 block max-w-[34ch] text-muted-foreground">{o.text}</span>
+                  </th>
+                  {o.cells.map((cell) => (
+                    <td class="se-cell">
+                      <span class="se-mark">
+                        {cell.v === 'yes' && (
+                          <svg class="se-ico se-yes" viewBox="0 0 28 28" aria-hidden="true">
+                            <circle cx="14" cy="14" r="14" />
+                            <path d="M8.75 14.4l3.5 3.5 7-7.6" pathLength="1" />
+                          </svg>
+                        )}
+                        {cell.v === 'no' && (
+                          <svg class="se-ico se-no" viewBox="0 0 28 28" aria-hidden="true">
+                            <circle cx="14" cy="14" r="14" />
+                            <path d="M10.5 10.5l7 7M17.5 10.5l-7 7" />
+                          </svg>
+                        )}
+                        {cell.v === 'partial' && (
+                          <svg class="se-ico se-partial" viewBox="0 0 28 28" aria-hidden="true">
+                            <circle cx="14" cy="14" r="13.25" />
+                            <path d="M9.5 14h9" />
+                          </svg>
+                        )}
+                        <span class="sr-only">{c[cell.v]}</span>
+                        {cell.note && <span class="se-note type-small">{cell.note}</span>}
+                      </span>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
-    </section>
-  )
-}
+    )
+  }
+
+  {
+    topics.length > 0 && (
+      <div class="bleed-container se-text">
+        {topics.map((tp) => (
+          <div class="se-topic">
+            <h2 id={tp.id} class="type-statement">
+              {tp.title}
+            </h2>
+            <div class="post-body" set:html={tp.html} />
+          </div>
+        ))}
+        <div class="se-topic se-cta">
+          <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <a href={contactAnchor} class={cn(buttonVariants({ size: 'lg' }), ctaBase)}>
+              {t.nav.cta}
+            </a>
+            <a
+              href={whatsappUrl(lang)}
+              target="_blank"
+              rel="noopener"
+              class={cn(buttonVariants({ variant: 'ghost', size: 'lg' }), ctaBase, 'gap-2 hover:bg-foreground/5')}
+            >
+              <WhatsappIcon className="size-5" />
+              {t.whatsapp.label}
+            </a>
+          </div>
+        </div>
+      </div>
+    )
+  }
+</section>
+
+<noscript><style is:inline>[data-se-row] { opacity: 1 !important; transform: none !important; } .se-yes path { stroke-dashoffset: 0 !important; }</style></noscript>
+
+<style>
+  /* Reference title block: overline over a centred 2-line H2 (~450 px wide at 48 px = ~9.4em). */
+  .se-head :global(h2) {
+    max-width: 14em;
+  }
+  .se-head :global(.type-lead) {
+    max-width: 52ch;
+  }
+
+  /* Reference at 375: the table keeps ~608 px and scrolls inside the section. Column 1 = 188 px, criteria 95 px. */
+  .se-scroll {
+    overflow-x: auto;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    scrollbar-width: thin;
+  }
+  .se-scroll:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+  }
+  .se-table {
+    width: 100%;
+    min-width: calc(188px + var(--n) * 95px);
+    table-layout: fixed;
+    border-collapse: collapse;
+  }
+  .se-corner {
+    width: 27.3%; /* 382 / 1400 at 1440; at 375 the table's min-width keeps it ~188 px */
+  }
+  .se-crit {
+    padding: 0 0.5rem 1.25rem;
+    font-weight: 400;
+    text-align: center;
+    vertical-align: bottom;
+    color: var(--muted-foreground);
+    transition: color 0.25s;
+  }
+  .se-row > * {
+    border-bottom: 1px solid var(--border);
+    transition: background-color 0.25s;
+  }
+  .se-name {
+    padding: clamp(1rem, 0.6rem + 1vw, 1.4rem) 1.25rem clamp(1rem, 0.6rem + 1vw, 1.4rem) 0;
+    font-weight: inherit;
+    text-align: left;
+    vertical-align: top;
+  }
+  .se-us .se-name {
+    padding-block: clamp(1.25rem, 0.8rem + 1.2vw, 1.75rem);
+  }
+  /* The lockup's viewBox has room around the mark: this height makes the wordmark ~ the size of the other names. */
+  .se-logo img {
+    height: clamp(2.5rem, 2rem + 1.2vw, 3.25rem);
+    width: auto;
+    margin-left: -0.35rem;
+  }
+  .se-cell {
+    padding: 1rem 0.5rem;
+    text-align: center;
+    vertical-align: middle;
+  }
+  .se-ico {
+    display: block;
+    width: 28px;
+    height: 28px;
+    margin-inline: auto;
+    fill: none;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .se-yes circle {
+    fill: var(--color-lime);
+  }
+  .se-yes path {
+    stroke: var(--color-graphite);
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  .se-no circle {
+    fill: color-mix(in oklab, var(--foreground) 7%, transparent);
+  }
+  .se-no path {
+    stroke: var(--foreground);
+    stroke-width: 1.5;
+  }
+  .se-partial circle {
+    stroke: var(--color-lime);
+    stroke-width: 1.5;
+  }
+  .se-partial path {
+    stroke: var(--foreground);
+  }
+  /* Icons stay on one line across the row (as in the reference); the note hangs under its icon. */
+  .se-mark {
+    position: relative;
+    display: block;
+    width: 28px;
+    margin-inline: auto;
+  }
+  .se-note {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 50%;
+    width: clamp(5.25rem, 9vw, 10rem); /* fits the 95 px criterion column at 375 */
+    translate: -50% 0;
+    color: var(--muted-foreground);
+  }
+
+  /* Added hover: the row tints, and so does the criterion column under the pointer (its header darkens). */
+  @media (hover: hover) and (pointer: fine) {
+    .se-row:hover > * {
+      background-color: color-mix(in oklab, var(--foreground) 3%, transparent);
+    }
+    .se-us:hover > * {
+      background-color: color-mix(in oklab, var(--color-lime) 10%, transparent);
+    }
+    .se-table:has(.se-cell:nth-child(2):hover) .se-cell:nth-child(2),
+    .se-table:has(.se-cell:nth-child(3):hover) .se-cell:nth-child(3),
+    .se-table:has(.se-cell:nth-child(4):hover) .se-cell:nth-child(4),
+    .se-table:has(.se-cell:nth-child(5):hover) .se-cell:nth-child(5),
+    .se-table:has(.se-cell:nth-child(6):hover) .se-cell:nth-child(6),
+    .se-table:has(.se-cell:nth-child(7):hover) .se-cell:nth-child(7) {
+      background-color: color-mix(in oklab, var(--foreground) 3%, transparent);
+    }
+    .se-table:has(.se-cell:nth-child(2):hover) .se-crit:nth-child(2),
+    .se-table:has(.se-cell:nth-child(3):hover) .se-crit:nth-child(3),
+    .se-table:has(.se-cell:nth-child(4):hover) .se-crit:nth-child(4),
+    .se-table:has(.se-cell:nth-child(5):hover) .se-crit:nth-child(5),
+    .se-table:has(.se-cell:nth-child(6):hover) .se-crit:nth-child(6),
+    .se-table:has(.se-cell:nth-child(7):hover) .se-crit:nth-child(7) {
+      color: var(--foreground);
+    }
+  }
+
+  /* Supporting copy on the table's grid: H2 in column 1's width, text beside it, one hairline row per topic. */
+  .se-text {
+    margin-top: clamp(2.5rem, 1.5rem + 3.5vw, 5rem);
+  }
+  .se-topic {
+    display: grid;
+    gap: 1.25rem;
+    padding-block: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+    border-top: 1px solid var(--border);
+  }
+  .se-topic .post-body {
+    max-width: 68ch;
+  }
+  .se-cta {
+    padding-block: 0;
+    border-top: 0;
+  }
+  @media (width >= 48rem) {
+    .se-topic {
+      grid-template-columns: 41.8% minmax(0, 1fr); /* text starts on the 2nd criterion column of the table */
+      gap: 0;
+    }
+    .se-topic > h2 {
+      padding-right: 2.5rem;
+    }
+    .se-cta > div {
+      grid-column: 2;
+    }
+  }
+
+  /* Start state of the entrance, from first paint (no flash); the script animates it with GSAP fromTo. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-se-row] {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    .se-yes path {
+      stroke-dashoffset: 1;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+  const table = document.querySelector<HTMLElement>('[data-se-table]');
+  if (table && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const rows = [...table.querySelectorAll<HTMLElement>('[data-se-row]')];
+    const tl = gsap.timeline({ scrollTrigger: { trigger: table, start: 'top 80%', once: true } });
+    tl.fromTo(rows, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.12 }, 0);
+    // Each row's checks draw left to right once the row has mostly risen.
+    rows.forEach((row, i) => {
+      const checks = row.querySelectorAll('.se-yes path');
+      if (checks.length)
+        tl.fromTo(checks, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.45, ease: 'power2.out', stagger: 0.07 }, 0.3 + i * 0.12);
+    });
+  }
+</script>

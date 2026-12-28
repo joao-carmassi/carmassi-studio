@@ -89,6 +89,22 @@ const services = defineCollection({
     relatedCases: z.array(z.string()),
     /** blog translationKeys */
     relatedPosts: z.array(z.string()),
+    /** svc-escolha comparison table: options[0] = the studio; each option has one cell per criterion. */
+    comparacao: z
+      .object({
+        criteria: z.array(z.string()).min(4).max(6),
+        options: z
+          .array(
+            z.object({
+              name: z.string(),
+              text: z.string(),
+              cells: z.array(z.object({ v: z.enum(['yes', 'no', 'partial']), note: z.string().optional() })),
+            }),
+          )
+          .min(2),
+      })
+      .refine((c) => c.options.every((o) => o.cells.length === c.criteria.length), 'one cell per criterion')
+      .optional(),
     draft: z.boolean().default(true),
   }),
 });

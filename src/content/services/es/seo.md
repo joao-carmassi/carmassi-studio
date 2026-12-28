@@ -86,6 +86,47 @@ relatedCases:
 relatedPosts:
   - "seo-para-pequenas-empresas"
   - "site-para-pousada-e-restaurante"
+# draft: svc-escolha comparison (written by us, to review with the client)
+comparacao:
+  criteria:
+    - "Cuentas a tu nombre"
+    - "Sin atajos riesgosos"
+    - "Informe explicado"
+    - "Corrige el sitio, no solo el texto"
+    - "No te quita tiempo"
+  options:
+    - name: "Carmassi Studio"
+      text: "SEO hecho por quien programa: corregimos el código del sitio, escribimos las páginas y explicamos cada número."
+      cells:
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "yes" }
+    - name: "Agencia que \"garantiza el 1.º lugar\""
+      text: "Promete posición y vende paquetes de enlaces. Parece rápido, pero puede hacer que Google castigue el sitio."
+      cells:
+        - { v: "partial", note: "pregunta antes" }
+        - { v: "no", note: "enlaces en paquete" }
+        - { v: "no", note: "números sin explicación" }
+        - { v: "partial", note: "casi no toca el código" }
+        - { v: "yes" }
+    - name: "Hacerlo tú mismo"
+      text: "Puedes empezar con Search Console y el Perfil de Empresa. Toma tiempo y es fácil equivocarse en lo técnico."
+      cells:
+        - { v: "yes" }
+        - { v: "partial", note: "fácil fallar sin saberlo" }
+        - { v: "partial", note: "lo interpretas solo" }
+        - { v: "no", note: "necesita a alguien que programe" }
+        - { v: "no", note: "horas cada semana" }
+    - name: "Agencia grande"
+      text: "Proceso, herramientas e informe mensual. Cuesta más y depende de tu desarrollador para tocar el sitio."
+      cells:
+        - { v: "partial", note: "a veces a su nombre" }
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "partial", note: "depende de tu dev" }
+        - { v: "yes" }
 draft: true
 ---
 
