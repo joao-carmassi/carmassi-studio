@@ -7,12 +7,15 @@
 // Topics = the service body's "recebe" part (lib/guia.ts), one H2 per deliverable; its text before the first H2
 // ("O que é…") is the section intro. H3s become sub-blocks in a hairline grid under
 // the panel (Attio's two sub-cards under each mockup), not nav items: the nav keeps one item per H2 like Attio's.
-// All topic text is server HTML (SEO); only the mock-UIs are islands.
+// All topic text is server HTML (SEO); only the mock-UIs are islands. Kinds listed in videos/registry.ts get a
+// remocn video (VideoPanel, @remotion/player) in a 16:9 stage instead of the mock-UI.
 import type { CollectionEntry } from 'astro:content';
 import SectionHeader from '@/components/site/SectionHeader.astro';
 import type { Lang } from '@/i18n/routes';
 import { guiaPart } from '@/lib/guia';
 import EntendaVisual from './EntendaVisual';
+import VideoPanel from './videos/VideoPanel';
+import { videos } from './videos/registry';
 import { header, kinds, visuals, type ServiceKey, type VisualKind } from './copy';
 
 interface Props {
@@ -85,7 +88,12 @@ const blocks = topics.map((t, i) => {
                     {b.lead && <p class="inline text-muted-foreground">{` ${b.lead}`}</p>}
                   </div>
                 </div>
-                {b.kind && (
+                {b.kind && videos[b.kind] && (
+                  <div aria-hidden="true" class="stage relative aspect-video overflow-hidden border-t border-border select-none">
+                    <VideoPanel client:visible kind={b.kind} lang={lang} />
+                  </div>
+                )}
+                {b.kind && !videos[b.kind] && (
                   <div aria-hidden="true" class="stage relative h-[280px] overflow-hidden border-t border-border select-none sm:h-[400px] md:h-[480px] xl:h-[560px]">
                     <div class="absolute top-1/2 left-1/2 h-[460px] w-[720px] -translate-1/2 scale-[0.44] sm:scale-75 md:scale-90 xl:scale-100">
                       <EntendaVisual client:visible kind={b.kind} copy={{ [b.kind]: visuals[lang][b.kind] }} />
