@@ -3,6 +3,7 @@ client: "Serra Muda Winery"
 segment: "Winery (fictional) · São Joaquim (SC)"
 services:
   - "web"
+  - "seo"
 kind: "projeto-modelo"
 url: "https://serra-muda.vercel.app"
 cover: "../../../assets/cases/serra-muda.webp"
@@ -14,6 +15,7 @@ solution: "Catalog of 8 wines with filters, one page per label, 3 gift sets, tas
 result: "Sample project, no results. It has a cart, close to e-commerce: include it? (confirm with the client)"
 resultConfirmed: false
 tags:
+  - "Next.js"
   - "Catalog"
   - "Filter"
 order: 8

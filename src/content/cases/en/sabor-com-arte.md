@@ -3,6 +3,7 @@ client: "Sabor com Arte Restaurant"
 segment: "Restaurant · São Bento do Sapucaí"
 services:
   - "web"
+  - "seo"
 kind: "cliente"
 url: "https://restaurantesaborcomarte.com.br"
 cover: "../../../assets/cases/sabor-com-arte.webp"

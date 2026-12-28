@@ -3,6 +3,7 @@ client: "Mapa Turístico de São Bento do Sapucaí"
 segment: "Turismo"
 services:
   - "apps"
+  - "seo"
 kind: "cliente"
 url: "https://mapaturisticosaobento.com"
 cover: "../../../assets/cases/mapa.webp"
@@ -26,6 +27,9 @@ solution: "Mapa interactivo con más de 40 lugares por categoría (foto, direcci
 result: "A confirmar con el cliente."
 resultConfirmed: false
 tags:
+  - "Next.js"
+  - "Supabase"
+  - "MapLibre"
   - "Mapa interactivo"
   - "Búsqueda"
   - "Turismo"

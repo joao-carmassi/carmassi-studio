@@ -3,6 +3,7 @@ client: "Refúgio da Pedra"
 segment: "Pousada familiar · São Bento do Sapucaí"
 services:
   - "web"
+  - "seo"
 kind: "cliente"
 url: "https://refugiodapedrasp.com"
 cover: "../../../assets/cases/refugio.webp"
@@ -26,7 +27,7 @@ solution: "Site com galeria completa, uma página por acomodação (3 chalés, c
 result: "Pedidos de reserva por mês pelo site e posição para \"pousada são bento do sapucaí\" (confirmar com o cliente)."
 resultConfirmed: false
 tags:
-  - "Astro"
+  - "Next.js"
   - "Reserva no WhatsApp"
   - "Galeria"
   - "SEO local"

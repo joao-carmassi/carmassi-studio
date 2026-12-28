@@ -3,6 +3,7 @@ client: "Serra Muda Vinícola"
 segment: "Vinícola (fictícia) · São Joaquim (SC)"
 services:
   - "web"
+  - "seo"
 kind: "projeto-modelo"
 url: "https://serra-muda.vercel.app"
 cover: "../../../assets/cases/serra-muda.webp"
@@ -14,6 +15,7 @@ solution: "Catálogo de 8 vinhos com filtro, página por rótulo, 3 kits, visita
 result: "Projeto modelo, sem resultado. Tem carrinho, perto de e-commerce: incluir? (confirmar com o cliente)"
 resultConfirmed: false
 tags:
+  - "Next.js"
   - "Catálogo"
   - "Filtro"
 order: 8

@@ -3,6 +3,7 @@ client: "Dr. Jean Almeida"
 segment: "Psychiatrist · Av. Paulista, São Paulo"
 services:
   - "web"
+  - "seo"
 kind: "cliente"
 url: "https://drjeanalmeida.com"
 cover: "../../../assets/cases/jean.webp"

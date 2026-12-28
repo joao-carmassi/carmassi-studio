@@ -3,6 +3,7 @@ client: "Viña Serra Muda"
 segment: "Viñedo (ficticio) · São Joaquim (SC)"
 services:
   - "web"
+  - "seo"
 kind: "projeto-modelo"
 url: "https://serra-muda.vercel.app"
 cover: "../../../assets/cases/serra-muda.webp"
@@ -14,6 +15,7 @@ solution: "Catálogo de 8 vinos con filtro, una página por etiqueta, 3 kits, vi
 result: "Proyecto modelo, sin resultados. Tiene carrito, cercano al e-commerce: ¿incluirlo? (confirmar con el cliente)"
 resultConfirmed: false
 tags:
+  - "Next.js"
   - "Catálogo"
   - "Filtro"
 order: 8

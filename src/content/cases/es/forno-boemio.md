@@ -3,6 +3,7 @@ client: "Forno Boêmio"
 segment: "Pizzería y cervecería (ficticia) · Campinas"
 services:
   - "web"
+  - "seo"
 kind: "projeto-modelo"
 url: "https://forno-boemio.vercel.app"
 cover: "../../../assets/cases/forno-boemio.webp"

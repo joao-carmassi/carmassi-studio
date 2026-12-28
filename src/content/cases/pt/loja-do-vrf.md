@@ -3,6 +3,7 @@ client: "Loja do VRF"
 segment: "E-commerce · peças para ar-condicionado VRF"
 services:
   - "web"
+  - "seo"
 kind: "cliente"
 url: "https://lojadovrf.com.br"
 cover: "../../../assets/cases/vrf.webp"
@@ -26,6 +27,7 @@ solution: "E-commerce de peças novas e originais para ar-condicionado VRF, com 
 result: "A confirmar com o cliente."
 resultConfirmed: false
 tags:
+  - "Next.js"
   - "E-commerce"
   - "Catálogo"
   - "WhatsApp"

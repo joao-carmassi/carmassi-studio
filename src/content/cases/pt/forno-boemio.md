@@ -3,6 +3,7 @@ client: "Forno Boêmio"
 segment: "Pizzaria e choperia (fictícia) · Campinas"
 services:
   - "web"
+  - "seo"
 kind: "projeto-modelo"
 url: "https://forno-boemio.vercel.app"
 cover: "../../../assets/cases/forno-boemio.webp"
