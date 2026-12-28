@@ -1,8 +1,7 @@
 "use client";
 
-import { loadFont as loadGeist } from "@remotion/google-fonts/Geist";
-import { loadFont as loadMono } from "@remotion/google-fonts/GeistMono";
-import { loadFont as loadManrope } from "@remotion/google-fonts/Manrope";
+// carmassi: brand fonts in place of @remotion/google-fonts (Geist -> Inter, Geist Mono -> system mono, Manrope -> Bricolage).
+import { brandFont, color, font } from "@/components/sections/svc-entenda/videos/theme";
 import type React from "react";
 import {
   AbsoluteFill,
@@ -24,6 +23,9 @@ import {
   urlBarCtaTimeline,
 } from "./timeline";
 
+const loadGeist = brandFont(font.body);
+const loadMono = brandFont(font.mono);
+const loadManrope = brandFont(font.heading);
 const geist = loadGeist("normal", {
   weights: ["300", "400"],
   subsets: ["latin"],
@@ -60,6 +62,12 @@ export interface UrlBarCtaProps {
   fontFamily?: string;
   /** Replaces the remocn wordmark in the built-in page's nav bar. */
   logo?: React.ReactNode;
+  /** carmassi: the 2nd and 3rd suggestion rows (search, history), in place of the hard-coded English ones. */
+  suggestions?: { main: string; hint: string }[];
+  /** carmassi: label of the Enter key and the first row's keycap. */
+  enterLabel?: string;
+  /** carmassi: replaces the remocn favicon in the first suggestion row. */
+  favicon?: React.ReactNode;
   /** Size of the foreground around the frame's center. */
   scale?: number;
   /** Frames to hold the first frame before anything moves. */
@@ -155,17 +163,18 @@ function palette(theme: "light" | "dark"): Pal {
   return theme === "dark"
     ? {
         dark: true,
-        window: "#0f1013",
-        chrome: "#0b0c0e",
-        bar: "#16171b",
-        docked: "#1b1c21",
-        text: "#f2f2f3",
-        muted: "#9a9ca5",
-        faint: "#62646c",
+        // carmassi: brand graphite/paper tokens in place of the neutral greys.
+        window: color.graphite,
+        chrome: color.graphite,
+        bar: color.graphite2,
+        docked: color.graphite2,
+        text: color.paper,
+        muted: color.muted,
+        faint: withAlpha(color.paper, 0.4),
         line: "rgba(255,255,255,0.07)",
         rowSel: "rgba(255,255,255,0.06)",
-        keyTop: "#202127",
-        keyEdge: "#08090b",
+        keyTop: color.graphite2,
+        keyEdge: color.graphite,
         elevated:
           "inset 0 1px 0 rgba(255,255,255,0.06), 0 0 0 1px rgba(255,255,255,0.09), 0 8px 20px -6px rgba(0,0,0,0.5), 0 32px 80px -16px rgba(0,0,0,0.75)",
         float:
@@ -619,6 +628,9 @@ export function UrlBarCta(props: UrlBarCtaProps) {
     ground,
     groundParams,
     timing,
+    suggestions: extraRows,
+    enterLabel = "Enter",
+    favicon,
   } = props;
   const glide = useGlide();
   const raw = useSceneFrame();
@@ -786,18 +798,18 @@ export function UrlBarCta(props: UrlBarCtaProps) {
   const caretVisible = caretOn && d < 0.4;
 
   const suggestions = [
-    { icon: "fav", main: url, sub: suggestionTitle, hint: "Enter" },
+    { icon: "fav", main: url, sub: suggestionTitle, hint: enterLabel },
     {
       icon: "search",
-      main: `${url.split(".")[0]} transitions`,
+      main: extraRows?.[0]?.main ?? `${url.split(".")[0]} transitions`,
       sub: "",
-      hint: "Search",
+      hint: extraRows?.[0]?.hint ?? "Search",
     },
     {
       icon: "clock",
-      main: `${url}/docs/zoom-blur`,
+      main: extraRows?.[1]?.main ?? `${url}/docs/zoom-blur`,
       sub: "",
-      hint: "2d ago",
+      hint: extraRows?.[1]?.hint ?? "2d ago",
     },
   ];
 
@@ -1051,7 +1063,7 @@ export function UrlBarCta(props: UrlBarCtaProps) {
                       }}
                     >
                       {s.icon === "fav" ? (
-                        <Favicon size={20 * u} accent={accent} />
+                        favicon ?? <Favicon size={20 * u} accent={accent} />
                       ) : (
                         <span style={{ width: 20 * u, display: "flex" }}>
                           <Glyph
@@ -1138,7 +1150,7 @@ export function UrlBarCta(props: UrlBarCtaProps) {
                 size={22 * u}
                 color={press > 0.2 ? accent : pal.muted}
               />
-              Enter
+              {enterLabel}
             </div>
           </div>
         </AbsoluteFill>

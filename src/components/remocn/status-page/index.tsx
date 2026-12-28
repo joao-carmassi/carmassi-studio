@@ -1,8 +1,7 @@
 "use client";
 
-import { loadFont as loadGeist } from "@remotion/google-fonts/Geist";
-import { loadFont as loadGeistMono } from "@remotion/google-fonts/GeistMono";
-import { loadFont as loadManrope } from "@remotion/google-fonts/Manrope";
+// carmassi: brand fonts in place of @remotion/google-fonts (Geist -> Inter, Geist Mono -> mono, Manrope -> Bricolage).
+import { brandFont, color as brand, font as brandFonts } from "@/components/sections/svc-entenda/videos/theme";
 import type React from "react";
 import {
   AbsoluteFill,
@@ -27,12 +26,12 @@ import {
 
 export type { StatusComponent, StatusIncident };
 
-const geist = loadGeist("normal", {
-  weights: ["300", "400"],
-  subsets: ["latin"],
-});
-const mono = loadGeistMono("normal", { weights: ["400"], subsets: ["latin"] });
-const manrope = loadManrope("normal", { weights: ["600"], subsets: ["latin"] });
+const loadGeist = brandFont(brandFonts.body);
+const loadGeistMono = brandFont(brandFonts.mono);
+const loadManrope = brandFont(brandFonts.heading);
+const geist = loadGeist();
+const mono = loadGeistMono();
+const manrope = loadManrope();
 
 export interface StatusPageProps {
   brand?: string;
@@ -46,6 +45,18 @@ export interface StatusPageProps {
   statusLabel?: string;
   /** Timestamp line next to the headline. */
   updatedLabel?: string;
+  // carmassi: labels for the strings the scene had hard-coded in English.
+  /** Word after the brand in the header. */
+  statusWord?: string;
+  /** Headline while the rows fill. */
+  checkingLabel?: string;
+  /** Header of the list and its right-hand range. */
+  listLabel?: string;
+  rangeLabel?: string;
+  /** Third line of the tooltip, before the row name. */
+  resolvedLabel?: string;
+  /** Text colour on the accent button. */
+  accentInk?: string;
   /** Replaces the remocn mark (or the brand name) in the header. */
   logo?: React.ReactNode;
   accent?: string;
@@ -103,19 +114,21 @@ const LIGHT = {
   shadow:
     "0 0 0 1px rgba(21,23,28,0.06), 0 2px 4px rgba(21,23,28,0.04), 0 32px 80px -24px rgba(21,23,28,0.28)",
 };
+// carmassi: dark palette from the brand tokens; no red/amber in the brand, so an outage is paper and a
+// degraded day is muted against the lime of a healthy one.
 const DARK: typeof LIGHT = {
-  card: "#0D0F10",
-  text: "#ECEEF0",
-  muted: "#959BA3",
-  faint: "#5F656D",
-  empty: "#202427",
-  line: "rgba(255,255,255,0.07)",
-  green: "#3DD68C",
-  amber: "#F2B544",
-  red: "#FF6A63",
-  tip: "#202427",
-  tipText: "#F4F5F6",
-  tipMuted: "rgba(244,245,246,0.58)",
+  card: brand.graphite2,
+  text: brand.paper,
+  muted: brand.muted,
+  faint: "rgba(163,173,156,0.62)",
+  empty: brand.moss,
+  line: brand.border,
+  green: brand.lime,
+  amber: brand.muted,
+  red: brand.paper,
+  tip: brand.graphite,
+  tipText: brand.paper,
+  tipMuted: "rgba(241,245,234,0.6)",
   shadow:
     "0 0 0 1px rgba(255,255,255,0.08), inset 0 1px 0 rgba(255,255,255,0.06), 0 48px 120px -24px rgba(0,0,0,0.85)",
 };
@@ -239,7 +252,7 @@ function layoutFor(portrait: boolean) {
     pad: 40,
     headY: 32,
     bannerY: 104,
-    bannerSize: 38,
+    bannerSize: 60, // carmassi: headline >= 56 px (was 38)
     bannerTwoLine: false,
     listY: 200,
     rowH: 72,
@@ -248,7 +261,7 @@ function layoutFor(portrait: boolean) {
     barH: 26,
     gap: 3,
     logo: 26,
-    tipW: 300,
+    tipW: 420, // carmassi: room for pt/es issue titles (was 300)
   };
 }
 
@@ -266,6 +279,12 @@ export function StatusPage(props: StatusPageProps) {
     ctaLabel = "Subscribe",
     statusLabel = "All systems operational",
     updatedLabel = "Updated 14:02 UTC",
+    statusWord = "status",
+    checkingLabel = `Checking ${components.length} services`,
+    listLabel = "Services",
+    rangeLabel = "90 days ago → today",
+    resolvedLabel = "Resolved",
+    accentInk = "#fff",
     logo,
     accent = "#3B5BFD",
     ink,
@@ -533,12 +552,12 @@ export function StatusPage(props: StatusPageProps) {
                 <span
                   style={{
                     fontSize: L.logo,
-                    fontWeight: 300,
+                    fontWeight: 400, // carmassi: Inter has no 300 loaded
                     color: c.faint,
                     letterSpacing: "-0.03em",
                   }}
                 >
-                  status
+                  {statusWord}
                 </span>
                 <div style={{ flex: 1 }} />
                 {portrait ? null : (
@@ -551,8 +570,9 @@ export function StatusPage(props: StatusPageProps) {
                     marginLeft: 12,
                     borderRadius: 10,
                     background: accent,
-                    color: "#fff",
+                    color: accentInk,
                     fontSize: 16,
+                    fontWeight: 600,
                     display: "flex",
                     alignItems: "center",
                     boxShadow:
@@ -651,7 +671,7 @@ export function StatusPage(props: StatusPageProps) {
                   style={{
                     flex: 1,
                     position: "relative",
-                    height: L.bannerTwoLine ? 132 : 46,
+                    height: L.bannerTwoLine ? 132 : L.bannerSize * 1.18,
                   }}
                 >
                   {[0, 1].map((k) => {
@@ -664,7 +684,8 @@ export function StatusPage(props: StatusPageProps) {
                           left: 0,
                           top: 0,
                           fontSize: L.bannerSize,
-                          fontWeight: 300,
+                          fontFamily: manrope.fontFamily, // carmassi: headline in Bricolage 500, was Geist 300
+                          fontWeight: 500,
                           letterSpacing: "-0.035em",
                           lineHeight: 1.18,
                           color: k === 0 ? c.muted : c.text,
@@ -676,7 +697,7 @@ export function StatusPage(props: StatusPageProps) {
                         }}
                       >
                         {k === 0
-                          ? `Checking ${components.length} services`
+                          ? checkingLabel
                           : statusLabel}
                       </div>
                     );
@@ -709,8 +730,8 @@ export function StatusPage(props: StatusPageProps) {
                   color: c.faint,
                 }}
               >
-                <span>Services</span>
-                <span style={{ marginLeft: "auto" }}>90 days ago → today</span>
+                <span>{listLabel}</span>
+                <span style={{ marginLeft: "auto" }}>{rangeLabel}</span>
               </div>
 
               {components.map((comp, r) => {
@@ -775,7 +796,7 @@ export function StatusPage(props: StatusPageProps) {
                           fontVariantNumeric: "tabular-nums",
                         }}
                       >
-                        {pct.toFixed(2)}%
+                        {comp.value ?? `${pct.toFixed(2)}%`}
                       </span>
                     </div>
                     <div
@@ -874,14 +895,15 @@ export function StatusPage(props: StatusPageProps) {
                         }}
                       >
                         <div style={{ ...mLabel, color: c.tipMuted }}>
-                          {inc?.date ?? `${DAYS - 1 - t.day} days ago`}, {year}
+                          {inc?.date ?? `${DAYS - 1 - t.day} days ago`}
+                          {year ? `, ${year}` : null}
                         </div>
                         <div
                           style={{
                             display: "flex",
                             alignItems: "center",
                             gap: 10,
-                            marginTop: 10,
+                            marginTop: 6, // carmassi: 3 lines fit the 104 px tip (was 10, last line sat on the edge)
                             fontSize: 18,
                             letterSpacing: "-0.01em",
                           }}
@@ -904,17 +926,17 @@ export function StatusPage(props: StatusPageProps) {
                               fontVariantNumeric: "tabular-nums",
                             }}
                           >
-                            {inc?.minutes ?? 10} min
+                            {inc?.meta ?? `${inc?.minutes ?? 10} min`}
                           </span>
                         </div>
                         <div
                           style={{
                             fontSize: 16,
                             color: c.tipMuted,
-                            marginTop: 8,
+                            marginTop: 6, // carmassi: was 8
                           }}
                         >
-                          Resolved · {comp?.name}
+                          {resolvedLabel} · {comp?.name}
                         </div>
                       </div>
                     );

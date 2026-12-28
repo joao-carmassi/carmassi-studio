@@ -1,7 +1,7 @@
 "use client";
 
-import { loadFont as loadMono } from "@remotion/google-fonts/GeistMono";
-import { loadFont } from "@remotion/google-fonts/Onest";
+// carmassi: brand fonts in place of @remotion/google-fonts (Onest -> Bricolage, GeistMono -> system mono).
+import { brandFont, color, font } from "@/components/sections/svc-entenda/videos/theme";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import {
   AbsoluteFill,
@@ -27,11 +27,8 @@ import {
   shotAnswersTimeline,
 } from "./timeline";
 
-const onest = loadFont("normal", {
-  weights: ["300", "400"],
-  subsets: ["latin"],
-});
-const mono = loadMono("normal", { weights: ["400"], subsets: ["latin"] });
+const onest = brandFont(font.heading)(); // carmassi
+const mono = brandFont(font.mono)(); // carmassi
 
 export interface ShotAnswersProps {
   question?: string;
@@ -63,18 +60,21 @@ export interface ShotAnswersProps {
    * Frames on the scene timeline, after `delay` and `speed`.
    */
   timing?: Timing<ShotAnswersElementId>;
+  /** carmassi: drawn in the window in place of the `src` image. */
+  children?: ReactNode;
 }
 
 const THEMES = {
+  // carmassi: dark theme in brand colours (theme.ts).
   dark: {
     preset: "europa" as GshPresetId,
-    bg: "#01040a",
-    ink: "#F3F6FA",
-    dim: "rgba(243,246,250,0.42)",
-    accent: "#A6E4FF",
-    chrome: "#0C1118",
-    chromeInk: "rgba(243,246,250,0.5)",
-    dot: "rgba(243,246,250,0.16)",
+    bg: color.graphite,
+    ink: color.paper,
+    dim: color.muted,
+    accent: color.lime,
+    chrome: color.graphite2,
+    chromeInk: color.muted,
+    dot: color.border,
     scrim:
       "linear-gradient(90deg, rgba(1,4,10,0.78) 0%, rgba(1,4,10,0.4) 38%, rgba(1,4,10,0) 62%)",
     shadow:
@@ -96,7 +96,7 @@ const THEMES = {
   },
 } as const;
 
-const WGHT = 400;
+const WGHT = 500; // carmassi: Bricolage 500 (brand subhead weight), was Onest 400
 const TRACK = -0.032;
 const PX = 200;
 const LEADING = 1.08;
@@ -112,13 +112,24 @@ const CLAMP = {
 
 type Widths = (s: string) => number;
 
+// carmassi: canvas and FontFaceSet do not resolve CSS variables, so a `var(--font-x), sans-serif` family is read
+// from :root first; a plain family name keeps the scene's own quoting.
+function cssFamily(fontFamily: string) {
+  if (!fontFamily.includes("var(")) return `"${fontFamily}"`;
+  const root = getComputedStyle(document.documentElement);
+  return fontFamily.replace(
+    /var\((--[\w-]+)\)/g,
+    (_, v: string) => root.getPropertyValue(v).trim() || "sans-serif",
+  );
+}
+
 function buildWidths(_version: number, fontFamily: string): Widths {
   const ctx = document.createElement("canvas").getContext("2d");
   const cache: Record<string, number> = {};
   return (s: string) => {
     if (cache[s] === undefined) {
       if (!ctx) return s.length * 0.52;
-      ctx.font = `${WGHT} ${PX}px "${fontFamily}"`;
+      ctx.font = `${WGHT} ${PX}px ${cssFamily(fontFamily)}`; // carmassi
       cache[s] = ctx.measureText(s).width / PX + TRACK * Array.from(s).length;
     }
     return cache[s];
@@ -137,7 +148,7 @@ function useWidths(fontFamily: string) {
     document.fonts.addEventListener("loadingdone", bump);
     Promise.all([
       onest.waitUntilDone(),
-      document.fonts.load(`${WGHT} 100px "${fontFamily}"`),
+      document.fonts.load(`${WGHT} 100px ${cssFamily(fontFamily)}`), // carmassi
     ])
       .catch(() => undefined)
       .then(() => {
@@ -218,6 +229,7 @@ export function ShotAnswers(props: ShotAnswersProps) {
     speed = 1,
     theme = "dark",
     timing,
+    children,
   } = props;
   const glide = useGlide();
   const frame = Math.max(0, useSceneFrame() - delay);
@@ -540,15 +552,22 @@ export function ShotAnswers(props: ShotAnswersProps) {
               overflow: "hidden",
             }}
           >
-            <Img
-              src={image}
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-                transform: `scale(${imgScale})`,
-              }}
-            />
+            {children ? (
+              // carmassi: custom window content, with the image's settle zoom
+              <AbsoluteFill style={{ transform: `scale(${imgScale})` }}>
+                {children}
+              </AbsoluteFill>
+            ) : (
+              <Img
+                src={image}
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  transform: `scale(${imgScale})`,
+                }}
+              />
+            )}
           </div>
         </div>
       </ScaleLayer>

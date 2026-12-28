@@ -1,7 +1,7 @@
 "use client";
 
-import { loadFont } from "@remotion/google-fonts/Geist";
-import { loadFont as loadMono } from "@remotion/google-fonts/GeistMono";
+// carmassi: brand fonts in place of @remotion/google-fonts (Geist -> Inter, Geist Mono -> system mono).
+import { brandFont, color as brand, font } from "@/components/sections/svc-entenda/videos/theme";
 import type React from "react";
 import { useId } from "react";
 import { AbsoluteFill, Easing, interpolate, spring } from "remotion";
@@ -20,6 +20,9 @@ import {
 } from "./timeline";
 
 export type { BentoVisual };
+
+const loadFont = brandFont(font.body);
+const loadMono = brandFont(font.mono);
 
 const { fontFamily: geist } = loadFont("normal", {
   weights: ["300", "400"],
@@ -47,6 +50,8 @@ export interface BentoTile {
   /** [columns, rows] the tile spans on the grid. */
   span: [number, number];
   visual?: BentoVisual;
+  /** carmassi: custom art drawn in the tile, above its text (instead of a `visual`). */
+  art?: React.ReactNode;
 }
 
 /** The default tiles from `./timeline`, typed for icons. */
@@ -86,6 +91,8 @@ export interface BentoBuildProps {
    * `delay` and `speed`.
    */
   timing?: Timing<BentoBuildElementId>;
+  /** carmassi: heading size in px at 1280x720 (default 40); the header band grows with it. */
+  headingSize?: number;
 }
 
 const ENTER = Easing.bezier(0.32, 0.72, 0, 1);
@@ -157,12 +164,13 @@ interface Palette {
 function palette(theme: "light" | "dark"): Palette {
   return theme === "dark"
     ? {
-        tile: "rgba(14,15,18,0.74)",
-        edge: "inset 0 0 0 1px rgba(255,255,255,0.08), inset 0 1px 0 rgba(255,255,255,0.06)",
+        // carmassi: brand graphite card, paper ink, muted secondary (theme.ts), was neutral greys
+        tile: brand.graphite2,
+        edge: `inset 0 0 0 1px ${brand.border}, inset 0 1px 0 rgba(255,255,255,0.06)`,
         lift: () => "",
-        text: "#F2F2F3",
-        muted: "rgba(242,242,243,0.5)",
-        faint: "rgba(242,242,243,0.34)",
+        text: brand.paper,
+        muted: brand.muted,
+        faint: withAlpha(brand.muted, 0.6),
         inset: "rgba(255,255,255,0.035)",
         hair: "rgba(255,255,255,0.08)",
         scrim: "rgba(3,4,8,0.38)",
@@ -673,6 +681,7 @@ export function BentoBuild(props: BentoBuildProps) {
     ground,
     groundParams,
     timing,
+    headingSize = 40,
   } = props;
   const glide = useGlide();
   const frame = Math.max(0, useSceneFrame() - delay) * speed;
@@ -694,7 +703,7 @@ export function BentoBuild(props: BentoBuildProps) {
 
   const padX = tall ? width * 0.07 : 150 * u;
   const headTop = tall ? height * 0.07 : 48 * u;
-  const headerH = tall ? 150 * u : 92 * u;
+  const headerH = tall ? 150 * u : (92 + (headingSize - 40) * 1.1) * u; // carmassi: grows with headingSize
   const top = headTop + headerH;
   const gap = 12 * u;
   const gridW = width - padX * 2;
@@ -779,7 +788,7 @@ export function BentoBuild(props: BentoBuildProps) {
     [0, 1],
     { ...CL, easing: ENTER },
   );
-  const headSize = tall ? 52 * u : 40 * u;
+  const headSize = tall ? 52 * u : headingSize * u; // carmassi: was 40
 
   return (
     <AbsoluteFill style={{ fontFamily, overflow: "hidden" }}>
@@ -834,7 +843,8 @@ export function BentoBuild(props: BentoBuildProps) {
               <div
                 style={{
                   fontSize: headSize,
-                  fontWeight: 300,
+                  fontFamily: font.heading, // carmassi: heading in Bricolage 800, was Geist 300
+                  fontWeight: 800,
                   letterSpacing: "-0.035em",
                   lineHeight: 1.08,
                   textWrap: "balance",
@@ -919,7 +929,7 @@ export function BentoBuild(props: BentoBuildProps) {
             const visual = tile.visual ?? "none";
             const vp: VisualProps = { pal, accent, reveal, focus: f, frame, u };
             const textW = wide && visual !== "none" ? "46%" : "100%";
-            const titleSize = (big ? 24 : 18) * u;
+            const titleSize = (big ? 30 : 21) * u; // carmassi: larger, was 24 / 18
 
             return (
               <div
@@ -961,6 +971,7 @@ export function BentoBuild(props: BentoBuildProps) {
                     <ChipsVisual {...vp} wide={wide || big} />
                   ) : null}
                   {visual === "avatars" ? <AvatarsVisual {...vp} /> : null}
+                  {tile.art ?? null /* carmassi: custom tile art */}
 
                   <div
                     style={{
@@ -978,7 +989,7 @@ export function BentoBuild(props: BentoBuildProps) {
                       transform: `translateY(${(1 - textIn) * 10 * u}px)`,
                     }}
                   >
-                    <span style={{ color: pal.text }}>
+                    <span style={{ color: pal.text, fontFamily: font.heading, fontWeight: 500 /* carmassi: Bricolage 500 */ }}>
                       {typeof tile.icon === "string" ? (
                         <Glyph
                           name={tile.icon as BentoIconName}

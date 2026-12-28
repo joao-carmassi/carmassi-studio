@@ -2,6 +2,8 @@
 
 import { useMemo } from "react";
 import { Easing } from "remotion";
+// carmassi: brand mono font and graphite/lime palette (svc-entenda theme) in place of Geist Mono and zinc greys.
+import { color as brand, font as brandFonts } from "@/components/sections/svc-entenda/videos/theme";
 import { useSceneConfig, useSceneFrame } from "@/lib/remocn/frame-rate";
 import { useGlide } from "@/lib/remocn/glide";
 import {
@@ -120,8 +122,7 @@ export const codeMorphDefaults: Required<
   speed: 1,
 };
 
-const FONT_MONO =
-  "var(--font-geist-mono, ui-monospace), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+const FONT_MONO = brandFonts.mono; // carmassi: was Geist Mono
 const REFERENCE_WIDTH = 1280;
 const REFERENCE_HEIGHT = 720;
 const MAX_WIDTH = 1152;
@@ -290,20 +291,21 @@ interface CodeMorphPalette {
 }
 
 const PALETTES: Record<CodeMorphTheme, CodeMorphPalette> = {
+  // carmassi: dark palette from the brand tokens (was zinc greys).
   dark: {
-    panel: "#111113",
-    chrome: "#0c0c0e",
-    border: "#27272a",
-    dot: "#3f3f46",
-    label: "#e4e4e7",
-    gutter: "#52525b",
-    keyword: "#a1a1aa",
-    function: "#fafafa",
-    type: "#fafafa",
-    text: "#d4d4d8",
-    punct: "#71717a",
-    comment: "#5b5b63",
-    mix: "#ffffff",
+    panel: brand.graphite2,
+    chrome: brand.graphite,
+    border: brand.border,
+    dot: brand.moss,
+    label: brand.paper,
+    gutter: brand.limeDeep,
+    keyword: brand.muted,
+    function: brand.paper,
+    type: brand.paper,
+    text: brand.paper,
+    punct: brand.muted,
+    comment: brand.muted,
+    mix: brand.paper,
     share: 80,
     band: 0.16,
   },

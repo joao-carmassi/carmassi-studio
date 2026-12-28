@@ -1,7 +1,11 @@
 "use client";
 
-import { loadFont as loadSans } from "@remotion/google-fonts/InstrumentSans";
-import { loadFont as loadSerif } from "@remotion/google-fonts/InstrumentSerif";
+// carmassi: brand fonts in place of Instrument Sans/Serif from Google Fonts.
+import {
+  brandFont,
+  color as brand,
+  font as brandFonts,
+} from "@/components/sections/svc-entenda/videos/theme";
 import type React from "react";
 import { AbsoluteFill, Easing, interpolate, spring } from "remotion";
 import { useSceneConfig, useSceneFrame } from "@/lib/remocn/frame-rate";
@@ -19,6 +23,8 @@ import {
   calendarBookingTimeline,
 } from "./timeline";
 
+const loadSans = brandFont(brandFonts.body);
+const loadSerif = brandFont(brandFonts.heading);
 const sans = loadSans("normal", { weights: ["400"], subsets: ["latin"] });
 const serif = loadSerif("normal", { weights: ["400"], subsets: ["latin"] });
 
@@ -55,6 +61,13 @@ export interface CalendarBookingProps {
   pick?: string;
   /** Day of the month the cursor picks. */
   day?: number;
+  /** carmassi: short weekday names, Sunday first; English by default. */
+  weekdays?: string[];
+  /**
+   * carmassi: draws the success view's content in place of the default one;
+   * `frame` counts from the success element's start.
+   */
+  success?: (info: { frame: number; weekday: number }) => React.ReactNode;
   /** Label of the button the picked slot splits into. */
   confirmLabel?: string;
   /** Line next to the check once the booking lands. */
@@ -163,15 +176,16 @@ const PALETTES = {
       "0 0 0 1px rgba(24,24,27,0.06), 0 2px 4px rgba(24,24,27,0.04), 0 36px 80px -24px rgba(20,24,60,0.32)",
     ghost: "0 0 0 1px rgba(24,24,27,0.1), 0 1px 2px rgba(24,24,27,0.05)",
   },
+  // carmassi: dark palette from the brand tokens.
   dark: {
-    card: "#141518",
-    text: "#EDEDEF",
-    muted: "#8E9097",
-    faint: "#4E5057",
-    line: "rgba(255,255,255,0.07)",
-    tint: "rgba(255,255,255,0.05)",
-    ink: "#EDEDEF",
-    inkText: "#141518",
+    card: brand.graphite2,
+    text: brand.paper,
+    muted: brand.muted,
+    faint: "rgba(241,245,234,0.28)",
+    line: brand.border,
+    tint: "rgba(241,245,234,0.05)",
+    ink: brand.paper,
+    inkText: brand.graphite,
     shadow:
       "0 0 0 1px rgba(255,255,255,0.09), inset 0 1px 0 rgba(255,255,255,0.06), 0 40px 90px -24px rgba(0,0,0,0.75)",
     ghost: "0 0 0 1px rgba(255,255,255,0.1)",
@@ -288,7 +302,7 @@ function Cursor({
       <path
         d="M2 2 L2 19.5 L6.6 15.4 L9.8 22.4 L12.9 21 L9.8 14.2 L16 14.2 Z"
         fill="#FFFFFF"
-        stroke="#111114"
+        stroke={brand.graphite} // carmassi: brand ink
         strokeWidth={1.2}
         strokeLinejoin="round"
       />
@@ -375,6 +389,8 @@ export function CalendarBooking(props: CalendarBookingProps) {
     slots = DEFAULT_SLOTS,
     pick,
     day = 18,
+    weekdays = WEEKDAYS,
+    success,
     confirmLabel = "Confirm",
     sentLabel = "Invite sent to your inbox",
     bookedLabel = "You’re booked with",
@@ -675,7 +691,7 @@ export function CalendarBooking(props: CalendarBookingProps) {
                     <Icon name="right" color={c.text} size={20} />
                   </div>
                 </div>
-                {WEEKDAYS.map((w, i) => (
+                {weekdays.map((w, i) => (
                   <div
                     key={w}
                     style={{
@@ -783,7 +799,7 @@ export function CalendarBooking(props: CalendarBookingProps) {
                     ),
                   }}
                 >
-                  {WEEKDAY_LONG[wd].slice(0, 3)}&nbsp;
+                  {weekdays[wd]}&nbsp;
                   <span style={{ color: c.muted }}>{day}</span>
                 </div>
                 {shown.map((s, i) => {
@@ -837,7 +853,7 @@ export function CalendarBooking(props: CalendarBookingProps) {
                             left: pos.x + timeW + 8,
                             width: Math.max(0, G.slotW - timeW - 8),
                             background: accent,
-                            color: "#FFFFFF",
+                            color: c.inkText, // carmassi: dark text on the lime button
                             opacity: clamp01(sv * 2),
                             boxShadow: "inset 0 1px 0 rgba(255,255,255,0.16)",
                             transform: `scale(${1 - 0.04 * pressOf(confirmEl)})${glide(confirmPressing)}`,
@@ -867,6 +883,7 @@ export function CalendarBooking(props: CalendarBookingProps) {
                   sentLabel={sentLabel}
                   bookedLabel={bookedLabel}
                   when={`${WEEKDAY_LONG[wd]}, ${event.month} ${day}`}
+                  custom={success?.({ frame: frame - successEl.start, weekday: wd })}
                   time={`${pickLabel}${end ? ` – ${end}` : ""}`}
                 />
               ) : null}
@@ -942,6 +959,7 @@ function HostPanel({
         style={{
           marginTop: tall ? 16 : 22,
           fontFamily: serif.fontFamily,
+          fontWeight: 500, // carmassi: Bricolage 500 (loaded weight)
           fontSize: tall ? 38 : 40,
           lineHeight: 1.05,
           letterSpacing: "-0.01em",
@@ -1010,6 +1028,7 @@ function SuccessView({
   bookedLabel,
   when,
   time,
+  custom,
 }: {
   /** Frames since the success view began. */
   frame: number;
@@ -1030,6 +1049,7 @@ function SuccessView({
   bookedLabel: string;
   when: string;
   time: string;
+  custom?: React.ReactNode;
 }) {
   const disc = spring({
     frame: frame - el.beat("discAt"),
@@ -1081,6 +1101,8 @@ function SuccessView({
         opacity,
       }}
     >
+      {custom ?? (
+        <>
       <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
         <div
           style={{
@@ -1117,6 +1139,7 @@ function SuccessView({
           ...item(1),
           marginTop: 26,
           fontFamily: serif.fontFamily,
+          fontWeight: 500, // carmassi: Bricolage 500 (loaded weight)
           fontSize: 46,
           lineHeight: 1.05,
           letterSpacing: "-0.01em",
@@ -1152,6 +1175,8 @@ function SuccessView({
           </div>
         ))}
       </div>
+        </>
+      )}
     </div>
   );
 }

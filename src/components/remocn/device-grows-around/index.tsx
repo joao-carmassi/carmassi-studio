@@ -1,6 +1,11 @@
 "use client";
 
-import { loadFont as loadSora } from "@remotion/google-fonts/Sora";
+// carmassi: brand font (Inter) in place of @remotion/google-fonts/Sora; dark palette from the brand theme.
+import {
+  brandFont,
+  color as brand,
+  font,
+} from "@/components/sections/svc-entenda/videos/theme";
 import type { CSSProperties, ReactNode } from "react";
 import {
   AbsoluteFill,
@@ -24,7 +29,7 @@ import {
   SCENE_END,
 } from "./timeline";
 
-const sora = loadSora("normal", {
+const sora = brandFont(font.body)("normal", {
   weights: ["300", "400"],
   subsets: ["latin"],
 });
@@ -62,7 +67,9 @@ const midway = (p: number) => p > 5e-4 && p < 1 - 5e-4;
 const stirs = (at: (f: number) => number, f: number) =>
   Math.abs(at(f + 1) - at(f)) > 1e-5 || Math.abs(at(f) - at(f - 1)) > 1e-5;
 
-const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
+// carmassi: number format follows the `locale` prop.
+const fmt = (n: number, locale = "en-US") =>
+  Math.round(n).toLocaleString(locale);
 
 function chartPoints(n: number) {
   const pts: number[] = [];
@@ -152,6 +159,18 @@ export interface DeviceGrowsAroundProps {
   liveLabel?: string;
   /** Heading above the source bars. */
   listTitle?: string;
+  // carmassi: props for the strings the scene hard-coded in English.
+  /** Range tabs above the card; `activeTab` is the highlighted one. */
+  tabs?: string[];
+  activeTab?: string;
+  /** Rows under `listTitle`: label and share (0-1). */
+  sources?: (readonly [string, number])[];
+  /** Line under the card's counter: muted, ink and faint parts. */
+  caption?: [string, string, string];
+  /** Two label/value pairs at the bottom of the card. */
+  stats?: [[string, string], [string, string]];
+  /** Locale for the numbers. */
+  locale?: string;
   /** Replaces the remocn mark in the avatar. */
   logo?: ReactNode;
   /** Text color; overrides the theme ink. */
@@ -207,6 +226,16 @@ export function DeviceGrowsAround(props: DeviceGrowsAroundProps) {
     unit = "views",
     liveLabel = "Live",
     listTitle = "Top sources",
+    tabs = ["1H", "1D", "1W", "1M", "1Y", "All"],
+    activeTab = "1W",
+    sources = [
+      ["Social", 0.41],
+      ["Direct", 0.27],
+      ["Search", 0.18],
+    ],
+    caption = ["Plays", "all time", "(since launch)"],
+    stats,
+    locale = "en-US",
     logo,
     ink: inkProp,
     background,
@@ -250,18 +279,18 @@ export function DeviceGrowsAround(props: DeviceGrowsAroundProps) {
   const stageH = portrait ? 1920 : 720;
   const sc = width / stageW;
 
-  const stage = background ?? (dark ? "#030407" : "#eeede9");
-  const ink = inkProp ?? (dark ? "#f2f3f8" : "#12141b");
-  const soft = dark ? "rgba(232,236,252,0.56)" : "rgba(18,20,27,0.52)";
-  const faint = dark ? "rgba(232,236,252,0.32)" : "rgba(18,20,27,0.3)";
-  const green = dark ? "#41e08d" : "#0e9a52";
-  const hair = dark ? "rgba(255,255,255,0.1)" : "rgba(18,20,27,0.08)";
-  const screenBase = dark ? "#06070c" : "#ffffff";
-  const bezel = dark ? "#0b0c11" : "#fbfbfc";
-  const btnBg = dark ? "rgba(255,255,255,0.07)" : "rgba(18,20,27,0.05)";
-  const cardBg = dark ? "rgba(8,10,28,0.46)" : "rgba(255,255,255,0.78)";
+  const stage = background ?? (dark ? brand.graphite : "#eeede9"); // carmassi: brand dark palette
+  const ink = inkProp ?? (dark ? brand.paper : "#12141b");
+  const soft = dark ? brand.muted : "rgba(18,20,27,0.52)";
+  const faint = dark ? "rgba(241,245,234,0.32)" : "rgba(18,20,27,0.3)";
+  const green = dark ? brand.lime : "#0e9a52";
+  const hair = dark ? brand.border : "rgba(18,20,27,0.08)";
+  const screenBase = dark ? brand.graphite : "#ffffff";
+  const bezel = dark ? brand.graphite2 : "#fbfbfc";
+  const btnBg = dark ? "rgba(241,245,234,0.07)" : "rgba(18,20,27,0.05)";
+  const cardBg = dark ? brand.graphite2 : "rgba(255,255,255,0.78)";
   const cardShadow = dark
-    ? "0 0 0 1px rgba(255,255,255,0.09), inset 0 1px 0 rgba(255,255,255,0.07), 0 8px 24px rgba(0,0,10,0.3)"
+    ? "0 0 0 1px rgba(255,255,255,0.09), inset 0 1px 0 rgba(255,255,255,0.07), 0 8px 24px rgba(0,0,0,0.3)"
     : "0 0 0 1px rgba(18,20,40,0.06), 0 2px 6px rgba(30,40,90,0.05), 0 12px 28px rgba(30,40,90,0.08)";
 
   const nameChars = Array.from(name);
@@ -302,8 +331,8 @@ export function DeviceGrowsAround(props: DeviceGrowsAroundProps) {
         s0: 1.62,
         f0: [PW / 2, 0],
         a0: [cx, 40],
-        s1: 3.2,
-        f1: [PW / 2, 545],
+        s1: 1.8, // carmassi: frame the card and the list (the plan's posts), was 3.2 on the card alone
+        f1: [PW / 2, 672],
         a1: [cx, 360],
       };
 
@@ -394,12 +423,6 @@ export function DeviceGrowsAround(props: DeviceGrowsAroundProps) {
   const head =
     pts[Math.min(pts.length - 1, Math.floor(chartIn * (pts.length - 1)))];
 
-  const tabs = ["1H", "1D", "1W", "1M", "1Y", "All"];
-  const sources = [
-    ["Social", 0.41],
-    ["Direct", 0.27],
-    ["Search", 0.18],
-  ] as const;
 
   const resolvedGround: GshPresetId | undefined = ground;
   const resolvedParams: Partial<GradientParams> | undefined =
@@ -628,30 +651,7 @@ export function DeviceGrowsAround(props: DeviceGrowsAroundProps) {
                 >
                   <Icon d="M15 5l-7 7 7 7" size={24} color={soft} sw={1.8} />
                 </div>
-                {[
-                  "M12 7v5l3 2M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4 4v3.5h3.5",
-                  "M12 4v11M8 8l4-4 4 4M6 12v6.5h12V12",
-                ].map((d, k) => (
-                  <div
-                    key={`btn${k.toString()}`}
-                    style={{
-                      position: "absolute",
-                      left: 322 + k * 42,
-                      top: LY - 17,
-                      width: 34,
-                      height: 34,
-                      borderRadius: 17,
-                      background: btnBg,
-                      boxShadow: `inset 0 0 0 1px ${hair}`,
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      transform: `scale(${Math.max(0, spring({ frame: frame - iconsEl.start - iconsEl.beat("btnAt") - k * iconsEl.beat("btnStep"), fps, config: CHIP }))})`,
-                    }}
-                  >
-                    <Icon d={d} size={17} color={ink} />
-                  </div>
-                ))}
+                {/* carmassi: no history/share buttons; the badge and the subtitle ran under them */}
 
                 <div
                   style={{
@@ -661,7 +661,7 @@ export function DeviceGrowsAround(props: DeviceGrowsAroundProps) {
                     width: 54,
                     height: 54,
                     borderRadius: 27,
-                    background: dark ? "#181a23" : "#12141b",
+                    background: dark ? brand.moss : "#12141b", // carmassi: was #181a23
                     boxShadow: dark
                       ? "inset 0 0 0 1px rgba(255,255,255,0.12), inset 0 1px 0 rgba(255,255,255,0.1)"
                       : "0 2px 6px rgba(18,20,40,0.18)",
@@ -740,9 +740,9 @@ export function DeviceGrowsAround(props: DeviceGrowsAroundProps) {
                         lineHeight: "20px",
                         padding: "0 7px",
                         borderRadius: 6,
-                        color: dark ? "#aab8ff" : accent,
+                        color: dark ? brand.lime : accent, // carmassi: lime badge, was blue
                         background: dark
-                          ? "rgba(90,115,255,0.2)"
+                          ? "rgba(140,179,29,0.18)"
                           : "rgba(59,91,253,0.1)",
                         opacity: Math.min(1, Math.max(0, badgeIn)),
                         transform: `scale(${Math.max(0, badgeIn)})${glide(stirs(badgeSpring, frame))}`,
@@ -762,7 +762,7 @@ export function DeviceGrowsAround(props: DeviceGrowsAroundProps) {
                     alignItems: "center",
                     whiteSpace: "pre",
                     fontSize: 16,
-                    fontWeight: 300,
+                    fontWeight: 400, // carmassi: Inter 400 (300 not loaded)
                     color: soft,
                   }}
                 >
@@ -812,10 +812,11 @@ export function DeviceGrowsAround(props: DeviceGrowsAroundProps) {
                       lineHeight: "64px",
                       letterSpacing: "-0.035em",
                       color: ink,
-                      fontWeight: 300,
+                      fontFamily: font.heading, // carmassi: brand display
+                      fontWeight: 500, // carmassi: Bricolage 500, was 300
                     }}
                   >
-                    {fmt(metric)}
+                    {fmt(metric, locale)}
                     <span
                       style={{
                         fontSize: 20,
@@ -917,7 +918,7 @@ export function DeviceGrowsAround(props: DeviceGrowsAroundProps) {
                       tabsEl.start + k * tabsEl.beat("step"),
                       tabsEl.beat("tab"),
                     );
-                    const active = tb === "1W";
+                    const active = tb === activeTab;
                     return (
                       <div
                         key={tb}
@@ -971,7 +972,7 @@ export function DeviceGrowsAround(props: DeviceGrowsAroundProps) {
                       fontSize: 12,
                       color: green,
                       background: dark
-                        ? "rgba(65,224,141,0.14)"
+                        ? "rgba(140,179,29,0.16)" // carmassi: lime, was green
                         : "rgba(14,154,82,0.1)",
                     }}
                   >
@@ -1000,13 +1001,15 @@ export function DeviceGrowsAround(props: DeviceGrowsAroundProps) {
                     <div
                       style={{
                         fontSize: 34,
+                        fontFamily: font.heading, // carmassi: Bricolage 800 for the payoff number
+                        fontWeight: 800,
                         letterSpacing: "-0.035em",
                         color: ink,
                         transform: `scale(${tick})${glide(ticking)}`,
                         transformOrigin: "left center",
                       }}
                     >
-                      {fmt(mix(total * 0.962, total, count))}
+                      {fmt(mix(total * 0.962, total, count), locale)}
                     </div>
                     <div
                       style={{
@@ -1017,7 +1020,7 @@ export function DeviceGrowsAround(props: DeviceGrowsAroundProps) {
                         transformOrigin: "right center",
                       }}
                     >
-                      +{fmt(mix(gain * 0.88, gain, count))}
+                      +{fmt(mix(gain * 0.88, gain, count), locale)}
                     </div>
                   </div>
                   <div
@@ -1025,17 +1028,17 @@ export function DeviceGrowsAround(props: DeviceGrowsAroundProps) {
                       position: "absolute",
                       left: 16,
                       right: 16,
-                      top: 92,
+                      top: 90,
                       display: "flex",
                       gap: 8,
-                      fontSize: 13,
+                      fontSize: 18, // carmassi: was 13; the push makes this the headline
                       color: soft,
                       whiteSpace: "nowrap",
                     }}
                   >
-                    <span>Plays</span>
-                    <span style={{ color: ink }}>all time</span>
-                    <span style={{ color: faint }}>(since launch)</span>
+                    <span>{caption[0]}</span>
+                    <span style={{ color: ink }}>{caption[1]}</span>
+                    <span style={{ color: faint }}>{caption[2]}</span>
                   </div>
                   <div
                     style={{
@@ -1059,14 +1062,17 @@ export function DeviceGrowsAround(props: DeviceGrowsAroundProps) {
                       color: soft,
                     }}
                   >
+                    {/* carmassi: `stats` replaces the hard-coded Completion / Shares */}
                     <span>
-                      Completion{" "}
-                      <span style={{ color: ink, marginLeft: 6 }}>71%</span>
+                      {stats ? stats[0][0] : "Completion"}{" "}
+                      <span style={{ color: ink, marginLeft: 6 }}>
+                        {stats ? stats[0][1] : "71%"}
+                      </span>
                     </span>
                     <span>
-                      Shares{" "}
+                      {stats ? stats[1][0] : "Shares"}{" "}
                       <span style={{ color: ink, marginLeft: 6 }}>
-                        {fmt(mix(9120, 9412, count))}
+                        {stats ? stats[1][1] : fmt(mix(9120, 9412, count), locale)}
                       </span>
                     </span>
                   </div>

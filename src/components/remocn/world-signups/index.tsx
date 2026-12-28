@@ -1,6 +1,7 @@
 "use client";
 
-import { loadFont } from "@remotion/google-fonts/HankenGrotesk";
+// carmassi: brand fonts and colours in place of @remotion/google-fonts (Hanken Grotesk -> Inter) and the scene's own palette.
+import { brandFont, color as brand, font } from "@/components/sections/svc-entenda/videos/theme";
 import type React from "react";
 import { AbsoluteFill, Easing, interpolate, spring } from "remotion";
 import { useSceneConfig, useSceneFrame } from "@/lib/remocn/frame-rate";
@@ -16,7 +17,7 @@ import {
   worldSignupsTimeline,
 } from "./timeline";
 
-const { fontFamily: hanken } = loadFont("normal", {
+const { fontFamily: hanken } = brandFont(font.body)("normal", {
   weights: ["300", "400"],
   subsets: ["latin"],
 });
@@ -27,7 +28,7 @@ export interface Signup {
   country: string;
   lon: number;
   lat: number;
-  plan?: "Free" | "Pro" | "Team";
+  plan?: string; // carmassi: any short tag (a place's name), was "Free" | "Pro" | "Team"
   at: number;
 }
 
@@ -171,21 +172,22 @@ interface Pal {
 function palette(theme: "light" | "dark"): Pal {
   return theme === "dark"
     ? {
-        win: "#0D0E11",
-        chip: "#1A1B1F",
+        // carmassi: dark palette from the brand (theme.ts): graphite cards, paper ink, lime live mark
+        win: brand.graphite2,
+        chip: brand.graphite,
         line: "rgba(255,255,255,0.07)",
-        text: "#EEEEF0",
-        muted: "rgba(238,238,240,0.58)",
-        faint: "rgba(238,238,240,0.38)",
+        text: brand.paper,
+        muted: brand.muted,
+        faint: "rgba(241,245,234,0.38)",
         dot: "rgba(255,255,255,0.3)",
-        green: "#62D893",
+        green: brand.lime,
         scrim: "rgba(3,4,10,0.25)",
         winShadow:
           "0 0 0 1px rgba(255,255,255,0.09), inset 0 1px 0 rgba(255,255,255,0.05), 0 40px 90px -24px rgba(0,0,0,0.75), 0 10px 28px rgba(0,0,0,0.35)",
         chipShadow:
           "0 0 0 1px rgba(255,255,255,0.12), 0 10px 24px -6px rgba(0,0,0,0.6)",
-        stageText: "#F2F2F4",
-        stageMuted: "rgba(242,242,244,0.62)",
+        stageText: brand.paper,
+        stageMuted: brand.muted,
         dark: true,
       }
     : {
@@ -224,7 +226,8 @@ function lighten(color: string, t: number) {
   return `#${ch((n >> 16) & 255)}${ch((n >> 8) & 255)}${ch(n & 255)}`;
 }
 
-const AVATAR_TONES = ["#B9806C", "#6F8DB8", "#8E7DB3", "#6E9C84", "#B59866"];
+// carmassi: brand tones only (the stock set had a violet)
+const AVATAR_TONES = [brand.moss, brand.limeDeep];
 function Avatar({ name, size }: { name: string; size: number }) {
   const idx =
     [...name].reduce((s, ch) => s + ch.charCodeAt(0), 0) % AVATAR_TONES.length;
@@ -235,7 +238,7 @@ function Avatar({ name, size }: { name: string; size: number }) {
         height: size,
         borderRadius: 999,
         background: AVATAR_TONES[idx],
-        color: "rgba(255,255,255,0.95)",
+        color: brand.paper, // carmassi: paper ink
         fontSize: size * 0.4,
         display: "flex",
         alignItems: "center",
@@ -956,6 +959,8 @@ export function WorldSignups(props: WorldSignupsProps) {
                               color: pal.muted,
                               marginTop: 1,
                               whiteSpace: "nowrap",
+                              overflow: "hidden", // carmassi: a long city ellipsizes instead of running under the tag
+                              textOverflow: "ellipsis",
                             }}
                           >
                             {e.city}, {e.country}
@@ -964,11 +969,12 @@ export function WorldSignups(props: WorldSignupsProps) {
                         <span
                           style={{
                             fontSize: 16,
-                            color:
-                              e.plan && e.plan !== "Free" ? accent : pal.faint,
+                            flexShrink: 0,
+                            whiteSpace: "nowrap",
+                            color: accent, // carmassi: the tag is a place, always in the accent
                           }}
                         >
-                          {e.plan ?? "Free"}
+                          {e.plan}
                         </span>
                       </div>
                     </div>

@@ -1,9 +1,9 @@
 "use client";
 
-import { loadFont } from "@remotion/google-fonts/IBMPlexMono";
-import { loadFont as loadManrope } from "@remotion/google-fonts/Manrope";
+// carmassi: brand fonts in place of @remotion/google-fonts (IBM Plex Mono -> system mono, Manrope -> Inter).
+import { brandFont, color, font } from "@/components/sections/svc-entenda/videos/theme";
 import type React from "react";
-import { useId } from "react";
+import { useId, useMemo } from "react";
 import { AbsoluteFill, Easing, Img, interpolate } from "remotion";
 import { useSceneConfig, useSceneFrame } from "@/lib/remocn/frame-rate";
 import { useGlide } from "@/lib/remocn/glide";
@@ -13,6 +13,8 @@ import {
   wireframeToFinalTimeline,
 } from "./timeline";
 
+const loadFont = brandFont(font.mono);
+const loadManrope = brandFont(font.body);
 const { fontFamily: mono } = loadFont("normal", {
   weights: ["400", "500"],
   subsets: ["latin"],
@@ -31,7 +33,8 @@ const R_ASPECT = 124.06 / 134.26;
  * gradients.sh "pixel-glass" palette: bg #f4f3f1, [#7a3cff, #ff4fb8, #3d6bff].
  * It fills the chart series and blooms softly behind the finished screen.
  */
-const GLASS = ["#3d6bff", "#7a3cff", "#ff4fb8"] as const;
+// carmassi: brand bloom (moss -> lime) in place of blue/violet/pink.
+const GLASS = [color.moss, color.lime, color.limeDeep] as const;
 
 export interface WireframeToFinalProps {
   /** Final screenshot. Without it a built-in abstract product pane is used. */
@@ -64,6 +67,10 @@ export interface WireframeToFinalProps {
    * timeline, after `delay` and `speed`.
    */
   timing?: Timing<WireframeToFinalElementId>;
+  /** carmassi: custom blueprint geometry (1600 x 1000 units); the built-in dashboard by default. */
+  elements?: WireframeElement[];
+  /** carmassi: final screen as React content laid out in 1600 x 1000 units, in place of `src`. */
+  children?: React.ReactNode;
 }
 
 /* ------------------------------------------------------------------ */
@@ -81,6 +88,8 @@ type Tone =
   | "sel"
   | "accent"
   | "accentSoft";
+
+export type WireframeElement = El;
 
 type El =
   | {
@@ -271,19 +280,20 @@ const PALETTE = {
     hair: "rgba(20,20,24,0.09)",
     logo: "#141418",
   },
+  // carmassi: dark stage in the brand graphite tones (was neutral zinc).
   dark: {
-    stage: "#0A0A0B",
+    stage: color.graphite,
     grid: "rgba(255,255,255,0.035)",
     gridMajor: "rgba(255,255,255,0.065)",
     ink: "rgba(255,255,255,0.5)",
-    pane: "#18181B",
-    side: "#151517",
-    card: "#1E1E22",
+    pane: color.graphite,
+    side: color.graphite2,
+    card: color.graphite2,
     block: "rgba(255,255,255,0.075)",
     strong: "rgba(255,255,255,0.2)",
     sel: "rgba(255,255,255,0.06)",
     hair: "rgba(255,255,255,0.09)",
-    logo: "#F3F2EF",
+    logo: color.paper,
   },
 };
 
@@ -337,8 +347,8 @@ function diag(e: El) {
   return (cx / VW + cy / VH) / 2;
 }
 
-function choreograph(): Drawn[] {
-  return dashboard().map((e) => {
+function choreograph(els: El[]): Drawn[] {
+  return els.map((e) => {
     const at = diag(e);
     const long =
       e.t === "l" && Math.abs(e.x2 - e.x) + Math.abs(e.y2 - e.y) > 600;
@@ -349,7 +359,7 @@ function choreograph(): Drawn[] {
   });
 }
 
-const ELS = choreograph();
+const DASHBOARD = choreograph(dashboard());
 
 /** The foreground at `scale`, around the frame's center; nothing extra at 1. */
 function ScaleLayer({
@@ -382,7 +392,15 @@ export function WireframeToFinal(props: WireframeToFinalProps) {
     captions = ["Idea", "Product"],
     measurements = ["1440", "900", "288"],
     timing,
+    elements,
+    children,
   } = props;
+  // carmassi: geometry from props; custom final content counts as a screenshot.
+  const ELS = useMemo(
+    () => (elements ? choreograph(elements) : DASHBOARD),
+    [elements],
+  );
+  const shot = Boolean(src || children);
   const glide = useGlide();
   const frame = Math.max(0, useSceneFrame() - delay) * speed;
   const { width, height, durationInFrames } = useSceneConfig();
@@ -616,6 +634,18 @@ export function WireframeToFinal(props: WireframeToFinalProps) {
                 src={src}
                 style={{ width: "100%", height: "100%", objectFit: "cover" }}
               />
+            ) : children ? (
+              <div
+                style={{
+                  position: "absolute",
+                  width: VW,
+                  height: VH,
+                  transform: `scale(${s})`,
+                  transformOrigin: "0 0",
+                }}
+              >
+                {children}
+              </div>
             ) : null}
           </div>
           <svg
@@ -643,7 +673,7 @@ export function WireframeToFinal(props: WireframeToFinalProps) {
             </defs>
 
             {/* final fills, region by region */}
-            {src ? null : (
+            {shot ? null : (
               <g clipPath={`url(#${clipId})`}>
                 {ELS.map((e, i) => {
                   const op = filled(e.at);
@@ -770,6 +800,7 @@ export function WireframeToFinal(props: WireframeToFinalProps) {
                 if (e.t === "l")
                   return (
                     <line
+                      key={key} // carmassi: was missing
                       {...common}
                       x1={e.x * s}
                       y1={e.y * s}
@@ -813,6 +844,7 @@ export function WireframeToFinal(props: WireframeToFinalProps) {
                 if (e.t === "p")
                   return (
                     <path
+                      key={key} // carmassi: was missing
                       {...common}
                       d={smooth(
                         e.pts.map(

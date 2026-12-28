@@ -1,6 +1,8 @@
 "use client";
 
-import { loadFont } from "@remotion/google-fonts/Onest";
+// carmassi: brand fonts in place of @remotion/google-fonts (Onest -> Inter, headline -> Bricolage 500) and
+// brand colours on the dark sheet; every hard-coded English string is a prop (`text`, `mapNames`, `profile`).
+import { brandFont, color, font } from "@/components/sections/svc-entenda/videos/theme";
 import {
   getLength,
   getPointAtLength,
@@ -17,10 +19,34 @@ import type { GshPresetId } from "@/lib/remocn/gsh/presets";
 import { type Timing, useTimeline } from "@/lib/remocn/timeline";
 import { type RideTrackingElementId, rideTrackingTimeline } from "./timeline";
 
-const onest = loadFont("normal", {
-  weights: ["300", "400"],
-  subsets: ["latin"],
-});
+const onest = brandFont(font.body)(); // carmassi: was loadFont("normal", { weights: ["300", "400"] })
+const heading = brandFont(font.heading)(); // carmassi: headline family
+
+/** carmassi: the strings the scene drew in English. */
+export interface RideTrackingText {
+  /** Caption beside the phone before the arrival; `{pickup}` is replaced. */
+  caption: string;
+  /** Caption beside the phone after the arrival. */
+  arrivedCaption: string;
+  /** Sheet title on the way; `{name}` is the driver's name. */
+  onTheWay: string;
+  /** Sheet subtitle on the way; `{pickup}` is replaced. */
+  arriving: string;
+  /** Sheet subtitle once arrived; `{name}` is the driver's name. */
+  arrivedSub: string;
+  /** Pin pill once arrived. */
+  pinArrived: string;
+  /** Unit under the ETA count. */
+  min: string;
+}
+
+/** carmassi: map names (streets cycle over the street labels; pois in order). */
+export interface RideMapNames {
+  streets: string[];
+  pois: string[];
+  park: string;
+  river: string;
+}
 
 export interface RideDriver {
   name: string;
@@ -64,7 +90,23 @@ export interface RideTrackingProps {
    * timeline, after `delay` and `speed`.
    */
   timing?: Timing<RideTrackingElementId>;
+  /** carmassi: on-screen strings (English by default). */
+  text?: Partial<RideTrackingText>;
+  /** carmassi: map street, place, park and river names. */
+  mapNames?: RideMapNames;
+  /** carmassi: replaces the driver row and the action row of the sheet. */
+  profile?: React.ReactNode;
 }
+
+const DEFAULT_TEXT: RideTrackingText = {
+  caption: "Pickup at {pickup}",
+  arrivedCaption: "",
+  onTheWay: "{name} is on the way",
+  arriving: "Arriving at {pickup}",
+  arrivedSub: "Meet {name} at the pin",
+  pinArrived: "Driver is here",
+  min: "min",
+};
 
 const DEFAULT_DRIVER: RideDriver = {
   name: "Leo",
@@ -181,23 +223,23 @@ const DARK: typeof LIGHT = {
   roadEdge: "#25292f",
   major: "#3b414b",
   majorEdge: "#2a2e35",
-  park: "#1c3324",
+  park: color.moss, // carmassi: brand moss, was #1c3324
   parkPath: "#23402c",
-  water: "#132c44",
+  water: color.graphite, // carmassi: river as a dark graphite channel, was blue #132c44 (off-brand)
   label: "#8f96a1",
   route: "#ffffff",
   casing: "#0b0c0e",
   carBody: "#f4f4f5",
   carShade: "#a1a5ad",
   glass: "#1d2026",
-  sheet: "#161719",
-  text: "#f4f4f5",
-  muted: "#9a9ea6",
+  sheet: color.graphite2, // carmassi: brand card/ink/muted, was #161719 / #f4f4f5 / #9a9ea6
+  text: color.paper,
+  muted: color.muted,
   chip: "#232427",
   line: "#2a2b2f",
   status: "#ffffff",
-  copy: "#f4f4f6",
-  copyMuted: "rgba(244,244,246,0.5)",
+  copy: color.paper, // carmassi: was #f4f4f6
+  copyMuted: color.muted, // carmassi: brand secondary text, was rgba(244,244,246,0.5)
   scrim: "rgba(2,3,8,0.3)",
   frame:
     "linear-gradient(155deg,#55565c 0%,#2a2b2f 30%,#3d3e43 62%,#1f2023 100%)",
@@ -306,7 +348,7 @@ function blockBuildings(
 }
 
 /** Static vector map: blocks, park, river, roads, labels and POIs. */
-function MapArt({ c }: { c: Palette }) {
+function MapArt({ c, names }: { c: Palette; names?: RideMapNames }) {
   const blocks: React.ReactNode[] = [];
   for (let i = 0; i < AVES.length - 1; i++) {
     for (let j = 0; j < STREETS.length - 1; j++) {
@@ -414,21 +456,20 @@ function MapArt({ c }: { c: Palette }) {
         fontWeight={400}
         fill={c.label}
       >
-        Quarry Park
+        {names?.park ?? "Quarry Park"}
       </text>
       <text
         x={120}
         y={330}
         textAnchor="middle"
         fontSize={10}
-        fontStyle="italic"
         fontWeight={400}
         fill={c.label}
         opacity={0.8}
       >
-        Fern River
+        {names?.river ?? "Fern River"}
       </text>
-      {LABELS.map((l) => (
+      {LABELS.map((l, n) => (
         <text
           key={`${l.text}${l.x}${l.y}`}
           x={l.x}
@@ -440,10 +481,10 @@ function MapArt({ c }: { c: Palette }) {
           fontWeight={400}
           fill={c.label}
         >
-          {l.text}
+          {names ? names.streets[n % names.streets.length] : l.text}
         </text>
       ))}
-      {POIS.map((p) => (
+      {POIS.map((p, n) => (
         <g key={p.name} transform={`translate(${p.x} ${p.y})`}>
           <circle r={8.5} fill={c.poi} stroke={c.ground} strokeWidth={1.5} />
           <g transform="translate(-5.5 -5.5) scale(0.46)">
@@ -467,7 +508,7 @@ function MapArt({ c }: { c: Palette }) {
             strokeWidth={3}
             paintOrder="stroke"
           >
-            {p.name}
+            {names?.pois[n] ?? p.name}
           </text>
         </g>
       ))}
@@ -758,7 +799,12 @@ export function RideTracking(props: RideTrackingProps) {
     ground,
     groundParams,
     timing,
+    mapNames,
+    profile,
   } = props;
+  const tx = { ...DEFAULT_TEXT, ...props.text }; // carmassi
+  const fill = (t: string) =>
+    t.replace("{pickup}", pickup).replace("{name}", driver.name);
   const glide = useGlide();
   const frame = Math.max(0, useSceneFrame() - delay);
   const { fps, width, height, durationInFrames } = useSceneConfig();
@@ -972,7 +1018,8 @@ export function RideTracking(props: RideTrackingProps) {
               width: tall ? W - 112 : 470,
               height: tall ? 140 : 160,
               fontSize: tall ? 62 : 70,
-              fontWeight: 300,
+              fontFamily: heading.fontFamily, // carmassi: Bricolage 500, was the body face at 300
+              fontWeight: 500,
               lineHeight: 1.04,
               letterSpacing: "-0.035em",
               color: fg,
@@ -995,8 +1042,8 @@ export function RideTracking(props: RideTrackingProps) {
             }}
           >
             {arrived
-              ? `${driver.name} · ${driver.plate}`
-              : `Pickup at ${pickup}`}
+              ? tx.arrivedCaption || `${driver.name} · ${driver.plate}`
+              : fill(tx.caption)}
           </div>
           <div
             style={{
@@ -1048,7 +1095,7 @@ export function RideTracking(props: RideTrackingProps) {
                 <g
                   transform={`translate(${FOCUS.x} ${FOCUS.y}) scale(${zoom}) translate(${-camX} ${-camY})`}
                 >
-                  <MapArt c={c} />
+                  <MapArt c={c} names={mapNames} />
                   <path
                     d={ROUTE}
                     stroke={c.casing}
@@ -1186,7 +1233,7 @@ export function RideTracking(props: RideTrackingProps) {
                     background: accent,
                   }}
                 />
-                {arrived ? "Driver is here" : pickup}
+                {arrived ? tx.pinArrived : pickup}
               </div>
               <div
                 style={{
@@ -1269,16 +1316,12 @@ export function RideTracking(props: RideTrackingProps) {
                             whiteSpace: "nowrap",
                           }}
                         >
-                          {isArr
-                            ? arrivedTitle
-                            : `${driver.name} is on the way`}
+                          {isArr ? arrivedTitle : fill(tx.onTheWay)}
                         </div>
                         <div
                           style={{ fontSize: 15, color: c.muted, marginTop: 4 }}
                         >
-                          {isArr
-                            ? `Meet ${driver.name} at the pin`
-                            : `Arriving at ${pickup}`}
+                          {isArr ? fill(tx.arrivedSub) : fill(tx.arriving)}
                         </div>
                       </div>
                     ))}
@@ -1329,7 +1372,7 @@ export function RideTracking(props: RideTrackingProps) {
                               {l}
                             </div>
                             <div style={{ fontSize: 12, color: c.muted }}>
-                              min
+                              {tx.min}
                             </div>
                           </div>
                         ))}
@@ -1381,6 +1424,13 @@ export function RideTracking(props: RideTrackingProps) {
                     margin: "20px -20px 16px",
                   }}
                 />
+                {/* carmassi: custom profile in place of the driver and action rows */}
+                {profile !== undefined ? (
+                  <div style={rise8(sheet.start + sheet.beat("driver"))}>
+                    {profile}
+                  </div>
+                ) : (
+                  <>
                 <div
                   style={{
                     ...row,
@@ -1484,6 +1534,8 @@ export function RideTracking(props: RideTrackingProps) {
                     </div>
                   ))}
                 </div>
+                  </>
+                )}
               </div>
             </Phone>
           </div>

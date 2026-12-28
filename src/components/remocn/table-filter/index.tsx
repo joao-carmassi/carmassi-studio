@@ -1,7 +1,8 @@
 "use client";
 
-import { loadFont } from "@remotion/google-fonts/Onest";
 import type React from "react";
+// carmassi: brand font in place of @remotion/google-fonts/Onest (Onest -> Inter).
+import { brandFont, font } from "@/components/sections/svc-entenda/videos/theme";
 import { AbsoluteFill, Easing, interpolate, spring } from "remotion";
 import { useSceneConfig, useSceneFrame } from "@/lib/remocn/frame-rate";
 import { useGlide } from "@/lib/remocn/glide";
@@ -18,6 +19,7 @@ import {
 
 export type { TableRecord };
 
+const loadFont = brandFont(font.body);
 const onest = loadFont("normal", {
   weights: ["300", "400"],
   subsets: ["latin"],
@@ -59,7 +61,79 @@ export interface TableFilterProps {
    * timeline, after `delay` and `speed`.
    */
   timing?: Timing<TableFilterElementId>;
+  // carmassi: the props below translate and re-colour the scene (it had the copy and colours hard-coded).
+  /** Every fixed string of the window; English by default. */
+  copy?: Partial<TableFilterCopy>;
+  /** Dot colour per stage; also the stages listed in the filter popover. */
+  stageColors?: Record<string, string>;
+  /** Formats the ARR column and its sum. */
+  formatValue?: (n: number) => string;
+  /** Overrides of the theme palette. */
+  colors?: Partial<Pal>;
+  /** Ink on the accent (check marks, bulk-action button). */
+  onAccent?: string;
+  /** Stage the ticked rows show from `doneAt` (scene frame on): the bulk action's result. */
+  doneStage?: string;
+  doneAt?: number;
 }
+
+// carmassi: the scene's fixed strings, now overridable through `copy`.
+export interface TableFilterCopy {
+  search: string;
+  /** Notifications, Tasks, Emails, Reports. */
+  nav: [string, string, string, string];
+  recordsHeading: string;
+  /** The one equal to `title` is the active item. */
+  records: [string, string, string, string];
+  listsHeading: string;
+  lists: [string, string];
+  /** Default: "All <title>". */
+  all?: string;
+  viewSettings: string;
+  importExport: string;
+  sortedBy: string;
+  sortDefault: string;
+  sortKey: string;
+  /** Company, Stage, ARR, Owner, Last activity. */
+  columns: [string, string, string, string, string];
+  count: string;
+  sum: string;
+  addCalculation: string;
+  where: string;
+  is: string;
+  searchOptions: string;
+  export: string;
+  delete: string;
+  /** Avatar in the header. */
+  user: string;
+}
+
+const DEFAULT_COPY: TableFilterCopy = {
+  search: "Search",
+  nav: ["Notifications", "Tasks", "Emails", "Reports"],
+  recordsHeading: "Records",
+  records: ["Companies", "People", "Deals", "Workspaces"],
+  listsHeading: "Lists",
+  lists: ["Enterprise", "Q4 expansion"],
+  viewSettings: "View settings",
+  importExport: "Import / Export",
+  sortedBy: "Sorted by",
+  sortDefault: "Last activity",
+  sortKey: "ARR",
+  columns: ["Company", "Stage", "ARR", "Owner", "Last activity"],
+  count: "count",
+  sum: "sum",
+  addCalculation: "Add calculation",
+  where: "Where",
+  is: "is",
+  searchOptions: "Search options…",
+  export: "Export",
+  delete: "Delete",
+  user: "Maya Chen",
+};
+
+/** Width of the sort button for its label (14 px copy, icon, gaps, padding). */
+const sortBtnW = (label: string) => Math.round(46 + 7.3 * label.length);
 
 const STAGE_COLORS: Record<string, string> = {
   Lead: "#9A9AA2",
@@ -192,7 +266,7 @@ function Cursor({
   );
 }
 
-interface Pal {
+export interface Pal {
   stage: string;
   win: string;
   panel: string;
@@ -295,7 +369,17 @@ function Icon({
   );
 }
 
-function Checkbox({ p, accent, pal }: { p: number; accent: string; pal: Pal }) {
+function Checkbox({
+  p,
+  accent,
+  pal,
+  onAccent = "#fff",
+}: {
+  p: number;
+  accent: string;
+  pal: Pal;
+  onAccent?: string;
+}) {
   const c = clamp(p, 0, 1.3);
   return (
     <div
@@ -317,7 +401,7 @@ function Checkbox({ p, accent, pal }: { p: number; accent: string; pal: Pal }) {
           <path
             d="M2 5.2 L4.1 7.2 L8 3"
             fill="none"
-            stroke="#fff"
+            stroke={onAccent}
             strokeWidth={1.6}
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -351,7 +435,7 @@ function Avatar({
         width: size,
         height: size,
         borderRadius: 999,
-        background: pal.dark ? "#2A2A2F" : "#ECEBE7",
+        background: pal.dark ? pal.border : "#ECEBE7",
         color: pal.muted,
         fontSize: size * 0.44,
         fontWeight: 400,
@@ -366,7 +450,14 @@ function Avatar({
   );
 }
 
-function StagePill({ stage, pal }: { stage: string; pal: Pal }) {
+// carmassi: `ui` carries the stage colours, the value format and the ink on the accent.
+interface Ui {
+  dots: Record<string, string>;
+  fmt: (n: number) => string;
+  onAccent: string;
+}
+
+function StagePill({ stage, pal, ui }: { stage: string; pal: Pal; ui: Ui }) {
   return (
     <div
       style={{
@@ -386,7 +477,7 @@ function StagePill({ stage, pal }: { stage: string; pal: Pal }) {
           width: 7,
           height: 7,
           borderRadius: 999,
-          background: STAGE_COLORS[stage] ?? pal.faint,
+          background: ui.dots[stage] ?? pal.faint,
         }}
       />
       {stage}
@@ -400,7 +491,9 @@ function Row({
   accent,
   checked,
   sel,
+  ui,
 }: {
+  ui: Ui;
   r: TableRecord;
   pal: Pal;
   accent: string;
@@ -444,7 +537,7 @@ function Row({
             : pal.panel,
       }}
     >
-      {cell(0, <Checkbox p={checked} accent={accent} pal={pal} />, {
+      {cell(0, <Checkbox p={checked} accent={accent} pal={pal} onAccent={ui.onAccent} />, {
         justifyContent: "center",
         padding: 0,
       })}
@@ -457,7 +550,7 @@ function Row({
               height: 22,
               borderRadius: 6,
               background: withAlpha(r.color, pal.dark ? 0.22 : 0.12),
-              color: pal.dark ? "#EDEDEF" : r.color,
+              color: pal.dark ? pal.text : r.color,
               fontSize: 12,
               fontWeight: 400,
               display: "flex",
@@ -472,11 +565,11 @@ function Row({
           <span style={{ fontWeight: 400 }}>{r.company}</span>
         </>,
       )}
-      {cell(2, <StagePill stage={r.stage} pal={pal} />)}
+      {cell(2, <StagePill stage={r.stage} pal={pal} ui={ui} />)}
       {cell(
         3,
         <span style={{ fontVariantNumeric: "tabular-nums" }}>
-          {fmtArr(r.arr)}
+          {ui.fmt(r.arr)}
         </span>,
         { justifyContent: "flex-end" },
       )}
@@ -519,10 +612,12 @@ function Sidebar({
   pal,
   workspace,
   title,
+  copy,
 }: {
   pal: Pal;
   workspace: string;
   title: string;
+  copy: TableFilterCopy;
 }) {
   const icon = (name: IconName) => <Icon name={name} color={pal.muted} />;
   const row = (
@@ -580,8 +675,8 @@ function Sidebar({
             width: 20,
             height: 20,
             borderRadius: 5,
-            background: pal.dark ? "#ECECEE" : "#1C1D1F",
-            color: pal.dark ? "#121214" : "#fff",
+            background: pal.dark ? pal.text : "#1C1D1F",
+            color: pal.dark ? pal.win : "#fff",
             fontSize: 12,
             fontWeight: 400,
             display: "flex",
@@ -612,7 +707,7 @@ function Sidebar({
         }}
       >
         <Icon name="search" color={pal.muted} />
-        Search
+        {copy.search}
         <div style={{ flex: 1 }} />
         <span
           style={{
@@ -628,7 +723,7 @@ function Sidebar({
         </span>
       </div>
       <div style={{ marginTop: 10 }}>
-        {NAV.map(([l, ic]) => row(l, icon(ic)))}
+        {NAV.map(([, ic], k) => row(copy.nav[k], icon(ic)))}
       </div>
       <div
         style={{
@@ -638,13 +733,13 @@ function Sidebar({
           fontWeight: 400,
         }}
       >
-        Records
+        {copy.recordsHeading}
       </div>
-      {RECORDS.map(([l, ic]) =>
+      {RECORDS.map(([, ic], k) =>
         row(
-          l,
-          <Icon name={ic} color={l === title ? pal.text : pal.muted} />,
-          l === title,
+          copy.records[k],
+          <Icon name={ic} color={copy.records[k] === title ? pal.text : pal.muted} />,
+          copy.records[k] === title,
         ),
       )}
       <div
@@ -655,10 +750,10 @@ function Sidebar({
           fontWeight: 400,
         }}
       >
-        Lists
+        {copy.listsHeading}
       </div>
-      {row("Enterprise", icon("list"))}
-      {row("Q4 expansion", icon("list"))}
+      {row(copy.lists[0], icon("list"))}
+      {row(copy.lists[1], icon("list"))}
     </div>
   );
 }
@@ -701,7 +796,15 @@ export function TableFilter(props: TableFilterProps) {
     ground,
     groundParams,
     timing,
+    stageColors = STAGE_COLORS,
+    formatValue = fmtArr,
+    colors,
+    onAccent = "#fff",
+    doneStage,
+    doneAt = Infinity,
   } = props;
+  const copy = { ...DEFAULT_COPY, ...props.copy };
+  const ui: Ui = { dots: stageColors, fmt: formatValue, onAccent };
   const glide = useGlide();
   const frame = Math.max(0, useSceneFrame() - delay) * speed;
   const { width: W, height: H, fps, durationInFrames } = useSceneConfig();
@@ -722,7 +825,7 @@ export function TableFilter(props: TableFilterProps) {
   const actionEl = tl.get("action");
   const u = Math.min(W / 1280, H / 720);
   const base = palette(theme);
-  const pal = { ...base, text: ink ?? base.text };
+  const pal = { ...base, ...colors, text: ink ?? colors?.text ?? base.text };
   const sp = (
     f: number,
     config: { mass?: number; damping: number; stiffness?: number } = CARD,
@@ -739,7 +842,7 @@ export function TableFilter(props: TableFilterProps) {
     .filter((i) => i >= 0);
   const sorted = [...matchIdx].sort((a, b) => rows[b].arr - rows[a].arr);
   const nSel = Math.min(selectCount, sorted.length);
-  const stages = Object.keys(STAGE_COLORS).filter(
+  const stages = Object.keys(stageColors).filter(
     (s) => rows.some((r) => r.stage === s) || s === filterValue,
   );
   const optIdx = Math.max(0, stages.indexOf(filterValue));
@@ -749,8 +852,11 @@ export function TableFilter(props: TableFilterProps) {
     ? checkEls[0].start + checkEls[0].beat("bar")
     : 999 + 2;
 
-  const filterPt = { x: FILTER_BTN.x + 42, y: TOOL_Y + 21 };
-  const optPt = { x: POP.x + 78, y: POP.y + 8 + 36 + 36 + optIdx * 30 + 16 };
+  // carmassi: the sort button is sized to its (translated) label; the filter button and its popover follow it.
+  const sort0 = sortBtnW(copy.sortedBy + copy.sortDefault);
+  const popX = POP.x + sort0 - SORT_BTN.w;
+  const filterPt = { x: FILTER_BTN.x + sort0 - SORT_BTN.w + 42, y: TOOL_Y + 21 };
+  const optPt = { x: popX + 78, y: POP.y + 8 + 36 + 36 + optIdx * 30 + 16 };
   const arrPt = { x: MX + colLeft(4) + 62, y: HEAD_Y + 19 };
   const checkPt = (k: number) => ({ x: MX + 21, y: BODY_Y + k * ROW_H + 19 });
   const barX = MX + (WIN.w - SIDEBAR) / 2 - BAR.w / 2;
@@ -816,7 +922,7 @@ export function TableFilter(props: TableFilterProps) {
   const countIn = tween(frame, collapseEl.start, at(collapseEl, "count"));
   const countVal = filtered ? matchIdx.length : rows.length;
   const sumArr = (idx: number[]) =>
-    fmtArr(idx.reduce((s, i) => s + rows[i].arr, 0));
+    formatValue(idx.reduce((s, i) => s + rows[i].arr, 0));
   const arrSum = filtered ? sumArr(matchIdx) : sumArr(rows.map((_, i) => i));
 
   let nonMatch = 0;
@@ -862,7 +968,7 @@ export function TableFilter(props: TableFilterProps) {
     : tween(frame, 0 + 1, 0 + 6);
   const actionHover = tween(frame, at(actionEl, "hover"), actionEl.start);
   const tableBottom = BODY_Y + acc;
-  const sortW = lerp(SORT_BTN.w, 134, sortArrow);
+  const sortW = lerp(sort0, sortBtnW(copy.sortedBy + copy.sortKey), sortArrow);
   const filterX = SORT_BTN.x + sortW + 8;
 
   const camAt = (f: number) =>
@@ -1022,7 +1128,7 @@ export function TableFilter(props: TableFilterProps) {
                   : "0 0 0 1px rgba(17,19,24,0.06), 0 2px 4px rgba(17,19,24,0.04), 0 30px 70px -24px rgba(17,19,24,0.28)",
               }}
             >
-              <Sidebar pal={pal} workspace={workspace} title={title} />
+              <Sidebar pal={pal} workspace={workspace} title={title} copy={copy} />
               <div
                 style={{ flex: 1, background: pal.panel, position: "relative" }}
               >
@@ -1043,7 +1149,7 @@ export function TableFilter(props: TableFilterProps) {
                     {title}
                   </span>
                   <div style={{ flex: 1 }} />
-                  <Avatar name="Maya Chen" pal={pal} size={24} />
+                  <Avatar name={copy.user} pal={pal} size={24} />
                 </div>
                 <div
                   style={{
@@ -1069,14 +1175,14 @@ export function TableFilter(props: TableFilterProps) {
                       fontWeight: 400,
                     }}
                   >
-                    All {title.toLowerCase()}
+                    {copy.all ?? `All ${title.toLowerCase()}`}
                     <Icon name="chevDown" color={pal.muted} size={12} />
                   </div>
                   <div style={{ flex: 1 }} />
                   {(
                     [
-                      ["View settings", "sliders"],
-                      ["Import / Export", "download"],
+                      [copy.viewSettings, "sliders"],
+                      [copy.importExport, "download"],
                     ] as [string, IconName][]
                   ).map(([l, ic]) => (
                     <div
@@ -1105,9 +1211,9 @@ export function TableFilter(props: TableFilterProps) {
               sortW,
               <>
                 <Icon name="sort" color={pal.muted} />
-                <span>Sorted by</span>
+                <span>{copy.sortedBy}</span>
                 <span style={{ color: pal.text, fontWeight: 400 }}>
-                  {sortOn ? "ARR" : "Last activity"}
+                  {sortOn ? copy.sortKey : copy.sortDefault}
                 </span>
               </>,
               interpolate(
@@ -1154,13 +1260,13 @@ export function TableFilter(props: TableFilterProps) {
                 }}
               >
                 <span style={{ color: pal.muted }}>{filterAttribute}</span>
-                <span style={{ color: pal.faint }}>is</span>
+                <span style={{ color: pal.faint }}>{copy.is}</span>
                 <div
                   style={{
                     width: 7,
                     height: 7,
                     borderRadius: 999,
-                    background: STAGE_COLORS[filterValue] ?? accent,
+                    background: stageColors[filterValue] ?? accent,
                   }}
                 />
                 <span style={{ fontWeight: 400 }}>{filterValue}</span>
@@ -1209,7 +1315,7 @@ export function TableFilter(props: TableFilterProps) {
                   {i === 0 ? (
                     <Checkbox p={0} accent={accent} pal={pal} />
                   ) : (
-                    c.label
+                    copy.columns[i - 1]
                   )}
                   {c.key === "arr" && sortArrow > 0.01 && (
                     <div
@@ -1272,11 +1378,12 @@ export function TableFilter(props: TableFilterProps) {
                     }}
                   >
                     <Row
-                      r={r}
+                      r={doneStage !== undefined && checks[i] > 0 && frame >= doneAt ? { ...r, stage: doneStage } : r}
                       pal={pal}
                       accent={accent}
                       checked={checks[i]}
                       sel={checks[i]}
+                      ui={ui}
                     />
                   </div>
                 );
@@ -1331,13 +1438,13 @@ export function TableFilter(props: TableFilterProps) {
                         >
                           {value}
                         </span>
-                        {c.key === "company" ? "count" : "sum"}
+                        {c.key === "company" ? copy.count : copy.sum}
                       </>
                     ) : (
                       <>
                         <Icon name="plus" color={pal.faint} size={12} />
                         <span style={{ color: pal.faint }}>
-                          Add calculation
+                          {copy.addCalculation}
                         </span>
                       </>
                     )}
@@ -1349,7 +1456,7 @@ export function TableFilter(props: TableFilterProps) {
               <div
                 style={{
                   position: "absolute",
-                  left: POP.x,
+                  left: popX,
                   top: POP.y,
                   width: POP.w,
                   padding: 6,
@@ -1376,7 +1483,7 @@ export function TableFilter(props: TableFilterProps) {
                     color: pal.muted,
                   }}
                 >
-                  Where{" "}
+                  {copy.where}{" "}
                   <span
                     style={{
                       color: pal.text,
@@ -1388,7 +1495,7 @@ export function TableFilter(props: TableFilterProps) {
                   >
                     {filterAttribute}
                   </span>{" "}
-                  is
+                  {copy.is}
                 </div>
                 <div
                   style={{
@@ -1405,7 +1512,7 @@ export function TableFilter(props: TableFilterProps) {
                   }}
                 >
                   <Icon name="search" color={pal.faint} size={13} />
-                  Search options…
+                  {copy.searchOptions}
                 </div>
                 {stages.map((s, i) => {
                   const hov =
@@ -1460,7 +1567,7 @@ export function TableFilter(props: TableFilterProps) {
                   width: BAR.w,
                   height: BAR.h,
                   borderRadius: 12,
-                  background: pal.dark ? "#26262B" : "#1C1D21",
+                  background: pal.dark ? pal.pop : "#1C1D21",
                   boxShadow: pal.dark
                     ? "0 0 0 1px rgba(255,255,255,0.1), 0 16px 40px rgba(0,0,0,0.5)"
                     : "0 0 0 1px rgba(10,12,18,0.9), 0 16px 36px -6px rgba(10,12,18,0.32), 0 4px 10px rgba(10,12,18,0.12)",
@@ -1472,7 +1579,7 @@ export function TableFilter(props: TableFilterProps) {
                   boxSizing: "border-box",
                   gap: 6,
                   opacity: clamp(bar * 1.8, 0, 1),
-                  color: "#F2F2F4",
+                  color: pal.dark ? pal.text : "#F2F2F4",
                   fontSize: 14,
                   zIndex: 25,
                 }}
@@ -1485,7 +1592,7 @@ export function TableFilter(props: TableFilterProps) {
                     gap: 8,
                   }}
                 >
-                  <Checkbox p={1} accent={accent} pal={pal} />
+                  <Checkbox p={1} accent={accent} pal={pal} onAccent={onAccent} />
                   <span
                     style={{
                       fontWeight: 400,
@@ -1498,7 +1605,7 @@ export function TableFilter(props: TableFilterProps) {
                   >
                     {selected}
                   </span>
-                  <span style={{ color: "#B4B5BB", marginLeft: -3 }}>
+                  <span style={{ color: pal.dark ? pal.muted : "#B4B5BB", marginLeft: -3 }}>
                     {selectedLabel}
                   </span>
                 </div>
@@ -1506,7 +1613,7 @@ export function TableFilter(props: TableFilterProps) {
                   style={{
                     width: 1,
                     height: 20,
-                    background: "rgba(255,255,255,0.14)",
+                    background: pal.dark ? pal.border : "rgba(255,255,255,0.14)",
                   }}
                 />
                 <div
@@ -1521,19 +1628,19 @@ export function TableFilter(props: TableFilterProps) {
                     justifyContent: "center",
                     gap: 7,
                     fontWeight: 400,
-                    color: "#fff",
+                    color: onAccent,
                     transform: `scale(${1 - 0.03 * press * actionHover})`,
                     boxShadow: "inset 0 1px 0 rgba(255,255,255,0.16)",
                     filter: `brightness(${1 + 0.08 * actionHover})`,
                   }}
                 >
-                  <Icon name="send" color="#fff" size={13} width={1.5} />
+                  <Icon name="send" color={onAccent} size={13} width={1.5} />
                   {bulkAction}
                 </div>
                 {(
                   [
-                    ["Export", "download"],
-                    ["Delete", "trash"],
+                    [copy.export, "download"],
+                    [copy.delete, "trash"],
                   ] as [string, IconName][]
                 ).map(([l, ic]) => (
                   <div
@@ -1544,13 +1651,13 @@ export function TableFilter(props: TableFilterProps) {
                       display: "flex",
                       alignItems: "center",
                       gap: 6,
-                      color: l === "Delete" ? "#FF8A8A" : "#D6D7DC",
+                      color: pal.dark ? pal.muted : l === copy.delete ? "#FF8A8A" : "#D6D7DC",
                       borderRadius: 8,
                     }}
                   >
                     <Icon
                       name={ic}
-                      color={l === "Delete" ? "#FF8A8A" : "#A9AAB1"}
+                      color={pal.dark ? pal.muted : l === copy.delete ? "#FF8A8A" : "#A9AAB1"}
                       size={13}
                     />
                     {l}
@@ -1558,7 +1665,7 @@ export function TableFilter(props: TableFilterProps) {
                 ))}
                 <div style={{ flex: 1 }} />
                 <div style={{ paddingRight: 8 }}>
-                  <Icon name="x" color="#8D8E95" />
+                  <Icon name="x" color={pal.dark ? pal.muted : "#8D8E95"} />
                 </div>
               </div>
             )}

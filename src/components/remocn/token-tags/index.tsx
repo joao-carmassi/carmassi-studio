@@ -8,13 +8,14 @@ import {
   DEMO,
   DemoDashboard,
   easeInOut,
-  FONT,
   type Rect,
   Spotlight,
   type TokenSpec,
-  TokenTag,
   useAuditFrame,
 } from "@/lib/remocn/audit-core";
+// carmassi: brand font in place of audit-core's Inter stack; branded, scalable chip from ./chip.
+import { font } from "@/components/sections/svc-entenda/videos/theme";
+import { TokenTag } from "./chip";
 import { useSceneConfig } from "@/lib/remocn/frame-rate";
 import {
   type ResolvedTimeline,
@@ -35,6 +36,10 @@ export type TokenTagsProps = {
   /** Frames between one tag and the next. */
   stagger?: number;
   speed?: number;
+  /** carmassi: "dark" draws the chips in brand colours for the graphite stage. */
+  theme?: "light" | "dark";
+  /** carmassi: chip text size in frame pixels (the original is 11). */
+  chipFontSize?: number;
   /**
    * Moves, trims or stretches the wash and single tags, by the ids in
    * `./timeline`. Frames on the scene timeline, after `speed`.
@@ -73,12 +78,14 @@ function Scene({
   focus = children ? null : DEMO.after.cardRow,
   lineColor = tokenTagsDefaults.lineColor,
   background = tokenTagsDefaults.background,
+  theme = "light",
+  chipFontSize = 11,
   tl,
 }: TokenTagsProps & { tl: ResolvedTimeline<TokenTagsElementId> }) {
   const frame = useAuditFrame();
   const wash = focus ? tl.get("wash") : null;
   return (
-    <AbsoluteFill style={{ background, fontFamily: FONT }}>
+    <AbsoluteFill style={{ background, fontFamily: font.body }}>
       {children ?? <DemoDashboard v={2} />}
       {focus && wash && (
         <Spotlight
@@ -89,13 +96,16 @@ function Scene({
       )}
       {tokens.map((tag, i) => (
         <TokenTag
-          key={`${tag.label}-${tag.anchor.join()}`}
+          // carmassi: keyed by index so a label can change mid-scene without remounting
+          key={i}
           anchor={tag.anchor}
           at={tag.at}
           label={tag.label}
           swatch={tag.swatch}
           lineColor={lineColor}
           delay={tl.get(`tag:${i}`).start}
+          theme={theme}
+          fontSize={chipFontSize}
         />
       ))}
     </AbsoluteFill>

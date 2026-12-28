@@ -1,7 +1,11 @@
 "use client";
 
-import { loadFont as loadManrope } from "@remotion/google-fonts/Manrope";
-import { loadFont } from "@remotion/google-fonts/SchibstedGrotesk";
+// carmassi: brand fonts in place of @remotion/google-fonts (Schibsted Grotesk -> Inter, Manrope logo -> Bricolage).
+import {
+  brandFont,
+  color as brand,
+  font as brandFonts,
+} from "@/components/sections/svc-entenda/videos/theme";
 import type React from "react";
 import { useMemo } from "react";
 import {
@@ -24,6 +28,8 @@ import {
   queryCascadeTimeline,
 } from "./timeline";
 
+const loadFont = brandFont(brandFonts.body);
+const loadManrope = brandFont(brandFonts.heading);
 const { fontFamily: grotesk } = loadFont("normal", {
   weights: ["400"],
   subsets: ["latin"],
@@ -95,14 +101,16 @@ function RemocnLogo({ fontSize, color }: { fontSize: number; color: string }) {
     </div>
   );
 }
+// carmassi: Inter 400 advances (was Schibsted Grotesk), measured in the browser, so the term and its neighbours keep
+// a real space between them.
 const ADV = [
-  254, 240, 353, 654, 564, 850, 686, 199, 309, 309, 443, 635, 265, 488, 280,
-  444, 611, 343, 572, 576, 584, 580, 595, 531, 579, 594, 280, 268, 635, 635,
-  635, 529, 885, 700, 645, 703, 697, 585, 561, 718, 720, 354, 536, 660, 545,
-  868, 729, 770, 615, 770, 633, 613, 644, 673, 678, 935, 652, 623, 595, 310,
-  444, 310, 635, 500, 500, 551, 589, 551, 589, 573, 341, 555, 567, 242, 272,
-  552, 262, 873, 581, 597, 590, 590, 401, 513, 340, 581, 554, 812, 559, 548,
-  504, 327, 239, 327, 635,
+  281, 288, 466, 633, 642, 982, 644, 300, 365, 365, 501, 662, 288, 460, 288,
+  360, 631, 407, 610, 618, 646, 593, 620, 566, 619, 620, 288, 302, 662, 662,
+  662, 511, 966, 690, 654, 730, 722, 601, 590, 746, 743, 269, 571, 672, 565,
+  903, 753, 765, 639, 765, 644, 642, 646, 744, 690, 985, 682, 679, 629, 365,
+  360, 365, 471, 456, 323, 562, 612, 571, 612, 583, 370, 613, 591, 242, 242,
+  549, 242, 876, 591, 600, 612, 612, 376, 528, 327, 591, 562, 818, 546, 562,
+  552, 426, 333, 426, 662,
 ];
 const HERO_TRACK = -0.025;
 const BASELINE = 0.8594;
@@ -163,17 +171,17 @@ const LIGHT_GROUND: Partial<GradientParams> = {
 };
 
 const THEMES = {
+  // carmassi: dark theme in brand tokens (graphite stage, paper ink, lime term), was warm ember.
   dark: {
-    base: "#0A0302",
+    base: brand.graphite,
     scrim:
-      "radial-gradient(70% 55% at 50% 46%, rgba(10,3,2,0.78) 0%, rgba(10,3,2,0.5) 70%, rgba(10,3,2,0.3) 100%)",
-    fg: "#F4F1EC",
-    term: "#FFB27A",
-    field: "rgba(20,14,12,0.92)",
-    fieldDepth:
-      "inset 0 1px 0 rgba(255,255,255,0.06), 0 0 0 1px rgba(255,255,255,0.09), 0 24px 50px -18px rgba(0,0,0,0.8)",
-    icon: "#8F8780",
-    keyRing: "rgba(255,255,255,0.14)",
+      "radial-gradient(70% 55% at 50% 46%, rgba(10,12,9,0.78) 0%, rgba(10,12,9,0.5) 70%, rgba(10,12,9,0.3) 100%)",
+    fg: brand.paper,
+    term: brand.lime,
+    field: brand.graphite2,
+    fieldDepth: `inset 0 1px 0 rgba(255,255,255,0.06), 0 0 0 1px ${brand.border}, 0 24px 50px -18px rgba(0,0,0,0.8)`,
+    icon: brand.muted,
+    keyRing: brand.border,
   },
   light: {
     base: "#F2EEE8",
@@ -200,7 +208,8 @@ const CHIP = { mass: 0.5, damping: 12, stiffness: 200 };
 
 function width(text: string) {
   let x = 0;
-  for (const ch of text) {
+  // carmassi: accented letters take their base letter's advance (was a flat 560 for "ã", "é"...).
+  for (const ch of text.normalize("NFD").replace(/[\u0300-\u036f]/g, "")) {
     const code = ch.charCodeAt(0);
     x += (code >= 32 && code < 127 ? ADV[code - 32] : 560) / 1000 + HERO_TRACK;
   }
@@ -323,7 +332,8 @@ export function QueryCascade(props: QueryCascadeProps) {
   const totalA = width(aLeft) + wTerm + width(aRight);
   const Fh = Math.min(
     (tall ? 96 : 80) * u,
-    (W * (tall ? 0.6 : 0.58)) / Math.max(totalQ, totalA),
+    // carmassi: wider landscape cap (was 0.58) so a full search phrase still lands at >= 56 px.
+    (W * (tall ? 0.6 : 0.8)) / Math.max(totalQ, totalA),
   );
 
   const growAt = (tt: number) =>
@@ -615,7 +625,7 @@ export function QueryCascade(props: QueryCascadeProps) {
                   stroke={interpolateColors(
                     enter,
                     [0, 1],
-                    [c.icon, dark ? "#1A0E06" : "#FFFFFF"],
+                    [c.icon, dark ? brand.graphite : "#FFFFFF"], // carmassi: graphite on lime, was #1A0E06
                   )}
                   strokeWidth={1.5}
                   strokeLinecap="round"

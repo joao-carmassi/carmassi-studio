@@ -1,7 +1,8 @@
 "use client";
 
-import { loadFont as loadGeist } from "@remotion/google-fonts/Geist";
-import { loadFont as loadGeistMono } from "@remotion/google-fonts/GeistMono";
+// carmassi: brand fonts in place of @remotion/google-fonts (Geist -> Inter, Geist Mono -> system mono); dark palette
+// from the brand tokens; locale, comparison words and a header badge as props (no hard-coded English).
+import { brandFont, color as brand, font } from "@/components/sections/svc-entenda/videos/theme";
 import type React from "react";
 import { useId } from "react";
 import { AbsoluteFill, Easing, interpolate, spring } from "remotion";
@@ -23,6 +24,8 @@ import {
 
 export type { DashboardMetric, DashboardTick };
 
+const loadGeist = brandFont(font.body); // carmassi
+const loadGeistMono = brandFont(font.mono); // carmassi
 const geist = loadGeist("normal", {
   weights: ["300", "400"],
   subsets: ["latin"],
@@ -70,6 +73,14 @@ export interface LiveDashboardProps {
    * `speed`.
    */
   timing?: Timing<LiveDashboardElementId>;
+  /** carmassi: BCP 47 locale for numbers and money. Default "en-US". */
+  locale?: string;
+  /** carmassi: words around the comparison under the headline: `${vsLabel} <amount> ${yesterdayLabel}`. */
+  vsLabel?: string;
+  yesterdayLabel?: string;
+  /** carmassi: small pill in the title row (before the live count), drawn in `badgeColor`. */
+  badge?: string;
+  badgeColor?: string;
 }
 
 function hash(n: number) {
@@ -135,19 +146,20 @@ const LIGHT_PAL = {
   live: "#1f9d55",
   dark: false,
 };
+// carmassi: dark palette from the brand tokens (graphite card, paper ink, lime for good news / live).
 const DARK_PAL: typeof LIGHT_PAL = {
-  window: "rgba(11,12,16,0.88)",
+  window: "rgba(27,31,26,0.92)",
   depth:
     "0 0 0 1px rgba(255,255,255,0.09), inset 0 1px 0 rgba(255,255,255,0.06), 0 40px 90px -30px rgba(0,0,0,0.8)",
-  rule: "rgba(255,255,255,0.07)",
-  text: "#eef0f4",
-  muted: "#9399a6",
-  faint: "#5f6573",
+  rule: brand.border,
+  text: brand.paper,
+  muted: brand.muted,
+  faint: "rgba(241,245,234,0.38)",
   grid: "rgba(255,255,255,0.05)",
   chip: "rgba(255,255,255,0.06)",
-  good: "#5fd38d",
-  bad: "#ff7f97",
-  live: "#5fd38d",
+  good: brand.lime,
+  bad: brand.paper,
+  live: brand.lime,
   dark: true,
 };
 
@@ -329,6 +341,11 @@ export function LiveDashboard(props: LiveDashboardProps) {
     ground,
     groundParams,
     timing,
+    locale = "en-US",
+    vsLabel = "vs",
+    yesterdayLabel = "yesterday",
+    badge,
+    badgeColor,
   } = props;
   const glide = useGlide();
   const frame = Math.max(0, useSceneFrame() - delay) * speed;
@@ -362,7 +379,7 @@ export function LiveDashboard(props: LiveDashboardProps) {
   const CHART = { w: tall ? mainW : mainW - FEED_W - 40, h: tall ? 250 : 180 };
 
   const money = (n: number, d = 2) =>
-    new Intl.NumberFormat("en-US", {
+    new Intl.NumberFormat(locale, {
       style: "currency",
       currency,
       minimumFractionDigits: d,
@@ -372,8 +389,8 @@ export function LiveDashboard(props: LiveDashboardProps) {
     m.format === "currency"
       ? money(n, m.decimals ?? 0)
       : m.format === "percent"
-        ? `${n.toFixed(m.decimals ?? 1)}%`
-        : new Intl.NumberFormat("en-US", {
+        ? `${new Intl.NumberFormat(locale, { minimumFractionDigits: m.decimals ?? 1, maximumFractionDigits: m.decimals ?? 1 }).format(n)}%` // carmassi: locale decimals
+        : new Intl.NumberFormat(locale, {
             maximumFractionDigits: m.decimals ?? 0,
           }).format(n);
 
@@ -581,7 +598,7 @@ export function LiveDashboard(props: LiveDashboardProps) {
                     height: 30,
                     borderRadius: 8,
                     background: fg,
-                    color: c.dark ? "#0b0c10" : "#fff",
+                    color: c.dark ? brand.graphite : "#fff",
                     fontSize: 16,
                     display: "flex",
                     alignItems: "center",
@@ -632,7 +649,7 @@ export function LiveDashboard(props: LiveDashboardProps) {
                 <span
                   style={{
                     fontSize: 30,
-                    fontWeight: 300,
+                    fontWeight: 400, // carmassi: Inter 400 (300 not loaded)
                     color: fg,
                     letterSpacing: "-0.03em",
                   }}
@@ -649,9 +666,26 @@ export function LiveDashboard(props: LiveDashboardProps) {
                 >
                   {workspace} · {clock(ticksDone)}
                 </span>
+                {badge ? (
+                  // carmassi: header badge (e.g. rows + redraw time)
+                  <span
+                    style={{
+                      marginLeft: "auto",
+                      fontFamily: mono.fontFamily,
+                      fontSize: 16,
+                      color: badgeColor ?? fg,
+                      border: `1px solid ${withAlpha(badgeColor ?? fg, 0.45)}`,
+                      borderRadius: 999,
+                      padding: "5px 12px",
+                      fontVariantNumeric: "tabular-nums",
+                    }}
+                  >
+                    {badge}
+                  </span>
+                ) : null}
                 <div
                   style={{
-                    marginLeft: "auto",
+                    marginLeft: badge ? 18 : "auto",
                     display: "flex",
                     alignItems: "center",
                     gap: 10,
@@ -725,7 +759,7 @@ export function LiveDashboard(props: LiveDashboardProps) {
                   <div
                     style={{
                       fontSize: 56,
-                      fontWeight: 300,
+                      fontWeight: 400, // carmassi: Inter 400 (300 not loaded)
                       color: fg,
                       letterSpacing: "-0.04em",
                       height: 62,
@@ -761,11 +795,11 @@ export function LiveDashboard(props: LiveDashboardProps) {
                   >
                     <span style={{ color: change >= 0 ? c.good : c.bad }}>
                       {change >= 0 ? "+" : ""}
-                      {change.toFixed(1)}%
+                      {new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(change)}%
                     </span>
                     <span style={{ color: c.muted }}>
-                      vs {money((base / (1 + change / 100)) * countUp)}{" "}
-                      yesterday
+                      {vsLabel} {money((base / (1 + change / 100)) * countUp)}{" "}
+                      {yesterdayLabel}
                     </span>
                   </div>
                   <svg
@@ -878,7 +912,7 @@ export function LiveDashboard(props: LiveDashboardProps) {
                         <circle
                           r={4.5}
                           fill={accent}
-                          stroke={c.dark ? "#0b0c10" : "#fff"}
+                          stroke={c.dark ? brand.graphite : "#fff"}
                           strokeWidth={2}
                         />
                       </g>
@@ -921,7 +955,7 @@ export function LiveDashboard(props: LiveDashboardProps) {
                                 width={w}
                                 height={30}
                                 rx={8}
-                                fill={c.dark ? "#16181f" : "#fff"}
+                                fill={c.dark ? brand.graphite : "#fff"}
                                 stroke={c.rule}
                               />
                               <text
@@ -1164,13 +1198,13 @@ export function LiveDashboard(props: LiveDashboardProps) {
                           }}
                         >
                           {m.change >= 0 ? "+" : ""}
-                          {m.change.toFixed(1)}%
+                          {new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(m.change)}%
                         </span>
                       </div>
                       <div
                         style={{
                           fontSize: 30,
-                          fontWeight: 300,
+                          fontWeight: 400, // carmassi: Inter 400 (300 not loaded)
                           color: fg,
                           marginTop: 6,
                           height: 36,

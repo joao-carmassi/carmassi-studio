@@ -23,7 +23,7 @@ export interface SignupTiming {
   country: string;
   lon: number;
   lat: number;
-  plan?: "Free" | "Pro" | "Team";
+  plan?: string; // carmassi: any short tag, was "Free" | "Pro" | "Team"
   at: number;
 }
 

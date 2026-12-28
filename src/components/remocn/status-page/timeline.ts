@@ -22,11 +22,15 @@ export interface StatusIncident {
   title?: string;
   minutes?: number;
   date?: string;
+  /** carmassi: replaces "<minutes> min" on the tooltip's right. */
+  meta?: string;
 }
 
 export interface StatusComponent {
   name: string;
   uptime: number;
+  /** carmassi: replaces the uptime figure on the row's right. */
+  value?: string;
   incidents?: StatusIncident[];
 }
 

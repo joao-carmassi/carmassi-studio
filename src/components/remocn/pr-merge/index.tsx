@@ -1,7 +1,8 @@
 "use client";
 
-import { loadFont } from "@remotion/google-fonts/Geist";
-import { loadFont as loadMono } from "@remotion/google-fonts/GeistMono";
+// carmassi: brand fonts in place of @remotion/google-fonts (Geist -> Inter, GeistMono -> system mono), brand palette,
+// and every on-screen string through the `copy` prop (pt/en/es).
+import { brandFont, color as brand, font } from "@/components/sections/svc-entenda/videos/theme";
 import type React from "react";
 import { AbsoluteFill, Easing, interpolate, spring } from "remotion";
 import { useSceneConfig, useSceneFrame } from "@/lib/remocn/frame-rate";
@@ -16,6 +17,8 @@ import {
   prMergeTimeline,
 } from "./timeline";
 
+const loadFont = brandFont(font.body);
+const loadMono = brandFont(font.mono);
 const geist = loadFont("normal", {
   weights: ["300", "400"],
   subsets: ["latin"],
@@ -32,7 +35,37 @@ export interface PrCheck {
   seconds?: number;
 }
 
+// carmassi: the scene's hard-coded English, overridable. `{author}`, `{commits}`, `{base}`, `{n}`, `{passed}` are filled in.
+export const DEFAULT_COPY = {
+  open: "Open",
+  merged: "Merged",
+  wantsToMerge: "{author} wants to merge {commits} commits",
+  mergedCommits: "{author} merged {commits} commits",
+  files: "23 files",
+  commitsCount: "{commits} commits",
+  approved: "approved these changes",
+  ago: "18m",
+  checksSome: "{passed} of {n} checks passed",
+  checksAll: "All {n} checks passed",
+  checksDone: "{n} checks passed",
+  noConflicts: "No conflicts with {base}",
+  running: "running",
+  queued: "queued",
+  squash: "Squash {commits} commits into {base}",
+  mergeInto: "Merge into {base}?",
+  cancel: "Cancel",
+  merging: "Merging",
+  mergedInto: "Merged into {base}",
+  justNow: "just now",
+  deleteBranch: "Delete branch",
+  /** Number format for the diff stats. */
+  locale: "en-US",
+};
+export type PrMergeCopy = typeof DEFAULT_COPY;
+
 export interface PrMergeProps {
+  /** carmassi: on-screen strings; missing keys fall back to DEFAULT_COPY. */
+  copy?: Partial<PrMergeCopy>;
   repo?: string;
   title?: string;
   number?: number;
@@ -85,7 +118,6 @@ const MORPH = { damping: 200 };
 const CL = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
 const ramp = (
   f: number,
   from: number,
@@ -154,14 +186,15 @@ function Icon({
 const PAL = {
   dark: {
     dark: true,
-    card: "rgba(12,14,19,0.9)",
-    text: "#ECEFF4",
-    muted: "rgba(236,239,244,0.62)",
-    faint: "rgba(236,239,244,0.32)",
+    // carmassi: brand palette (graphite card, paper ink, lime for passed checks)
+    card: brand.graphite2,
+    text: brand.paper,
+    muted: brand.muted,
+    faint: "rgba(241,245,234,0.34)",
     rule: "rgba(255,255,255,0.07)",
-    green: "#45C08A",
-    solid: "#ECEFF4",
-    onSolid: "#0C0E13",
+    green: brand.lime,
+    solid: brand.paper,
+    onSolid: brand.graphite,
     ghost: "rgba(255,255,255,0.06)",
     ring: "rgba(255,255,255,0.1)",
     depth:
@@ -187,7 +220,7 @@ const PAL = {
       "radial-gradient(80% 90% at 50% 40%, rgba(240,242,248,0.5), rgba(240,242,248,0.1))",
   },
 };
-type Pal = (typeof PAL)["dark"];
+type Pal = Record<Exclude<keyof (typeof PAL)["dark"], "dark">, string> & { dark: boolean }; // carmassi: widened, brand tokens are literal types
 
 function Spinner({
   color,
@@ -261,8 +294,8 @@ function Cursor({
     >
       <path
         d="M2 2 L2 19.5 L6.6 15.4 L9.8 22.4 L12.9 21 L9.8 14.2 L16 14.2 Z"
-        fill="#FFFFFF"
-        stroke="#16171A"
+        fill={brand.paper} // carmassi: brand ink
+        stroke={brand.graphite}
         strokeWidth={1.1}
         strokeLinejoin="round"
       />
@@ -396,7 +429,13 @@ export function PrMerge(props: PrMergeProps) {
     ground,
     groundParams,
     timing,
+    copy: copyProp,
   } = props;
+  // carmassi: localised strings
+  const t = { ...DEFAULT_COPY, ...copyProp };
+  const fill = (s: string, v: Record<string, string | number> = {}) =>
+    s.replace(/\{(\w+)\}/g, (m, k) => String(v[k] ?? m));
+  const fmt = (x: number) => Math.round(x).toLocaleString(t.locale);
   const glide = useGlide();
   const frame = Math.max(0, useSceneFrame() - delay) * speed;
   const { width, height, fps, durationInFrames } = useSceneConfig();
@@ -533,11 +572,10 @@ export function PrMerge(props: PrMergeProps) {
       boxShadow: solid ? undefined : `inset 0 0 0 1px ${c.ring}`,
       whiteSpace: "nowrap",
     });
-  const summary = isMerged
-    ? `${n} checks passed`
-    : ok
-      ? `All ${n} checks passed`
-      : `${passed} of ${n} checks passed`;
+  const summary = fill(
+    isMerged ? t.checksDone : ok ? t.checksAll : t.checksSome,
+    { n, passed },
+  );
 
   return (
     <AbsoluteFill
@@ -612,8 +650,9 @@ export function PrMerge(props: PrMergeProps) {
               <div
                 style={{
                   marginTop: 18,
+                  fontFamily: font.heading, // carmassi: headline in Bricolage 500, was Geist 300
                   fontSize: tall ? 64 : 58,
-                  fontWeight: 300,
+                  fontWeight: 500,
                   lineHeight: 1.04,
                   letterSpacing: "-0.035em",
                   opacity: L(1),
@@ -666,12 +705,13 @@ export function PrMerge(props: PrMergeProps) {
                         }}
                       />
                       <span style={{ color: c.text }}>
-                        {m ? "Merged" : "Open"}
+                        {m ? t.merged : t.open}
                       </span>
                       <span style={{ color: c.muted }}>
-                        {m
-                          ? `${author} merged ${commits} commits`
-                          : `${author} wants to merge ${commits} commits`}
+                        {fill(m ? t.mergedCommits : t.wantsToMerge, {
+                          author,
+                          commits,
+                        })}
                       </span>
                     </div>
                   );
@@ -708,9 +748,9 @@ export function PrMerge(props: PrMergeProps) {
                 <span style={{ color: c.green }}>+{fmt(additions)}</span>
                 <span style={{ color: c.muted }}>−{fmt(deletions)}</span>
                 <span style={{ color: c.faint }}>·</span>
-                <span>23 files</span>
+                <span>{t.files}</span>
                 <span style={{ color: c.faint }}>·</span>
-                <span>{commits} commits</span>
+                <span>{fill(t.commitsCount, { commits })}</span>
               </div>
             </div>
 
@@ -741,7 +781,7 @@ export function PrMerge(props: PrMergeProps) {
               >
                 <Monogram name={reviewer} c={c} />
                 <span>{reviewer}</span>
-                <span style={{ color: c.muted }}>approved these changes</span>
+                <span style={{ color: c.muted }}>{t.approved}</span>
                 <span
                   style={{
                     marginLeft: "auto",
@@ -750,7 +790,7 @@ export function PrMerge(props: PrMergeProps) {
                     color: c.faint,
                   }}
                 >
-                  18m
+                  {t.ago}
                 </span>
               </div>
               <div
@@ -776,7 +816,7 @@ export function PrMerge(props: PrMergeProps) {
                     color: c.muted,
                   }}
                 >
-                  No conflicts with {base}
+                  {fill(t.noConflicts, { base })}
                 </span>
               </div>
               {/* The list folds by its own height, out of the flow, and the
@@ -840,8 +880,8 @@ export function PrMerge(props: PrMergeProps) {
                         {state === "done"
                           ? `${k.seconds ?? 20 + i * 17}s`
                           : state === "running"
-                            ? "running"
-                            : "queued"}
+                            ? t.running
+                            : t.queued}
                       </span>
                     </div>
                   );
@@ -872,9 +912,7 @@ export function PrMerge(props: PrMergeProps) {
                       color: c.muted,
                     })}
                   >
-                    <span>
-                      Squash {commits} commits into {base}
-                    </span>
+                    <span>{fill(t.squash, { commits, base })}</span>
                     <div
                       style={{
                         ...btn(true),
@@ -899,27 +937,27 @@ export function PrMerge(props: PrMergeProps) {
                       fontSize: 17,
                     })}
                   >
-                    <span style={{ color: c.text }}>Merge into {base}?</span>
+                    <span style={{ color: c.text }}>{fill(t.mergeInto, { base })}</span>
                     <div style={{ ...btn(false), marginLeft: "auto" }}>
-                      Cancel
+                      {t.cancel}
                     </div>
                     <div
                       style={{
                         ...btn(true),
                         background: accent,
-                        color: "#FFFFFF",
+                        color: c.onSolid, // carmassi: dark ink on the lime accent
                         transform: `scale(${1 - 0.04 * pressAt(confirmEl)})`,
                       }}
                     >
                       {merging ? (
                         <Spinner
-                          color="#FFFFFF"
-                          track="rgba(255,255,255,0.3)"
+                          color={c.onSolid}
+                          track="rgba(10,12,9,0.3)"
                           frame={frame}
                           size={18}
                         />
                       ) : null}
-                      {merging ? "Merging" : confirmLabel}
+                      {merging ? t.merging : confirmLabel}
                     </div>
                   </div>
                 )}
@@ -945,10 +983,10 @@ export function PrMerge(props: PrMergeProps) {
                         transform: `scale(${0.6 + 0.4 * statusP})`,
                       })}
                     >
-                      <Icon name="merge" size={18} color="#FFFFFF" />
+                      <Icon name="merge" size={18} color={c.onSolid} />
                     </div>
                     <div>
-                      <div>Merged into {base}</div>
+                      <div>{fill(t.mergedInto, { base })}</div>
                       <div
                         style={{
                           marginTop: 2,
@@ -957,12 +995,12 @@ export function PrMerge(props: PrMergeProps) {
                           color: c.muted,
                         }}
                       >
-                        {mergeSha} · just now
+                        {mergeSha} · {t.justNow}
                       </div>
                     </div>
                     <div style={{ ...btn(false), marginLeft: "auto" }}>
                       <Icon name="trash" size={18} color={c.muted} />
-                      Delete branch
+                      {t.deleteBranch}
                     </div>
                   </div>
                 )}

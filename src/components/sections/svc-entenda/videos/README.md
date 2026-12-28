@@ -7,8 +7,8 @@ scenes and played live in the browser by `@remotion/player` (no MP4 files).
 
 - `theme.ts`: brand tokens for compositions (`color`, `font`, `fps` 30, `width` 1280 x `height` 720) and `brandFont`.
 - `types.ts`: the `VideoModule` contract below.
-- `registry.ts`: topic kind (from `../copy.ts` `kinds`) to a lazy `import('./<kind>')`. A kind listed here renders
-  `VideoPanel` in a 16:9 stage; kinds not listed keep the old `EntendaVisual` mockup.
+- `registry.ts`: topic kind (from `../copy.ts` `kinds`) to a lazy `import('./<kind>')`, rendered by `VideoPanel` in a
+  16:9 stage. Every kind needs an entry (a missing one is a type error).
 - `VideoPanel.tsx`: the island (`client:visible`). Loads the module, plays in a loop only while 30% of it is on
   screen, pauses off screen, shows `still` paused under `prefers-reduced-motion`. No controls, no click to play.
 - `<kind>.tsx`: one video module per topic. Example: `speed.tsx` (web, "Rápido no celular").
