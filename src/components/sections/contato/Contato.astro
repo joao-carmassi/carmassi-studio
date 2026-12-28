@@ -118,7 +118,7 @@ const linkClass =
   </section>
 
   {/* Metalab footer: plain link columns on a 6-column grid, socials bottom-left, everything bottom-aligned. */}
-  <footer class="bleed-container grid grid-cols-2 items-start gap-x-6 gap-y-10 pb-6 sm:grid-cols-3 lg:grid-cols-12 lg:items-end lg:gap-x-10">
+  <footer class="wide-container grid grid-cols-2 items-start gap-x-6 gap-y-10 pb-6 sm:grid-cols-3 lg:grid-cols-12 lg:items-end lg:gap-x-10">
     <nav aria-label={c.socialTitle} class="flex flex-col gap-1.5 lg:col-span-2">
       {socialLinks.map((s) => <a href={s.href} target="_blank" rel="noopener me" class={linkClass}>{s.label}</a>)}
     </nav>
