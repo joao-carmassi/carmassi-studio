@@ -3,136 +3,182 @@
 // Reference: centred overline + H2, then a full-bleed comparison table: column 1 (~27%) = option name + 2-line text,
 // then equal criterion columns with a lime check / grey X; hairline under every row; the studio is the first row,
 // shown with its logo. At 375 the table keeps its width and scrolls sideways inside the section (reference behaviour).
-// Data: service.data.comparacao (draft). Below the table, the guide's "escolha" part (guiaPart) stays as HTML text,
-// one row per H2 on the table's column grid (H2 left, text right), then the site CTA pair (as in svc-hero).
+// Data: service.data.comparacao (draft). Below the table, the site CTA pair (as in svc-hero). The "how to choose"
+// guide text lives in the service FAQ.
 // Motion (the reference is static; added, scroll-craft): rows rise in a stagger as the table enters, then the checks
 // draw in (stroke-dashoffset); hover tints the row and the criterion column. Reduced motion: all static.
-import type { CollectionEntry } from 'astro:content';
-import SectionHeader from '@/components/site/SectionHeader.astro';
-import WhatsappIcon from '@/components/site/WhatsappIcon';
-import { buttonVariants } from '@/components/ui/button';
-import type { Lang } from '@/i18n/routes';
-import { contactAnchor, useTranslations, whatsappUrl } from '@/i18n/utils';
-import { guiaPart } from '@/lib/guia';
-import { cn } from '@/lib/utils';
-import { escolhaCopy } from './copy';
+import type { CollectionEntry } from "astro:content"
+import SectionHeader from "@/components/site/SectionHeader.astro"
+import WhatsappIcon from "@/components/site/WhatsappIcon"
+import { buttonVariants } from "@/components/ui/button"
+import type { Lang } from "@/i18n/routes"
+import { contactAnchor, useTranslations, whatsappUrl } from "@/i18n/utils"
+import { cn } from "@/lib/utils"
+import { escolhaCopy } from "./copy"
 
 interface Props {
-  lang: Lang;
-  service: CollectionEntry<'services'>;
+  lang: Lang
+  service: CollectionEntry<"services">
 }
 
-const { lang, service } = Astro.props;
-const { topics } = guiaPart(service, 'escolha');
-const table = service.data.comparacao;
-const c = escolhaCopy[lang];
-const t = useTranslations(lang);
-const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
+const { lang, service } = Astro.props
+const table = service.data.comparacao
+const c = escolhaCopy[lang]
+const t = useTranslations(lang)
+const ctaBase = "h-14 w-full rounded-full px-7 text-base sm:w-auto"
 ---
 
-<section id="svc-escolha" aria-labelledby="svc-escolha-title" class="section-y" data-se>
-  <SectionHeader id="svc-escolha-title" eyebrow={c.eyebrow} title={c.title} intro={c.intro} align="center" width="wide" class="se-head" />
+<section
+  id="svc-escolha"
+  aria-labelledby="svc-escolha-title"
+  class="section-y"
+  data-se
+>
+  <SectionHeader
+    id="svc-escolha-title"
+    eyebrow={c.eyebrow}
+    title={c.title}
+    intro={c.intro}
+    align="center"
+    width="wide"
+    class="se-head"
+  />
 
-  {
-    table && (
-      <div class="wide-container">
-        <div class="se-scroll" role="region" aria-label={c.caption} tabindex="0">
-          <table class="se-table" style={`--n: ${table.criteria.length}`} data-se-table>
-            <caption class="sr-only">{c.caption}</caption>
-            <thead>
-              <tr>
-                <th scope="col" class="se-corner">
-                  <span class="sr-only">{c.option}</span>
+  {table && (
+    <div class="wide-container">
+      <div class="se-scroll" role="region" aria-label={c.caption} tabindex="0">
+        <table
+          class="se-table"
+          style={`--n: ${table.criteria.length}`}
+          data-se-table
+        >
+          <caption class="sr-only">{c.caption}</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="se-corner">
+                <span class="sr-only">{c.option}</span>
+              </th>
+              {table.criteria.map((label) => (
+                <th scope="col" class="se-crit type-small md:type-body">
+                  {label}
                 </th>
-                {table.criteria.map((label) => (
-                  <th scope="col" class="se-crit type-small md:type-body">
-                    {label}
-                  </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.options.map((o, i) => (
+              <tr class:list={["se-row", i === 0 && "se-us"]} data-se-row>
+                <th scope="row" class="se-name">
+                  {i === 0 ? (
+                    <span class="se-logo">
+                      <img
+                        src="/logo/lockup-light.svg"
+                        alt={o.name}
+                        width="929"
+                        height="240"
+                        class="logo-light"
+                      />
+                      <img
+                        src="/logo/lockup-dark.svg"
+                        alt={o.name}
+                        width="929"
+                        height="240"
+                        class="logo-dark"
+                      />
+                    </span>
+                  ) : (
+                    <span class="type-sub block">{o.name}</span>
+                  )}
+                  <span class="type-small md:type-body mt-3 block max-w-[34ch] text-muted-foreground">
+                    {o.text}
+                  </span>
+                </th>
+                {o.cells.map((cell) => (
+                  <td class="se-cell">
+                    <span class="se-mark">
+                      {cell.v === "yes" && (
+                        <svg
+                          class="se-ico se-yes"
+                          viewBox="0 0 28 28"
+                          aria-hidden="true"
+                        >
+                          <circle cx="14" cy="14" r="14" />
+                          <path d="M8.75 14.4l3.5 3.5 7-7.6" pathLength="1" />
+                        </svg>
+                      )}
+                      {cell.v === "no" && (
+                        <svg
+                          class="se-ico se-no"
+                          viewBox="0 0 28 28"
+                          aria-hidden="true"
+                        >
+                          <circle cx="14" cy="14" r="14" />
+                          <path d="M10.5 10.5l7 7M17.5 10.5l-7 7" />
+                        </svg>
+                      )}
+                      {cell.v === "partial" && (
+                        <svg
+                          class="se-ico se-partial"
+                          viewBox="0 0 28 28"
+                          aria-hidden="true"
+                        >
+                          <circle cx="14" cy="14" r="13.25" />
+                          <path d="M9.5 14h9" />
+                        </svg>
+                      )}
+                      <span class="sr-only">{c[cell.v]}</span>
+                      {cell.note && (
+                        <span class="se-note type-small">{cell.note}</span>
+                      )}
+                    </span>
+                  </td>
                 ))}
               </tr>
-            </thead>
-            <tbody>
-              {table.options.map((o, i) => (
-                <tr class:list={['se-row', i === 0 && 'se-us']} data-se-row>
-                  <th scope="row" class="se-name">
-                    {i === 0 ? (
-                      <span class="se-logo">
-                        <img src="/logo/lockup-light.svg" alt={o.name} width="929" height="240" class="logo-light" />
-                        <img src="/logo/lockup-dark.svg" alt={o.name} width="929" height="240" class="logo-dark" />
-                      </span>
-                    ) : (
-                      <span class="type-sub block">{o.name}</span>
-                    )}
-                    <span class="type-small md:type-body mt-3 block max-w-[34ch] text-muted-foreground">{o.text}</span>
-                  </th>
-                  {o.cells.map((cell) => (
-                    <td class="se-cell">
-                      <span class="se-mark">
-                        {cell.v === 'yes' && (
-                          <svg class="se-ico se-yes" viewBox="0 0 28 28" aria-hidden="true">
-                            <circle cx="14" cy="14" r="14" />
-                            <path d="M8.75 14.4l3.5 3.5 7-7.6" pathLength="1" />
-                          </svg>
-                        )}
-                        {cell.v === 'no' && (
-                          <svg class="se-ico se-no" viewBox="0 0 28 28" aria-hidden="true">
-                            <circle cx="14" cy="14" r="14" />
-                            <path d="M10.5 10.5l7 7M17.5 10.5l-7 7" />
-                          </svg>
-                        )}
-                        {cell.v === 'partial' && (
-                          <svg class="se-ico se-partial" viewBox="0 0 28 28" aria-hidden="true">
-                            <circle cx="14" cy="14" r="13.25" />
-                            <path d="M9.5 14h9" />
-                          </svg>
-                        )}
-                        <span class="sr-only">{c[cell.v]}</span>
-                        {cell.note && <span class="se-note type-small">{cell.note}</span>}
-                      </span>
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+            ))}
+          </tbody>
+        </table>
       </div>
-    )
-  }
+    </div>
+  )}
 
-  {
-    topics.length > 0 && (
-      <div class="wide-container se-text">
-        {topics.map((tp) => (
-          <div class="se-topic">
-            <h2 id={tp.id} class="type-statement">
-              {tp.title}
-            </h2>
-            <div class="post-body" set:html={tp.html} />
-          </div>
-        ))}
-        <div class="se-topic se-cta">
-          <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-            <a href={contactAnchor} class={cn(buttonVariants({ size: 'lg' }), ctaBase)}>
-              {t.nav.cta}
-            </a>
-            <a
-              href={whatsappUrl(lang)}
-              target="_blank"
-              rel="noopener"
-              class={cn(buttonVariants({ variant: 'ghost', size: 'lg' }), ctaBase, 'gap-2 hover:bg-foreground/5')}
-            >
-              <WhatsappIcon className="size-5" />
-              {t.whatsapp.label}
-            </a>
-          </div>
-        </div>
+  <div class="wide-container se-text">
+    <div class="se-cta w-full sm:w-auto">
+      <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+        <a
+          href={contactAnchor}
+          class={cn(buttonVariants({ size: "lg" }), ctaBase)}
+        >
+          {t.nav.cta}
+        </a>
+        <a
+          href={whatsappUrl(lang)}
+          target="_blank"
+          rel="noopener"
+          class={cn(
+            buttonVariants({ variant: "ghost", size: "lg" }),
+            ctaBase,
+            "gap-2 hover:bg-foreground/5"
+          )}
+        >
+          <WhatsappIcon className="size-5" />
+          {t.whatsapp.label}
+        </a>
       </div>
-    )
-  }
+    </div>
+  </div>
 </section>
 
-<noscript><style is:inline>[data-se-row] { opacity: 1 !important; transform: none !important; } .se-yes path { stroke-dashoffset: 0 !important; }</style></noscript>
+<noscript>
+  <style is:inline>
+    [data-se-row] {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .se-yes path {
+      stroke-dashoffset: 0 !important;
+    }
+  </style>
+</noscript>
 
 <style>
   /* Reference title block: overline over a centred 2-line H2 (~450 px wide at 48 px = ~9.4em). */
@@ -176,7 +222,8 @@ const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
     transition: background-color 0.25s;
   }
   .se-name {
-    padding: clamp(1rem, 0.6rem + 1vw, 1.4rem) 1.25rem clamp(1rem, 0.6rem + 1vw, 1.4rem) 0;
+    padding: clamp(1rem, 0.6rem + 1vw, 1.4rem) 1.25rem
+      clamp(1rem, 0.6rem + 1vw, 1.4rem) 0;
     font-weight: inherit;
     text-align: left;
     vertical-align: top;
@@ -238,7 +285,11 @@ const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
     position: absolute;
     top: calc(100% + 0.5rem);
     left: 50%;
-    width: clamp(5.25rem, 9vw, 10rem); /* fits the 95 px criterion column at 375 */
+    width: clamp(
+      5.25rem,
+      9vw,
+      10rem
+    ); /* fits the 95 px criterion column at 375 */
     translate: -50% 0;
     color: var(--muted-foreground);
   }
@@ -271,32 +322,9 @@ const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
 
   /* Supporting copy on the table's grid: H2 in column 1's width, text beside it, one hairline row per topic. */
   .se-text {
+    display: flex;
+    justify-content: center;
     margin-top: clamp(2.5rem, 1.5rem + 3.5vw, 5rem);
-  }
-  .se-topic {
-    display: grid;
-    gap: 1.25rem;
-    padding-block: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
-    border-top: 1px solid var(--border);
-  }
-  .se-topic .post-body {
-    max-width: 68ch;
-  }
-  .se-cta {
-    padding-block: 0;
-    border-top: 0;
-  }
-  @media (width >= 48rem) {
-    .se-topic {
-      grid-template-columns: 41.8% minmax(0, 1fr); /* text starts on the 2nd criterion column of the table */
-      gap: 0;
-    }
-    .se-topic > h2 {
-      padding-right: 2.5rem;
-    }
-    .se-cta > div {
-      grid-column: 2;
-    }
   }
 
   /* Start state of the entrance, from first paint (no flash); the script animates it with GSAP fromTo. */
@@ -312,20 +340,37 @@ const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
 </style>
 
 <script>
-  import { gsap } from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { gsap } from "gsap"
+  import { ScrollTrigger } from "gsap/ScrollTrigger"
 
-  gsap.registerPlugin(ScrollTrigger);
-  const table = document.querySelector<HTMLElement>('[data-se-table]');
-  if (table && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const rows = [...table.querySelectorAll<HTMLElement>('[data-se-row]')];
-    const tl = gsap.timeline({ scrollTrigger: { trigger: table, start: 'top 80%', once: true } });
-    tl.fromTo(rows, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.12 }, 0);
+  gsap.registerPlugin(ScrollTrigger)
+  const table = document.querySelector<HTMLElement>("[data-se-table]")
+  if (table && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const rows = [...table.querySelectorAll<HTMLElement>("[data-se-row]")]
+    const tl = gsap.timeline({
+      scrollTrigger: { trigger: table, start: "top 80%", once: true },
+    })
+    tl.fromTo(
+      rows,
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.12 },
+      0
+    )
     // Each row's checks draw left to right once the row has mostly risen.
     rows.forEach((row, i) => {
-      const checks = row.querySelectorAll('.se-yes path');
+      const checks = row.querySelectorAll(".se-yes path")
       if (checks.length)
-        tl.fromTo(checks, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.45, ease: 'power2.out', stagger: 0.07 }, 0.3 + i * 0.12);
-    });
+        tl.fromTo(
+          checks,
+          { strokeDashoffset: 1 },
+          {
+            strokeDashoffset: 0,
+            duration: 0.45,
+            ease: "power2.out",
+            stagger: 0.07,
+          },
+          0.3 + i * 0.12
+        )
+    })
   }
 </script>

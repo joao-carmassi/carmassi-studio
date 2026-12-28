@@ -66,6 +66,8 @@ faq:
     a: "Não existe preço único, porque um site pode ter uma página ou dezenas. O valor depende do número de páginas e de idiomas, de quem produz textos e fotos, das integrações (reserva, agendamento, formulário, mapa) e do prazo. Depois de pronto, o site tem custos recorrentes: domínio (pago por ano), hospedagem e, se você quiser, manutenção, todos separados no orçamento. O preço é fechado por escrito antes de começar. Veja [Quanto custa um site profissional em 2026](/blog/quanto-custa-um-site)."
   - q: "Quanto tempo leva para criar um site?"
     a: "Nossos projetos levam de 2 a 6 semanas, do plano aprovado ao site no ar. Uma landing page sai mais rápido; um site com vários idiomas, blog ou fluxo de reserva leva mais. O que mais atrasa não é o código, é esperar textos, fotos e aprovações. Por isso combinamos no começo o que precisa vir de você e quando."
+  - q: "Como escolher uma empresa de criação de sites?"
+    a: "Veja sites que ela já colocou no ar e abra no celular: dá vontade de chamar? Peça o escopo por escrito (páginas, quem escreve os textos, integrações e prazo) e pergunte quem corrige e atualiza o site depois do lançamento, e quanto custa. Desconfie de preço muito baixo com prazo muito curto: geralmente é um tema pronto com o seu logo. Na dúvida entre começar grátis e investir, leia [Site grátis (Wix, IA) ou site profissional](/blog/site-gratis-ou-profissional)."
   - q: "Posso atualizar o site sozinho?"
     a: "Sim. Textos, preços, horários e cardápio ficam em arquivos simples de editar. Mudanças de layout fazemos com você."
   - q: "Vocês fazem loja virtual?"
@@ -195,16 +197,3 @@ O domínio é o endereço do seu negócio na internet (seunegocio.com.br), e ele
 Antes de fechar com qualquer empresa, pergunte: em nome de quem fica o domínio? Quem tem a senha da hospedagem? O código é entregue? Se a resposta não for clara, desconfie.
 
 <!-- confirmar: quem contrata a hospedagem (cliente ou estúdio) e onde o site fica hospedado -->
-
-<!-- guia:escolha -->
-
-## Como escolher uma empresa de criação de sites
-
-Um checklist rápido para comparar orçamentos:
-
-- **Veja sites que ela já colocou no ar.** Dá vontade de chamar? O texto responde o que você perguntaria?
-- **Peça o escopo por escrito**: quais páginas, quem escreve os textos, quais integrações, qual prazo.
-- **Pergunte o que acontece depois do lançamento**: quem corrige erros, quem atualiza, quanto custa.
-- **Desconfie de preço muito baixo com prazo muito curto**: geralmente é um tema pronto com o seu logo.
-
-Na dúvida entre começar grátis e investir num site profissional, leia [Site grátis (Wix, IA) ou site profissional](/blog/site-gratis-ou-profissional).

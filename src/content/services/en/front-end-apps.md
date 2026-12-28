@@ -63,6 +63,9 @@ faq:
     a: "There is no price list, because the job varies a lot from one product to another. The price depends on the number of screens and states, the integrations (endpoints, authentication, payments, file uploads) and whether a finished design already exists in Figma. We charge per fixed scope, with defined screens, price and timeline, or per sprint, with priorities reviewed at each delivery. The quote comes from the screen scope, in the first week, and is fixed in writing before we start."
   - q: "How long does the front end of a web app take?"
     a: "The timeline comes from the scope: in the first week we list the screens, states and integrations, and the schedule follows. The work runs in sprints of 1 to 2 weeks, each ending in a preview. A documented, stable API and a finished Figma design speed it up. An API that changes every week and open product decisions slow it down."
+  # confirmar: como apresentar o estúdio (uma pessoa ou time) e se o nome do João entra na resposta
+  - q: "How do I hire a freelance front-end developer?"
+    a: "A freelancer or a small studio usually starts faster than a new hire, and it makes sense for a project with a start and an end, or to reinforce your team during a crunch. Before you sign, open their live projects and test them on a phone and with the keyboard, ask for a repository to see how they organise components, and notice whether they ask about the API, error states and who will maintain the code. Our work is in the [Mapa Turístico de São Bento do Sapucaí](/en/cases/mapa-turistico-sao-bento) and [Prisma UI](/en/cases/prisma-ui) cases."
   - q: "Do you work with our design and our team?"
     a: "Yes. We follow your Figma files and design system, or create one, and work in your team's repository with pull requests you can review."
   - q: "Do you sign NDAs?"
@@ -192,19 +195,3 @@ At the end of the scope, the handoff includes:
 - a handover call with whoever will maintain the code.
 
 Nothing stays tied to an account, tool or server of ours.
-
-<!-- guia:escolha -->
-
-## How to hire a freelance front-end developer
-
-Hiring a freelance front-end developer or a small studio is usually faster than opening a position, and it makes sense for a project with a start and an end, or to reinforce your team during a crunch. Before you sign, check:
-
-1. **Live projects.** Open the links, test them on a phone, navigate with the keyboard.
-2. **Code.** Ask for a repository or a public library to see how they organise components.
-3. **The technical conversation.** Good front-end developers ask about the API, error states and who will maintain the code.
-
-<!-- confirm: how to present the studio (one person or a team) and whether João's name goes in the paragraph below -->
-
-Behind Carmassi Studio is a front-end developer who works with React, TypeScript, Astro and Tailwind every day. You can see the work in the [Mapa Turístico de São Bento do Sapucaí](/en/cases/mapa-turistico-sao-bento) and [Prisma UI](/en/cases/prisma-ui) cases.
-
-Got an API waiting for an interface, or a product that needs a better front end? [Tell us what you have today](/en/contact) and we'll reply with the next steps.

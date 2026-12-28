@@ -65,6 +65,8 @@ faq:
     a: "There is no single timeline, but there is a predictable order. In the first weeks Google reads the fixed pages and an updated local profile can already show up better on Maps; in the first months the optimized pages climb, the less competitive searches first; after that rankings settle and the blog brings in visits on its own. How competitive the search is, the age and technical state of the site and how consistent the work is speed this up or slow it down. See [SEO for small businesses: what it is and how long it takes](/blog/seo-para-pequenas-empresas)."
   - q: "How do you measure SEO results?"
     a: "With Google Search Console, which is free and shows what Google sees of your site: impressions, clicks, CTR, average position and indexed pages. For the local profile, Google itself shows how many people asked for directions, called or opened your site. Record your starting point and compare month to month, never day to day. In the end, the number that matters most is enquiries: WhatsApp messages, calls and booking or quote requests."
+  - q: "What are the red flags when hiring SEO?"
+    a: "A guaranteed first place: nobody controls Google, and anyone guaranteeing a ranking is lying or will use shortcuts, like cheap link packages, that can sink your site in search. Repeated text to \"trick\" Google: pages written for robots drive customers away and no longer work. Also be wary of reports you cannot understand and of accounts created in the agency's name."
   - q: "Can you do SEO on the site I already have?"
     a: "In most cases, yes. We only suggest rebuilding when the platform blocks basic fixes, like speed, titles or page addresses."
   - q: "What access do you need?"
@@ -166,10 +168,3 @@ Site and profile reinforce each other: Google trusts a profile more when it poin
 Not every business needs a blog, but it almost always helps. It comes in when your customers have questions before they hire: "how much does it cost", "how does it work", "what should I bring". Every well-written answer is one more way in from search. We go into more detail in the post [SEO for small businesses](/en/blog/seo-for-small-businesses).
 
 The report isn't an 80-page document nobody reads. It fits in one read: what was done that month, what changed in the numbers and what comes next, in plain English.
-
-<!-- guia:escolha -->
-
-## Red flags when hiring SEO
-
-- **A guaranteed first place.** Nobody controls Google. Anyone guaranteeing a ranking is lying or will use shortcuts, like cheap link packages, that can sink your site in search.
-- **Repeated text to "trick" Google.** Pages written for robots drive customers away and no longer work.

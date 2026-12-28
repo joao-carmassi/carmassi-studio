@@ -65,6 +65,8 @@ faq:
     a: "Não existe prazo único, mas existe uma ordem previsível. Nas primeiras semanas o Google lê as páginas corrigidas e o perfil local já pode aparecer melhor no Maps; nos primeiros meses as páginas otimizadas sobem, primeiro nas buscas menos disputadas; depois as posições se estabilizam e o blog traz visitas por conta própria. A concorrência da busca, a idade e o estado técnico do site e a constância do trabalho aceleram ou atrasam esse caminho. Veja [SEO para pequenas empresas: o que é e quanto tempo leva](/blog/seo-para-pequenas-empresas)."
   - q: "Como medir o resultado do SEO?"
     a: "Pelo Google Search Console, que é gratuito e mostra o que o Google vê do seu site: impressões, cliques, CTR, posição média e páginas indexadas. No perfil local, o próprio Google mostra quantas pessoas pediram rota, ligaram ou abriram o site. Registre o ponto de partida e compare mês a mês, nunca dia a dia. No fim, o número que mais importa é o de contatos: mensagens no WhatsApp, ligações e pedidos de reserva ou orçamento."
+  - q: "Quais são os sinais de alerta ao contratar SEO?"
+    a: "Garantia de primeiro lugar: ninguém controla o Google, e quem garante posição está mentindo ou vai usar atalhos, como pacotes de links baratos, que podem derrubar o site nas buscas. Texto repetido para \"enganar\" o Google: página escrita para robô afasta o cliente e não funciona mais. Desconfie também de relatório que você não entende e de contas criadas no nome da agência."
   - q: "Dá para fazer SEO no site que eu já tenho?"
     a: "Na maioria dos casos, sim. Só sugerimos refazer quando a plataforma impede correções básicas, como velocidade, títulos ou endereços das páginas."
   - q: "De que acessos vocês precisam?"
@@ -166,10 +168,3 @@ O site e o perfil se reforçam: o Google confia mais em um perfil que aponta par
 Nem todo negócio precisa de blog, mas quase sempre ajuda. Ele entra quando o seu cliente tem perguntas antes de contratar: "quanto custa", "como funciona", "o que levar". Cada resposta bem escrita é mais uma porta de entrada pela busca. Explicamos isso com mais detalhe no post [SEO para pequenas empresas](/blog/seo-para-pequenas-empresas).
 
 O relatório não é um documento de 80 páginas que ninguém lê. Ele cabe numa leitura: o que foi feito no mês, o que mudou nos números e o que vem a seguir, em português claro.
-
-<!-- guia:escolha -->
-
-## Sinais de alerta ao contratar SEO
-
-- **Garantia de primeiro lugar.** Ninguém controla o Google. Quem garante posição está mentindo ou vai usar atalhos, como pacotes de links baratos, que podem derrubar o site nas buscas.
-- **Texto repetido para "enganar" o Google.** Página escrita para robô afasta o cliente e não funciona mais.

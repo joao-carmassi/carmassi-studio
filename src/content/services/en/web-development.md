@@ -66,6 +66,8 @@ faq:
     a: "There is no single price, because a website can be one page or dozens. The price depends on the number of pages and languages, who produces the copy and photos, the integrations (booking, scheduling, forms, map) and the timeline. Once live, a site has recurring costs: the domain (paid yearly), hosting and, if you want it, maintenance, each listed separately in the quote. The price is fixed in writing before we start. See [How much does a professional website cost in 2026](/blog/quanto-custa-um-site)."
   - q: "How long does it take to build a website?"
     a: "Our projects take 2 to 6 weeks, from approved plan to live site. A landing page is faster; a site with several languages, a blog or a booking flow takes longer. What delays a website most is not the code, it is waiting for copy, photos and approvals. So at the start we agree on what has to come from you, and when."
+  - q: "How do I choose a web design company?"
+    a: "Look at sites they have launched and open them on your phone: do they make you want to get in touch? Ask for the scope in writing (pages, who writes the copy, integrations and timeline) and ask who fixes and updates the site after launch, and what that costs. Be wary of a very low price with a very short timeline: it is usually a ready-made theme with your logo on it. If you are torn between starting free and investing, read [Free website (Wix, AI) or professional website](/blog/site-gratis-ou-profissional)."
   - q: "Can I update the site myself?"
     a: "Yes. Texts, prices, opening hours and menu live in simple files that are easy to edit. Layout changes we make together with you."
   - q: "Do you build online stores?"
@@ -195,16 +197,3 @@ The domain is your business's address on the internet (yourbusiness.com), and it
 Before signing with any company, ask: whose name is the domain in? Who has the hosting password? Is the code handed over? If the answer is not clear, be wary.
 
 <!-- confirm: who signs up for hosting (client or studio) and where the site is hosted -->
-
-<!-- guia:escolha -->
-
-## How to choose a web design company
-
-A quick checklist to compare quotes:
-
-- **Look at sites they have launched.** Do they make you want to get in touch? Does the copy answer what you would ask?
-- **Ask for the scope in writing**: which pages, who writes the copy, which integrations, what timeline.
-- **Ask what happens after launch**: who fixes bugs, who updates, how much it costs.
-- **Be wary of a very low price with a very short timeline**: it is usually a ready-made theme with your logo on it.
-
-If you are torn between starting free and investing in a professional site, read [Free website (Wix, AI) or professional website](/en/blog/free-website-or-professional).

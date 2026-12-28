@@ -63,6 +63,9 @@ faq:
     a: "Não existe preço de tabela, porque o trabalho muda muito de um produto para outro. O valor depende do número de telas e estados, das integrações (endpoints, autenticação, pagamentos, upload de arquivos) e de já existir um design pronto no Figma. Cobramos por escopo fechado, com telas, valor e prazo fixos, ou por sprint, com prioridades revistas a cada entrega. O orçamento sai do escopo das telas, na primeira semana, e fica fechado por escrito antes de começar."
   - q: "Quanto tempo leva o front-end de um aplicativo web?"
     a: "O prazo sai do escopo: na primeira semana listamos telas, estados e integrações, e o cronograma vem daí. O trabalho anda em sprints de 1 a 2 semanas, cada um terminando numa prévia. Uma API documentada e estável e um design pronto no Figma aceleram. Uma API que muda toda semana e decisões de produto em aberto atrasam."
+  # confirmar: como apresentar o estúdio (uma pessoa ou time) e se o nome do João entra na resposta
+  - q: "Como contratar um desenvolvedor front-end freelancer?"
+    a: "Um freelancer ou estúdio pequeno costuma começar mais rápido que uma vaga, e faz sentido para um projeto com começo e fim ou para reforçar o time na pressa. Antes de fechar, abra os projetos no ar e teste no celular e com o teclado, peça um repositório para ver como os componentes são organizados e repare se a pessoa pergunta sobre a API, os estados de erro e quem vai manter o código. O nosso trabalho está nos cases do [Mapa Turístico de São Bento do Sapucaí](/cases/mapa-turistico-sao-bento) e da [Prisma UI](/cases/prisma-ui)."
   - q: "Vocês trabalham com o nosso design e o nosso time?"
     a: "Sim. Seguimos o Figma e o design system de vocês, ou criamos um, e trabalhamos no repositório do time com pull requests que dá para revisar."
   - q: "Assinam NDA?"
@@ -192,19 +195,3 @@ No fim do escopo, o handoff inclui:
 - uma conversa de passagem com quem vai manter o código.
 
 Nada fica preso a conta, ferramenta ou servidor nosso.
-
-<!-- guia:escolha -->
-
-## Como contratar um desenvolvedor front-end freelancer
-
-Contratar um desenvolvedor front-end freelancer ou um estúdio pequeno costuma ser mais rápido que abrir uma vaga, e faz sentido para um projeto com começo e fim ou para reforçar o time num momento de pressa. Antes de fechar, vale checar:
-
-1. **Projetos no ar.** Abra os links, teste no celular, navegue com o teclado.
-2. **Código.** Peça um repositório ou uma biblioteca pública para ver como a pessoa organiza componentes.
-3. **Conversa técnica.** Quem faz bom front-end pergunta sobre a API, os estados de erro e quem vai manter o código.
-
-<!-- confirmar: como apresentar o estúdio (uma pessoa ou time) e se o nome do João entra no parágrafo abaixo -->
-
-Por trás do Carmassi Studio está um desenvolvedor front-end que trabalha com React, TypeScript, Astro e Tailwind no dia a dia. Dá para ver o trabalho nos cases do [Mapa Turístico de São Bento do Sapucaí](/cases/mapa-turistico-sao-bento) e da [Prisma UI](/cases/prisma-ui).
-
-Tem uma API esperando interface ou um produto que precisa de um front-end melhor? [Conte o que você tem hoje](/contato) e a gente responde com os próximos passos.

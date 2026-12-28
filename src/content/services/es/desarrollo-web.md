@@ -66,6 +66,8 @@ faq:
     a: "No hay un precio único, porque una página web puede ser una sola página o decenas. El precio depende de la cantidad de páginas e idiomas, de quién produce los textos y las fotos, de las integraciones (reservas, citas, formularios, mapa) y del plazo. Una vez en línea, el sitio tiene costos recurrentes: el dominio (se paga por año), el hosting y, si lo quieres, el mantenimiento, cada uno por separado en el presupuesto. El precio se cierra por escrito antes de empezar. Mira [Cuánto cuesta una página web profesional en 2026](/blog/quanto-custa-um-site)."
   - q: "¿Cuánto tiempo lleva crear una página web?"
     a: "Nuestros proyectos llevan de 2 a 6 semanas, del plan aprobado al sitio en línea. Una landing page sale más rápido; un sitio con varios idiomas, blog o flujo de reservas lleva más. Lo que más retrasa un sitio no es el código, es esperar textos, fotos y aprobaciones. Por eso acordamos al inicio qué tiene que venir de tu parte y cuándo."
+  - q: "¿Cómo elegir una empresa de diseño web?"
+    a: "Mira sitios que ya puso en línea y ábrelos en el celular: ¿dan ganas de escribir? Pide el alcance por escrito (páginas, quién escribe los textos, integraciones y plazo) y pregunta quién corrige y actualiza el sitio después del lanzamiento, y cuánto cuesta. Desconfía de un precio muy bajo con un plazo muy corto: casi siempre es una plantilla con tu logo. Si dudas entre empezar gratis o invertir, lee [Sitio web gratis (Wix, IA) o profesional](/blog/site-gratis-ou-profissional)."
   - q: "¿Puedo actualizar el sitio yo mismo?"
     a: "Sí. Textos, precios, horarios y carta están en archivos simples de editar. Los cambios de diseño los hacemos contigo."
   - q: "¿Hacen tiendas en línea?"
@@ -195,16 +197,3 @@ El dominio es la dirección de tu negocio en internet (tunegocio.com), y tiene q
 Antes de cerrar con cualquier empresa, pregunta: ¿a nombre de quién queda el dominio? ¿Quién tiene la contraseña del hosting? ¿Te entregan el código? Si la respuesta no es clara, desconfía.
 
 <!-- confirmar: quién contrata el hosting (cliente o estudio) y dónde se aloja el sitio -->
-
-<!-- guia:escolha -->
-
-## Cómo elegir una empresa de diseño web
-
-Una lista rápida para comparar presupuestos:
-
-- **Mira sitios que ya puso en línea.** ¿Dan ganas de escribir? ¿El texto responde lo que tú preguntarías?
-- **Pide el alcance por escrito**: qué páginas, quién escribe los textos, qué integraciones, qué plazo.
-- **Pregunta qué pasa después del lanzamiento**: quién corrige errores, quién actualiza, cuánto cuesta.
-- **Desconfía de un precio muy bajo con un plazo muy corto**: casi siempre es una plantilla con tu logo.
-
-Si dudas entre empezar gratis o invertir en un sitio profesional, lee [Sitio web gratis (Wix, IA) o profesional](/es/blog/sitio-web-gratis-o-profesional).

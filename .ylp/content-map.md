@@ -122,3 +122,4 @@ Cada decisão mexe nos 9 arquivos (3 serviços × pt/en/es).
 
 ## Mudança 2026-12-28 (depois)
 Prazo e preço saíram do processo e viraram as primeiras perguntas do FAQ de cada serviço (decisão da pessoa). Marcadores `guia:processo` e `guia:preco` removidos; o processo voltou a ser só as etapas.
+O "como escolher" (web), "como contratar" (apps) e "sinais de alerta" (seo) também foram para o FAQ; o corpo ficou só com `guia:recebe`.
