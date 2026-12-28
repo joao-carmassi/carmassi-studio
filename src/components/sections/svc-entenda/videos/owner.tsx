@@ -14,7 +14,7 @@ interface Labels {
   /** Second (search) and third (history) suggestion rows. */
   suggestions: { main: string; hint: string }[];
   enter: string;
-  /** Headline in the page; it must end with `accent` (set in lime). */
+  /** Headline in the page; it must end with `accent` (set in violet, the video's one pop mark). */
   headline: string;
   accent: string;
   body: string;
@@ -96,7 +96,7 @@ function Page({ l }: { l: Labels }) {
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ ...rise(1), fontFamily: font.heading, fontWeight: 800, fontSize: 68, lineHeight: 1.02, letterSpacing: '-0.04em', textWrap: 'balance' }}>
             {lead}
-            <span style={{ color: color.lime }}>{l.accent}</span>
+            <span style={{ color: color.pop }}>{l.accent}</span>
           </div>
           <div style={{ ...rise(2), marginTop: 22, fontSize: 26, lineHeight: 1.35, color: color.muted, maxWidth: 420 }}>{l.body}</div>
         </div>

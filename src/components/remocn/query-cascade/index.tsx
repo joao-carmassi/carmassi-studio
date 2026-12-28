@@ -50,6 +50,8 @@ export interface QueryCascadeProps {
   logo?: React.ReactNode;
   /** Highlight color of the term and its underline; overrides the theme. */
   accent?: string;
+  /** carmassi: colour of the term and its underline only (the video's violet moment); the Enter key keeps `accent`. */
+  termColor?: string;
   /** Text color of the queries and the answer; overrides the theme. */
   ink?: string;
   /** Solid fill in place of the gradient ground; "transparent" drops it. */
@@ -258,6 +260,7 @@ export function QueryCascade(props: QueryCascadeProps) {
     showLogo = true,
     logo,
     accent,
+    termColor,
     ink,
     background,
     fontFamily = grotesk,
@@ -295,6 +298,7 @@ export function QueryCascade(props: QueryCascadeProps) {
   const c = THEMES[theme];
   const fg = ink ?? c.fg;
   const hi = accent ?? c.term;
+  const termHi = termColor ?? hi;
   const dark = theme === "dark";
   const resolvedGround: GshPresetId | undefined =
     ground ?? (groundParams ? undefined : dark ? "ember" : undefined);
@@ -694,7 +698,7 @@ export function QueryCascade(props: QueryCascadeProps) {
                 left: cx + termX * fs,
                 ...heroBox(false, undefined),
                 letterSpacing: `${HERO_TRACK}em`,
-                color: interpolateColors(tint, [0, 1], [fg, hi]),
+                color: interpolateColors(tint, [0, 1], [fg, termHi]),
                 opacity: Math.max(heroBright, tint),
               }}
             >
@@ -710,7 +714,7 @@ export function QueryCascade(props: QueryCascadeProps) {
                 width: wTerm * fs,
                 height: Math.max(2, fs * 0.05),
                 borderRadius: 99,
-                background: hi,
+                background: termHi,
                 transform: `translateX(${(termQ - termA) * fs * (1 - move)}px) scaleX(${rule})`,
                 transformOrigin: "0 50%",
               }}

@@ -959,7 +959,7 @@ export function BentoBuild(props: BentoBuildProps) {
                     backdropFilter: "blur(24px) saturate(1.3)",
                     boxShadow: `${pal.edge}${
                       click > 0.01 || f > 0.01
-                        ? `, inset 0 0 0 1px ${withAlpha(accent, Math.max(0.4 * click, 0.7 * f))}`
+                        ? `, inset 0 0 0 2px ${withAlpha(accent, Math.max(0.4 * click, f))}` // carmassi: 2px, full alpha, so the violet spotlight ring reads
                         : ""
                     }${pal.lift(f)}`,
                   }}

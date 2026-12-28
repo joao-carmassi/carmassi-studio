@@ -127,14 +127,13 @@ const ART: React.ReactNode[] = [
     <div style={{ position: 'absolute', inset: 0, backgroundImage: `linear-gradient(${color.border} 1px, transparent 1px), linear-gradient(90deg, ${color.border} 1px, transparent 1px)`, backgroundSize: '18px 18px', borderRadius: 8 }} />
     <div style={{ width: 16, height: 16, borderRadius: '50% 50% 50% 0', transform: 'rotate(-45deg)', background: color.lime, position: 'relative' }} />
   </Art>,
-  // Blog: posts with thumbnails; the newest carries the page's one violet mark
+  // Blog: posts with thumbnails
   <Art key="blog" style={{ gap: 14 }}>
     {[0, 1, 2].map((k) => (
       <div key={k} style={{ flex: 1, display: 'flex', gap: 8 }}>
         <div style={{ ...photo, width: 44, flexShrink: 0 }} />
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 7, paddingTop: 4 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            {k === 0 ? <div style={{ width: 8, height: 8, borderRadius: 99, background: color.pop, flexShrink: 0 }} /> : null}
             <div style={line('90%')} />
           </div>
           <div style={line('60%')} />
@@ -155,7 +154,7 @@ function Pages({ labels: l }: { labels: Labels }) {
       <BentoBuild
         theme="dark"
         background="transparent"
-        accent={color.lime}
+        accent={color.pop} // only the spotlight ring: the tiles carry custom art, not the scene's accent visuals
         ink={color.paper}
         fontFamily={font.body}
         eyebrow={l.eyebrow}

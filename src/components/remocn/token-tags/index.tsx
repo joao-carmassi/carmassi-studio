@@ -28,7 +28,7 @@ export type TokenTagsProps = {
   /** UI to tag, laid out in a 1280x720 frame. Defaults to a demo calendar dashboard. */
   children?: ReactNode;
   /** Token tags: a dot on `anchor`, the chip centered on `at`, in frame pixels. */
-  tokens?: TokenSpec[];
+  tokens?: (TokenSpec & { tint?: string })[]; // carmassi: `tint` colours one tag's leader and label
   /** Area kept bright while the rest washes out. `null` skips the wash. */
   focus?: Rect | null;
   lineColor?: string;
@@ -100,9 +100,9 @@ function Scene({
           key={i}
           anchor={tag.anchor}
           at={tag.at}
-          label={tag.label}
+          label={tag.tint ? <span style={{ color: tag.tint }}>{tag.label}</span> : tag.label}
           swatch={tag.swatch}
-          lineColor={lineColor}
+          lineColor={tag.tint ?? lineColor}
           delay={tl.get(`tag:${i}`).start}
           theme={theme}
           fontSize={chipFontSize}

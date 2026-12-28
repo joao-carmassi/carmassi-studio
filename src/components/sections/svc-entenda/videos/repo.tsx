@@ -128,6 +128,8 @@ function Repo({ labels: l }: { labels: Labels }) {
         theme="dark"
         background="transparent"
         accent={color.lime}
+        // violet pop: the final state, merged into the client's repo
+        mergedColor={color.pop}
         ink={color.paper}
         repo={l.repo}
         title={l.title}

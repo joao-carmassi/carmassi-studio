@@ -11,7 +11,7 @@ import type { VideoModule } from './types';
 interface Labels {
   eyebrow: string;
   headline: string;
-  /** Niche name (lime, rolls with each design) and what its site does best. */
+  /** Niche name (violet pop, rolls with each design) and what its site does best. */
   niches: [string, string][];
   inn: { name: string; hero: string; title: string; datesLabel: string; dates: string; guestsLabel: string; guests: string; send: string };
   food: { name: string; open: string; menu: string; dishes: string[] };
@@ -176,7 +176,7 @@ function Niches({ labels: l }: { labels: Labels }) {
         <div style={{ fontFamily: font.body, fontWeight: 500, fontSize: 24, color: color.muted }}>{l.eyebrow}</div>
         <div style={{ ...heading(60), marginTop: 18 }}>{l.headline}</div>
         <div style={{ opacity: rise * fade, transform: `translateY(${(1 - rise) * 24}px)` }}>
-          <div style={{ ...heading(64), color: color.lime, marginTop: 14 }}>{name}</div>
+          <div style={{ ...heading(64), color: color.pop, marginTop: 14 }}>{name}</div>
           <div style={{ fontFamily: font.body, fontWeight: 500, fontSize: 26, color: color.muted, marginTop: 14 }}>{tag}</div>
         </div>
       </div>

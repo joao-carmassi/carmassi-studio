@@ -8,6 +8,8 @@ import type { VideoModule } from './types';
 
 interface Labels {
   lines: [string, string, string];
+  /** Part of the second line drawn in violet, with the pin: being on the map. */
+  pop: string;
   name: string;
   arrivedTitle: string;
   text: RideTrackingText;
@@ -20,6 +22,7 @@ interface Labels {
 const labels: Record<'pt' | 'en' | 'es', Labels> = {
   pt: {
     lines: ['“Pousada perto de mim”', 'Você aparece no mapa.', 'E o hóspede chega.'],
+    pop: 'no mapa',
     name: 'Pousada na Serra',
     arrivedTitle: 'Você chegou',
     text: {
@@ -43,6 +46,7 @@ const labels: Record<'pt' | 'en' | 'es', Labels> = {
   },
   en: {
     lines: ['“Guesthouse near me”', 'You show up on the map.', 'And the guest arrives.'],
+    pop: 'on the map',
     name: 'Mountain Guesthouse',
     arrivedTitle: 'You have arrived',
     text: {
@@ -66,6 +70,7 @@ const labels: Record<'pt' | 'en' | 'es', Labels> = {
   },
   es: {
     lines: ['“Posada cerca de mí”', 'Apareces en el mapa.', 'Y el huésped llega.'],
+    pop: 'en el mapa',
     name: 'Posada en la Sierra',
     arrivedTitle: 'Has llegado',
     text: {
@@ -117,15 +122,26 @@ function Local({ labels: l }: { labels: Labels }) {
   const f = useCurrentFrame();
   // The scene starts empty (phone below the frame, no copy), so fading the end out closes the loop.
   const out = interpolate(f, [DURATION - 22, DURATION - 4], [1, 0], clamp);
+  const [before, after] = l.lines[1].split(l.pop);
   return (
     <AbsoluteFill style={{ opacity: out }}>
       <RideTracking
         theme="dark"
         background="transparent"
         accent={color.lime}
+        // The video's one violet moment (.ylp/pop-color.md): the business's own pin on the map, and "no mapa" above.
+        pinColor={color.pop}
         ink={color.paper}
         fontFamily={font.body}
-        lines={l.lines}
+        lines={[
+          l.lines[0],
+          <>
+            {before}
+            <span style={{ color: color.pop }}>{l.pop}</span>
+            {after}
+          </>,
+          l.lines[2],
+        ]}
         pickup={l.name}
         arrivedTitle={l.arrivedTitle}
         eta={4}

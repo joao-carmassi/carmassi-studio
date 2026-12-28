@@ -85,6 +85,8 @@ export interface PrMergeProps {
   /** Frames between one check passing and the next. */
   stagger?: number;
   accent?: string;
+  /** Colour of the merged state (status dot, word and merged badge); defaults to `accent`. */
+  mergedColor?: string;
   /** Text color; overrides the theme ink. */
   ink?: string;
   /** Solid fill in place of the gradient ground; "transparent" drops it. */
@@ -419,6 +421,7 @@ export function PrMerge(props: PrMergeProps) {
     mergeLabel = "Merge",
     confirmLabel = "Confirm merge",
     accent = "#3B5BFD",
+    mergedColor = accent,
     ink,
     background,
     fontFamily = geist.fontFamily,
@@ -699,12 +702,12 @@ export function PrMerge(props: PrMergeProps) {
                           width: 9,
                           height: 9,
                           borderRadius: 5,
-                          background: m ? accent : c.green,
-                          boxShadow: `0 0 0 4px ${withAlpha(m ? accent : c.green, 0.18)}`,
+                          background: m ? mergedColor : c.green,
+                          boxShadow: `0 0 0 4px ${withAlpha(m ? mergedColor : c.green, 0.18)}`,
                           transform: `scale(${m ? 0.5 + 0.5 * statusP : 1})`,
                         }}
                       />
-                      <span style={{ color: c.text }}>
+                      <span style={{ color: m ? mergedColor : c.text }}>
                         {m ? t.merged : t.open}
                       </span>
                       <span style={{ color: c.muted }}>
@@ -978,7 +981,7 @@ export function PrMerge(props: PrMergeProps) {
                         height: 36,
                         borderRadius: 18,
                         justifyContent: "center",
-                        background: accent,
+                        background: mergedColor,
                         flexShrink: 0,
                         transform: `scale(${0.6 + 0.4 * statusP})`,
                       })}

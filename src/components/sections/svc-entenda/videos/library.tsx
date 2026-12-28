@@ -184,10 +184,11 @@ function Library({ labels: l }: { labels: Labels }) {
   const chipX = 628;
   const tokens = [
     { anchor: [420, 312], at: [chipX, 250], label: l.tokens.color, swatch: color.lime },
-    { anchor: [483, 331], at: [chipX, 306], label: after ? l.tokens.radiusAfter : l.tokens.radius, swatch: color.paper },
+    // violet pop: the radius token, the one change every button follows
+    { anchor: [483, 331], at: [chipX, 306], label: after ? l.tokens.radiusAfter : l.tokens.radius, swatch: color.pop, tint: color.pop },
     { anchor: [300, 352], at: [chipX, 362], label: l.tokens.font, swatch: color.muted },
     { anchor: [482, 378], at: [chipX, 418], label: l.tokens.space, swatch: color.moss },
-  ] satisfies { anchor: [number, number]; at: [number, number]; label: string; swatch: string }[];
+  ] satisfies { anchor: [number, number]; at: [number, number]; label: string; swatch: string; tint?: string }[];
   return (
     <AbsoluteFill style={{ opacity: interpolate(f, OUT, [1, 0], clamp) }}>
       <TokenTags

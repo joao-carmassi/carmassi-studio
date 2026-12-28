@@ -101,6 +101,8 @@ function Plan({ labels: l }: { labels: Labels }) {
         sources={l.posts}
         liveLabel={l.chip}
         total={37}
+        // The video's one violet moment (.ylp/pop-color.md): the bookings that came from Google.
+        totalColor={color.pop}
         gain={9}
         caption={l.caption}
         stats={l.stats}

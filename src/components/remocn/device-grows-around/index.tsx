@@ -153,6 +153,8 @@ export interface DeviceGrowsAroundProps {
   delta?: string;
   total?: number;
   gain?: number;
+  /** carmassi: colour of the payoff number on the summary card (the video's violet moment); defaults to ink. */
+  totalColor?: string;
   /** Unit after the main number. */
   unit?: string;
   /** Label on the live counter card. */
@@ -223,6 +225,7 @@ export function DeviceGrowsAround(props: DeviceGrowsAroundProps) {
     delta = "6,904 (16.7%) today",
     total = 1284507,
     gain = 412880,
+    totalColor,
     unit = "views",
     liveLabel = "Live",
     listTitle = "Top sources",
@@ -1004,7 +1007,7 @@ export function DeviceGrowsAround(props: DeviceGrowsAroundProps) {
                         fontFamily: font.heading, // carmassi: Bricolage 800 for the payoff number
                         fontWeight: 800,
                         letterSpacing: "-0.035em",
-                        color: ink,
+                        color: totalColor ?? ink,
                         transform: `scale(${tick})${glide(ticking)}`,
                         transformOrigin: "left center",
                       }}

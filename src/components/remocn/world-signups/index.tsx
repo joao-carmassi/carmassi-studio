@@ -51,6 +51,8 @@ export interface WorldSignupsProps {
   rangeLabel?: string;
   theme?: "light" | "dark";
   accent?: string;
+  /** Colour of the live counter (its dot and number); defaults to the green dot and the ink. */
+  liveColor?: string;
   /** Text color of the title, counter and names; overrides the theme. */
   ink?: string;
   /** Solid fill in place of the gradient ground; "transparent" drops it. */
@@ -328,6 +330,7 @@ export function WorldSignups(props: WorldSignupsProps) {
     rangeLabel = "Today",
     theme = "light",
     accent = "#3B5BFD",
+    liveColor,
     ink,
     background,
     fontFamily = hanken,
@@ -488,7 +491,7 @@ export function WorldSignups(props: WorldSignupsProps) {
             width: labelSize * 0.45,
             height: labelSize * 0.45,
             borderRadius: 99,
-            background: pal.green,
+            background: liveColor ?? pal.green,
             opacity: blink,
           }}
         />
@@ -499,7 +502,7 @@ export function WorldSignups(props: WorldSignupsProps) {
           fontSize: size,
           fontWeight: 300,
           letterSpacing: "-0.045em",
-          color: onStage ? (ink ?? pal.stageText) : fg,
+          color: liveColor ?? (onStage ? (ink ?? pal.stageText) : fg),
           lineHeight: 1.08,
           marginTop: 6,
           overflow: "hidden",

@@ -9,7 +9,7 @@ import type { VideoModule } from './types';
 
 interface Labels {
   eyebrow: string;
-  /** Headline; it must end with `accent` (set in lime). */
+  /** Headline; it must end with `accent` (set in violet, the pop). */
   label: string;
   accent: string;
   /** Component name and button text inside the code. */
@@ -94,7 +94,7 @@ function Metric({ value, note, at }: { value: string; note: string; at: number }
   const show = interpolate(f, [at, at + 10], [0, 1], clamp) * interpolate(f, [BACK - 12, BACK], [1, 0], clamp);
   return (
     <div style={{ opacity: show, transform: `translateY(${(1 - show) * 14}px)`, display: 'flex', alignItems: 'center', gap: 16 }}>
-      <span style={{ width: 14, height: 14, borderRadius: 999, background: color.lime, flexShrink: 0 }} />
+      <span style={{ width: 14, height: 14, borderRadius: 999, background: color.pop, flexShrink: 0 }} />
       <div>
         <div style={{ fontFamily: font.heading, fontWeight: 800, fontSize: 40, lineHeight: 1, letterSpacing: '-0.03em', color: color.paper }}>{value}</div>
         <div style={{ fontFamily: font.body, fontWeight: 500, fontSize: 20, marginTop: 6, color: color.muted }}>{note}</div>
@@ -114,7 +114,8 @@ function Stack({ labels: l }: { labels: Labels }) {
           <div style={{ fontFamily: font.body, fontWeight: 600, fontSize: 20, color: color.lime, letterSpacing: '0.02em' }}>{l.eyebrow}</div>
           <div style={{ fontFamily: font.heading, fontWeight: 800, fontSize: 64, lineHeight: 1.02, letterSpacing: '-0.035em', color: color.paper, marginTop: 14 }}>
             {head}
-            <span style={{ color: color.lime }}>{l.accent}</span>
+            {/* violet pop: "measured", the same idea as the two measured results (their dots) */}
+            <span style={{ color: color.pop }}>{l.accent}</span>
           </div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>

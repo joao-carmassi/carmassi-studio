@@ -102,6 +102,8 @@ function Pillars({ labels: l }: { labels: Labels }) {
         background="transparent"
         accent={color.lime}
         accentInk={color.graphite}
+        // The video's one violet moment (.ylp/pop-color.md): the resolved verdict and its check.
+        statusColor={color.pop}
         ink={color.paper}
         fontFamily={font.body}
         speed={SPEED}

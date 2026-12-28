@@ -118,6 +118,8 @@ function MapVideo({ labels: l }: { labels: Labels }) {
           theme="dark"
           background="transparent"
           accent={color.lime}
+          // violet pop: the live visit counter, the map in use right now
+          liveColor={color.pop}
           ink={color.paper}
           fontFamily={font.body}
           scale={0.8}

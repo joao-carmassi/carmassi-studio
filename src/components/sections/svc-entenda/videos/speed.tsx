@@ -7,7 +7,7 @@ import type { VideoModule } from './types';
 
 interface Labels {
   eyebrow: string;
-  /** Headline beside the phone; it must end with `accent` (set in lime). */
+  /** Headline beside the phone; it must end with `accent` (set in violet pop). */
   label: string;
   accent: string;
   name: string;
@@ -117,7 +117,7 @@ function Speed({ labels: l }: { labels: Labels }) {
     <PhoneScroll
       theme="dark"
       background="transparent"
-      accent={color.lime}
+      accent={color.pop} // only the headline's number: the custom screen keeps its own lime
       ink={color.paper}
       fontFamily={font.body}
       eyebrow={l.eyebrow}

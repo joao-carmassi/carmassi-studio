@@ -163,11 +163,7 @@ function Result({ l }: { l: Labels }) {
         </div>
         <div style={{ marginTop: 6, fontSize: 19, lineHeight: 1.4, color: color.muted, textWrap: 'balance' }}>{l.description}</div>
       </div>
-      <div style={{ marginTop: 16, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, fontSize: 22, fontWeight: 500 }}>
-        {/* The page's only violet mark (.ylp/pop-color.md). */}
-        <span style={{ width: 10, height: 10, borderRadius: 99, background: color.pop }} />
-        {l.tag}
-      </div>
+      <div style={{ marginTop: 16, textAlign: 'center', fontSize: 22, fontWeight: 500 }}>{l.tag}</div>
     </div>
   );
 }
@@ -182,6 +178,8 @@ function Serp({ labels: l }: { labels: Labels }) {
         theme="dark"
         background="transparent"
         accent={color.lime}
+        // The video's one violet moment (.ylp/pop-color.md): the customer's search term and its underline.
+        termColor={color.pop}
         ink={color.paper}
         fontFamily={font.body}
         queries={l.queries}

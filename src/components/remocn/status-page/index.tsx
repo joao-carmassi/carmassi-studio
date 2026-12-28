@@ -60,6 +60,8 @@ export interface StatusPageProps {
   /** Replaces the remocn mark (or the brand name) in the header. */
   logo?: React.ReactNode;
   accent?: string;
+  /** carmassi: colour of the resolved headline and its check badge (the video's violet moment); defaults to theme. */
+  statusColor?: string;
   /** Text color; overrides the theme ink. */
   ink?: string;
   /** Solid fill in place of the gradient ground; "transparent" drops it. */
@@ -287,6 +289,7 @@ export function StatusPage(props: StatusPageProps) {
     accentInk = "#fff",
     logo,
     accent = "#3B5BFD",
+    statusColor,
     ink,
     background,
     fontFamily = geist.fontFamily,
@@ -636,7 +639,7 @@ export function StatusPage(props: StatusPageProps) {
                         position: "absolute",
                         inset: 0,
                         borderRadius: 17,
-                        background: c.green,
+                        background: statusColor ?? c.green,
                         transform: `scale(${flip})`,
                         display: "flex",
                         alignItems: "center",
@@ -688,7 +691,7 @@ export function StatusPage(props: StatusPageProps) {
                           fontWeight: 500,
                           letterSpacing: "-0.035em",
                           lineHeight: 1.18,
-                          color: k === 0 ? c.muted : c.text,
+                          color: k === 0 ? c.muted : statusColor ?? c.text,
                           opacity: k === 1 && !resolved ? 0 : o,
                           transform: `translateY(${(k === 0 ? -1 : 1) * (1 - o) * 14}px)`,
                           filter: `blur(${(1 - o) * 4}px)`,

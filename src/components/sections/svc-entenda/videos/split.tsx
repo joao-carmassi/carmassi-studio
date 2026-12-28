@@ -176,7 +176,7 @@ const dots = [color.muted, color.limeDeep, color.lime, color.paper];
 const tiles = [color.lime, color.paper, color.muted, color.limeDeep];
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 
-/** The request the screen just made, and its answer. */
+/** The request the screen just made, and its answer: the 200 OK is the video's one violet mark (live status). */
 function Request({ l, f }: { l: Labels; f: number }) {
   const [list, filter, sort, batch] = l.requests;
   const [method, path, sent] =
@@ -194,12 +194,12 @@ function Request({ l, f }: { l: Labels; f: number }) {
           gap: 8,
           padding: '4px 12px',
           borderRadius: 999,
-          border: `1px solid ${ok ? color.limeDeep : color.border}`,
-          color: ok ? color.paper : color.muted,
+          border: `1px solid ${ok ? color.pop : color.border}`,
+          color: ok ? color.pop : color.muted,
           fontSize: 20,
         }}
       >
-        <span style={{ width: 9, height: 9, borderRadius: 999, background: ok ? color.lime : color.muted, opacity: ok ? 1 : 0.4 + 0.6 * Math.abs(Math.sin(f / 3)) }} />
+        <span style={{ width: 9, height: 9, borderRadius: 999, background: ok ? color.pop : color.muted, opacity: ok ? 1 : 0.4 + 0.6 * Math.abs(Math.sin(f / 3)) }} />
         {ok ? '200 OK' : '···'}
       </span>
     </div>

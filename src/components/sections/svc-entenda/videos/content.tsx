@@ -1,6 +1,6 @@
 // "Textos e fotos que fazem o cliente chamar" (web): remocn shot-answers. A guest's question rises on the left
 // ("Vocês aceitam pet?") and turns into the answer in lime, while the pousada's page beside it (photo + FAQ) lights
-// the row that already answers it: the site replies before the WhatsApp does.
+// the row that already answers it, in the video's one violet mark: the site replies before the WhatsApp does.
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 import { ShotAnswers } from '@/components/remocn/shot-answers';
 import { color, font } from './theme';
@@ -83,12 +83,12 @@ function Page({ l }: { l: Labels }) {
                 borderRadius: 12,
                 padding: '10px 14px',
                 background: color.graphite2,
-                border: `1.5px solid color-mix(in srgb, ${color.lime} ${on * 100}%, ${color.border})`,
+                border: `1.5px solid color-mix(in srgb, ${color.pop} ${on * 100}%, ${color.border})`,
                 transform: `scale(${1 + on * 0.03})`,
               }}
             >
               <div style={{ fontSize: 14, color: color.muted }}>{q}</div>
-              <div style={{ marginTop: 4, fontSize: 17, fontWeight: 600, color: on > 0.5 ? color.lime : color.paper }}>{a}</div>
+              <div style={{ marginTop: 4, fontSize: 17, fontWeight: 600, color: on > 0.5 ? color.pop : color.paper }}>{a}</div>
             </div>
           );
         })}

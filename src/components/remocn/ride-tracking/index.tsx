@@ -68,6 +68,8 @@ export interface RideTrackingProps {
   /** Frames the car takes to drive the route to the pickup. */
   drive?: number;
   accent?: string;
+  /** carmassi: colour of the destination pin, its pulse and its label dot (the video's violet moment); defaults to accent. */
+  pinColor?: string;
   /** Color of the lines beside the phone; overrides the theme. */
   ink?: string;
   /** Solid fill in place of the gradient ground; "transparent" drops it. */
@@ -80,8 +82,8 @@ export interface RideTrackingProps {
   delay?: number;
   speed?: number;
   theme?: "light" | "dark";
-  /** Three lines beside the phone: route, drive, arrival. */
-  lines?: [string, string, string];
+  /** Three lines beside the phone: route, drive, arrival. carmassi: nodes, so a word can take a colour. */
+  lines?: [React.ReactNode, React.ReactNode, React.ReactNode];
   ground?: GshPresetId;
   groundParams?: Partial<GradientParams>;
   /**
@@ -784,6 +786,7 @@ export function RideTracking(props: RideTrackingProps) {
     pickup = "214 Linden St",
     arrivedTitle = "Your driver has arrived",
     accent = "#276EF1",
+    pinColor,
     ink,
     background,
     fontFamily = onest.fontFamily,
@@ -1123,7 +1126,7 @@ export function RideTracking(props: RideTrackingProps) {
                         cx={PICKUP.x}
                         cy={PICKUP.y}
                         r={8 + p * 46}
-                        fill={accent}
+                        fill={pinColor ?? accent}
                         opacity={(1 - p) * 0.3}
                       />
                     ),
@@ -1136,12 +1139,12 @@ export function RideTracking(props: RideTrackingProps) {
                       y1={0}
                       x2={0}
                       y2={-24}
-                      stroke={accent}
+                      stroke={pinColor ?? accent}
                       strokeWidth={2.5}
                     />
                     <circle
                       r={8}
-                      fill={accent}
+                      fill={pinColor ?? accent}
                       stroke="#fff"
                       strokeWidth={2.5}
                     />
@@ -1230,7 +1233,7 @@ export function RideTracking(props: RideTrackingProps) {
                     width: 7,
                     height: 7,
                     borderRadius: 4,
-                    background: accent,
+                    background: pinColor ?? accent,
                   }}
                 />
                 {arrived ? tx.pinArrived : pickup}

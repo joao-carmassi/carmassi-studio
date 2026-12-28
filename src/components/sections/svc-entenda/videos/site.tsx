@@ -6,7 +6,7 @@ import { color, font } from './theme';
 import type { VideoModule } from './types';
 
 interface Labels {
-  /** Headline above the card; it must end with `accent` (set in lime). */
+  /** Headline above the card; it must end with `accent` (set in violet pop). */
   label: string;
   accent: string;
   host: string;
@@ -146,7 +146,7 @@ function Site({ labels: l }: { labels: Labels }) {
         }}
       >
         {head}
-        <span style={{ color: color.lime }}>{l.accent}</span>
+        <span style={{ color: color.pop }}>{l.accent}</span>
       </div>
       <AbsoluteFill style={{ transform: 'translateY(48px)', opacity: interpolate(f, OUT, [1, 0], clamp) }}>
         <CalendarBooking
