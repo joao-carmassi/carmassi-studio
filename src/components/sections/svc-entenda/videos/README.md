@@ -36,7 +36,7 @@ Rules for a composition:
    (`git diff src/lib/remocn` must stay empty after an install).
 2. Draw on the section's graphite stage: always pass `background="transparent"` and `theme="dark"`. Colours only from
    `theme.ts`: lime for the brand/action accent, `paper` ink, `muted` secondary text, `graphite2` cards, `moss` muted
-   fills. Violet `pop` at most one small mark per page (.ylp/pop-color.md), never on buttons; ask before using it.
+   fills. Violet `pop`: one small violet moment per video, the key thing to notice (.ylp/pop-color.md, 2026-12-28), never on buttons/CTAs or big fills.
 3. Fonts: in the installed scene, replace each `import { loadFont } from "@remotion/google-fonts/<Font>"` with
    `brandFont(font.body)` (sans), `brandFont(font.heading)` (display/serif accents) or `brandFont(font.mono)`, from
    `@/components/sections/svc-entenda/videos/theme` (see `src/components/remocn/phone-scroll/index.tsx`). Headings in

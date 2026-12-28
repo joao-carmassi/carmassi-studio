@@ -17,7 +17,7 @@ export const color = {
   paper: '#f1f5ea', // ink on graphite
   muted: '#a3ad9c', // secondary text on graphite
   border: 'rgba(255,255,255,0.11)',
-  /** Violet pop (.ylp/pop-color.md): at most one small mark per page, never on actions or big fills. */
+  /** Violet pop (.ylp/pop-color.md): one small violet moment per video, never on actions or big fills. */
   pop: '#a48dff',
 } as const;
 

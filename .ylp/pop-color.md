@@ -15,3 +15,7 @@ Lime (`primary`) stays the brand + action colour. Violet is lime's complement on
 8. Works in light and dark, reduced motion irrelevant (static colour).
 
 Already decided: hero badge tag "ABERTO" (live status, keep), problemas H2 "ou atrapalhando?" (keep), processo "+212%" + "Search Console" label (keep the number; reconsider the label against rule 1). Problem-chip alert icons → reverted to the old `bg-mist-2 text-graphite`.
+
+## 2026-12-28 — the person asked for more violet
+- Comparison table (svc-escolha): the Carmassi Studio row's check/partial marks are violet (`--pop`); other rows stay lime. Overrides rule 5 for this row only (it is one row = one idea: "this is us").
+- svc-entenda videos: each video is its own stage, so each gets **one violet moment** (the key thing to notice in that video), not one per page. Rules 3, 4 (no big fills), 6 and 7 still apply inside the videos.

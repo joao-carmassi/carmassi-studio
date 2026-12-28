@@ -132,6 +132,7 @@ const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
   /* Reference at 375: the table keeps ~608 px and scrolls inside the section. Column 1 = 188 px, criteria 95 px. */
   .se-scroll {
     overflow-x: auto;
+    overflow-y: hidden; /* rows rise 24px on entrance: without this the box shows a vertical scrollbar until they land */
     margin-inline: calc(var(--gutter) * -1);
     padding-inline: var(--gutter);
     scrollbar-width: thin;
@@ -212,6 +213,16 @@ const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
   }
   .se-partial path {
     stroke: var(--foreground);
+  }
+  /* The studio's row: its marks in violet (the person's call, 2026-12-28; .ylp/pop-color.md). */
+  .se-us .se-yes circle {
+    fill: var(--pop);
+  }
+  .se-us .se-yes path {
+    stroke: var(--pop-foreground);
+  }
+  .se-us .se-partial circle {
+    stroke: var(--pop);
   }
   /* Icons stay on one line across the row (as in the reference); the note hangs under its icon. */
   .se-mark {
