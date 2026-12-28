@@ -89,6 +89,9 @@ relatedPosts:
 draft: true
 ---
 
+
+<!-- guia:entenda -->
+
 ## What SEO means for a small business
 
 SEO (search engine optimization) is the work of getting Google to understand your business and show it to people looking for what you offer. For a guesthouse, a restaurant or a practice, the value is direct: someone who types "guesthouse in São Bento do Sapucaí" or "psychiatrist on Avenida Paulista" already wants to book. You don't need to convince anyone to search. You need to be on the list when the search happens.
@@ -139,6 +142,9 @@ In most cases we can optimize the site you already have. We only suggest rebuild
 
 <!-- confirmar: execução das correções inclusa no preço ou cobrada à parte; relatório mensal e gestão do Perfil da Empresa no Google fazem parte do serviço -->
 
+
+<!-- guia:preco -->
+
 ## How long SEO takes to work
 
 There's no single timeline, but there is a predictable order:
@@ -163,14 +169,6 @@ Google Search Console is free and shows what Google sees of your site. The numbe
 
 For the local profile, Google itself shows how many people asked for directions, called or opened your site. Compare month to month, never day to day, and record your starting point before you begin. In the end, the number that matters most is enquiries: WhatsApp messages, calls and booking or quote requests.
 
-## Red flags when hiring SEO
-
-- **A guaranteed first place.** Nobody controls Google. Anyone guaranteeing a ranking is lying or will use shortcuts that can get your site penalized.
-- **Cheap link packages.** Buying links in bulk can sink your site in search.
-- **Reports with no explanation.** If you don't understand what was done, you can't tell whether it worked.
-- **Accounts in the agency's name.** Search Console, Business Profile and domain should be in your name.
-- **Repeated text to "trick" Google.** Pages written for robots drive customers away and no longer work.
-
 ## What changes the price of SEO consulting
 
 The price depends on:
@@ -185,3 +183,14 @@ The price depends on:
 <!-- confirmar: faixa de preço ou formato de cobrança (pontual x mensal) -->
 
 The price is set after the diagnosis, before any work starts. Want to know where your site should start? [Get in touch](/en/contact) and tell us what you do and where you work.
+
+<!-- guia:escolha -->
+
+## Red flags when hiring SEO
+
+- **A guaranteed first place.** Nobody controls Google. Anyone guaranteeing a ranking is lying or will use shortcuts that can get your site penalized.
+- **Cheap link packages.** Buying links in bulk can sink your site in search.
+- **Reports with no explanation.** If you don't understand what was done, you can't tell whether it worked.
+- **Accounts in the agency's name.** Search Console, Business Profile and domain should be in your name.
+- **Repeated text to "trick" Google.** Pages written for robots drive customers away and no longer work.
+

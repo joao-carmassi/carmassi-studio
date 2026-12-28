@@ -93,6 +93,9 @@ relatedPosts:
 draft: true
 ---
 
+
+<!-- guia:entenda -->
+
 ## Qué es la creación de páginas web profesionales
 
 Crear una página web profesional no es armar una página bonita en un editor y publicarla. Es diseñar el sitio a partir de lo que busca tu cliente, escribir (u organizar) los textos, construir el código para que abra rápido en el celular y entregarlo todo a tu nombre. El objetivo es uno solo: quien llega al sitio entiende qué haces y te contacta.
@@ -154,6 +157,9 @@ Puedes traer los textos listos o podemos escribirlos a partir de una conversaci�
 
 <!-- confirmar: ¿el estudio escribe los textos? ¿las fotos corren por cuenta del cliente o se recomienda un fotógrafo? -->
 
+
+<!-- guia:preco -->
+
 ## Cuánto tiempo lleva crear una página web
 
 El plazo depende del tamaño del sitio y de cuánto contenido ya está listo. En general:
@@ -184,6 +190,9 @@ El dominio es la dirección de tu negocio en internet, y tiene que estar registr
 Antes de cerrar con cualquier empresa, pregunta: ¿a nombre de quién queda el dominio? ¿Quién tiene la contraseña del hosting? ¿Te entregan el código? Si la respuesta no es clara, desconfía.
 
 <!-- confirmar: quién contrata el hosting (cliente o estudio) y dónde se aloja el sitio -->
+
+
+<!-- guia:escolha -->
 
 ## Cómo elegir una empresa de diseño web
 

@@ -1,0 +1,24 @@
+---
+// Mount point for svc-entenda (round 6). Stub: renders the "entenda" part of the service body as plain text until the section is built.
+import type { CollectionEntry } from 'astro:content';
+import type { Lang } from '@/i18n/routes';
+import { guiaPart } from '@/lib/guia';
+
+interface Props {
+  lang: Lang;
+  service: CollectionEntry<'services'>;
+}
+
+const { service } = Astro.props;
+const { html } = guiaPart(service, 'entenda');
+---
+
+{
+  html && (
+    <section id="svc-entenda" aria-label={service.data.name} class="section-y">
+      <div class="site-container">
+        <div class="post-body text-column mx-auto" set:html={html} />
+      </div>
+    </section>
+  )
+}

@@ -4,7 +4,9 @@ import Layout from '@/layouts/Layout.astro';
 import SvcHero from '@/components/sections/svc-hero/SvcHero.astro';
 import SvcSintomas from '@/components/sections/svc-sintomas/SvcSintomas.astro';
 import SvcEntregaveis from '@/components/sections/svc-entregaveis/SvcEntregaveis.astro';
+import SvcEntenda from '@/components/sections/svc-entenda/SvcEntenda.astro';
 import SvcGuia from '@/components/sections/svc-guia/SvcGuia.astro';
+import SvcEscolha from '@/components/sections/svc-escolha/SvcEscolha.astro';
 import SvcProcesso from '@/components/sections/svc-processo/SvcProcesso.astro';
 import SvcCases from '@/components/sections/svc-cases/SvcCases.astro';
 import SvcFaq from '@/components/sections/svc-faq/SvcFaq.astro';
@@ -43,7 +45,9 @@ const here = servicePath(translationKey, lang);
     <SvcHero lang={lang} service={entry} />
     <SvcSintomas lang={lang} service={entry} />
     <SvcEntregaveis lang={lang} service={entry} />
+    <SvcEntenda lang={lang} service={entry} />
     <SvcGuia lang={lang} service={entry} />
+    <SvcEscolha lang={lang} service={entry} />
     <SvcProcesso lang={lang} service={entry} />
     <SvcCases lang={lang} service={entry} />
     <SvcFaq lang={lang} service={entry} />

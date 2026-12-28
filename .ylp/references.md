@@ -335,3 +335,10 @@ Pool (screened, not kept): HubSpot CMS (alternating rows + FAQ; 8.0, same patter
 - Score: 8.25 — fit 8 · craft 8 · motion 6 · build 9 · +0.5 área vizinha (sites para pequenos negócios)
 - Why: Mostra como alternar formatos para quebrar o texto: citação, checklist, faixa colorida, blocos com imagem, logos e FAQ. Dá variedade, mas cada trecho é bem comum sozinho.
 - Build from: Seções com Card, Carousel (depoimento) e Accordion do shadcn, alternando fundo claro, mist e stage. Sem movimento clonado.
+
+# Round 6 — svc-guia split in 3 sections (2026-12-28)
+The long guide at the end of each service page is split in 3 parts by `<!-- guia:entenda|preco|escolha -->` markers in the service Markdown (`src/lib/guia.ts`). Candidate notes: `.ylp/references/r6-svc-entenda.md`, `r6-svc-preco.md`, `r6-svc-escolha.md`; scores in `r6-scores.md`. Picker: https://claude.ai/artifact/ABss8v39XoVBwE2i9aHXEP (round-5 picker archived in `.ylp/round-5/`).
+Chosen: 2026-12-28.
+- svc-entenda: primary 1 (Attio "Your team, amplified"); detail 12 (Morphin "Stacked Scroll Cards with 3D Tilt"). Comment: "eu gostei mt do Attio, tente fazer ele e ignore o Morphin, caso eu n goste dele vc fara o Morphin". Build Attio only; Morphin is the fallback.
+- svc-preco: no pick yet. Comment: build the other 2 sections first, then choose this one with them done. Until then svc-guia renders the "preco" part as plain text.
+- svc-escolha: primary 2 (Unikorns Work "See how Unikorns Work fits your business needs").

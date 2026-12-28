@@ -93,6 +93,9 @@ relatedPosts:
 draft: true
 ---
 
+
+<!-- guia:entenda -->
+
 ## O que é criação de sites profissionais
 
 Criar um site profissional não é montar uma página bonita num editor e publicar. É desenhar o site a partir do que o seu cliente procura, escrever (ou organizar) os textos, construir o código para ele abrir rápido no celular e entregar tudo no seu nome. O objetivo é um só: quem chega ao site entende o que você faz e entra em contato.
@@ -154,6 +157,9 @@ Você pode trazer os textos prontos ou podemos escrever a partir de uma conversa
 
 <!-- confirmar: o estúdio escreve os textos? fotos ficam por conta do cliente ou há indicação de fotógrafo? -->
 
+
+<!-- guia:preco -->
+
 ## Quanto tempo leva para criar um site
 
 O prazo depende do tamanho do site e de quanto do conteúdo já está pronto. Em geral:
@@ -184,6 +190,9 @@ O domínio é o endereço do seu negócio na internet, e ele precisa estar regis
 Antes de fechar com qualquer empresa, pergunte: em nome de quem fica o domínio? Quem tem a senha da hospedagem? O código é entregue? Se a resposta não for clara, desconfie.
 
 <!-- confirmar: quem contrata a hospedagem (cliente ou estúdio) e onde o site fica hospedado -->
+
+
+<!-- guia:escolha -->
 
 ## Como escolher uma empresa de criação de sites
 

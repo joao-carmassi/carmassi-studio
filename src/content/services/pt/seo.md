@@ -89,6 +89,9 @@ relatedPosts:
 draft: true
 ---
 
+
+<!-- guia:entenda -->
+
 ## O que é SEO para uma pequena empresa
 
 SEO (otimização para mecanismos de busca) é o trabalho de fazer o Google entender o seu negócio e mostrá-lo para quem está procurando o que você oferece. Para uma pousada, um restaurante ou um consultório, isso tem um valor direto: quem digita "pousada em São Bento do Sapucaí" ou "psiquiatra na Paulista" já quer reservar ou marcar. Não é preciso convencer ninguém a procurar. É preciso estar na lista quando a busca acontece.
@@ -139,6 +142,9 @@ Na maioria dos casos dá para otimizar o site que você já tem. Só sugerimos r
 
 <!-- confirmar: execução das correções inclusa no preço ou cobrada à parte; relatório mensal e gestão do Perfil da Empresa no Google fazem parte do serviço -->
 
+
+<!-- guia:preco -->
+
 ## Quanto tempo o SEO leva para dar resultado
 
 Não existe prazo único, mas existe uma ordem previsível:
@@ -163,14 +169,6 @@ O Google Search Console é gratuito e mostra o que o Google vê do seu site. Os 
 
 No perfil local, o próprio Google mostra quantas pessoas pediram rota, ligaram ou abriram o site. Compare mês a mês, nunca dia a dia, e registre o ponto de partida antes de começar. No fim, o número que mais importa é o de contatos: mensagens no WhatsApp, ligações e pedidos de reserva ou orçamento.
 
-## Sinais de alerta ao contratar SEO
-
-- **Garantia de primeiro lugar.** Ninguém controla o Google. Quem garante posição está mentindo ou vai usar atalhos que podem punir o site.
-- **Pacotes de links baratos.** Comprar links em massa pode derrubar o site nas buscas.
-- **Relatório sem explicação.** Se você não entende o que foi feito, não dá para saber se funcionou.
-- **Contas no nome da agência.** Search Console, Perfil da Empresa e domínio devem ficar no seu nome.
-- **Texto repetido para "enganar" o Google.** Página escrita para robô afasta o cliente e não funciona mais.
-
 ## O que muda o preço de uma consultoria de SEO
 
 O valor depende de:
@@ -185,3 +183,14 @@ O valor depende de:
 <!-- confirmar: faixa de preço ou formato de cobrança (pontual x mensal) -->
 
 O preço é fechado depois do diagnóstico, antes de começar. Quer saber por onde o seu site deveria começar? [Fale com a gente](/contato) e conte o que você faz e onde atende.
+
+<!-- guia:escolha -->
+
+## Sinais de alerta ao contratar SEO
+
+- **Garantia de primeiro lugar.** Ninguém controla o Google. Quem garante posição está mentindo ou vai usar atalhos que podem punir o site.
+- **Pacotes de links baratos.** Comprar links em massa pode derrubar o site nas buscas.
+- **Relatório sem explicação.** Se você não entende o que foi feito, não dá para saber se funcionou.
+- **Contas no nome da agência.** Search Console, Perfil da Empresa e domínio devem ficar no seu nome.
+- **Texto repetido para "enganar" o Google.** Página escrita para robô afasta o cliente e não funciona mais.
+

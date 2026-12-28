@@ -86,6 +86,9 @@ relatedPosts: []
 draft: true
 ---
 
+
+<!-- guia:entenda -->
+
 ## O que é desenvolvimento front-end, e quando é só isso que você precisa
 
 Todo aplicativo web tem duas metades. O back-end guarda os dados, aplica as regras e expõe uma API. O front-end é o que roda no navegador: as telas, os formulários, a navegação e cada clique que vira uma chamada para essa API. Desenvolvimento front-end é construir essa segunda metade.
@@ -133,6 +136,9 @@ Quando cada tela tem um botão diferente, o problema não é só visual, é de m
 
 A gente monta ou organiza o seu: tokens de design, componentes com variantes e estados (carregando, desabilitado, erro) e uma documentação que o time consulta antes de criar algo novo. Fazemos isso também no que é nosso: a [Prisma UI](/cases/prisma-ui) é uma biblioteca de componentes React open source, com 13 componentes tipados em TypeScript que entram em qualquer projeto shadcn/ui pela CLI.
 
+
+<!-- guia:preco -->
+
 ## Código no seu repositório: handoff sem dependência
 
 O código é seu desde o primeiro commit. Trabalhamos no repositório do seu time, em branches com pull requests que dá para revisar, seguindo o padrão de lint e formatação que vocês já usam.
@@ -158,6 +164,9 @@ Não existe preço de tabela para front-end, porque o trabalho muda muito de um 
 Cobramos por **escopo fechado** (telas definidas, valor e prazo fixos) ou **por sprint** (um período de trabalho com prioridades revistas a cada entrega). O escopo das telas sai na primeira semana, e o orçamento vem dele.
 
 <!-- confirmar: faixa de preço ou valor de sprint, se quiser publicar algum número -->
+
+
+<!-- guia:escolha -->
 
 ## Como contratar um desenvolvedor front-end freelancer
 

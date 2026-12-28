@@ -93,6 +93,9 @@ relatedPosts:
 draft: true
 ---
 
+
+<!-- guia:entenda -->
+
 ## What professional website design actually means
 
 Building a professional website is not putting together a pretty page in an editor and hitting publish. It means designing the site around what your customer is looking for, writing (or organizing) the copy, building the code so it opens fast on a phone and handing everything over in your name. The goal is a single one: whoever lands on the site understands what you do and gets in touch.
@@ -154,6 +157,9 @@ You can bring the copy ready, or we can write it from a conversation with you. R
 
 <!-- confirm: does the studio write the copy? are photos up to the client, or is a photographer recommended? -->
 
+
+<!-- guia:preco -->
+
 ## How long it takes to build a website
 
 The timeline depends on the size of the site and how much of the content is ready. In general:
@@ -184,6 +190,9 @@ The domain is your business's address on the internet, and it has to be register
 Before signing with any company, ask: whose name is the domain in? Who has the hosting password? Is the code handed over? If the answer is not clear, be wary.
 
 <!-- confirm: who signs up for hosting (client or studio) and where the site is hosted -->
+
+
+<!-- guia:escolha -->
 
 ## How to choose a web design company
 
