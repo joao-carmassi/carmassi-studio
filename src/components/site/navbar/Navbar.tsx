@@ -396,8 +396,14 @@ export default function Navbar({
       settle = setTimeout(check, 150)
     }
     check()
+    // First paint can still be mid page-wipe (0.6s view transition) or unparsed below the island (dark case hero
+    // read as light until the first scroll): check again once it has settled.
+    const late = setTimeout(check, 700)
+    window.addEventListener("load", check, { once: true })
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => {
+      clearTimeout(late)
+      window.removeEventListener("load", check)
       window.removeEventListener("scroll", onScroll)
       cancelAnimationFrame(raf)
       clearTimeout(settle)

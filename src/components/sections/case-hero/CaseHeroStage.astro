@@ -26,8 +26,8 @@ const meta = [
 ];
 ---
 
-<section id="case-hero" aria-labelledby="case-hero-title" data-case-hero class="stage stage-bleed overflow-clip">
-  <div class="wide-container pt-[calc(var(--nav-top)+var(--nav-h)+clamp(3rem,6vw,5.5rem))]">
+<section id="case-hero" aria-labelledby="case-hero-title" data-case-hero class="stage stage-bleed flex min-h-svh flex-col overflow-clip">
+  <div class="wide-container pt-[calc(var(--nav-top)+var(--nav-h)+clamp(1.5rem,3vw,3rem))]">
     <h1 id="case-hero-title" data-hero-in class="type-display max-w-[16ch]">{client}</h1>
 
     <dl data-hero-in class="mt-[clamp(2.5rem,5vw,4.5rem)] grid grid-cols-2 gap-x-6 gap-y-6 pb-[clamp(1.75rem,2vw,1.75rem)] lg:grid-cols-6">
@@ -51,8 +51,9 @@ const meta = [
     </dl>
   </div>
 
-  <!-- Cover: the client's site as a full-width banner (user asked to drop the monitor mock). -->
-  <div class="relative aspect-[16/5] overflow-clip max-md:aspect-[2/1]">
+  <!-- Cover: the client's site as a full-width banner (user asked to drop the monitor mock); it takes whatever the
+       one-screen hero leaves under the text (min 16rem on short screens). -->
+  <div class="relative min-h-64 flex-1 overflow-clip">
     <div data-hero-device class="absolute inset-x-0 -top-[6%] h-[112%]">
       <Image src={banner.src} alt={banner.alt} widths={[640, 960, 1280, 1440]} sizes="100vw" loading="eager" fetchpriority="high" class="block size-full object-cover object-[center_40%]" />
     </div>
