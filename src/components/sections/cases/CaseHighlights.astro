@@ -31,16 +31,16 @@ const copy = casesCopy[lang];
 const shots = (c: CollectionEntry<'cases'>) => (c.data.screens.length ? c.data.screens.map((s) => s.src) : [c.data.cover]);
 ---
 
-<!-- Same side gutter as the /cases pages (CasesPage/CasePage main). -->
-<section id={id} aria-labelledby={`${id}-title`} class="stage stage-bleed section-y [--gutter:clamp(24px,5vw,80px)]">
-  <SectionHeader width="bleed" id={`${id}-title`} title={title}>
+<!-- grande width (wide-container), the reference for the /cases pages. -->
+<section id={id} aria-labelledby={`${id}-title`} class="stage stage-bleed section-y">
+  <SectionHeader width="wide" id={`${id}-title`} title={title}>
     <a slot="aside" href={path('cases', lang)} class="type-body group inline-flex items-center gap-1.5 text-foreground underline-offset-4 hover:underline">
       {t.common.allCases}
       <ArrowUpRight size={18} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
     </a>
   </SectionHeader>
 
-  <ul class="bleed-container grid gap-5 md:grid-cols-2" data-hl-list>
+  <ul class="wide-container grid gap-5 md:grid-cols-2" data-hl-list>
     {
       cases.map((c, i) => {
         const full = i % 3 === 0;

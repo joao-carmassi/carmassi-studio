@@ -61,7 +61,7 @@ const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
   <!-- Melts the hero into the next section: the bottom fades to the page background, no visible edge. -->
   <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[38%] bg-linear-to-t from-background via-background/70 to-transparent"></div>
 
-  <div class="bleed-container flex flex-1 flex-col items-center justify-center pt-[calc(var(--nav-top)+var(--nav-h)+clamp(2rem,4vw,3.5rem))] pb-[clamp(2rem,4vw,3rem)]">
+  <div class="wide-container flex flex-1 flex-col items-center justify-center pt-[calc(var(--nav-top)+var(--nav-h)+clamp(2rem,4vw,3.5rem))] pb-[clamp(2rem,4vw,3rem)]">
     <h1 id={titleId} aria-label={title} class="type-display text-center font-medium md:text-left md:whitespace-nowrap">
       {lines.map((l, i) => <span aria-hidden="true" data-sh-line class:list={['block', steps[i]]}>{l}</span>)}
     </h1>
@@ -78,7 +78,7 @@ const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
   </div>
 
   <!-- Foot row: mark | three columns on a 4-column grid | down arrow (reference: 56 / 392 / 728 / 1064 px at 1440). -->
-  <div data-sh-in class="bleed-container grid grid-cols-1 items-start gap-5 pb-[clamp(1.5rem,3vw,2.5rem)] md:grid-cols-4 md:gap-8">
+  <div data-sh-in class="wide-container grid grid-cols-1 items-start gap-5 pb-[clamp(1.5rem,3vw,2.5rem)] md:grid-cols-4 md:gap-8">
     <img src="/logo/mark.svg" alt="" width="28" height="28" class="hidden size-7 self-end md:block dark:md:hidden" />
     <img src="/logo/mark-light.svg" alt="" width="28" height="28" class="hidden size-7 self-end dark:md:block" />
     {
@@ -90,7 +90,7 @@ const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
       ))
     }
   </div>
-  <a data-sh-in href={next.href} aria-label={next.label} class="sh-arrow absolute right-(--gutter) bottom-[clamp(1.5rem,3vw,2.5rem)] hidden text-foreground/80 transition-colors hover:text-primary md:block">
+  <a data-sh-in href={next.href} aria-label={next.label} class="sh-arrow absolute right-(--gutter-wide) bottom-[clamp(1.5rem,3vw,2.5rem)] hidden text-foreground/80 transition-colors hover:text-primary md:block">
     <svg viewBox="0 0 20 52" width="20" height="52" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M10 0v50M2 42l8 8 8-8" /></svg>
   </a>
 </section>

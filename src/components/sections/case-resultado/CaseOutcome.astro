@@ -20,8 +20,8 @@ const { result, resultConfirmed, summary, tags } = entry.data;
 ---
 
 <section id="case-resultado" aria-labelledby="case-resultado-title" data-case-outcome class="section-y">
-  <div class="bleed-container grid gap-x-6 lg:grid-cols-12">
-    <div class="lg:col-span-10 lg:col-start-2">
+  <div class="site-container grid gap-x-6 lg:grid-cols-12">
+    <div class="lg:col-span-full">
       <h2 id="case-resultado-title" data-fade class:list={['type-section max-w-[18ch]', resultConfirmed && 'text-pop']}>
         {!resultConfirmed && <span aria-hidden="true" class="me-[0.35em] inline-block size-[0.28em] -translate-y-[0.12em] rounded-full bg-pop align-middle"></span>}
         {resultConfirmed ? result : t.common.resultPending}

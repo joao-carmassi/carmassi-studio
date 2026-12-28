@@ -1,5 +1,5 @@
 ---
-// Blog index (kept from round 1, per the person): now full screen width (bleed-container), plain CSS category chips.
+// Blog index (kept from round 1, per the person): grande width (wide-container), plain CSS category chips.
 import SectionHeader from '@/components/site/SectionHeader.astro';
 import PostEntryCard from '@/components/sections/blog/PostEntryCard.astro';
 import { blogCopy } from '@/components/sections/blog/copy';
@@ -26,8 +26,8 @@ const chips = [
 ---
 
 <section id="blog-lista" aria-labelledby="blog-lista-title" class="pt-[calc(var(--nav-top)+var(--nav-h)+3rem)] pb-(--section-y)">
-  <SectionHeader id="blog-lista-title" as="h1" width="bleed" title={category ? t.blogCategories[category] : c.listTitle} intro={c.listLead} />
-  <div class="bleed-container">
+  <SectionHeader id="blog-lista-title" as="h1" width="wide" title={category ? t.blogCategories[category] : c.listTitle} intro={c.listLead} />
+  <div class="wide-container">
     <nav aria-label={c.categoryNav} class="mb-12 max-w-full overflow-x-auto">
       <ul class="inline-flex items-center gap-1 rounded-full bg-foreground/[0.05] p-1">
         {chips.map((chip) => (

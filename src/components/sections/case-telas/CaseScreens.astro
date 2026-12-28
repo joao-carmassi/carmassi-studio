@@ -27,7 +27,7 @@ const grounds = ['bg-moss', 'bg-graphite-2'];
 {
   rest.length > 0 && (
     <section id="case-telas" aria-labelledby="case-telas-title" data-case-screens class="pb-(--section-y)">
-      <div class="bleed-container grid gap-x-6 lg:grid-cols-6">
+      <div class="wide-container grid gap-x-6 lg:grid-cols-6">
         <div class="lg:col-span-3 lg:col-start-2">
           <h2 id="case-telas-title" data-fade class="type-body text-foreground">
             {copy.screensTitle}
@@ -38,7 +38,7 @@ const grounds = ['bg-moss', 'bg-graphite-2'];
         </div>
       </div>
 
-      <div class="bleed-container mt-[clamp(3.5rem,8vw,7rem)] grid gap-6 md:grid-cols-2">
+      <div class="wide-container mt-[clamp(3.5rem,8vw,7rem)] grid gap-6 md:grid-cols-2">
         {pair.map((s, i) => (
           <figure class="flex flex-col gap-4">
             <div data-reveal class:list={['relative aspect-[684/677] overflow-hidden rounded-[4px]', grounds[i % 2]]}>
@@ -60,7 +60,7 @@ const grounds = ['bg-moss', 'bg-graphite-2'];
       </div>
 
       {wide.map((s, i) => (
-        <div class="bleed-container mt-[clamp(3.5rem,8vw,7rem)] grid gap-x-6 gap-y-4 lg:grid-cols-6">
+        <div class="wide-container mt-[clamp(3.5rem,8vw,7rem)] grid gap-x-6 gap-y-4 lg:grid-cols-6">
           <figure class:list={['lg:col-span-5', i % 2 ? 'lg:col-start-1' : 'lg:col-start-2']}>
             <div data-reveal class="overflow-hidden rounded-[4px] bg-muted">
               <div data-reveal-inner class="origin-center">

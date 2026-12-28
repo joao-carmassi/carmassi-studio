@@ -29,7 +29,7 @@ const grounds = ['bg-moss', 'bg-graphite-2'];
 ---
 
 <section id="cases-lista" aria-labelledby="cases-lista-title" data-cases-list class="pt-[calc(var(--nav-top)+var(--nav-h)+var(--section-y))] pb-(--section-y)">
-  <SectionHeader width="bleed" id="cases-lista-title" as="h1" title={copy.listTitle} intro={copy.listLead} class="md:items-start! [&_h1]:max-w-[14ch]">
+  <SectionHeader width="wide" id="cases-lista-title" as="h1" title={copy.listTitle} intro={copy.listLead} class="md:items-start! [&_h1]:max-w-[14ch]">
     <ul slot="aside" aria-label={copy.filterLabel} class="flex flex-wrap gap-x-5 gap-y-1 md:flex-col md:pt-3">
       {
         filters.map((f) => (
@@ -50,7 +50,7 @@ const grounds = ['bg-moss', 'bg-graphite-2'];
     </ul>
   </SectionHeader>
 
-  <div class="bleed-container">
+  <div class="wide-container">
     <ul data-cases-grid class="flex flex-wrap items-start justify-between gap-y-[clamp(3.5rem,7vw,6.5rem)]">
       {
         cases.map((c, i) => {

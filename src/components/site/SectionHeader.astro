@@ -1,6 +1,6 @@
 ---
 // Title + intro of every section, with the rhythm gaps (title -> intro, intro -> body).
-// On site-container by default; `width="bleed"` for sections whose reference runs edge to edge, so the title
+// On site-container (menor) by default; `width="wide"` (wide-container, grande) for sections whose body is wide, so the title
 // sits on the same edge as that section's body.
 // Section titles use type-section; `size="display"` only where the blueprint approves it
 // (servicos "Serviços.", svc-entenda, processo) or for a page H1 (`as="h1"`).
@@ -12,7 +12,7 @@ interface Props {
   as?: 'h1' | 'h2';
   size?: 'section' | 'display';
   align?: 'start' | 'center';
-  width?: 'site' | 'bleed';
+  width?: 'site' | 'wide';
   /** id for the heading, so the section can use aria-labelledby. */
   id?: string;
   class?: string;
@@ -24,7 +24,7 @@ const hasAside = Astro.slots.has('aside');
 
 <div
   class:list={[
-    width === 'bleed' ? 'bleed-container' : 'site-container',
+    width === 'wide' ? 'wide-container' : 'site-container',
     'mb-(--gap-intro-body) flex flex-col gap-(--gap-title-intro)',
     hasAside && 'md:flex-row md:items-end md:justify-between md:gap-8',
     align === 'center' && 'items-center text-center',

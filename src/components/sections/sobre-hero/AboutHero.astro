@@ -53,7 +53,7 @@ const words = greetings.filter((g) => g !== c.greeting);
   })();
 </script>
 
-<section id="sobre-hero" aria-labelledby="sobre-hero-title" class="ah stage relative isolate flex flex-col justify-end overflow-clip lg:block">
+<section id="sobre-hero" aria-labelledby="sobre-hero-title" class="ah stage relative [--gutter:var(--gutter-wide)] isolate flex flex-col justify-end overflow-clip lg:block">
   <div aria-hidden="true" class="ah-bg absolute inset-0 -z-20"></div>
 
   <!-- Portrait: 110% tall, starts 10% above the top, moves down on scroll (Locomotive data-scroll-speed -3 on the reference). -->
@@ -86,8 +86,8 @@ const words = greetings.filter((g) => g !== c.greeting);
     </div>
   </div>
 
-  <!-- Right of the face: arrow, H1, lead, CTAs (reference: arrow + role at x 70.8%, ~36% from the top). -->
-  <div data-ah-in class="relative z-10 px-(--gutter) pb-10 lg:absolute lg:top-[27svh] lg:left-[70.8%] lg:w-[min(25vw,380px)] lg:p-0">
+  <!-- Right of the face: arrow, H1, lead, CTAs (reference: arrow + role at x 70.8%, ~36% from the top; right edge on the grande width). -->
+  <div data-ah-in class="relative z-10 px-(--gutter) pb-10 lg:absolute lg:top-[27svh] lg:right-(--gutter) lg:w-[min(25vw,380px)] lg:p-0">
     <div data-ah-arrow class="mb-6 lg:mb-14">
       <ArrowDownRight className="size-5 text-paper" strokeWidth={1.5} aria-hidden="true" />
     </div>

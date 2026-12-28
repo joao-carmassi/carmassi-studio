@@ -31,11 +31,11 @@ const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
 ---
 
 <section id="svc-escolha" aria-labelledby="svc-escolha-title" class="section-y" data-se>
-  <SectionHeader id="svc-escolha-title" eyebrow={c.eyebrow} title={c.title} intro={c.intro} align="center" width="bleed" class="se-head" />
+  <SectionHeader id="svc-escolha-title" eyebrow={c.eyebrow} title={c.title} intro={c.intro} align="center" width="wide" class="se-head" />
 
   {
     table && (
-      <div class="bleed-container">
+      <div class="wide-container">
         <div class="se-scroll" role="region" aria-label={c.caption} tabindex="0">
           <table class="se-table" style={`--n: ${table.criteria.length}`} data-se-table>
             <caption class="sr-only">{c.caption}</caption>
@@ -102,7 +102,7 @@ const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
 
   {
     topics.length > 0 && (
-      <div class="bleed-container se-text">
+      <div class="wide-container se-text">
         {topics.map((tp) => (
           <div class="se-topic">
             <h2 id={tp.id} class="type-statement">

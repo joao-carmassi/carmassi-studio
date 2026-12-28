@@ -41,13 +41,13 @@ const blocks = topics.map((t, i) => {
 {
   blocks.length > 0 && (
     <section id="svc-entenda" aria-labelledby="svc-entenda-title" class="section-y" data-en>
-      <SectionHeader id="svc-entenda-title" title={h.title} intro={keywordH2[0]} />
+      <SectionHeader width="wide" id="svc-entenda-title" title={h.title} intro={keywordH2[0]} />
       {sectionIntro && (
-        <div class="site-container mb-(--gap-intro-body) -mt-[calc(var(--gap-intro-body)-var(--gap-title-intro))]">
+        <div class="wide-container mb-(--gap-intro-body) -mt-[calc(var(--gap-intro-body)-var(--gap-title-intro))]">
           <div class="en-prose type-body max-w-[68ch] text-muted-foreground" set:html={sectionIntro} />
         </div>
       )}
-      <div class="lg:px-(--gutter)">
+      <div class="lg:wide-container">
         <div class="border-y border-border lg:grid lg:grid-cols-[1fr_3fr] lg:border-x">
           <nav aria-label={h.nav} class="en-nav sticky z-30 border-b border-border bg-background lg:border-r lg:border-b-0 lg:pt-20 xl:pt-28">
             <div class="relative lg:hidden">

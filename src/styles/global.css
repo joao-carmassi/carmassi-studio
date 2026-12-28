@@ -79,6 +79,7 @@
   --radius: 1.5rem;
   /* Rhythm and gutter (blueprint: Tipografia e larguras). */
   --gutter: 20px;
+  --gutter-wide: clamp(24px, 5vw, 80px); /* grande width: 72-1353 @1440 */
   --section-y: clamp(4.5rem, 3.004rem + 6.385vw, 8.75rem); /* 72px @375 -> 140px @1440 */
   --gap-title-intro: clamp(1rem, 0.912rem + 0.376vw, 1.25rem); /* 16 -> 20 */
   --gap-intro-body: clamp(2.5rem, 1.972rem + 2.254vw, 4rem); /* 40 -> 64 */
@@ -221,6 +222,14 @@
 /* Content of sections whose reference runs edge to edge (hyaline, Metalab, Morphin, skiper19): viewport width, gutter only. */
 @utility bleed-container {
   width: 100%;
+  padding-inline: var(--gutter);
+}
+
+/* The 3 site widths: full-bleed (cheia), wide-container (grande, like home cases), site-container (menor, 1200).
+   Sets --gutter too, so px-(--gutter) inside follows the wide edge. */
+@utility wide-container {
+  width: 100%;
+  --gutter: var(--gutter-wide);
   padding-inline: var(--gutter);
 }
 
