@@ -10,7 +10,7 @@ export const htmlLang: Record<Lang, string> = { pt: 'pt-BR', en: 'en', es: 'es' 
 export const ogLocale: Record<Lang, string> = { pt: 'pt_BR', en: 'en_US', es: 'es_ES' };
 
 export const routes = {
-  home: { pt: '/', en: '/en/', es: '/es/' },
+  home: { pt: '/', en: '/en', es: '/es' },
   service: { pt: '/servicos/[slug]', en: '/en/services/[slug]', es: '/es/servicios/[slug]' },
   cases: { pt: '/cases', en: '/en/cases', es: '/es/casos' },
   case: { pt: '/cases/[slug]', en: '/en/cases/[slug]', es: '/es/casos/[slug]' },

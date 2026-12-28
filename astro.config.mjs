@@ -12,6 +12,9 @@ const { PUBLIC_SITE_URL } = loadEnv(process.env.NODE_ENV ?? "development", proce
 export default defineConfig({
   site: PUBLIC_SITE_URL || "http://localhost:4321",
   server: { port: 4321 },
+  // GitHub Pages serves /sobre from sobre.html with a 200; a folder index (/sobre/) would cost a 301 on every link.
+  build: { format: "file" },
+  trailingSlash: "never",
   i18n: {
     defaultLocale: "pt",
     locales: ["pt", "en", "es"],
@@ -20,8 +23,8 @@ export default defineConfig({
   // No services index page: each locale's services path goes to the home's #servicos anchor.
   redirects: {
     "/servicos": { status: 301, destination: "/#servicos" },
-    "/en/services": { status: 301, destination: "/en/#servicos" },
-    "/es/servicios": { status: 301, destination: "/es/#servicos" },
+    "/en/services": { status: 301, destination: "/en#servicos" },
+    "/es/servicios": { status: 301, destination: "/es#servicos" },
   },
   env: {
     schema: {
