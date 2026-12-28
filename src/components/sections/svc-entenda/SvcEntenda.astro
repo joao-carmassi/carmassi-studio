@@ -47,8 +47,9 @@ const blocks = topics.map((t, i) => {
           <div class="en-prose type-body max-w-[68ch] text-muted-foreground" set:html={sectionIntro} />
         </div>
       )}
-      <div class="lg:wide-container">
-        <div class="border-y border-border lg:grid lg:grid-cols-[1fr_3fr] lg:border-x">
+      <!-- Top/bottom hairlines run the full screen width; the verticals stay on the wide container. -->
+      <div class="border-y border-border lg:wide-container">
+        <div class="lg:grid lg:grid-cols-[1fr_3fr] lg:border-x lg:border-border">
           <nav aria-label={h.nav} class="en-nav sticky z-30 border-b border-border bg-background lg:border-r lg:border-b-0 lg:pt-20 xl:pt-28">
             <div class="relative lg:hidden">
               <div class="en-strip overflow-x-auto" data-en-strip>
