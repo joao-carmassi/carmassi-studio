@@ -2,7 +2,7 @@
 // Sobre hero (blueprint "sobre-hero"). Reference: Dennis Snellenberg home header (dennissnellenberg.com #home),
 // timings copied from its index-new.js / style-new.css:
 // - greeting preloader on a graphite curtain (words 0.15 s each, curtain lifts 0.8 s power4.inOut with a curved
-//   bottom edge, content rises from 50vh with expo.out); here only on /sobre, once per session, never with reduced motion;
+//   bottom edge, content rises from 50vh with expo.out); here only on /sobre, on every visit, never with reduced motion;
 // - full-bleed portrait (110% tall, parallax), "located" pill with a spinning globe on the left edge,
 //   arrow + H1 + lead + CTAs right of the face, giant name marquee (18 s per loop, flips with scroll direction);
 // - magnetic CTAs with the rising fill circle.
@@ -35,13 +35,13 @@ const words = greetings.filter((g) => g !== c.greeting);
   </div>
 </div>
 <script is:inline>
-  // Decide before first paint: play once per session, never with reduced motion. Safety net removes it after 7 s.
+  // Decide before first paint: play on every visit (the person's call, 2026-12-28), never with reduced motion. Safety net removes it after 7 s.
   (function () {
     var l = document.getElementById('ah-loader');
     var html = document.documentElement;
     var play = false;
     try {
-      play = !sessionStorage.getItem('cs-about-greeting') && matchMedia('(prefers-reduced-motion: no-preference)').matches;
+      play = matchMedia('(prefers-reduced-motion: no-preference)').matches;
     } catch (e) {}
     if (!play) return l && l.remove();
     l.hidden = false;
@@ -466,9 +466,6 @@ const words = greetings.filter((g) => g !== c.greeting);
 
     // Preloader (only present when the inline script decided to play it).
     if (loader && !loader.hidden) {
-      try {
-        sessionStorage.setItem('cs-about-greeting', '1');
-      } catch {}
       const box = loader.querySelector('.ah-words');
       const words = loader.querySelectorAll('.ah-word:not(.ah-last)');
       const last = loader.querySelector('.ah-last');
