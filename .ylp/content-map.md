@@ -119,3 +119,6 @@ Cada decisão mexe nos 9 arquivos (3 serviços × pt/en/es).
 - Sinais (D): apagar `solution` de cada sintoma.
 - FAQ (C1): tirar as perguntas da coluna "Sai de"; escrever 3–4 novas por serviço que nenhuma seção responde (ex. hospedagem, manutenção, quem escreve os textos, contrato/pagamento, integrações). `# draft` no bloco; o que precisa do cliente vai em `# confirmar: …`.
 - Comentários `<!-- confirmar: … -->` existentes continuam (no lugar onde o assunto mora agora).
+
+## Mudança 2026-12-28 (depois)
+Prazo e preço saíram do processo e viraram as primeiras perguntas do FAQ de cada serviço (decisão da pessoa). Marcadores `guia:processo` e `guia:preco` removidos; o processo voltou a ser só as etapas.

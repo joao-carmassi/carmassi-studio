@@ -58,6 +58,11 @@ casesTitle: "Productos que ganaron interfaz"
 faqTitle: "Preguntas sobre desarrollo front-end"
 # draft: solo dudas que ninguna sección de la página responde (revisar con el estudio)
 faq:
+  # confirmar: faixa de preço ou valor de sprint, se quiser publicar algum número
+  - q: "¿Cuánto cuesta contratar a un desarrollador front-end?"
+    a: "No hay precio de lista, porque el trabajo cambia mucho de un producto a otro. El precio depende del número de pantallas y estados, de las integraciones (endpoints, autenticación, pagos, subida de archivos) y de si ya existe un diseño listo en Figma. Cobramos por alcance cerrado, con pantallas, precio y plazo fijos, o por sprint, con prioridades revisadas en cada entrega. El presupuesto sale del alcance de las pantallas, en la primera semana, y se cierra por escrito antes de empezar."
+  - q: "¿Cuánto tarda el front-end de una aplicación web?"
+    a: "El plazo sale del alcance: en la primera semana listamos las pantallas, los estados y las integraciones, y el cronograma viene de ahí. El trabajo avanza en sprints de 1 a 2 semanas, cada uno con una vista previa al final. Una API documentada y estable y un diseño listo en Figma aceleran. Una API que cambia cada semana y decisiones de producto abiertas retrasan."
   - q: "¿Trabajan con nuestro diseño y nuestro equipo?"
     a: "Sí. Seguimos el Figma y el design system de ustedes, o creamos uno, y trabajamos en el repositorio del equipo con pull requests que se pueden revisar."
   - q: "¿Firman NDA?"
@@ -187,28 +192,6 @@ Al final del alcance, el handoff incluye:
 - una reunión de traspaso con quien va a mantener el código.
 
 Nada queda atado a una cuenta, herramienta o servidor nuestro.
-
-<!-- guia:processo -->
-
-## Cuánto tarda el front-end de una aplicación web
-
-El plazo sale del alcance. En la primera semana listamos las pantallas, los estados y las integraciones, y el cronograma viene de ahí, en sprints de 1 a 2 semanas que terminan en una vista previa.
-
-Lo que más acelera: una API documentada y estable y un diseño ya listo en Figma. Lo que más retrasa: una API que cambia cada semana y decisiones de producto todavía abiertas.
-
-<!-- guia:preco -->
-
-## Cuánto cuesta contratar a un desarrollador front-end
-
-No hay precio de lista para el front-end, porque el trabajo cambia mucho de un producto a otro. Lo que define el precio:
-
-- **Número de pantallas y de estados.** Una lista con filtros, edición y permisos da mucho más trabajo que una pantalla estática.
-- **Integraciones.** Cuántos endpoints, autenticación, pagos, mapas, subida de archivos.
-- **Diseño.** Con el Figma listo, el trabajo es implementar; sin diseño, entra crear las pantallas y el design system.
-
-Cobramos por **alcance cerrado** (pantallas definidas, precio y plazo fijos) o **por sprint** (un bloque de trabajo con prioridades revisadas en cada entrega). El presupuesto sale del alcance de las pantallas, en la primera semana.
-
-<!-- confirmar: rango de precio o valor del sprint, si quieres publicar algún número -->
 
 <!-- guia:escolha -->
 

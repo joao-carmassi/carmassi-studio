@@ -1,13 +1,10 @@
 ---
 // Service process (blueprint svc-processo): the home ProcessoSection, short version, with the service's steps.
-// After the track, the guide's "processo" (prazo) then "preco" parts (lib/guia.ts) as hairline rows: H2 left, text
-// right, the same pattern as the svc-escolha guide text. All text is server HTML (SEO).
 import type { CollectionEntry } from 'astro:content';
 import ProcessoSection from '@/components/sections/processo/ProcessoSection.astro';
 import { processoContent } from '@/components/sections/processo/content';
 import type { Lang } from '@/i18n/routes';
 import { contactAnchor, useTranslations } from '@/i18n/utils';
-import { guiaPart } from '@/lib/guia';
 
 interface Props {
   lang: Lang;
@@ -16,7 +13,6 @@ interface Props {
 
 const { lang, service } = Astro.props;
 const { processTitle, steps, name } = service.data;
-const topics = [...guiaPart(service, 'processo').topics, ...guiaPart(service, 'preco').topics];
 ---
 
 <ProcessoSection
@@ -28,43 +24,4 @@ const topics = [...guiaPart(service, 'processo').topics, ...guiaPart(service, 'p
   visuals={processoContent[lang].visuals}
   ghost={name.toUpperCase()}
   compact
->
-  {
-    topics.length > 0 && (
-      <div class="site-container sp-text relative z-10">
-        {topics.map((tp) => (
-          <div class="sp-topic">
-            <h2 id={tp.id} class="type-statement">
-              {tp.title}
-            </h2>
-            <div class="post-body" set:html={tp.html} />
-          </div>
-        ))}
-      </div>
-    )
-  }
-</ProcessoSection>
-
-<style>
-  .sp-text {
-    margin-top: clamp(2.5rem, 1.5rem + 3.5vw, 5rem);
-  }
-  .sp-topic {
-    display: grid;
-    gap: 1.25rem;
-    padding-block: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
-    border-top: 1px solid var(--border);
-  }
-  .sp-topic .post-body {
-    max-width: 68ch;
-  }
-  @media (width >= 48rem) {
-    .sp-topic {
-      grid-template-columns: 41.8% minmax(0, 1fr);
-      gap: 0;
-    }
-    .sp-topic > h2 {
-      padding-right: 2.5rem;
-    }
-  }
-</style>
+/>

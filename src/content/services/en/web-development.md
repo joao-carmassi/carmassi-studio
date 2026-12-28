@@ -61,6 +61,11 @@ casesTitle: "Websites we have already launched"
 faqTitle: "Questions about building a website"
 # draft: only questions no other section of the page answers (review with the studio)
 faq:
+  # confirmar: publicar uma faixa de preço por tipo de site?
+  - q: "How much does a website cost?"
+    a: "There is no single price, because a website can be one page or dozens. The price depends on the number of pages and languages, who produces the copy and photos, the integrations (booking, scheduling, forms, map) and the timeline. Once live, a site has recurring costs: the domain (paid yearly), hosting and, if you want it, maintenance, each listed separately in the quote. The price is fixed in writing before we start. See [How much does a professional website cost in 2026](/blog/quanto-custa-um-site)."
+  - q: "How long does it take to build a website?"
+    a: "Our projects take 2 to 6 weeks, from approved plan to live site. A landing page is faster; a site with several languages, a blog or a booking flow takes longer. What delays a website most is not the code, it is waiting for copy, photos and approvals. So at the start we agree on what has to come from you, and when."
   - q: "Can I update the site myself?"
     a: "Yes. Texts, prices, opening hours and menu live in simple files that are easy to edit. Layout changes we make together with you."
   - q: "Do you build online stores?"
@@ -190,33 +195,6 @@ The domain is your business's address on the internet (yourbusiness.com), and it
 Before signing with any company, ask: whose name is the domain in? Who has the hosting password? Is the code handed over? If the answer is not clear, be wary.
 
 <!-- confirm: who signs up for hosting (client or studio) and where the site is hosted -->
-
-<!-- guia:processo -->
-
-## How long it takes to build a website
-
-The timeline depends on the size of the site and how much of the content is ready. In general:
-
-- **Landing page** (one page, one goal): the shortest timeline.
-- **Business website** with 4 to 10 pages: most projects.
-- **Site with several languages, a blog or a booking flow**: the longest timeline.
-
-Our projects take 2 to 6 weeks, from approved plan to live site. What delays a website most is not the code, it is waiting for copy, photos and approvals. So at the start we agree on what has to come from you, and when.
-
-<!-- guia:preco -->
-
-## How much a website costs: what changes the price
-
-There is no single price, because "a website" can be one page or a project with dozens of them. The price depends on:
-
-- **Number of pages** and languages.
-- **Content**: whether you bring copy and photos or the studio produces them.
-- **Integrations**: booking, scheduling, email forms, map.
-- **Timeline**: a rush project means reshuffling the schedule.
-
-Once it is live, a site has recurring costs: the domain (paid yearly), hosting and, if you want it, maintenance. Each one is listed separately in the quote. The post [How much does a professional website cost in 2026](/en/blog/how-much-does-a-website-cost) explains each item and shows how to compare quotes.
-
-<!-- confirm: publish a price range per type of site? -->
 
 <!-- guia:escolha -->
 

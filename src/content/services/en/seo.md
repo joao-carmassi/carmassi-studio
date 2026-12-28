@@ -56,6 +56,15 @@ casesTitle: "Sites we worked on to show up on Google"
 faqTitle: "Questions about SEO consulting"
 # draft: only questions no other section of the page answers (review with the studio)
 faq:
+  # confirmar: faixa de preço ou formato de cobrança (pontual x mensal)
+  # confirmar: execução das correções inclusa no preço ou cobrada à parte; relatório mensal e gestão do Perfil da Empresa no Google fazem parte do serviço
+  - q: "How much does SEO consulting cost?"
+    a: "The price depends on the size of the site, its technical state, how competitive the searches you want are, the amount of new content, local SEO (one location or several cities) and the format: a one-off diagnosis and plan or monthly follow-up. A site with many errors needs more hours at the start. The price is fixed in writing after the diagnosis, before any work starts."
+  # confirmar: prazo médio que o estúdio usa para os primeiros resultados
+  - q: "How long does SEO take to work?"
+    a: "There is no single timeline, but there is a predictable order. In the first weeks Google reads the fixed pages and an updated local profile can already show up better on Maps; in the first months the optimized pages climb, the less competitive searches first; after that rankings settle and the blog brings in visits on its own. How competitive the search is, the age and technical state of the site and how consistent the work is speed this up or slow it down. See [SEO for small businesses: what it is and how long it takes](/blog/seo-para-pequenas-empresas)."
+  - q: "How do you measure SEO results?"
+    a: "With Google Search Console, which is free and shows what Google sees of your site: impressions, clicks, CTR, average position and indexed pages. For the local profile, Google itself shows how many people asked for directions, called or opened your site. Record your starting point and compare month to month, never day to day. In the end, the number that matters most is enquiries: WhatsApp messages, calls and booking or quote requests."
   - q: "Can you do SEO on the site I already have?"
     a: "In most cases, yes. We only suggest rebuilding when the platform blocks basic fixes, like speed, titles or page addresses."
   - q: "What access do you need?"
@@ -157,51 +166,6 @@ Site and profile reinforce each other: Google trusts a profile more when it poin
 Not every business needs a blog, but it almost always helps. It comes in when your customers have questions before they hire: "how much does it cost", "how does it work", "what should I bring". Every well-written answer is one more way in from search. We go into more detail in the post [SEO for small businesses](/en/blog/seo-for-small-businesses).
 
 The report isn't an 80-page document nobody reads. It fits in one read: what was done that month, what changed in the numbers and what comes next, in plain English.
-
-<!-- guia:processo -->
-
-## How long SEO takes to work
-
-There's no single timeline, but there is a predictable order:
-
-- **First weeks:** Google starts reading the fixed pages; indexing errors go away; an updated local profile can already show up better on Maps.
-- **First months:** optimized pages start climbing for the chosen searches, the less competitive ones first.
-- **From then on:** more stable rankings, and blog content bringing in visits on its own.
-
-What speeds it up or slows it down: how competitive the search is ("lawyer in São Paulo" is much harder than "guesthouse with a dome in São Bento do Sapucaí"), the age of the site, its technical state and how consistent the work is. SEO isn't a one-off fix: Google keeps reading, and competitors keep publishing.
-
-<!-- confirmar: prazo médio que o estúdio usa para os primeiros resultados -->
-
-## How to measure: Search Console, not guesswork
-
-Google Search Console is free and shows what Google sees of your site. The numbers that matter:
-
-- **Impressions:** how many times you appeared in a search.
-- **Clicks:** how many people came to your site from search.
-- **CTR:** clicks as a share of impressions. If it's low, your title and description aren't convincing.
-- **Average position:** where you rank for each search.
-- **Indexed pages:** which pages Google stored, which were left out, and why.
-
-For the local profile, Google itself shows how many people asked for directions, called or opened your site. Compare month to month, never day to day, and record your starting point before you begin. In the end, the number that matters most is enquiries: WhatsApp messages, calls and booking or quote requests.
-
-<!-- guia:preco -->
-
-## What changes the price of SEO consulting
-
-The price depends on:
-
-- **the size of the site:** how many pages need auditing and optimizing;
-- **its technical state:** a site with many errors needs more hours at the start;
-- **how competitive the searches** you want are;
-- **the amount of content:** how many posts or new pages go into the plan;
-- **local SEO:** one location or several cities;
-- **the format:** a one-off diagnosis and plan, or monthly follow-up.
-
-The price is set after the diagnosis, before any work starts.
-
-<!-- confirmar: faixa de preço ou formato de cobrança (pontual x mensal) -->
-
-<!-- confirmar: execução das correções inclusa no preço ou cobrada à parte; relatório mensal e gestão do Perfil da Empresa no Google fazem parte do serviço -->
 
 <!-- guia:escolha -->
 

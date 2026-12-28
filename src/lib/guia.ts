@@ -2,11 +2,10 @@ import type { CollectionEntry } from 'astro:content';
 
 // The service body (Markdown, rendered at build) is split in parts by `<!-- guia:<part> -->` markers
 // (map in .ylp/content-map.md): recebe = one H2 per deliverable, same order and text as `deliverables`
-// (svc-entenda "O que você recebe"); processo = depth of the steps (svc-processo); preco = price factors
-// (svc-processo, after the steps); escolha (svc-escolha).
+// (svc-entenda "O que você recebe"); escolha (svc-escolha). Price and time live in the service FAQ.
 // Each part is cut again by H2, so a section can lay its topics out as blocks. All text stays in the HTML (SEO).
 
-export type GuiaPart = 'recebe' | 'processo' | 'preco' | 'escolha';
+export type GuiaPart = 'recebe' | 'escolha';
 
 export interface GuiaTopic {
   /** Slug Astro gave the H2. */

@@ -61,6 +61,11 @@ casesTitle: "Sites que já colocamos no ar"
 faqTitle: "Perguntas sobre criação de sites"
 # draft: só dúvidas que nenhuma seção da página responde (revisar com o estúdio)
 faq:
+  # confirmar: publicar uma faixa de preço por tipo de site?
+  - q: "Quanto custa um site?"
+    a: "Não existe preço único, porque um site pode ter uma página ou dezenas. O valor depende do número de páginas e de idiomas, de quem produz textos e fotos, das integrações (reserva, agendamento, formulário, mapa) e do prazo. Depois de pronto, o site tem custos recorrentes: domínio (pago por ano), hospedagem e, se você quiser, manutenção, todos separados no orçamento. O preço é fechado por escrito antes de começar. Veja [Quanto custa um site profissional em 2026](/blog/quanto-custa-um-site)."
+  - q: "Quanto tempo leva para criar um site?"
+    a: "Nossos projetos levam de 2 a 6 semanas, do plano aprovado ao site no ar. Uma landing page sai mais rápido; um site com vários idiomas, blog ou fluxo de reserva leva mais. O que mais atrasa não é o código, é esperar textos, fotos e aprovações. Por isso combinamos no começo o que precisa vir de você e quando."
   - q: "Posso atualizar o site sozinho?"
     a: "Sim. Textos, preços, horários e cardápio ficam em arquivos simples de editar. Mudanças de layout fazemos com você."
   - q: "Vocês fazem loja virtual?"
@@ -190,33 +195,6 @@ O domínio é o endereço do seu negócio na internet (seunegocio.com.br), e ele
 Antes de fechar com qualquer empresa, pergunte: em nome de quem fica o domínio? Quem tem a senha da hospedagem? O código é entregue? Se a resposta não for clara, desconfie.
 
 <!-- confirmar: quem contrata a hospedagem (cliente ou estúdio) e onde o site fica hospedado -->
-
-<!-- guia:processo -->
-
-## Quanto tempo leva para criar um site
-
-O prazo depende do tamanho do site e de quanto do conteúdo já está pronto. Em geral:
-
-- **Landing page** (uma página, um objetivo): o prazo mais curto.
-- **Site institucional** com 4 a 10 páginas: a maioria dos projetos.
-- **Site com vários idiomas, blog ou fluxo de reserva**: o prazo mais longo.
-
-Nossos projetos levam de 2 a 6 semanas, do plano aprovado ao site no ar. O que mais atrasa um site não é o código, é esperar textos, fotos e aprovações. Por isso combinamos no começo o que precisa vir de você e quando.
-
-<!-- guia:preco -->
-
-## Quanto custa um site: o que muda o preço
-
-Não existe preço único, porque "site" pode ser uma página ou um projeto com dezenas delas. O valor depende de:
-
-- **Número de páginas** e de idiomas.
-- **Conteúdo**: se você traz textos e fotos ou se o estúdio produz.
-- **Integrações**: reserva, agendamento, formulário por e-mail, mapa.
-- **Prazo**: projeto urgente pede reorganizar a agenda.
-
-Depois de pronto, o site tem custos recorrentes: domínio (pago por ano), hospedagem e, se você quiser, manutenção. Todos aparecem separados no orçamento. O post [Quanto custa um site profissional em 2026](/blog/quanto-custa-um-site) explica cada item e mostra como comparar orçamentos.
-
-<!-- confirmar: publicar uma faixa de preço por tipo de site? -->
 
 <!-- guia:escolha -->
 

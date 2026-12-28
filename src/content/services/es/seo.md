@@ -56,6 +56,15 @@ casesTitle: "Sitios que trabajamos para aparecer en Google"
 faqTitle: "Preguntas sobre consultoría SEO"
 # draft: solo dudas que ninguna sección de la página responde (revisar con el estudio)
 faq:
+  # confirmar: faixa de preço ou formato de cobrança (pontual x mensal)
+  # confirmar: execução das correções inclusa no preço ou cobrada à parte; relatório mensal e gestão do Perfil da Empresa no Google fazem parte do serviço
+  - q: "¿Cuánto cuesta una consultoría SEO?"
+    a: "El precio depende del tamaño del sitio, de su estado técnico, de la competencia de las búsquedas que quieres disputar, de la cantidad de contenido nuevo, del SEO local (una sede o varias ciudades) y del formato: diagnóstico y plan puntuales o seguimiento mensual. Un sitio con muchos errores pide más horas al principio. El precio se cierra por escrito después del diagnóstico, antes de empezar."
+  # confirmar: prazo médio que o estúdio usa para os primeiros resultados
+  - q: "¿En cuánto tiempo da resultados el SEO?"
+    a: "No hay un plazo único, pero sí un orden previsible. En las primeras semanas Google lee las páginas corregidas y el perfil local actualizado ya puede aparecer mejor en Maps; en los primeros meses las páginas optimizadas suben, primero en las búsquedas menos disputadas; después las posiciones se estabilizan y el blog trae visitas por sí solo. La competencia de la búsqueda, la antigüedad y el estado técnico del sitio y la constancia del trabajo aceleran o retrasan ese camino. Mira [SEO para pequeñas empresas: qué es y cuánto tarda](/blog/seo-para-pequenas-empresas)."
+  - q: "¿Cómo se mide el resultado del SEO?"
+    a: "Con Google Search Console, que es gratuito y muestra lo que Google ve de tu sitio: impresiones, clics, CTR, posición media y páginas indexadas. En el perfil local, el propio Google muestra cuántas personas pidieron indicaciones, llamaron o abrieron el sitio. Registra el punto de partida y compara mes a mes, nunca día a día. Al final, el número que más importa es el de contactos: mensajes de WhatsApp, llamadas y solicitudes de reserva o presupuesto."
   - q: "¿Se puede hacer SEO en el sitio que ya tengo?"
     a: "En la mayoría de los casos, sí. Solo sugerimos rehacerlo cuando la plataforma impide correcciones básicas, como la velocidad, los títulos o las direcciones de las páginas."
   - q: "¿Qué accesos necesitan?"
@@ -157,51 +166,6 @@ El sitio y el perfil se refuerzan: Google confía más en un perfil que apunta a
 No todo negocio necesita un blog, pero casi siempre ayuda. Entra cuando tu cliente tiene preguntas antes de contratar: "cuánto cuesta", "cómo funciona", "qué llevar". Cada respuesta bien escrita es una puerta más de entrada desde la búsqueda. Lo explicamos con más detalle en el post [SEO para pequeñas empresas](/es/blog/seo-para-pequenas-empresas).
 
 El informe no es un documento de 80 páginas que nadie lee. Cabe en una lectura: lo que se hizo en el mes, lo que cambió en los números y lo que viene, en español claro.
-
-<!-- guia:processo -->
-
-## Cuánto tarda el SEO en dar resultados
-
-No hay un plazo único, pero sí un orden previsible:
-
-- **Primeras semanas:** Google empieza a leer las páginas corregidas; los errores de indexación desaparecen; el perfil local actualizado ya puede aparecer mejor en Maps.
-- **Primeros meses:** las páginas optimizadas empiezan a subir en las búsquedas elegidas, primero las menos disputadas.
-- **A partir de ahí:** posiciones más estables y el contenido del blog trayendo visitas por sí solo.
-
-Lo que acelera o retrasa: la competencia de la búsqueda ("abogado en São Paulo" es mucho más difícil que "posada con domo en São Bento do Sapucaí"), la antigüedad del sitio, su estado técnico y la constancia del trabajo. El SEO no es un ajuste único: Google sigue leyendo y la competencia sigue publicando.
-
-<!-- confirmar: prazo médio que o estúdio usa para os primeiros resultados -->
-
-## Cómo medir: Search Console, no suposiciones
-
-Google Search Console es gratuito y muestra lo que Google ve de tu sitio. Los números que importan:
-
-- **Impresiones:** cuántas veces apareciste en una búsqueda.
-- **Clics:** cuántas personas entraron al sitio desde la búsqueda.
-- **CTR:** la proporción de clics sobre impresiones. Si es baja, el título y la descripción no convencen.
-- **Posición media:** en qué lugar apareces para cada búsqueda.
-- **Páginas indexadas:** qué páginas guardó Google, cuáles quedaron fuera y por qué.
-
-En el perfil local, el propio Google muestra cuántas personas pidieron indicaciones, llamaron o abrieron el sitio. Compara mes a mes, nunca día a día, y registra el punto de partida antes de empezar. Al final, el número que más importa es el de contactos: mensajes de WhatsApp, llamadas y solicitudes de reserva o presupuesto.
-
-<!-- guia:preco -->
-
-## Qué cambia el precio de una consultoría SEO
-
-El precio depende de:
-
-- **el tamaño del sitio:** cuántas páginas hay que auditar y optimizar;
-- **su estado técnico:** un sitio con muchos errores pide más horas al principio;
-- **la competencia de las búsquedas** que quieres disputar;
-- **la cantidad de contenido:** cuántos posts o páginas nuevas entran en el plan;
-- **el SEO local:** una sede o varias ciudades;
-- **el formato:** diagnóstico y plan puntuales, o seguimiento mensual.
-
-El precio se cierra después del diagnóstico, antes de empezar.
-
-<!-- confirmar: faixa de preço ou formato de cobrança (pontual x mensal) -->
-
-<!-- confirmar: execução das correções inclusa no preço ou cobrada à parte; relatório mensal e gestão do Perfil da Empresa no Google fazem parte do serviço -->
 
 <!-- guia:escolha -->
 

@@ -58,6 +58,11 @@ casesTitle: "Products that got an interface"
 faqTitle: "Questions about front-end development"
 # draft: only questions no other section of the page answers (review with the studio)
 faq:
+  # confirmar: faixa de preço ou valor de sprint, se quiser publicar algum número
+  - q: "How much does it cost to hire a front-end developer?"
+    a: "There is no price list, because the job varies a lot from one product to another. The price depends on the number of screens and states, the integrations (endpoints, authentication, payments, file uploads) and whether a finished design already exists in Figma. We charge per fixed scope, with defined screens, price and timeline, or per sprint, with priorities reviewed at each delivery. The quote comes from the screen scope, in the first week, and is fixed in writing before we start."
+  - q: "How long does the front end of a web app take?"
+    a: "The timeline comes from the scope: in the first week we list the screens, states and integrations, and the schedule follows. The work runs in sprints of 1 to 2 weeks, each ending in a preview. A documented, stable API and a finished Figma design speed it up. An API that changes every week and open product decisions slow it down."
   - q: "Do you work with our design and our team?"
     a: "Yes. We follow your Figma files and design system, or create one, and work in your team's repository with pull requests you can review."
   - q: "Do you sign NDAs?"
@@ -187,28 +192,6 @@ At the end of the scope, the handoff includes:
 - a handover call with whoever will maintain the code.
 
 Nothing stays tied to an account, tool or server of ours.
-
-<!-- guia:processo -->
-
-## How long the front end of a web app takes
-
-The timeline comes from the scope. In the first week we list the screens, states and integrations, and the schedule follows, in sprints of 1 to 2 weeks that each end in a preview.
-
-What speeds it up most: a documented, stable API and a design already finished in Figma. What slows it down most: an API that changes every week and product decisions still open.
-
-<!-- guia:preco -->
-
-## How much it costs to hire a front-end developer
-
-There's no price list for front-end work, because the job varies a lot from one product to another. What sets the price:
-
-- **Number of screens and states.** A list with filters, editing and permissions is far more work than a static screen.
-- **Integrations.** How many endpoints, authentication, payments, maps, file uploads.
-- **Design.** With finished Figma files, the job is implementation; without a design, creating the screens and the design system is part of it.
-
-We charge per **fixed scope** (defined screens, fixed price and timeline) or **per sprint** (a block of work with priorities reviewed at each delivery). The quote comes from the screen scope, in the first week.
-
-<!-- confirm: price range or sprint rate, if you want to publish any number -->
 
 <!-- guia:escolha -->
 

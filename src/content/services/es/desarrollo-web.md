@@ -61,6 +61,11 @@ casesTitle: "Sitios que ya pusimos en línea"
 faqTitle: "Preguntas sobre crear una página web"
 # draft: solo dudas que ninguna sección de la página responde (revisar con el estudio)
 faq:
+  # confirmar: publicar uma faixa de preço por tipo de site?
+  - q: "¿Cuánto cuesta una página web?"
+    a: "No hay un precio único, porque una página web puede ser una sola página o decenas. El precio depende de la cantidad de páginas e idiomas, de quién produce los textos y las fotos, de las integraciones (reservas, citas, formularios, mapa) y del plazo. Una vez en línea, el sitio tiene costos recurrentes: el dominio (se paga por año), el hosting y, si lo quieres, el mantenimiento, cada uno por separado en el presupuesto. El precio se cierra por escrito antes de empezar. Mira [Cuánto cuesta una página web profesional en 2026](/blog/quanto-custa-um-site)."
+  - q: "¿Cuánto tiempo lleva crear una página web?"
+    a: "Nuestros proyectos llevan de 2 a 6 semanas, del plan aprobado al sitio en línea. Una landing page sale más rápido; un sitio con varios idiomas, blog o flujo de reservas lleva más. Lo que más retrasa un sitio no es el código, es esperar textos, fotos y aprobaciones. Por eso acordamos al inicio qué tiene que venir de tu parte y cuándo."
   - q: "¿Puedo actualizar el sitio yo mismo?"
     a: "Sí. Textos, precios, horarios y carta están en archivos simples de editar. Los cambios de diseño los hacemos contigo."
   - q: "¿Hacen tiendas en línea?"
@@ -190,33 +195,6 @@ El dominio es la dirección de tu negocio en internet (tunegocio.com), y tiene q
 Antes de cerrar con cualquier empresa, pregunta: ¿a nombre de quién queda el dominio? ¿Quién tiene la contraseña del hosting? ¿Te entregan el código? Si la respuesta no es clara, desconfía.
 
 <!-- confirmar: quién contrata el hosting (cliente o estudio) y dónde se aloja el sitio -->
-
-<!-- guia:processo -->
-
-## Cuánto tiempo lleva crear una página web
-
-El plazo depende del tamaño del sitio y de cuánto contenido ya está listo. En general:
-
-- **Landing page** (una página, un objetivo): el plazo más corto.
-- **Sitio institucional** de 4 a 10 páginas: la mayoría de los proyectos.
-- **Sitio con varios idiomas, blog o flujo de reservas**: el plazo más largo.
-
-Nuestros proyectos llevan de 2 a 6 semanas, del plan aprobado al sitio en línea. Lo que más retrasa un sitio no es el código, es esperar textos, fotos y aprobaciones. Por eso acordamos al inicio qué tiene que venir de tu parte y cuándo.
-
-<!-- guia:preco -->
-
-## Cuánto cuesta una página web: qué cambia el precio
-
-No hay un precio único, porque "una página web" puede ser una sola página o un proyecto con decenas. El precio depende de:
-
-- **Cantidad de páginas** e idiomas.
-- **Contenido**: si traes textos y fotos o si los produce el estudio.
-- **Integraciones**: reservas, citas, formularios por correo, mapa.
-- **Plazo**: un proyecto urgente obliga a reorganizar la agenda.
-
-Una vez en línea, el sitio tiene costos recurrentes: el dominio (se paga por año), el hosting y, si lo quieres, el mantenimiento. Cada uno aparece por separado en el presupuesto. El artículo [Cuánto cuesta una página web profesional en 2026](/es/blog/cuanto-cuesta-una-pagina-web) explica cada punto y muestra cómo comparar presupuestos.
-
-<!-- confirmar: ¿publicar un rango de precios por tipo de sitio? -->
 
 <!-- guia:escolha -->
 

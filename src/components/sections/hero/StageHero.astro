@@ -77,13 +77,13 @@ const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
     </div>
   </div>
 
-  <!-- Foot row: mark | three columns on a 4-column grid | down arrow (reference: 56 / 392 / 728 / 1064 px at 1440). -->
-  <div data-sh-in class="wide-container grid grid-cols-1 items-start gap-5 pb-[clamp(1.5rem,3vw,2.5rem)] md:grid-cols-4 md:gap-8">
+  <!-- Foot row: mark | three columns centred on the page | down arrow (absolute, right). -->
+  <div data-sh-in class="wide-container grid grid-cols-1 items-start gap-5 pb-[clamp(1.5rem,3vw,2.5rem)] md:grid-cols-[1fr_repeat(3,minmax(0,17rem))_1fr] md:gap-8">
     <img src="/logo/mark.svg" alt="" width="28" height="28" class="hidden size-7 self-end md:block dark:md:hidden" />
     <img src="/logo/mark-light.svg" alt="" width="28" height="28" class="hidden size-7 self-end dark:md:block" />
     {
       cols.map((c) => (
-        <p class="type-body leading-snug">
+        <p class="type-body leading-snug md:text-center">
           <strong class="block font-semibold">{c.title}</strong>
           <span class="text-foreground/70">{c.text}</span>
         </p>
