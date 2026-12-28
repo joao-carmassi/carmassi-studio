@@ -422,20 +422,21 @@ export default function Navbar({
             aria-label={t.home}
             className={`${onDark.logo ? "dark text-foreground " : ""}mr-auto flex shrink-0 items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring`}
           >
-            {/* Mark only, 40 px like the Menu pill and CTA (h-10); one size in every theme/background. */}
+            {/* Mark only, 40 px tall like the Menu pill and CTA (h-10); one size in every theme/background.
+                w-auto (the mark is 155:240, not square) + -ml pulls in the viewBox's 16/240 margin so the C sits on the gutter. */}
             <img
               src="/logo/mark.svg"
               alt=""
-              width={40}
+              width={26}
               height={40}
-              className="logo-light size-10 object-contain"
+              className="logo-light -ml-[0.1667rem] h-10 w-auto max-w-none"
             />
             <img
               src="/logo/mark-light.svg"
               alt=""
-              width={40}
+              width={26}
               height={40}
-              className="logo-dark size-10 object-contain"
+              className="logo-dark -ml-[0.1667rem] h-10 w-auto max-w-none"
             />
           </a>
 
