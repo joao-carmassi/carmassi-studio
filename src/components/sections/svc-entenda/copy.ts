@@ -4,44 +4,25 @@ import type { Lang } from '@/i18n/routes';
 
 export type ServiceKey = 'web' | 'apps' | 'seo';
 
-/** One mock-UI per topic (H2), in the order of the service Markdown. */
+/** One mock-UI per deliverable (= one H2 of the "recebe" part), same order as `deliverables`.
+ *  Unused for now: states (kept for the next remap). */
 export const kinds = {
-  web: ['site', 'pages', 'niches', 'speed', 'content'],
-  apps: ['split', 'stack', 'states', 'dashboard', 'library'],
-  seo: ['serp', 'pillars', 'plan'],
-} as const satisfies Record<ServiceKey, readonly string[]>;
+  // Layout sob medida, Rápido no celular, Contato a um toque, Páginas, Textos e fotos, Domínio/código/contas
+  web: ['niches', 'speed', 'site', 'pages', 'content', 'owner'],
+  // Telas + API, Dashboard, Design system, Mapas, Stack/a11y/perf, Código no repositório
+  apps: ['split', 'dashboard', 'library', 'map', 'stack', 'repo'],
+  // Auditoria + técnico, Palavras-chave + páginas, SEO local, Plano + relatório
+  seo: ['pillars', 'serp', 'local', 'plan'],
+} as const satisfies Record<ServiceKey, readonly VisualKind[]>;
 
-export type VisualKind = (typeof kinds)[ServiceKey][number];
+export type VisualKind = keyof VisualCopy;
+
 
 export const header = {
-  pt: {
-    title: 'Entenda o serviço.',
-    intro: {
-      web: 'O que entra num site profissional, página por página, e por que cada parte existe.',
-      apps: 'O que é front-end, a stack que usamos e como a interface conversa com o seu back-end.',
-      seo: 'O que é SEO, as três partes do trabalho e o que uma consultoria entrega.',
-    },
-    nav: 'Tópicos',
-  },
-  en: {
-    title: 'Understand the service.',
-    intro: {
-      web: 'What goes into a professional website, page by page, and why each part is there.',
-      apps: 'What front-end is, the stack we use and how the interface talks to your back-end.',
-      seo: 'What SEO is, the three parts of the work and what a consultancy delivers.',
-    },
-    nav: 'Topics',
-  },
-  es: {
-    title: 'Entiende el servicio.',
-    intro: {
-      web: 'Qué lleva un sitio profesional, página por página, y por qué existe cada parte.',
-      apps: 'Qué es el front-end, el stack que usamos y cómo la interfaz habla con tu back-end.',
-      seo: 'Qué es el SEO, las tres partes del trabajo y qué entrega una consultoría.',
-    },
-    nav: 'Temas',
-  },
-} satisfies Record<Lang, { title: string; intro: Record<ServiceKey, string>; nav: string }>;
+  pt: { title: 'O que você recebe.', nav: 'Entregas' },
+  en: { title: 'What you get.', nav: 'Deliverables' },
+  es: { title: 'Lo que recibes.', nav: 'Entregas' },
+} satisfies Record<Lang, { title: string; nav: string }>;
 
 export interface VisualCopy {
   site: { url: string; cta: string; notice: string; message: string };
@@ -57,7 +38,16 @@ export interface VisualCopy {
   serp: { query: string; title: string; url: string; tag: string };
   pillars: { tech: string; checks: string[]; content: string; local: string };
   plan: { steps: string[]; clicks: string };
+  owner: OwnerCopy;
+  repo: OwnerCopy;
+  map: MapCopy;
+  local: MapCopy;
 }
+
+/** Owner mock-UI (web domain, apps repo): a card of assets, each marked as yours. */
+export interface OwnerCopy { title: string; rows: [string, string][]; badge: string }
+/** Map mock-UI (apps interactive map, SEO local): pins on a grid + the selected place's card. */
+export interface MapCopy { search: string; name: string; meta: string; actions: string[] }
 
 export const visuals: Record<Lang, VisualCopy> = {
   pt: {
@@ -74,6 +64,10 @@ export const visuals: Record<Lang, VisualCopy> = {
     serp: { query: 'pousada em são bento do sapucaí', title: 'Pousada na Serra · Reserve direto', url: 'seunegocio.com.br', tag: 'Orgânico · sem custo por clique' },
     pillars: { tech: 'Técnico', checks: ['Indexada', 'Sitemap', 'Dados estruturados'], content: 'Conteúdo', local: 'Local' },
     plan: { steps: ['Diagnóstico', 'Plano', 'Execução', 'Medição'], clicks: 'Cliques no Search Console' },
+    owner: { title: 'No seu nome', rows: [['Domínio', 'seunegocio.com.br'], ['Código', 'repositório do site'], ['Hospedagem', 'conta da empresa'], ['Google', 'Perfil e Search Console']], badge: 'Titular: você' },
+    repo: { title: 'github.com/seu-time/app', rows: [['Repositório', 'na sua organização'], ['README', 'como rodar e publicar'], ['Componentes', 'documentados'], ['Pull requests', 'revisados pelo seu time']], badge: 'Acesso: seu time' },
+    map: { search: 'Filtrar por região', name: 'Unidade Centro', meta: '12 pedidos ativos · 1,2 km', actions: ['Detalhes', 'Rota'] },
+    local: { search: 'pousada perto de mim', name: 'Pousada na Serra', meta: '★ 4,9 · 128 avaliações', actions: ['Ligar', 'Como chegar', 'Site'] },
   },
   en: {
     site: { url: 'yourbusiness.com', cta: 'Message on WhatsApp', notice: 'New chat', message: 'Hi! Saw the site, want to book.' },
@@ -89,6 +83,10 @@ export const visuals: Record<Lang, VisualCopy> = {
     serp: { query: 'guesthouse in são bento do sapucaí', title: 'Mountain Guesthouse · Book direct', url: 'yourbusiness.com', tag: 'Organic · no cost per click' },
     pillars: { tech: 'Technical', checks: ['Indexed', 'Sitemap', 'Structured data'], content: 'Content', local: 'Local' },
     plan: { steps: ['Audit', 'Plan', 'Execution', 'Measurement'], clicks: 'Search Console clicks' },
+    owner: { title: 'In your name', rows: [['Domain', 'yourbusiness.com'], ['Code', 'site repository'], ['Hosting', 'company account'], ['Google', 'Profile and Search Console']], badge: 'Owner: you' },
+    repo: { title: 'github.com/your-team/app', rows: [['Repository', 'in your organization'], ['README', 'how to run and ship'], ['Components', 'documented'], ['Pull requests', 'reviewed by your team']], badge: 'Access: your team' },
+    map: { search: 'Filter by region', name: 'Downtown branch', meta: '12 active orders · 0.7 mi', actions: ['Details', 'Route'] },
+    local: { search: 'guesthouse near me', name: 'Mountain Guesthouse', meta: '★ 4.9 · 128 reviews', actions: ['Call', 'Directions', 'Website'] },
   },
   es: {
     site: { url: 'tunegocio.com', cta: 'Escribir por WhatsApp', notice: 'Nueva conversación', message: '¡Hola! Vi el sitio y quiero reservar.' },
@@ -104,5 +102,9 @@ export const visuals: Record<Lang, VisualCopy> = {
     serp: { query: 'posada en são bento do sapucaí', title: 'Posada en la Sierra · Reserva directo', url: 'tunegocio.com', tag: 'Orgánico · sin costo por clic' },
     pillars: { tech: 'Técnico', checks: ['Indexada', 'Sitemap', 'Datos estructurados'], content: 'Contenido', local: 'Local' },
     plan: { steps: ['Diagnóstico', 'Plan', 'Ejecución', 'Medición'], clicks: 'Clics en Search Console' },
+    owner: { title: 'A tu nombre', rows: [['Dominio', 'tunegocio.com'], ['Código', 'repositorio del sitio'], ['Hosting', 'cuenta de la empresa'], ['Google', 'Perfil y Search Console']], badge: 'Titular: tú' },
+    repo: { title: 'github.com/tu-equipo/app', rows: [['Repositorio', 'en tu organización'], ['README', 'cómo ejecutar y publicar'], ['Componentes', 'documentados'], ['Pull requests', 'revisados por tu equipo']], badge: 'Acceso: tu equipo' },
+    map: { search: 'Filtrar por región', name: 'Sucursal Centro', meta: '12 pedidos activos · 1,2 km', actions: ['Detalles', 'Ruta'] },
+    local: { search: 'posada cerca de mí', name: 'Posada en la Sierra', meta: '★ 4,9 · 128 reseñas', actions: ['Llamar', 'Cómo llegar', 'Sitio'] },
   },
 };

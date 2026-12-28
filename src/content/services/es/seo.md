@@ -24,26 +24,16 @@ keywordH2:
 symptomsTitle: "Señales de que no apareces en Google"
 symptoms:
   - quote: "Nadie me encuentra en Google."
-    solution: "Investigación de lo que busca tu cliente y la página correcta para cada búsqueda."
   - quote: "La competencia aparece y yo no."
-    solution: "Tu sitio y tu perfil comparados con quien está delante, punto por punto."
   - quote: "No aparezco en Maps cuando buscan cerca."
-    solution: "SEO local: Perfil de Empresa en Google (el antiguo Google Mi Negocio) completo y conectado al sitio."
   - quote: "Google muestra un título raro de mi sitio."
-    solution: "Títulos y descripciones reescritos página por página, con el servicio y la ciudad."
   - quote: "Pago SEO y no sé qué se hizo."
-    solution: "Informe en español claro, con los números de Search Console y lo que cambió."
   - quote: "No sé qué palabras busca mi cliente."
-    solution: "Investigación de palabras clave con volumen y competencia reales, no suposiciones."
 deliverables:
-  - title: "Auditoría SEO del sitio"
-    text: "Search Console, PageSpeed y rastreo: lo que impide que Google lea, indexe y muestre tus páginas, por orden de prioridad."
-  - title: "Investigación de palabras clave"
-    text: "Las búsquedas que hace tu cliente, con volumen y competencia, y qué página del sitio responde a cada una."
-  - title: "Optimización de las páginas"
-    text: "Títulos, descripciones, encabezados, textos y enlaces internos ajustados a las búsquedas elegidas, sin repetir palabras de relleno."
-  - title: "SEO técnico"
-    text: "Datos estructurados, sitemap, redirecciones, versiones en otros idiomas y velocidad en el móvil corregidos."
+  - title: "Auditoría y SEO técnico"
+    text: "Search Console, PageSpeed y el rastreo muestran lo que impide que Google lea, indexe y muestre tus páginas. Lo corregimos por orden de prioridad."
+  - title: "Palabras clave y optimización de las páginas"
+    text: "Las búsquedas que hace tu cliente, con volumen y competencia, y cada página con título, descripción y texto ajustados a ellas, sin repetir palabras de relleno."
   - title: "SEO local y Perfil de Empresa en Google"
     text: "Categoría, horario, fotos, servicios y dirección revisados e idénticos en el sitio, en Maps y en las guías de la ciudad."
   - title: "Plan de contenido e informe mensual"
@@ -52,35 +42,32 @@ processTitle: "Cómo funciona la consultoría SEO"
 steps:
   - name: "Diagnóstico"
     time: "Semana 1"
-    text: "Auditoría del sitio, del perfil en Google y de lo que la búsqueda ya muestra de ti."
+    text: "Auditoría técnica, revisión del perfil en Google y comparación con los competidores que aparecen delante de ti."
   - name: "Investigación de palabras"
     time: "Semanas 1 a 2"
-    text: "Las búsquedas que hace tu cliente, con volumen y competencia, y dónde vale la pena competir."
+    text: "Las búsquedas que valen la pena para tu negocio y la página que responde a cada una, por orden de prioridad."
   - name: "Correcciones y contenido"
     time: "Meses 1 a 3"
-    text: "Ajustes técnicos, páginas optimizadas, perfil local completo y los primeros posts."
+    text: "Ajustes técnicos, páginas optimizadas, perfil local completo y los primeros posts. Lo hacemos contigo, o lo dejamos todo explicado para quien se ocupa de tu sitio."
   - name: "Medición mensual"
     time: "Cada mes"
-    text: "Search Console monitorizado, informe de lo que cambió y próximos pasos."
+    text: "Search Console monitorizado, informe en español claro y próximos pasos."
 casesTitle: "Sitios que trabajamos para aparecer en Google"
 faqTitle: "Preguntas sobre consultoría SEO"
+# draft: solo dudas que ninguna sección de la página responde (revisar con el estudio)
 faq:
-  - q: "¿Cuánto cuesta una consultoría SEO?"
-    a: "Depende del tamaño del sitio, del estado en que está y de cuántas búsquedas quieres disputar. El precio se cierra después del diagnóstico, antes de empezar."
-  - q: "¿Cuánto tarda el SEO en dar resultados?"
-    a: "Las correcciones técnicas y el perfil en Google suelen dar señales en semanas; las posiciones estables en búsquedas disputadas tardan meses. El plazo depende de la competencia y de la antigüedad del sitio."
-  - q: "¿Garantizan el primer lugar en Google?"
-    a: "No. Nadie puede garantizarlo honestamente: quien decide es Google. Garantizamos un trabajo bien hecho, medido y explicado."
-  - q: "¿Qué es el SEO local?"
-    a: "Es aparecer en las búsquedas con la ciudad o el barrio y en Google Maps. Depende del Perfil de Empresa en Google, de las reseñas y de datos iguales en el sitio y en los demás lugares donde apareces."
-  - q: "¿Google Mi Negocio ayuda a aparecer en Google?"
-    a: "Sí, sobre todo en las búsquedas locales y en Maps. Hoy se llama Perfil de Empresa en Google, y funciona mejor cuando está completo y conectado a un sitio con la misma información."
-  - q: "¿Necesito un blog para hacer SEO?"
-    a: "No siempre, pero casi siempre ayuda: es donde respondes las preguntas que tu cliente le hace a Google antes de contratar."
-  - q: "¿Consultoría SEO o agencia SEO?"
-    a: "Consultoría cuando quieres entender y decidir junto con nosotros; agencia cuando quieres externalizarlo todo. Hacemos lo primero, y ejecutamos las correcciones contigo."
   - q: "¿Se puede hacer SEO en el sitio que ya tengo?"
     a: "En la mayoría de los casos, sí. Solo sugerimos rehacerlo cuando la plataforma impide correcciones básicas, como la velocidad, los títulos o las direcciones de las páginas."
+  - q: "¿Qué accesos necesitan?"
+    a: "A Search Console, al Perfil de Empresa en Google y al sitio, o a quien se ocupa de él. Nos agregas como usuario, y las cuentas siguen a tu nombre."
+  # confirmar: o estúdio escreve os posts ou só entrega a pauta?
+  - q: "¿Quién escribe los posts del blog?"
+    a: "Los escribimos a partir de una conversación contigo, que conoces al cliente mejor que nadie. Si prefieres escribir tú, te pasamos la pauta y revisamos."
+  # confirmar: existe prazo mínimo ou aviso prévio no acompanhamento mensal?
+  - q: "¿Hay un contrato de permanencia?"
+    a: "No. Puedes contratar solo el diagnóstico y el plan, o seguir con el acompañamiento mes a mes."
+  - q: "¿Funciona si atiendo en línea, sin dirección?"
+    a: "Sí. Sin dirección física, el peso pasa de Maps a las páginas y el contenido. El Perfil de Empresa en Google también acepta un área de servicio en lugar de la dirección."
 relatedCases:
   - "refugio-da-pedra"
 relatedPosts:
@@ -130,18 +117,13 @@ comparacao:
 draft: true
 ---
 
-
-<!-- guia:entenda -->
-
-## Qué es el SEO para una pequeña empresa
+<!-- guia:recebe -->
 
 El SEO (optimización para motores de búsqueda) es el trabajo de hacer que Google entienda tu negocio y lo muestre a quien busca lo que ofreces. Para una posada, un restaurante o un consultorio, el valor es directo: quien escribe "posada en São Bento do Sapucaí" o "psiquiatra en la Avenida Paulista" ya quiere reservar o pedir cita. No hace falta convencer a nadie de que busque. Hace falta estar en la lista cuando la búsqueda ocurre.
 
-A diferencia de un anuncio, el clic que llega de la búsqueda orgánica no se cobra. El costo está en el trabajo de dejar listos el sitio y el perfil, y ese trabajo sigue rindiendo después de terminado.
+A diferencia de un anuncio, el clic que llega de la búsqueda orgánica no se cobra. El costo está en el trabajo de dejar listos el sitio y el perfil, y ese trabajo sigue rindiendo después de terminado. Tiene tres frentes que se refuerzan: el técnico, el contenido y el local.
 
-## Las tres partes del SEO
-
-### SEO técnico
+## Auditoría y SEO técnico
 
 Es la base: Google tiene que poder encontrar, leer y guardar tus páginas. Una auditoría técnica revisa:
 
@@ -153,13 +135,13 @@ Es la base: Google tiene que poder encontrar, leer y guardar tus páginas. Una a
 
 Muchas veces la mayor mejora está aquí, porque una página que Google no lee no aparece para nadie, por bueno que sea el texto.
 
-### SEO de contenido
+## Palabras clave y optimización de las páginas
 
-Es lo que dice cada página y para qué búsqueda existe. Empieza con la investigación de palabras clave: descubrir qué escribe tu cliente, cuánta gente busca cada término y quién ya ocupa las primeras posiciones. Con eso, cada servicio tiene su propia página, con título, descripción y encabezados que dicen qué haces y dónde.
+Es lo que dice cada página y para qué búsqueda existe (el SEO de contenido). Empieza con la investigación de palabras clave: descubrir qué escribe tu cliente, cuánta gente busca cada término y quién ya ocupa las primeras posiciones. Con eso, cada servicio tiene su propia página, con título, descripción y encabezados que dicen qué haces y dónde.
 
-El blog entra cuando tu cliente tiene preguntas antes de contratar: "cuánto cuesta", "cómo funciona", "qué llevar". Cada respuesta bien escrita es una puerta más de entrada desde la búsqueda. Lo explicamos con más detalle en el post [SEO para pequeñas empresas](/es/blog/seo-para-pequenas-empresas).
+En la búsqueda, el título y la descripción son la vitrina: son los que hacen que la persona haga clic en ti y no en la competencia. Los enlaces internos conectan las páginas del mismo tema y le muestran a Google qué es lo más importante del sitio.
 
-### SEO local
+## SEO local y Perfil de Empresa en Google
 
 Para quien atiende en una ciudad o región, suele ser la parte que más contactos trae. El SEO local se ocupa de aparecer en Google Maps y en las búsquedas con el nombre de la ciudad o "cerca de mí". Los puntos principales:
 
@@ -170,21 +152,13 @@ Para quien atiende en una ciudad o región, suele ser la parte que más contacto
 
 El sitio y el perfil se refuerzan: Google confía más en un perfil que apunta a un sitio con la misma información. Para posadas y restaurantes, el post [página web para posada y restaurante](/es/blog/pagina-web-para-posada-y-restaurante) muestra lo que necesita cada página.
 
-## Qué entrega una consultoría SEO
+## Plan de contenido e informe mensual
 
-Una consultoría SEO no es un informe de 80 páginas que nadie lee. Con nosotros, el trabajo tiene cuatro pasos:
+No todo negocio necesita un blog, pero casi siempre ayuda. Entra cuando tu cliente tiene preguntas antes de contratar: "cuánto cuesta", "cómo funciona", "qué llevar". Cada respuesta bien escrita es una puerta más de entrada desde la búsqueda. Lo explicamos con más detalle en el post [SEO para pequeñas empresas](/es/blog/seo-para-pequenas-empresas).
 
-1. **Diagnóstico:** auditoría técnica, revisión del perfil en Google y comparación con los competidores que aparecen delante de ti.
-2. **Plan:** las búsquedas que valen la pena para tu negocio y la página que responde a cada una, por orden de prioridad.
-3. **Ejecución:** correcciones técnicas, títulos y textos optimizados, perfil local completo y los primeros contenidos. Lo hacemos contigo, o lo dejamos todo explicado para quien se ocupa de tu sitio.
-4. **Medición:** seguimiento mensual en Search Console y un informe en español claro.
+El informe no es un documento de 80 páginas que nadie lee. Cabe en una lectura: lo que se hizo en el mes, lo que cambió en los números y lo que viene, en español claro.
 
-En la mayoría de los casos se puede optimizar el sitio que ya tienes. Solo sugerimos rehacerlo cuando la plataforma impide lo básico, como la velocidad o las direcciones de las páginas; entonces el camino es el [desarrollo web](/es/servicios/desarrollo-web).
-
-<!-- confirmar: execução das correções inclusa no preço ou cobrada à parte; relatório mensal e gestão do Perfil da Empresa no Google fazem parte do serviço -->
-
-
-<!-- guia:preco -->
+<!-- guia:processo -->
 
 ## Cuánto tarda el SEO en dar resultados
 
@@ -210,6 +184,8 @@ Google Search Console es gratuito y muestra lo que Google ve de tu sitio. Los n�
 
 En el perfil local, el propio Google muestra cuántas personas pidieron indicaciones, llamaron o abrieron el sitio. Compara mes a mes, nunca día a día, y registra el punto de partida antes de empezar. Al final, el número que más importa es el de contactos: mensajes de WhatsApp, llamadas y solicitudes de reserva o presupuesto.
 
+<!-- guia:preco -->
+
 ## Qué cambia el precio de una consultoría SEO
 
 El precio depende de:
@@ -221,17 +197,15 @@ El precio depende de:
 - **el SEO local:** una sede o varias ciudades;
 - **el formato:** diagnóstico y plan puntuales, o seguimiento mensual.
 
+El precio se cierra después del diagnóstico, antes de empezar.
+
 <!-- confirmar: faixa de preço ou formato de cobrança (pontual x mensal) -->
 
-El precio se cierra después del diagnóstico, antes de empezar. ¿Quieres saber por dónde debería empezar tu sitio? [Escríbenos](/es/contacto) y cuéntanos qué haces y dónde atiendes.
+<!-- confirmar: execução das correções inclusa no preço ou cobrada à parte; relatório mensal e gestão do Perfil da Empresa no Google fazem parte do serviço -->
 
 <!-- guia:escolha -->
 
 ## Señales de alerta al contratar SEO
 
-- **Garantía de primer lugar.** Nadie controla Google. Quien garantiza una posición miente o usará atajos que pueden penalizar el sitio.
-- **Paquetes de enlaces baratos.** Comprar enlaces en masa puede hundir el sitio en las búsquedas.
-- **Informes sin explicación.** Si no entiendes lo que se hizo, no puedes saber si funcionó.
-- **Cuentas a nombre de la agencia.** Search Console, Perfil de Empresa y dominio deben estar a tu nombre.
+- **Garantía de primer lugar.** Nadie controla Google. Quien garantiza una posición miente o usará atajos, como paquetes de enlaces baratos, que pueden hundir el sitio en las búsquedas.
 - **Texto repetido para "engañar" a Google.** Una página escrita para robots aleja al cliente y ya no funciona.
-

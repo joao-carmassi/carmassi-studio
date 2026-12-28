@@ -75,7 +75,7 @@ const services = defineCollection({
     outcome: z.string(),
     chips: z.array(z.string()),
     segments: z.array(z.string()),
-    /** Keyword H2s (svc-entregaveis lead, svc-processo). */
+    /** Keyword H2s ([0] = svc-entenda "O que você recebe" intro line; [0] before the colon = page title). */
     keywordH2: z.array(z.string()),
     symptomsTitle: z.string(),
     symptoms: z.array(z.object({ quote: z.string(), solution: z.string().optional() })),

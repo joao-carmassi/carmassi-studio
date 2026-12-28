@@ -23,15 +23,10 @@ keywordH2:
 symptomsTitle: "Você reconhece algum destes?"
 symptoms:
   - quote: "Temos a API, falta a interface."
-    solution: "Front-end em React e TypeScript ligado à sua API, com carregamento, erro e tela vazia tratados."
   - quote: "O dashboard trava quando entra muito dado."
-    solution: "Tabelas com paginação ou virtualização e gráficos que continuam leves com milhares de linhas."
   - quote: "Cada tela tem um botão diferente."
-    solution: "Design system e biblioteca de componentes para o produto falar uma língua só."
   - quote: "O time de back-end está fazendo tela no improviso."
-    solution: "Um desenvolvedor front-end cuidando da interface enquanto o seu time cuida da API."
   - quote: "Precisamos de uma demo para investidor ou cliente."
-    solution: "Protótipo navegável em React, com dados de exemplo, escrito para virar o produto depois."
 deliverables:
   - title: "Telas em React e TypeScript ligadas à sua API"
     text: "Login, listas, formulários e fluxos completos sobre a sua API REST ou GraphQL, com os estados de carregamento, erro e vazio."
@@ -41,8 +36,8 @@ deliverables:
     text: "Tokens de cor e tipografia, componentes com variantes e documentação, no padrão da Prisma UI, nossa biblioteca open source."
   - title: "Mapas e interfaces interativas"
     text: "Mapas com filtro, busca e rota, e telas com animação que funcionam no toque e no 4G."
-  - title: "Acessibilidade e performance medidas"
-    text: "Teclado, leitor de tela, contraste e Core Web Vitals verificados antes de cada entrega."
+  - title: "React, TypeScript e Tailwind, com acessibilidade e performance medidas"
+    text: "Ferramentas conhecidas do mercado, e teclado, leitor de tela, contraste e Core Web Vitals verificados antes de cada entrega."
   - title: "Código no seu repositório, com handoff"
     text: "Commits no repositório do seu time desde o primeiro dia, README, componentes documentados e uma conversa de passagem."
 processTitle: "Como entramos no seu produto"
@@ -61,23 +56,23 @@ steps:
     text: "Código revisado e documentado no seu repositório, e passagem para o time."
 casesTitle: "Produtos que ganharam interface"
 faqTitle: "Perguntas sobre desenvolvimento front-end"
+# draft: só dúvidas que nenhuma seção da página responde (revisar com o estúdio)
 faq:
-  - q: "O que faz um desenvolvedor front-end?"
-    a: "Constrói a parte do sistema que roda no navegador: telas, formulários, navegação e a ligação com a API. O back-end guarda os dados e as regras; o front-end mostra esses dados e deixa o usuário agir sobre eles."
-  - q: "Vocês fazem o back-end também?"
-    a: "Não. A gente faz só o front-end e se liga à API do seu time ou ao back-end que vocês já usam. Se a API ainda não existe, combinamos o contrato com quem vai construí-la."
-  - q: "Quais tecnologias vocês usam no front-end?"
-    a: "React e TypeScript na base, com Next.js ou Astro conforme o projeto, Tailwind CSS no estilo e Radix UI ou shadcn/ui nos componentes acessíveis. Se o seu time já usa outra stack, avaliamos juntos."
-  - q: "Quanto custa contratar um desenvolvedor front-end?"
-    a: "Depende do número de telas, da complexidade dos estados e integrações e de já existir um design pronto. Cobramos por escopo fechado ou por sprint, com o valor combinado antes de começar."
-  - q: "Quanto tempo leva o front-end de um aplicativo web?"
-    a: "O prazo sai do escopo: na primeira semana listamos telas e estados, e o cronograma vem daí, com prévias a cada 1 ou 2 semanas."
   - q: "Vocês trabalham com o nosso design e o nosso time?"
     a: "Sim. Seguimos o Figma e o design system de vocês, ou criamos um, e trabalhamos no repositório do time com pull requests que dá para revisar."
-  - q: "O código fica com a gente?"
-    a: "Fica. Tudo vai para o seu repositório desde o primeiro commit, sem depender de ferramenta ou conta nossa."
   - q: "Assinam NDA?"
     a: "Sim, antes de ver o produto."
+  # confirmar: o estúdio faz PWA ou app nativo (React Native)?
+  - q: "Vocês fazem aplicativo para iPhone e Android?"
+    a: "Fazemos aplicativo web: ele abre no navegador do celular e do computador, sem passar pela loja. App nativo para a App Store e o Google Play não é o nosso foco."
+  # confirmar: o estúdio configura CI/CD e a hospedagem do front-end?
+  - q: "Vocês cuidam do deploy?"
+    a: "Configuramos a publicação do front-end na infraestrutura que o seu time já usa, ou sugerimos uma, se ainda não existe."
+  - q: "Vocês assumem um front-end já começado?"
+    a: "Sim. Primeiro lemos o código e dizemos o que vale manter, o que refatorar e o que reescrever. O orçamento vem depois dessa leitura."
+  # confirmar: atende times de fora do Brasil? em quais idiomas?
+  - q: "Vocês trabalham com times de fora do Brasil?"
+    a: "Sim. Reuniões, pull requests e documentação podem ser em português, inglês ou espanhol, num horário que funcione para os dois fusos."
 relatedCases:
   - "prisma-ui"
   - "mapa-turistico-sao-bento"
@@ -127,10 +122,7 @@ comparacao:
 draft: true
 ---
 
-
-<!-- guia:entenda -->
-
-## O que é desenvolvimento front-end, e quando é só isso que você precisa
+<!-- guia:recebe -->
 
 Todo aplicativo web tem duas metades. O back-end guarda os dados, aplica as regras e expõe uma API. O front-end é o que roda no navegador: as telas, os formulários, a navegação e cada clique que vira uma chamada para essa API. Desenvolvimento front-end é construir essa segunda metade.
 
@@ -143,29 +135,15 @@ Contratar só o front-end faz sentido quando a outra metade já tem dono. Os cas
 
 Se o que você precisa é um site para apresentar a empresa e receber contatos, o caminho é outro: veja [criação de sites](/servicos/desenvolvimento-web). Esta página é sobre interfaces de produto.
 
-## A stack: React, TypeScript e Tailwind
+## Telas em React e TypeScript ligadas à sua API
 
-A base é **React com TypeScript**. React porque é a biblioteca de interface mais usada no mercado, então o seu time encontra gente para manter o código depois. TypeScript porque os tipos pegam erro antes de chegar ao usuário e deixam claro o formato de cada dado que vem da API.
-
-Em volta disso entra o que o projeto pedir: **Next.js** quando há rotas, renderização no servidor ou páginas públicas que precisam ser indexadas; **Astro** quando a maior parte é conteúdo com algumas partes interativas; uma SPA simples com Vite quando tudo fica atrás de login. O estilo vai em **Tailwind CSS**, e os componentes de base (menus, diálogos, abas, seletores) saem de **Radix UI** ou **shadcn/ui**, que já resolvem teclado e foco.
-
-### Acessibilidade
-
-Acessibilidade entra desde a primeira tela, não no fim. Na prática: todo fluxo funciona só com teclado, o foco é visível, os campos têm rótulo, as mensagens de erro são lidas pelo leitor de tela e o contraste das cores passa no WCAG AA. Isso ajuda quem precisa e também quem usa o produto oito horas por dia e quer atalhos.
-
-### Performance
-
-Uma interface lenta parece quebrada. Medimos o tempo de carga e os Core Web Vitals em cada entrega, dividimos o código por rota para o usuário baixar só o que vai usar e cuidamos de imagens, fontes e da quantidade de JavaScript na primeira tela.
-
-## Trabalhando com o seu back-end e a sua API
-
-O front-end é tão bom quanto a conversa com a API. Antes de escrever tela, a gente lê a documentação (OpenAPI, Swagger, GraphQL ou uma coleção do Postman) e combina com o seu time o formato das respostas, os erros e a autenticação.
+O back-end é do seu time: a gente não faz back-end, a gente liga as telas à API que vocês já têm. E o front-end é tão bom quanto a conversa com essa API. Antes de escrever tela, a gente lê a documentação (OpenAPI, Swagger, GraphQL ou uma coleção do Postman) e combina com o seu time o formato das respostas, os erros e a autenticação.
 
 Cada tela é pensada com todos os estados, não só o caminho feliz: carregando, vazio, erro, sem permissão, sessão expirada. São esses estados que separam um app que parece pronto de um que parece demo. Para dados que mudam, usamos cache e revalidação (com bibliotecas como TanStack Query), para a tela não piscar nem buscar a mesma coisa duas vezes.
 
-Se a API ainda não existe, trabalhamos sobre um contrato combinado e dados simulados. Back-end e front-end andam em paralelo e se encontram no meio.
+Se a API ainda não existe, combinamos o contrato com quem vai construí-la e trabalhamos sobre dados simulados. Back-end e front-end andam em paralelo e se encontram no meio.
 
-## Dashboard em React: tabelas, gráficos e muito dado
+## Dashboard em React com muito dado
 
 Dashboard é onde a interface mais costuma travar. Mil linhas renderizadas de uma vez deixam qualquer navegador lento. Por isso as tabelas usam paginação no servidor ou virtualização (só as linhas visíveis existem na tela), filtros e ordenação que não recarregam a página e gráficos que redesenham só o que mudou.
 
@@ -175,14 +153,31 @@ Também tratamos o que o usuário de dashboard espera: filtros que ficam na URL 
 
 Quando cada tela tem um botão diferente, o problema não é só visual, é de manutenção: cada mudança vira dez mudanças. Um design system resolve isso com uma fonte só para cores, tipografia, espaçamentos e componentes.
 
-A gente monta ou organiza o seu: tokens de design, componentes com variantes e estados (carregando, desabilitado, erro) e uma documentação que o time consulta antes de criar algo novo. Fazemos isso também no que é nosso: a [Prisma UI](/cases/prisma-ui) é uma biblioteca de componentes React open source, com 13 componentes tipados em TypeScript que entram em qualquer projeto shadcn/ui pela CLI.
+A gente monta ou organiza o seu: tokens de design, componentes com variantes e estados (carregando, desabilitado, erro) e uma documentação que o time consulta antes de criar algo novo. Fazemos isso também no que é nosso: a [Prisma UI](/cases/prisma-ui) tem 13 componentes React tipados em TypeScript que entram em qualquer projeto shadcn/ui pela CLI.
 
+## Mapas e interfaces interativas
 
-<!-- guia:preco -->
+Mapa com muitos pontos e tela com animação pesam rápido no celular. Por isso cuidamos do que carrega primeiro, de filtros e busca que respondem sem recarregar a página e de áreas de toque do tamanho do dedo. A animação ajuda a entender o que mudou e nunca segura o usuário esperando.
 
-## Código no seu repositório: handoff sem dependência
+O [Mapa Turístico de São Bento do Sapucaí](/cases/mapa-turistico-sao-bento) é um exemplo: mais de 40 lugares num mapa interativo que funciona no celular, sem instalar app.
 
-O código é seu desde o primeiro commit. Trabalhamos no repositório do seu time, em branches com pull requests que dá para revisar, seguindo o padrão de lint e formatação que vocês já usam.
+## React, TypeScript e Tailwind, com acessibilidade e performance medidas
+
+A base é **React com TypeScript**. React porque é a biblioteca de interface mais usada no mercado, então o seu time encontra gente para manter o código depois. TypeScript porque os tipos pegam erro antes de chegar ao usuário e deixam claro o formato de cada dado que vem da API.
+
+Em volta disso entra o que o projeto pedir: **Next.js** quando há rotas, renderização no servidor ou páginas públicas que precisam ser indexadas; **Astro** quando a maior parte é conteúdo com algumas partes interativas; uma SPA simples com Vite quando tudo fica atrás de login. O estilo vai em **Tailwind CSS**, e os componentes de base (menus, diálogos, abas, seletores) saem de **Radix UI** ou **shadcn/ui**, que já resolvem teclado e foco. Se o seu time já usa outra stack, avaliamos juntos.
+
+### Acessibilidade
+
+Acessibilidade entra desde a primeira tela, não no fim. Na prática: todo fluxo funciona só com teclado, o foco é visível, os campos têm rótulo, as mensagens de erro são lidas pelo leitor de tela e o contraste das cores passa no WCAG AA. Isso ajuda quem precisa e também quem usa o produto oito horas por dia e quer atalhos.
+
+### Performance
+
+Uma interface lenta parece quebrada. Medimos o tempo de carga e os Core Web Vitals em cada entrega, dividimos o código por rota para o usuário baixar só o que vai usar e cuidamos de imagens, fontes e da quantidade de JavaScript na primeira tela.
+
+## Código no seu repositório, com handoff
+
+O código é seu desde o primeiro commit. Trabalhamos em branches com pull requests que dá para revisar, seguindo o padrão de lint e formatação que vocês já usam.
 
 No fim do escopo, o handoff inclui:
 
@@ -193,19 +188,27 @@ No fim do escopo, o handoff inclui:
 
 Nada fica preso a conta, ferramenta ou servidor nosso.
 
-## Quanto custa e quanto tempo leva
+<!-- guia:processo -->
 
-Não existe preço de tabela para front-end, porque o trabalho muda muito de um produto para outro. O que define o valor e o prazo:
+## Quanto tempo leva o front-end de um aplicativo web
+
+O prazo sai do escopo. Na primeira semana listamos as telas, os estados e as integrações, e o cronograma vem daí, em sprints de 1 a 2 semanas que terminam numa prévia.
+
+O que mais acelera: uma API documentada e estável e um design já pronto no Figma. O que mais atrasa: uma API que muda toda semana e decisões de produto ainda em aberto.
+
+<!-- guia:preco -->
+
+## Quanto custa contratar um desenvolvedor front-end
+
+Não existe preço de tabela para front-end, porque o trabalho muda muito de um produto para outro. O que define o valor:
 
 - **Número de telas e de estados.** Uma lista com filtro, edição e permissões dá bem mais trabalho que uma tela estática.
 - **Integrações.** Quantos endpoints, autenticação, pagamentos, mapas, upload de arquivos.
 - **Design.** Com Figma pronto, o trabalho é implementar; sem design, entra criar as telas e o design system.
-- **Qualidade da API.** Uma API documentada e estável acelera tudo; uma API que muda toda semana, não.
 
-Cobramos por **escopo fechado** (telas definidas, valor e prazo fixos) ou **por sprint** (um período de trabalho com prioridades revistas a cada entrega). O escopo das telas sai na primeira semana, e o orçamento vem dele.
+Cobramos por **escopo fechado** (telas definidas, valor e prazo fixos) ou **por sprint** (um período de trabalho com prioridades revistas a cada entrega). O orçamento sai do escopo das telas, na primeira semana.
 
 <!-- confirmar: faixa de preço ou valor de sprint, se quiser publicar algum número -->
-
 
 <!-- guia:escolha -->
 
@@ -216,11 +219,9 @@ Contratar um desenvolvedor front-end freelancer ou um estúdio pequeno costuma s
 1. **Projetos no ar.** Abra os links, teste no celular, navegue com o teclado.
 2. **Código.** Peça um repositório ou uma biblioteca pública para ver como a pessoa organiza componentes.
 3. **Conversa técnica.** Quem faz bom front-end pergunta sobre a API, os estados de erro e quem vai manter o código.
-4. **Como o código chega até você.** No seu repositório desde o início, não num arquivo zipado no fim.
-5. **Ritmo de entrega.** Prévias frequentes num link valem mais que um grande lançamento no fim.
 
 <!-- confirmar: como apresentar o estúdio (uma pessoa ou time) e se o nome do João entra no parágrafo abaixo -->
 
-Por trás do Carmassi Studio está um desenvolvedor front-end que trabalha com React, TypeScript, Astro e Tailwind no dia a dia. Dá para ver o trabalho nos cases do [Mapa Turístico de São Bento do Sapucaí](/cases/mapa-turistico-sao-bento), um mapa interativo com mais de 40 lugares que funciona no celular sem app, e da [Prisma UI](/cases/prisma-ui).
+Por trás do Carmassi Studio está um desenvolvedor front-end que trabalha com React, TypeScript, Astro e Tailwind no dia a dia. Dá para ver o trabalho nos cases do [Mapa Turístico de São Bento do Sapucaí](/cases/mapa-turistico-sao-bento) e da [Prisma UI](/cases/prisma-ui).
 
 Tem uma API esperando interface ou um produto que precisa de um front-end melhor? [Conte o que você tem hoje](/contato) e a gente responde com os próximos passos.

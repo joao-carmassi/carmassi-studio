@@ -3,6 +3,7 @@
 // Home `processo` mounts it with the home copy; `svc-processo` mounts it with a service's steps:
 //   <ProcessoSection id="svc-processo" title={service.data.processTitle} steps={service.data.steps}
 //     ctaLabel="…" ctaHref={contactAnchor} visuals={processoContent[lang].visuals} ghost="…" compact />
+// Default slot: rendered after the track (svc-processo puts its guide rows there).
 import SectionHeader from '@/components/site/SectionHeader.astro';
 import ProcessoTrack, { type ProcessStep } from './ProcessoTrack';
 import type { ProcessVisualCopy } from './ProcessoVisuals';
@@ -34,6 +35,8 @@ const blobs =
 ---
 
 <section id={id} aria-labelledby={`${id}-title`} class="section-y relative overflow-hidden" style={blobs}>
+  <!-- Ghost word anchored to header + track, so the svc-processo rows below never sit on it. -->
+  <div class="relative">
   {ghost && <p aria-hidden="true" data-ghost={ghost} class="ghost-word absolute bottom-[8%] left-1/2 -translate-x-1/2"></p>}
   <SectionHeader id={`${id}-title`} title={lines.join(' ')} size="display" align="center" class="relative z-10">
     <Fragment slot="title">{lines.map((line, k) => (k < lines.length - 1 ? <>{line}<br /></> : line))}</Fragment>
@@ -49,4 +52,7 @@ const blobs =
     visuals={visuals}
     compact={compact}
   />
+  </div>
+  <!-- svc-processo: the guide's prazo/preço rows after the track. -->
+  <slot />
 </section>

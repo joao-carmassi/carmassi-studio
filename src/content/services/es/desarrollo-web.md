@@ -25,15 +25,10 @@ keywordH2:
 symptomsTitle: "Señales de que tu sitio necesita rehacerse"
 symptoms:
   - quote: "Mi sitio es lento en el celular."
-    solution: "Un sitio nuevo y liviano que abre rápido en 4G. Medimos la velocidad antes de entregar."
   - quote: "Parece de 2015."
-    solution: "Un diseño pensado para tu negocio, no una plantilla que ya usan mil sitios."
   - quote: "Nadie me contacta por el sitio."
-    solution: "Cada página termina en un contacto: WhatsApp, reserva, pedido o cita."
   - quote: "Para cambiar un horario tengo que pagarle a alguien."
-    solution: "Textos, precios y horarios en archivos simples que tú mismo actualizas."
   - quote: "Ni sé a nombre de quién está mi dominio."
-    solution: "Dominio, código y cuentas a tu nombre, entregados con las contraseñas."
 deliverables:
   - title: "Diseño a medida, sin plantilla"
     text: "Cada página se diseña a partir de lo que busca tu cliente: las habitaciones de la posada, la carta del restaurante, las áreas de atención del consultorio."
@@ -43,10 +38,11 @@ deliverables:
     text: "El cliente elige la fecha, el plato o el horario en el sitio y el mensaje llega listo a tu WhatsApp, sin intermediarios y sin comisión por pedido."
   - title: "Las páginas que tu negocio necesita"
     text: "Inicio, servicios o habitaciones, nosotros, galería, carta, contacto y blog cuando tiene sentido. Una página por tema, cada una con su propia dirección."
+  # confirmar: o estúdio escreve os textos? fotos ficam por conta do cliente?
+  - title: "Textos y fotos que hacen que el cliente escriba"
+    text: "Contenido que responde lo que el cliente pregunta antes de escribirte, con fotos reales de tu lugar en vez de banco de imágenes."
   - title: "Tu dominio, tu código, tus cuentas"
     text: "Dominio registrado a tu nombre, código entregado a ti y acceso a las cuentas de Google. Si algún día quieres cambiar de estudio, te llevas todo."
-  - title: "Ajustes después del lanzamiento"
-    text: "30 días de acompañamiento con el sitio en línea para corregir lo que aparezca, y mantenimiento con nosotros después, si lo quieres."
 processTitle: "Del primer hola al sitio en línea"
 steps:
   - name: "Conversación"
@@ -60,26 +56,26 @@ steps:
     text: "Diseño y código hechos aquí, con un enlace de vista previa para que sigas el avance y pidas ajustes."
   - name: "Lanzamiento"
     time: "30 días de acompañamiento"
-    text: "Sitio en línea en tu dominio, probado en el celular, con ajustes después del lanzamiento."
+    text: "Sitio en línea en tu dominio, probado en el celular. Durante los 30 días siguientes corregimos lo que aparezca; después, mantenimiento con nosotros, si lo quieres."
 casesTitle: "Sitios que ya pusimos en línea"
 faqTitle: "Preguntas sobre crear una página web"
+# draft: solo dudas que ninguna sección de la página responde (revisar con el estudio)
 faq:
-  - q: "¿Cuánto cuesta crear una página web profesional?"
-    a: "Depende de la cantidad de páginas e idiomas, de quién escribe los textos y de lo que el sitio tiene que conectar (WhatsApp, agenda, formularios). El precio se cierra por escrito antes de empezar. El artículo sobre cuánto cuesta una página web explica cada factor."
-  - q: "¿Cuánto tiempo lleva hacer una página web?"
-    a: "De 2 a 6 semanas, según el alcance. Una landing page sale más rápido que un sitio con varias páginas e idiomas. El plazo va en el presupuesto."
-  - q: "¿Cuánto cuesta una página web al mes?"
-    a: "Una vez en línea, el sitio tiene costos recurrentes: el dominio (se paga por año), el hosting y, si lo quieres, el mantenimiento. Cada uno aparece por separado en el presupuesto."
   - q: "¿Puedo actualizar el sitio yo mismo?"
     a: "Sí. Textos, precios, horarios y carta están en archivos simples de editar. Los cambios de diseño los hacemos contigo."
-  - q: "¿Wix, un sitio hecho con IA o una página web profesional?"
-    a: "Wix y la IA sirven para empezar o probar una idea. Cuando necesitas que abra rápido en el celular, transmitir confianza y ser dueño del sitio, el profesional vale la pena."
-  - q: "¿El dominio y el sitio quedan a mi nombre?"
-    a: "Sí. Dominio, código y cuentas de Google quedan a tu nombre. No quedas atado a nosotros."
-  - q: "¿Hacen páginas web para posadas y restaurantes?"
-    a: "Sí, es buena parte de nuestro trabajo: una página por habitación, una carta que abre en el celular, mapa y reservas o pedidos directo a WhatsApp."
   - q: "¿Hacen tiendas en línea?"
     a: "No. Hacemos sitios institucionales, landing pages y portafolios. Para vender productos con carrito y pago, el camino es una plataforma de e-commerce."
+  # confirmar: quem contrata a hospedagem (cliente ou estúdio) e qual serviço usamos
+  - q: "¿Dónde queda alojado el sitio?"
+    a: "En un servicio de hosting que recomendamos en el plan, elegido para que el sitio abra rápido. La cuenta queda a tu nombre y recibes el acceso."
+  - q: "Ya tengo un sitio. ¿Se puede aprovechar lo que hay?"
+    a: "Sí. Mantenemos el dominio, aprovechamos los textos y fotos que todavía sirven y redirigimos las direcciones antiguas a las nuevas, para no perder a quien llega desde Google o desde un enlace guardado."
+  # confirmar: quem traduz os textos (cliente, estúdio ou tradutor indicado)
+  - q: "¿El sitio puede tener versión en inglés y portugués?"
+    a: "Sí. Cada idioma tiene sus propias páginas y direcciones, para que el turista y Google encuentren la versión correcta. Quién hace las traducciones se acuerda en el plan."
+  # confirmar: condições de pagamento (entrada e entrega? parcelas? Pix, boleto, cartão?)
+  - q: "¿Cómo es el pago?"
+    a: "Las condiciones van en el presupuesto por escrito, antes de empezar. En general, una parte al inicio y el resto en la entrega."
 relatedCases:
   - "refugio-da-pedra"
   - "forno-boemio"
@@ -134,35 +130,13 @@ comparacao:
 draft: true
 ---
 
+<!-- guia:recebe -->
 
-<!-- guia:entenda -->
+La creación de páginas web profesionales no es armar una página bonita en un editor y publicarla. Es diseñar el sitio a partir de lo que busca tu cliente, organizar los textos, construir el código para que abra rápido en el celular y entregarlo todo a tu nombre. El objetivo es uno solo: quien llega al sitio entiende qué haces y te contacta.
 
-## Qué es la creación de páginas web profesionales
+## Diseño a medida, sin plantilla
 
-Crear una página web profesional no es armar una página bonita en un editor y publicarla. Es diseñar el sitio a partir de lo que busca tu cliente, escribir (u organizar) los textos, construir el código para que abra rápido en el celular y entregarlo todo a tu nombre. El objetivo es uno solo: quien llega al sitio entiende qué haces y te contacta.
-
-En la práctica, una página web profesional bien hecha tiene:
-
-- **Diseño propio**, pensado para tu negocio, no una plantilla que ya usan otros mil sitios.
-- **Una página por tema**: cada habitación, cada servicio, la carta, el contacto. Así el cliente encuentra lo que busca y Google entiende el sitio.
-- **Velocidad en el celular**, porque es en el celular donde la mayoría busca una posada, un restaurante o un profesional.
-- **Un camino claro al contacto** en todas las páginas: WhatsApp, reserva, pedido o cita.
-- **Dominio propio** (tunegocio.com) y cuentas a tu nombre.
-
-## Qué páginas necesita un sitio institucional
-
-Un sitio institucional para una pequeña empresa suele tener de 4 a 10 páginas. Las básicas:
-
-1. **Inicio**: qué haces, para quién y cómo contactarte. En pocos segundos, sin mucho scroll.
-2. **Servicios, habitaciones o carta**: lo que vendes, con fotos reales y precios cuando tiene sentido.
-3. **Nosotros**: quién está detrás, desde cuándo, por qué confiar.
-4. **Contacto**: WhatsApp, teléfono, correo, dirección y mapa.
-
-Según el negocio, se suman otras: galería, preguntas frecuentes, testimonios, blog, páginas en otros idiomas para turistas. Si el objetivo es uno solo (por ejemplo, agendar una cita), una landing page de una sola página puede bastar. La diferencia está explicada en [Landing page de alta conversión: qué es y cuándo usarla](/es/blog/landing-page-de-alta-conversion).
-
-## Página web para posada, restaurante y profesional independiente
-
-Cada tipo de negocio pide un sitio distinto. Lo que suele marcar la diferencia en cada uno:
+Una plantilla sirve para cualquier negocio y por eso no le sirve bien a ninguno. Cada tipo de negocio pide un sitio distinto. Lo que suele marcar la diferencia en cada uno:
 
 ### Página web para posada
 
@@ -178,28 +152,46 @@ Claridad sobre el área de atención, quién es el profesional y cómo agendar. 
 
 La guía [Página web para posada y restaurante: qué necesita para traer reservas](/es/blog/pagina-web-para-posada-y-restaurante) trae una lista completa para esos dos casos.
 
-## Por qué la velocidad en el celular decide
+## Rápido en el celular, probado en 4G
 
-Si el sitio tarda en abrir, el cliente vuelve a la búsqueda y entra a la competencia. No espera, y tú ni te enteras de que perdiste la visita. Por eso la velocidad forma parte del proyecto desde el inicio, no es un ajuste al final.
+Es en el celular donde la mayoría busca una posada, un restaurante o un profesional. Si el sitio tarda en abrir, el cliente vuelve a la búsqueda y entra a la competencia. No espera, y tú ni te enteras de que perdiste la visita. Por eso la velocidad forma parte del proyecto desde el inicio, no es un ajuste al final.
 
-Lo que hace rápido a un sitio:
+Las fotos salen del tamaño correcto y en formatos modernos, para que la foto de la posada no pese más que todo el sitio. Medimos la velocidad antes de entregar y te pasamos el resultado.
 
-- **Código liviano**, sin constructores visuales ni decenas de plugins cargando a la vez.
-- **Imágenes del tamaño correcto** y en formatos modernos, para que la foto de la posada no pese más que todo el sitio.
-- **Pruebas en un celular común y en 4G**, no solo en la computadora de quien lo hizo.
+Un sitio rápido y bien estructurado también es el punto de partida para aparecer en Google: el sitio sale con la base técnica lista (títulos, direcciones limpias, mapa del sitio). Para ir más allá, está el servicio de [SEO](/es/servicios/seo).
 
-Medimos la velocidad antes de entregar y te pasamos el resultado. Un sitio rápido y bien estructurado también es el punto de partida para aparecer en Google: el sitio sale con la base técnica lista (títulos, direcciones limpias, mapa del sitio). Para ir más allá, está el servicio de [SEO](/es/servicios/seo).
+## Contacto a un toque: WhatsApp, reserva o cita
 
-## Contenido: textos y fotos que hacen que el cliente escriba
+Todas las páginas terminan en un camino claro al contacto, y en el celular siempre queda a mano. El formulario pregunta solo lo que necesitas para atender (fechas, cantidad de personas, horario), y la solicitud llega ordenada. Respondes con el precio o la confirmación, sin diez mensajes de ida y vuelta para entender qué quiere el cliente.
+
+## Las páginas que tu negocio necesita
+
+Un sitio institucional para una pequeña empresa suele tener de 4 a 10 páginas. Las básicas:
+
+1. **Inicio**: qué haces, para quién y cómo contactarte. En pocos segundos, sin mucho scroll.
+2. **Servicios, habitaciones o carta**: lo que vendes, con fotos reales y precios cuando tiene sentido.
+3. **Nosotros**: quién está detrás, desde cuándo, por qué confiar.
+4. **Contacto**: WhatsApp, teléfono, correo, dirección y mapa.
+
+Según el negocio, se suman otras: galería, preguntas frecuentes, testimonios, blog, páginas en otros idiomas para turistas. Separar los temas ayuda al cliente a encontrar lo que busca y ayuda a Google a entender el sitio. Si el objetivo es uno solo (por ejemplo, agendar una cita), una landing page de una sola página puede bastar. La diferencia está explicada en [Landing page de alta conversión: qué es y cuándo usarla](/es/blog/landing-page-de-alta-conversion).
+
+## Textos y fotos que hacen que el cliente escriba
 
 Un sitio bonito con textos genéricos no vende. El contenido responde las preguntas que tu cliente se hace antes de escribirte: cuánto cuesta, dónde queda, cómo funciona, si aceptan mascotas, si hay estacionamiento. Cuanto más responde el sitio, menos tiempo pasas respondiendo lo mismo por WhatsApp.
 
-Puedes traer los textos listos o podemos escribirlos a partir de una conversación contigo. Las fotos reales de tu lugar funcionan mejor que las de banco de imágenes. Si todavía no tienes buenas fotos, vale la pena planearlas junto con el sitio.
+Puedes traer los textos listos o podemos escribirlos a partir de una conversación contigo. Si todavía no tienes buenas fotos de tu lugar, vale la pena planearlas junto con el sitio.
 
 <!-- confirmar: ¿el estudio escribe los textos? ¿las fotos corren por cuenta del cliente o se recomienda un fotógrafo? -->
 
+## Tu dominio, tu código, tus cuentas
 
-<!-- guia:preco -->
+El dominio es la dirección de tu negocio en internet (tunegocio.com), y tiene que estar registrado a **tu** nombre. Lo mismo vale para el código del sitio y las cuentas de Google. Así el sitio sigue siendo tuyo aunque cambies de proveedor, sin pedirle permiso a nadie.
+
+Antes de cerrar con cualquier empresa, pregunta: ¿a nombre de quién queda el dominio? ¿Quién tiene la contraseña del hosting? ¿Te entregan el código? Si la respuesta no es clara, desconfía.
+
+<!-- confirmar: quién contrata el hosting (cliente o estudio) y dónde se aloja el sitio -->
+
+<!-- guia:processo -->
 
 ## Cuánto tiempo lleva crear una página web
 
@@ -211,6 +203,8 @@ El plazo depende del tamaño del sitio y de cuánto contenido ya está listo. En
 
 Nuestros proyectos llevan de 2 a 6 semanas, del plan aprobado al sitio en línea. Lo que más retrasa un sitio no es el código, es esperar textos, fotos y aprobaciones. Por eso acordamos al inicio qué tiene que venir de tu parte y cuándo.
 
+<!-- guia:preco -->
+
 ## Cuánto cuesta una página web: qué cambia el precio
 
 No hay un precio único, porque "una página web" puede ser una sola página o un proyecto con decenas. El precio depende de:
@@ -220,18 +214,9 @@ No hay un precio único, porque "una página web" puede ser una sola página o u
 - **Integraciones**: reservas, citas, formularios por correo, mapa.
 - **Plazo**: un proyecto urgente obliga a reorganizar la agenda.
 
-Además de la creación, está el costo mensual: dominio, hosting y mantenimiento. El artículo [Cuánto cuesta una página web profesional en 2026](/es/blog/cuanto-cuesta-una-pagina-web) explica cada punto y muestra cómo comparar presupuestos. Si dudas entre empezar gratis o invertir en un sitio profesional, lee [Sitio web gratis (Wix, IA) o profesional](/es/blog/sitio-web-gratis-o-profesional).
+Una vez en línea, el sitio tiene costos recurrentes: el dominio (se paga por año), el hosting y, si lo quieres, el mantenimiento. Cada uno aparece por separado en el presupuesto. El artículo [Cuánto cuesta una página web profesional en 2026](/es/blog/cuanto-cuesta-una-pagina-web) explica cada punto y muestra cómo comparar presupuestos.
 
 <!-- confirmar: ¿publicar un rango de precios por tipo de sitio? -->
-
-## Dominio propio y lo que queda a tu nombre
-
-El dominio es la dirección de tu negocio en internet, y tiene que estar registrado a **tu** nombre. Lo mismo vale para el código del sitio y las cuentas de Google. Así, si algún día quieres cambiar de estudio, te llevas todo sin pedirle permiso a nadie.
-
-Antes de cerrar con cualquier empresa, pregunta: ¿a nombre de quién queda el dominio? ¿Quién tiene la contraseña del hosting? ¿Te entregan el código? Si la respuesta no es clara, desconfía.
-
-<!-- confirmar: quién contrata el hosting (cliente o estudio) y dónde se aloja el sitio -->
-
 
 <!-- guia:escolha -->
 
@@ -239,12 +224,9 @@ Antes de cerrar con cualquier empresa, pregunta: ¿a nombre de quién queda el d
 
 Una lista rápida para comparar presupuestos:
 
-- **Mira sitios que ya puso en línea** y ábrelos en tu celular. ¿Son rápidos? ¿Dan ganas de escribir?
+- **Mira sitios que ya puso en línea.** ¿Dan ganas de escribir? ¿El texto responde lo que tú preguntarías?
 - **Pide el alcance por escrito**: qué páginas, quién escribe los textos, qué integraciones, qué plazo.
 - **Pregunta qué pasa después del lanzamiento**: quién corrige errores, quién actualiza, cuánto cuesta.
-- **Confirma que dominio, código y cuentas quedan a tu nombre.**
 - **Desconfía de un precio muy bajo con un plazo muy corto**: casi siempre es una plantilla con tu logo.
 
-## Próximo paso
-
-Cuéntanos qué tiene que resolver tu sitio, ya sea uno nuevo o uno que ya existe y no trae contactos. Respondemos con un plan, el plazo y el precio por escrito. [Escríbenos](/es/contacto).
+Si dudas entre empezar gratis o invertir en un sitio profesional, lee [Sitio web gratis (Wix, IA) o profesional](/es/blog/sitio-web-gratis-o-profesional).

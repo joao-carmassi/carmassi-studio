@@ -9,7 +9,8 @@ import { cn } from '@/lib/utils';
 export interface ProblemItem {
   label: string;
   quote: string;
-  solution: string;
+  /** Optional: without it the card shows only the quote (svc-sintomas). */
+  solution?: string;
   before?: string;
   href?: string;
   tag?: string;
@@ -102,8 +103,14 @@ const ticks = 'ps-ticks';
                         <span><span aria-hidden="true">▸</span> {it.label}</span>
                         {it.href && <ArrowUpRight className="size-4 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" aria-hidden="true" />}
                       </span>
-                      <span class="type-body text-muted-foreground in-[.ps-anim]:max-md:hidden">{it.quote}</span>
-                      <span class="type-body font-medium in-[.ps-anim]:max-md:type-small in-[.ps-anim]:max-md:line-clamp-3">{it.solution}</span>
+                      {it.solution ? (
+                        <>
+                          <span class="type-body text-muted-foreground in-[.ps-anim]:max-md:hidden">{it.quote}</span>
+                          <span class="type-body font-medium in-[.ps-anim]:max-md:type-small in-[.ps-anim]:max-md:line-clamp-3">{it.solution}</span>
+                        </>
+                      ) : (
+                        <span class="type-body font-medium in-[.ps-anim]:max-md:type-small in-[.ps-anim]:max-md:line-clamp-3">{it.quote}</span>
+                      )}
                       {it.tag && <span class="type-small mt-1 text-muted-foreground in-[.ps-anim]:max-md:hidden">{it.tag}</span>}
                     </Tag>
                   );

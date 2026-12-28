@@ -4,7 +4,7 @@
 // Drawn on a fixed 720 x 460 canvas that the section scales down below xl, like Attio halves its mockups on mobile.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { animate, motion, useInView, useReducedMotion } from 'motion/react';
-import type { VisualCopy, VisualKind } from './copy';
+import type { MapCopy, OwnerCopy, VisualCopy, VisualKind } from './copy';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -514,6 +514,73 @@ function Plan({ c, s }: { c: VisualCopy['plan']; s: S }) {
   );
 }
 
+/* ---------- shared: web domain + apps repo ---------- */
+function Owner({ c, s }: { c: OwnerCopy; s: S }) {
+  return (
+    <div className="flex size-full items-center justify-center">
+      <motion.div {...pop(s, 0, 0.9)} className="w-[560px]">
+        <Card className="overflow-hidden">
+          <div className="flex items-center justify-between gap-4 border-b border-border px-6 py-4">
+            <p className="type-sub">{c.title}</p>
+            <span className="relative rounded-full">
+              <span className="type-small relative z-10 block rounded-full bg-lime px-3 py-1.5 text-graphite">{c.badge}</span>
+              {s.on && <Rings s={s} className="rounded-full" />}
+            </span>
+          </div>
+          <ul>
+            {c.rows.map(([label, value], k) => (
+              <motion.li key={label} {...rise(s, 0.4 + k * 0.2, 8)} className="type-small flex items-center gap-4 border-b border-border px-6 py-4 last:border-b-0">
+                <span className="w-32 shrink-0">{label}</span>
+                <span className="flex-1 truncate text-muted-foreground">{value}</span>
+                <Check />
+              </motion.li>
+            ))}
+          </ul>
+        </Card>
+      </motion.div>
+    </div>
+  );
+}
+
+/* ---------- shared: apps interactive map + SEO local ---------- */
+const pins = [[18, 30], [36, 68], [52, 22], [78, 58], [64, 80]] as const;
+function MapView({ c, s }: { c: MapCopy; s: S }) {
+  return (
+    <div className="relative size-full">
+      <Card className="absolute inset-y-0 left-0 w-[470px] overflow-hidden">
+        <div className="absolute inset-0 bg-[repeating-linear-gradient(0deg,transparent_0_39px,var(--border)_39px_40px),repeating-linear-gradient(90deg,transparent_0_39px,var(--border)_39px_40px)]" />
+        <svg viewBox="0 0 470 460" className="absolute inset-0 size-full" aria-hidden="true">
+          <motion.path d="M-10 300 C120 260 160 120 300 140 S420 260 480 220" fill="none" stroke="var(--color-lime)" strokeOpacity="0.35" strokeWidth="10" strokeLinecap="round" initial={false} animate={{ pathLength: s.on ? 1 : 0 }} transition={at(s, 0.2, 1.2)} />
+        </svg>
+        <motion.div {...rise(s, 0)} className="type-small absolute top-5 left-5 flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-muted-foreground">
+          <svg viewBox="0 0 24 24" className="size-4" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m16 16 4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+          {c.search}
+        </motion.div>
+        {pins.map(([x, y], k) => (
+          <motion.span key={k} {...pop(s, 0.5 + k * 0.12, 0.4)} className="absolute grid size-10 -translate-x-1/2 -translate-y-full place-items-center" style={{ left: `${x}%`, top: `${y}%`, transformOrigin: 'bottom' }}>
+            {k === 3 && s.on && <Rings s={s} className="rounded-full" />}
+            <svg viewBox="0 0 24 24" className={`relative ${k === 3 ? 'size-10 text-lime' : 'size-7 text-foreground/35'}`} aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="currentColor" /><circle cx="12" cy="10" r="2.6" fill="var(--color-graphite)" /></svg>
+          </motion.span>
+        ))}
+      </Card>
+      <motion.div {...pop(s, 1.2, 0.85)} style={{ transformOrigin: 'left' }} className="absolute top-1/2 right-0 w-[290px] -translate-y-1/2">
+        <Card className="overflow-hidden">
+          <div className="h-28 bg-moss" />
+          <div className="flex flex-col gap-3 p-5">
+            <p className="type-sub">{c.name}</p>
+            <p className="type-small text-muted-foreground">{c.meta}</p>
+            <div className="mt-1 flex flex-wrap gap-2">
+              {c.actions.map((a, k) => (
+                <span key={a} className={`type-small rounded-full px-3 py-1.5 ${k === 0 ? 'bg-lime text-graphite' : 'border border-border'}`}>{a}</span>
+              ))}
+            </div>
+          </div>
+        </Card>
+      </motion.div>
+    </div>
+  );
+}
+
 /** The mock-UI for one topic. `copy` holds the labels of every kind; only `kind`'s are read. */
 export default function EntendaVisual({ kind, copy }: { kind: VisualKind; copy: Partial<VisualCopy> }) {
   const { ref, on, reduce } = useStage();
@@ -533,6 +600,10 @@ export default function EntendaVisual({ kind, copy }: { kind: VisualKind; copy: 
     serp: () => <Serp c={c.serp} s={s} />,
     pillars: () => <Pillars c={c.pillars} s={s} />,
     plan: () => <Plan c={c.plan} s={s} />,
+    owner: () => <Owner c={c.owner} s={s} />,
+    repo: () => <Owner c={c.repo} s={s} />,
+    map: () => <MapView c={c.map} s={s} />,
+    local: () => <MapView c={c.local} s={s} />,
   };
   return (
     <div ref={ref} className="size-full">

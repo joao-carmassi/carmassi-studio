@@ -1,10 +1,11 @@
 ---
-// "Entenda o serviço" (round 6), clone of Attio's "Your team, amplified" block (attio.com home): a hairline frame with
+// "O que você recebe" (round 6 + content map decision A), clone of Attio's "Your team, amplified" block (attio.com home): a hairline frame with
 // a sticky topic nav on the left 1/4 (scroll-spy: active item in ink + 2 px lime bar on the frame edge, the others
-// muted) and one block per topic on the right: a two-tone statement (H2 in ink + the first sentence(s) muted, ~24 px),
+// muted) and one block per deliverable on the right: a two-tone statement (H2 in ink + deliverable text muted, ~24 px),
 // a big graphite mock-UI panel that animates on entry, then the rest of the topic text. Below 1024 px the nav becomes
 // a sticky, side-scrolling tab strip under the navbar, like Attio's.
-// Topics = the service body's "entenda" part (lib/guia.ts), one per H2. H3s become sub-blocks in a hairline grid under
+// Topics = the service body's "recebe" part (lib/guia.ts), one H2 per deliverable; its text before the first H2
+// ("O que é…") is the section intro. H3s become sub-blocks in a hairline grid under
 // the panel (Attio's two sub-cards under each mockup), not nav items: the nav keeps one item per H2 like Attio's.
 // All topic text is server HTML (SEO); only the mock-UIs are islands.
 import type { CollectionEntry } from 'astro:content';
@@ -21,33 +22,31 @@ interface Props {
 
 const { lang, service } = Astro.props;
 const key = service.data.translationKey as ServiceKey;
-const { topics } = guiaPart(service, 'entenda');
+const { intro: sectionIntro, topics } = guiaPart(service, 'recebe');
+const { deliverables, keywordH2 } = service.data;
 const h = header[lang];
 
-// Statement = H2 + the first sentence of the first paragraph (two if the first is short); the rest of that paragraph
-// opens the body. Only a tag-free first paragraph is split, so inline links/markup are never cut.
+// One topic per deliverable, paired by index with the recebe H2s (content contract: same order, same text):
+// nav label + H2 = deliverable title, statement = H2 + deliverable text (muted), then the topic's long text.
+// If the counts differ (content mid-edit), render the topics alone, without statement or mock-UI.
+const paired = topics.length === deliverables.length;
 const blocks = topics.map((t, i) => {
-  let rest = t.html;
-  let lead = '';
-  const m = /^<p>([^<]*)<\/p>/.exec(rest);
-  if (m) {
-    const sentences = m[1].match(/[^.!?]+[.!?]+["”»)]*\s*/g) ?? [m[1]];
-    const n = sentences[0].length < 70 && sentences.length > 2 ? 2 : 1;
-    lead = sentences.slice(0, n).join('').trim();
-    const tail = sentences.slice(n).join('').trim();
-    rest = (tail ? `<p>${tail}</p>` : '') + rest.slice(m[0].length);
-  }
-  const parts = rest.split(/(?=<h3[\s>])/).filter((p) => p.trim());
+  const parts = t.html.split(/(?=<h3[\s>])/).filter((p) => p.trim());
   const intro = parts[0]?.startsWith('<h3') ? '' : (parts.shift() ?? '');
-  const kind = (kinds[key] as readonly VisualKind[] | undefined)?.[i];
-  return { ...t, lead, intro, subs: parts, kind };
+  const kind = paired ? (kinds[key] as readonly VisualKind[] | undefined)?.[i] : undefined;
+  return { id: t.id, title: paired ? deliverables[i].title : t.title, lead: paired ? deliverables[i].text : '', intro, subs: parts, kind };
 });
 ---
 
 {
   blocks.length > 0 && (
     <section id="svc-entenda" aria-labelledby="svc-entenda-title" class="section-y" data-en>
-      <SectionHeader id="svc-entenda-title" title={h.title} intro={h.intro[key]} />
+      <SectionHeader id="svc-entenda-title" title={h.title} intro={keywordH2[0]} />
+      {sectionIntro && (
+        <div class="site-container mb-(--gap-intro-body) -mt-[calc(var(--gap-intro-body)-var(--gap-title-intro))]">
+          <div class="en-prose type-body max-w-[68ch] text-muted-foreground" set:html={sectionIntro} />
+        </div>
+      )}
       <div class="lg:px-(--gutter)">
         <div class="border-y border-border lg:grid lg:grid-cols-[1fr_3fr] lg:border-x">
           <nav aria-label={h.nav} class="en-nav sticky z-30 border-b border-border bg-background lg:border-r lg:border-b-0 lg:pt-20 xl:pt-28">
@@ -82,7 +81,7 @@ const blocks = topics.map((t, i) => {
                 <div class="px-(--gutter) pt-16 pb-11 lg:px-[calc(100%/18)] lg:pt-20 lg:pb-14 xl:pt-28 xl:pb-20">
                   <div class="type-sub max-w-[560px] text-balance">
                     <h2 id={b.id} class="en-h2 inline">{b.title}</h2>
-                    {b.lead && <p class="inline text-muted-foreground" set:html={` ${b.lead}`} />}
+                    {b.lead && <p class="inline text-muted-foreground">{` ${b.lead}`}</p>}
                   </div>
                 </div>
                 {b.kind && (
