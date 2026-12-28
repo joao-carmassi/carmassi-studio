@@ -83,6 +83,47 @@ relatedCases:
   - "mapa-turistico-sao-bento"
   - "portfolio"
 relatedPosts: []
+# draft: svc-escolha comparison (written by us, to review with the client)
+comparacao:
+  criteria:
+    - "Starts in days"
+    - "Code in your repository"
+    - "Frequent previews"
+    - "Direct talk with who codes"
+    - "Stays on the team after"
+  options:
+    - name: "Carmassi Studio"
+      text: "A small front-end studio: React and TypeScript in your repository, with a preview every 1 or 2 weeks."
+      cells:
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "partial", note: "per sprint, if you want" }
+    - name: "One-off freelancer"
+      text: "Quick to hire and good for loose tasks. Quality and availability vary a lot."
+      cells:
+        - { v: "yes" }
+        - { v: "partial", note: "agree on it first" }
+        - { v: "partial", note: "depends on the person" }
+        - { v: "yes" }
+        - { v: "partial", note: "if they have time" }
+    - name: "Full-time hire"
+      text: "Someone on the team, with product context every day. Takes time to find and is a fixed cost."
+      cells:
+        - { v: "no", note: "weeks or months of hiring" }
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "yes" }
+    - name: "Agency"
+      text: "A big team and many services together. Good for a wide scope, slower to start."
+      cells:
+        - { v: "partial", note: "after the sales process" }
+        - { v: "partial", note: "sometimes in their repository" }
+        - { v: "yes" }
+        - { v: "no", note: "goes through a project manager" }
+        - { v: "partial", note: "maintenance contract" }
 draft: true
 ---
 

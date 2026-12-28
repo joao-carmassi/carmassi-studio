@@ -86,6 +86,47 @@ relatedCases:
 relatedPosts:
   - "seo-para-pequenas-empresas"
   - "site-para-pousada-e-restaurante"
+# draft: svc-escolha comparison (written by us, to review with the client)
+comparacao:
+  criteria:
+    - "Accounts in your name"
+    - "No risky shortcuts"
+    - "Explained reports"
+    - "Fixes the site, not just the copy"
+    - "Doesn't take your time"
+  options:
+    - name: "Carmassi Studio"
+      text: "SEO done by people who code: we fix the site's code, write the pages and explain every number."
+      cells:
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "yes" }
+    - name: "Agency that \"guarantees #1\""
+      text: "Promises a ranking and sells link packages. Looks fast, but can get the site penalized by Google."
+      cells:
+        - { v: "partial", note: "ask first" }
+        - { v: "no", note: "bulk links" }
+        - { v: "no", note: "numbers, no context" }
+        - { v: "partial", note: "rarely touches the code" }
+        - { v: "yes" }
+    - name: "Doing it yourself"
+      text: "You can start with Search Console and your Business Profile. It takes time and the technical side is easy to get wrong."
+      cells:
+        - { v: "yes" }
+        - { v: "partial", note: "easy to slip without knowing" }
+        - { v: "partial", note: "you read it alone" }
+        - { v: "no", note: "needs someone who codes" }
+        - { v: "no", note: "hours every week" }
+    - name: "Big agency"
+      text: "Process, tools and a monthly report. Costs more and relies on your developer to change the site."
+      cells:
+        - { v: "partial", note: "sometimes in their name" }
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "partial", note: "depends on your dev" }
+        - { v: "yes" }
 draft: true
 ---
 

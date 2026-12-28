@@ -90,6 +90,47 @@ relatedPosts:
   - "site-gratis-ou-profissional"
   - "site-para-pousada-e-restaurante"
   - "landing-page-de-alta-conversao"
+# draft: svc-escolha comparison (written by us, to review with the client)
+comparacao:
+  criteria:
+    - "Diseño a medida"
+    - "Rápido en el celular"
+    - "Dominio y código a tu nombre"
+    - "Alcance y precio por escrito"
+    - "Soporte después del lanzamiento"
+  options:
+    - name: "Carmassi Studio"
+      text: "Un estudio pequeño: quien diseña el sitio es quien lo programa y quien te responde por WhatsApp."
+      cells:
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "yes" }
+    - name: "Freelancer"
+      text: "Una sola persona y un precio accesible. Funciona cuando tiene sitios en línea y sigue cerca."
+      cells:
+        - { v: "yes" }
+        - { v: "partial", note: "depende de quién lo haga" }
+        - { v: "partial", note: "pregunta antes" }
+        - { v: "partial", note: "no siempre detallado" }
+        - { v: "partial", note: "si tiene agenda" }
+    - name: "Agencia grande"
+      text: "Equipo completo y proceso definido. El precio sube y la atención pasa por un gerente de cuenta."
+      cells:
+        - { v: "yes" }
+        - { v: "partial", note: "muchas usan plantillas y plugins" }
+        - { v: "partial", note: "a veces queda con la agencia" }
+        - { v: "yes" }
+        - { v: "partial", note: "contrato aparte" }
+    - name: "Constructor (Wix, IA)"
+      text: "Lo armas tú a partir de una plantilla. Barato para empezar, pero el sitio queda atado a la plataforma."
+      cells:
+        - { v: "no", note: "plantilla lista" }
+        - { v: "partial", note: "pesa con apps y plugins" }
+        - { v: "no", note: "el sitio no sale de la plataforma" }
+        - { v: "yes", note: "plan mensual fijo" }
+        - { v: "partial", note: "solo de la plataforma" }
 draft: true
 ---
 

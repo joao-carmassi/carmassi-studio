@@ -83,6 +83,47 @@ relatedCases:
   - "mapa-turistico-sao-bento"
   - "portfolio"
 relatedPosts: []
+# draft: svc-escolha comparison (written by us, to review with the client)
+comparacao:
+  criteria:
+    - "Empieza en días"
+    - "Código en tu repositorio"
+    - "Vistas previas frecuentes"
+    - "Hablas con quien programa"
+    - "Se queda en el equipo"
+  options:
+    - name: "Carmassi Studio"
+      text: "Un estudio pequeño de front-end: React y TypeScript en tu repositorio, con vista previa cada 1 o 2 semanas."
+      cells:
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "partial", note: "por sprint, si quieres" }
+    - name: "Freelance suelto"
+      text: "Rápido de contratar y bueno para tareas puntuales. La calidad y la disponibilidad varían mucho."
+      cells:
+        - { v: "yes" }
+        - { v: "partial", note: "acuérdalo antes" }
+        - { v: "partial", note: "depende de la persona" }
+        - { v: "yes" }
+        - { v: "partial", note: "si tiene agenda" }
+    - name: "Contratar en planilla"
+      text: "Alguien del equipo, con contexto del producto todos los días. Toma tiempo encontrarlo y es un costo fijo."
+      cells:
+        - { v: "no", note: "semanas o meses de selección" }
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "yes" }
+    - name: "Agencia"
+      text: "Equipo grande y muchos servicios juntos. Bueno para un alcance amplio, más lento para empezar."
+      cells:
+        - { v: "partial", note: "después del área comercial" }
+        - { v: "partial", note: "a veces en su repositorio" }
+        - { v: "yes" }
+        - { v: "no", note: "pasa por el gerente de proyecto" }
+        - { v: "partial", note: "contrato de mantenimiento" }
 draft: true
 ---
 

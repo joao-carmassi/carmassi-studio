@@ -90,6 +90,47 @@ relatedPosts:
   - "site-gratis-ou-profissional"
   - "site-para-pousada-e-restaurante"
   - "landing-page-de-alta-conversao"
+# draft: svc-escolha comparison (written by us, to review with the client)
+comparacao:
+  criteria:
+    - "Custom layout"
+    - "Fast on mobile"
+    - "Domain and code in your name"
+    - "Scope and price in writing"
+    - "Support after launch"
+  options:
+    - name: "Carmassi Studio"
+      text: "A small studio: the person who designs the site writes the code and answers you on WhatsApp."
+      cells:
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "yes" }
+    - name: "Freelancer"
+      text: "One person and a friendly price. Works when they have live sites and stay around."
+      cells:
+        - { v: "yes" }
+        - { v: "partial", note: "depends on who builds it" }
+        - { v: "partial", note: "ask first" }
+        - { v: "partial", note: "not always detailed" }
+        - { v: "partial", note: "if they have time" }
+    - name: "Big agency"
+      text: "A full team and a set process. The price goes up and you talk to an account manager."
+      cells:
+        - { v: "yes" }
+        - { v: "partial", note: "many use themes and plugins" }
+        - { v: "partial", note: "sometimes kept by the agency" }
+        - { v: "yes" }
+        - { v: "partial", note: "separate contract" }
+    - name: "Site builder (Wix, AI)"
+      text: "You put it together yourself from a theme. Cheap to start, but the site is locked to the platform."
+      cells:
+        - { v: "no", note: "ready-made theme" }
+        - { v: "partial", note: "heavy with apps and plugins" }
+        - { v: "no", note: "the site can't leave the platform" }
+        - { v: "yes", note: "fixed monthly plan" }
+        - { v: "partial", note: "platform only" }
 draft: true
 ---
 

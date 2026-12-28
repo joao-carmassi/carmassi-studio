@@ -83,6 +83,47 @@ relatedCases:
   - "mapa-turistico-sao-bento"
   - "portfolio"
 relatedPosts: []
+# draft: svc-escolha comparison (written by us, to review with the client)
+comparacao:
+  criteria:
+    - "Começa em dias"
+    - "Código no seu repositório"
+    - "Prévias frequentes"
+    - "Conversa direta com quem programa"
+    - "Fica no time depois"
+  options:
+    - name: "Carmassi Studio"
+      text: "Estúdio pequeno de front-end: React e TypeScript no seu repositório, com prévia a cada 1 ou 2 semanas."
+      cells:
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "partial", note: "por sprint, se quiser" }
+    - name: "Freelancer avulso"
+      text: "Rápido de contratar e bom para tarefas soltas. A qualidade e a disponibilidade variam muito."
+      cells:
+        - { v: "yes" }
+        - { v: "partial", note: "combine antes" }
+        - { v: "partial", note: "depende da pessoa" }
+        - { v: "yes" }
+        - { v: "partial", note: "se tiver agenda" }
+    - name: "Contratar CLT"
+      text: "Alguém do time, com contexto do produto todo dia. Leva tempo para achar e tem custo fixo."
+      cells:
+        - { v: "no", note: "semanas ou meses de seleção" }
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "yes" }
+        - { v: "yes" }
+    - name: "Agência"
+      text: "Time grande e vários serviços juntos. Bom para escopo amplo, mais lento para começar."
+      cells:
+        - { v: "partial", note: "depois do comercial" }
+        - { v: "partial", note: "às vezes no repositório dela" }
+        - { v: "yes" }
+        - { v: "no", note: "passa pelo gerente de projeto" }
+        - { v: "partial", note: "contrato de manutenção" }
 draft: true
 ---
 
