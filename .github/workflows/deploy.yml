@@ -20,6 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       PUBLIC_SITE_URL: https://studio.joaocarmassi.com
+      # Web3Forms access key: public by design (it ships in the page), same key as the portfolio.
+      PUBLIC_WEB3FORMS_KEY: e25d109e-87c5-431e-9bd5-89f4b0792f09
     steps:
       - uses: actions/checkout@v5
       - uses: withastro/action@v5
