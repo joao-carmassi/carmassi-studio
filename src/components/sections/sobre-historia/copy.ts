@@ -15,6 +15,7 @@ export interface AboutStoryCopy {
   stack: string;
   videoTitle: string;
   play: string;
+  close: string;
   srText: string;
 }
 
@@ -40,6 +41,7 @@ export const aboutStoryCopy: Record<Lang, AboutStoryCopy> = {
     "stackLabel": "Stack",
     "videoTitle": "O que eu construo",
     "play": "Assistir",
+    "close": "Fechar vídeo",
     "srText": "Animação de cerca de 26 segundos em tons neutros, com fotos coloridas e trilha sonora. Abre e fecha com o monograma JC de João Carmassi. Um rascunho à mão vira um site de verdade, com a frase \"do rascunho até o ar\". Um componente TypeScript se escreve sozinho e aparecem os ícones da stack: Next.js, React, TypeScript, Tailwind, Astro, GSAP, React Query, Zustand e Git. A câmera atravessa quatro tipos de projeto, com os sites reais: sites institucionais (Refúgio da Pedra, Dr. Jean Almeida), e-commerce (Loja do VRF), mapas interativos (Mapa Turístico de São Bento) e SaaS e dashboards (Quotation Factory, Higgx). Depois vêm uma curva de animação com GSAP e um botão da Prisma UI, e, em \"SEO desde o primeiro dia\", um resultado de busca sobe para o primeiro lugar e quatro notas do Lighthouse chegam a 100. Fecha com João Carmassi, desenvolvedor front-end, e o convite \"me conta seu projeto\".",
     "stack": "Next.js · Astro · React · TypeScript · Tailwind · GSAP"
   },
@@ -62,6 +64,7 @@ export const aboutStoryCopy: Record<Lang, AboutStoryCopy> = {
     "stackLabel": "Stack",
     "videoTitle": "What I build",
     "play": "Watch",
+    "close": "Close video",
     "srText": "A roughly 26-second animation in neutral tones, with color photos and a soundtrack. It opens and closes on João Carmassi's JC monogram. A hand-drawn sketch turns into a real website, reading \"from sketch to live\". A TypeScript component types itself out and the stack's icons appear: Next.js, React, TypeScript, Tailwind, Astro, GSAP, React Query, Zustand and Git. The camera flies through four kinds of project, shown with the real sites: business websites (Refúgio da Pedra, Dr. Jean Almeida), e-commerce (Loja do VRF), interactive maps (São Bento tourist map) and SaaS and dashboards (Quotation Factory, Higgx). Then a GSAP easing curve draws and a Prisma UI button is clicked, and under \"SEO from day one\" a search result climbs to first place while four Lighthouse scores fill to 100. It ends on João Carmassi, front-end developer, and \"tell me about your project\".",
     "stack": "Next.js · Astro · React · TypeScript · Tailwind · GSAP"
   },
@@ -84,6 +87,7 @@ export const aboutStoryCopy: Record<Lang, AboutStoryCopy> = {
     "stackLabel": "Stack",
     "videoTitle": "Lo que construyo",
     "play": "Ver",
+    "close": "Cerrar video",
     "srText": "Animación de unos 26 segundos en tonos neutros, con fotos a color y banda sonora. Abre y cierra con el monograma JC de João Carmassi. Un boceto a mano se convierte en un sitio real, con la frase \"del boceto a la web\". Un componente TypeScript se escribe solo y aparecen los íconos del stack: Next.js, React, TypeScript, Tailwind, Astro, GSAP, React Query, Zustand y Git. La cámara atraviesa cuatro tipos de proyecto, con los sitios reales: sitios institucionales (Refúgio da Pedra, Dr. Jean Almeida), e-commerce (Loja do VRF), mapas interactivos (Mapa Turístico de São Bento) y SaaS y dashboards (Quotation Factory, Higgx). Luego se dibuja una curva de animación con GSAP y se pulsa un botón de Prisma UI y, en \"SEO desde el primer día\", un resultado de búsqueda sube al primer puesto mientras cuatro notas de Lighthouse llegan a 100. Cierra con João Carmassi, desarrollador front-end, y \"cuéntame tu proyecto\".",
     "stack": "Next.js · Astro · React · TypeScript · Tailwind · GSAP"
   }

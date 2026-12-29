@@ -3,10 +3,9 @@
 // full-bleed graphite band, statement text left (~57%), autoplay muted video right, tops aligned.
 // Words start at 10% opacity and light up one by one, scrubbed to scroll (from the text top at 80% of the viewport
 // until its bottom reaches 75%), from 768 px up as the reference (at 375 it shows the text lit).
-// The "O que eu construo" video (16:9, with soundtrack) loops muted like the reference; "Assistir" restarts it with sound
-// and native controls. No liquid glass.
-import { Play } from 'lucide-react';
-import { buttonVariants } from '@/components/ui/button';
+// The "O que eu construo" video (16:9, with soundtrack) loops muted like the reference; a click opens it with sound in
+// the portfolio's VideoPopover (cursor-following play label, panel grows out of the card). No liquid glass.
+import VideoPopover from './VideoPopover';
 import type { Lang } from '@/i18n/routes';
 import { aboutStoryCopy, prismaUrl } from './copy';
 
@@ -53,27 +52,21 @@ const words = (s: string) => s.split(/\s+/).filter(Boolean);
     </div>
 
     <figure class="relative overflow-hidden rounded-lg bg-graphite-2" data-sh-video>
-      <video
-        class="aspect-video w-full object-cover"
-        poster={`/about/profissional-${lang}.jpg`}
-        muted
-        loop
-        playsinline
-        preload="metadata"
-        aria-label={c.videoTitle}
-        aria-describedby="sobre-historia-video-desc"
-      >
-        <source src={`/about/profissional-${lang}.mp4`} type="video/mp4" />
-      </video>
+      <VideoPopover client:visible src={`/about/profissional-${lang}.mp4`} poster={`/about/profissional-${lang}.jpg`} title={c.videoTitle} playLabel={c.play} closeLabel={c.close}>
+        <video
+          class="aspect-video w-full object-cover"
+          poster={`/about/profissional-${lang}.jpg`}
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-label={c.videoTitle}
+          aria-describedby="sobre-historia-video-desc"
+        >
+          <source src={`/about/profissional-${lang}.mp4`} type="video/mp4" />
+        </video>
+      </VideoPopover>
       <figcaption id="sobre-historia-video-desc" class="sr-only">{c.srText}</figcaption>
-      <button
-        type="button"
-        data-sh-play
-        class={buttonVariants({ variant: 'secondary', className: 'absolute bottom-4 left-4 bg-graphite/80 text-paper hover:bg-graphite' })}
-      >
-        <Play className="size-4" aria-hidden="true" />
-        {c.play}
-      </button>
     </figure>
   </div>
 </section>
@@ -95,26 +88,13 @@ const words = (s: string) => s.split(/\s+/).filter(Boolean);
       );
     });
 
-    // Muted loop while on screen (autoplay like the reference, but not with reduced motion); "Assistir" plays it with sound.
+    // Muted preview loop while on screen (autoplay like the reference, not with reduced motion); the popover plays it with sound.
     const figure = section.querySelector<HTMLElement>('[data-sh-video]')!;
     const video = figure.querySelector('video')!;
-    const play = figure.querySelector<HTMLButtonElement>('[data-sh-play]')!;
-    let withSound = false;
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     new IntersectionObserver(([e]) => {
-      if (withSound) return;
       if (e.isIntersecting && !calm.matches) video.play().catch(() => {});
       else video.pause();
     }).observe(figure);
-    play.addEventListener('click', () => {
-      withSound = true;
-      video.muted = false;
-      video.loop = false;
-      video.controls = true;
-      video.currentTime = 0;
-      play.remove();
-      void video.play();
-      video.focus();
-    });
   }
 </script>
