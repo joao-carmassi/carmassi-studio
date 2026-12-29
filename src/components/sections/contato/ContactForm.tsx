@@ -90,9 +90,9 @@ function Select({ name, options, placeholder, value, onChange, invalid, describe
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
       {/* `dark`: the form sits on the graphite stage, but the popover portals to <body> (light theme). */}
-      <SelectContent position="popper" align="start" className="dark rounded-[8px] border border-border">
+      <SelectContent position="popper" align="start" className="dark rounded-[12px] border border-border p-1.5 [&_[data-radix-select-viewport]]:flex [&_[data-radix-select-viewport]]:flex-col [&_[data-radix-select-viewport]]:gap-1">
         {options.map((o) => (
-          <SelectItem key={o.value} value={o.value} className="type-body text-[clamp(1rem,0.978rem+0.094vw,1.0625rem)] cursor-pointer py-2">
+          <SelectItem key={o.value} value={o.value} className="type-body text-[clamp(1rem,0.978rem+0.094vw,1.0625rem)] cursor-pointer rounded-[6px] px-2.5 py-2">
             {o.label}
           </SelectItem>
         ))}
