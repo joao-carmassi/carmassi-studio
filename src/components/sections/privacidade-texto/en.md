@@ -1,8 +1,6 @@
-**Draft: to confirm with the client** the controller's identification (name/company and CPF/CNPJ tax ID) and the retention period.
-
 ## Who looks after your data
 
-Carmassi Studio (João Vitor Carmassi, CPF/CNPJ **[draft — to confirm with the client]**), based in São Bento do Sapucaí, Brazil, is the controller of the data sent through this site's contact form, under Brazil's General Data Protection Law (LGPD, Law 13,709/2018).
+Carmassi Studio (João Vitor Carmassi, Brazilian company ID CNPJ 62.924.182/0001-44), based in São Bento do Sapucaí, Brazil, is the controller of the data sent through this site's contact form, under Brazil's General Data Protection Law (LGPD, Law 13,709/2018).
 
 ## What the form collects
 
@@ -22,7 +20,7 @@ The form is delivered by **Web3Forms**, acting as processor: it receives the mes
 
 ## How long we keep it
 
-While the conversation or project is ongoing. Without a project, we delete the message within **[draft — to confirm with the client: 12 months]**.
+While the conversation or project is ongoing. Without a project, we delete the message within 12 months.
 
 ## Your rights
 

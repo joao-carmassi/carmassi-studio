@@ -1,8 +1,6 @@
-**Rascunho: confirmar com o cliente** a identificação do controlador (nome/razão social e CPF/CNPJ) e o prazo de guarda.
-
 ## Quem cuida dos seus dados
 
-A Carmassi Studio (João Vitor Carmassi, CPF/CNPJ **[draft — confirmar com o cliente]**), em São Bento do Sapucaí, SP, é a controladora dos dados enviados pelo formulário de contato deste site, nos termos da Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).
+A Carmassi Studio (João Vitor Carmassi, CNPJ 62.924.182/0001-44), em São Bento do Sapucaí, SP, é a controladora dos dados enviados pelo formulário de contato deste site, nos termos da Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).
 
 ## Que dados o formulário coleta
 
@@ -22,7 +20,7 @@ O envio do formulário passa pelo **Web3Forms**, que atua como operador: recebe 
 
 ## Por quanto tempo guardamos
 
-Enquanto a conversa ou o projeto estiver em andamento. Sem projeto, apagamos a mensagem em até **[draft — confirmar com o cliente: 12 meses]**.
+Enquanto a conversa ou o projeto estiver em andamento. Sem projeto, apagamos a mensagem em até 12 meses.
 
 ## Seus direitos
 

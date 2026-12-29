@@ -1,8 +1,6 @@
-**Borrador: confirmar con el cliente** la identificación del responsable (nombre/razón social y CPF/CNPJ) y el plazo de conservación.
-
 ## Quién cuida tus datos
 
-Carmassi Studio (João Vitor Carmassi, CPF/CNPJ **[draft — confirmar con el cliente]**), en São Bento do Sapucaí, Brasil, es el responsable de los datos enviados por el formulario de contacto de este sitio, según la Ley General de Protección de Datos de Brasil (LGPD, Ley 13.709/2018).
+Carmassi Studio (João Vitor Carmassi, CNPJ 62.924.182/0001-44), en São Bento do Sapucaí, Brasil, es el responsable de los datos enviados por el formulario de contacto de este sitio, según la Ley General de Protección de Datos de Brasil (LGPD, Ley 13.709/2018).
 
 ## Qué datos recoge el formulario
 
@@ -22,7 +20,7 @@ El envío del formulario pasa por **Web3Forms**, que actúa como encargado: reci
 
 ## Cuánto tiempo los guardamos
 
-Mientras la conversación o el proyecto estén en curso. Sin proyecto, borramos el mensaje en un plazo de **[draft — confirmar con el cliente: 12 meses]**.
+Mientras la conversación o el proyecto estén en curso. Sin proyecto, borramos el mensaje en un plazo de 12 meses.
 
 ## Tus derechos
 

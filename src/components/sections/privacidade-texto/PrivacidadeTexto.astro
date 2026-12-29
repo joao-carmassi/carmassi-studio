@@ -1,6 +1,6 @@
 ---
 // Privacy policy (blueprint privacidade-texto): H1 + update date + the policy (pt/en/es Markdown) on the text column.
-// Draft: controller identity (CPF/CNPJ) and retention period are marked to confirm with the client.
+// Controller: CNPJ 62.924.182/0001-44; retention 12 months without a project (confirmed by the person, 2026-12-29).
 import { blogCopy } from '@/components/sections/blog/copy';
 import { formatDate } from '@/components/sections/blog/util';
 import type { Lang } from '@/i18n/routes';
@@ -16,7 +16,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const updated = new Date('2026-12-21');
+const updated = new Date('2026-12-29');
 // {email} in the Markdown = the contact e-mail from env.
 const html = (await { pt, en, es }[lang].compiledContent()).replaceAll('{email}', getContactEmail());
 ---
