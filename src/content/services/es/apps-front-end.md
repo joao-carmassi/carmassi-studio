@@ -33,7 +33,7 @@ deliverables:
   - title: "Dashboard en React con muchos datos"
     text: "Tablas con filtro, orden y paginación, y gráficos que no se traban con miles de filas."
   - title: "Design system y biblioteca de componentes"
-    text: "Tokens de color y tipografía, componentes con variantes y documentación, al nivel de Prisma UI, nuestra biblioteca open source."
+    text: "Tokens de color y tipografía, componentes con variantes y documentación."
   - title: "Mapas e interfaces interactivas"
     text: "Mapas con filtro, búsqueda y ruta, y pantallas con animación que funcionan al tacto y con 4G."
   - title: "React, TypeScript y Tailwind, con accesibilidad y rendimiento medidos"
@@ -161,7 +161,7 @@ También resolvemos lo que espera quien usa un dashboard: filtros que quedan en 
 
 Cuando cada pantalla tiene un botón distinto, el problema no es solo visual, es de mantenimiento: cada cambio se vuelve diez cambios. Un design system lo resuelve con una sola fuente para colores, tipografía, espaciados y componentes.
 
-Armamos u ordenamos el tuyo: tokens de diseño, componentes con variantes y estados (cargando, deshabilitado, error) y una documentación que el equipo consulta antes de crear algo nuevo. Lo hacemos también con lo nuestro: [Prisma UI](/es/casos/prisma-ui) tiene 13 componentes React tipados en TypeScript que se instalan en cualquier proyecto shadcn/ui con la CLI.
+Armamos u ordenamos el tuyo: tokens de diseño, componentes con variantes y estados (cargando, deshabilitado, error) y una documentación que el equipo consulta antes de crear algo nuevo.
 
 ## Mapas e interfaces interactivas
 

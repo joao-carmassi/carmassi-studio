@@ -33,7 +33,7 @@ deliverables:
   - title: "React dashboards with lots of data"
     text: "Tables with filtering, sorting and pagination, and charts that don't freeze with thousands of rows."
   - title: "Design system and component library"
-    text: "Colour and type tokens, components with variants and documentation, to the standard of Prisma UI, our open-source library."
+    text: "Colour and type tokens, components with variants and documentation."
   - title: "Maps and interactive interfaces"
     text: "Maps with filters, search and directions, and animated screens that work on touch and on 4G."
   - title: "React, TypeScript and Tailwind, with measured accessibility and performance"
@@ -161,7 +161,7 @@ We also handle what dashboard users expect: filters kept in the URL so the same 
 
 When every screen has a different button, the problem isn't only visual, it's maintenance: every change becomes ten changes. A design system fixes that with a single source for colours, type, spacing and components.
 
-We build or tidy up yours: design tokens, components with variants and states (loading, disabled, error), and documentation the team checks before creating something new. We do the same with our own work: [Prisma UI](/en/cases/prisma-ui) has 13 TypeScript React components that install into any shadcn/ui project through the CLI.
+We build or tidy up yours: design tokens, components with variants and states (loading, disabled, error), and documentation the team checks before creating something new.
 
 ## Maps and interactive interfaces
 
