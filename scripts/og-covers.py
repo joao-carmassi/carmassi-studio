@@ -10,7 +10,7 @@ with sync_playwright() as p:
     page = p.chromium.launch().new_page(viewport={'width': 1200, 'height': 630})
     for svg in sorted((root / 'src/assets/blog').glob('*.svg')):
         page.set_content(
-            '<style>html,body{margin:0;background:#0a0c09;color:#f1f5ea;--primary:#8cb31d}'
+            '<style>html,body{margin:0;background:#0a0c09;color:#f1f5ea;--primary:#8cb31d;--pop:#a48dff}'
             'svg{display:block;width:1200px;height:630px}</style>' + svg.read_text(encoding='utf-8'))
         page.screenshot(path=str(out / f'{svg.stem}.png'))
         print(out / f'{svg.stem}.png')

@@ -1,6 +1,92 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
-<defs><pattern id="h-gratis" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line vector-effect="non-scaling-stroke" x1="0" y1="0" x2="0" y2="8" stroke="var(--primary,#4E6A0B)" stroke-width="1.5"/></pattern></defs><g stroke-opacity="0.14"><line vector-effect="non-scaling-stroke" x1="0" y1="0" x2="0" y2="900"/><line vector-effect="non-scaling-stroke" x1="100" y1="0" x2="100" y2="900"/><line vector-effect="non-scaling-stroke" x1="200" y1="0" x2="200" y2="900"/><line vector-effect="non-scaling-stroke" x1="300" y1="0" x2="300" y2="900"/><line vector-effect="non-scaling-stroke" x1="400" y1="0" x2="400" y2="900"/><line vector-effect="non-scaling-stroke" x1="500" y1="0" x2="500" y2="900"/><line vector-effect="non-scaling-stroke" x1="600" y1="0" x2="600" y2="900"/><line vector-effect="non-scaling-stroke" x1="700" y1="0" x2="700" y2="900"/><line vector-effect="non-scaling-stroke" x1="800" y1="0" x2="800" y2="900"/><line vector-effect="non-scaling-stroke" x1="900" y1="0" x2="900" y2="900"/><line vector-effect="non-scaling-stroke" x1="1000" y1="0" x2="1000" y2="900"/><line vector-effect="non-scaling-stroke" x1="1100" y1="0" x2="1100" y2="900"/><line vector-effect="non-scaling-stroke" x1="1200" y1="0" x2="1200" y2="900"/><line vector-effect="non-scaling-stroke" x1="0" y1="450" x2="1200" y2="450"/></g>
-<g stroke-opacity="0.14"><line vector-effect="non-scaling-stroke" x1="600" y1="200" x2="600" y2="700"/><circle vector-effect="non-scaling-stroke" cx="405" cy="445" r="190" stroke-dasharray="3 9"/><circle vector-effect="non-scaling-stroke" cx="795" cy="445" r="190" stroke-dasharray="3 9"/></g>
-<g stroke-opacity="0.55"><rect vector-effect="non-scaling-stroke" x="250" y="240" width="310" height="410" rx="14" stroke-dasharray="7 7"/><line vector-effect="non-scaling-stroke" x1="250" y1="282" x2="560" y2="282" stroke-dasharray="7 7"/><circle vector-effect="non-scaling-stroke" cx="272" cy="261" r="4"/><circle vector-effect="non-scaling-stroke" cx="286" cy="261" r="4"/><circle vector-effect="non-scaling-stroke" cx="300" cy="261" r="4"/><rect vector-effect="non-scaling-stroke" x="318" y="251" width="226" height="20" rx="10" stroke-dasharray="7 7"/><path vector-effect="non-scaling-stroke" d="M332 261h40M380 261h26M414 261h54M476 261h30"/><rect vector-effect="non-scaling-stroke" x="270" y="302" width="270" height="104" rx="6" stroke-dasharray="7 7"/><path vector-effect="non-scaling-stroke" d="M270 302L540 406M540 302L270 406"/><line vector-effect="non-scaling-stroke" x1="270" y1="430" x2="470" y2="430" stroke-dasharray="7 7"/><line vector-effect="non-scaling-stroke" x1="270" y1="452" x2="420" y2="452" stroke-dasharray="7 7"/><circle vector-effect="non-scaling-stroke" cx="405" cy="500" r="18" stroke-dasharray="4 6"/><rect vector-effect="non-scaling-stroke" x="270" y="556" width="270" height="72" rx="6"/><path vector-effect="non-scaling-stroke" d="M290 574l18 36M308 574l18 36M298 596h20"/><path vector-effect="non-scaling-stroke" d="M344 580h120M344 600h80"/><circle vector-effect="non-scaling-stroke" cx="522" cy="574" r="9"/><path vector-effect="non-scaling-stroke" d="M518 570l8 8M526 570l-8 8"/><rect vector-effect="non-scaling-stroke" x="640" y="240" width="310" height="410" rx="14"/><line vector-effect="non-scaling-stroke" x1="640" y1="282" x2="950" y2="282"/><circle vector-effect="non-scaling-stroke" cx="662" cy="261" r="4"/><circle vector-effect="non-scaling-stroke" cx="676" cy="261" r="4"/><circle vector-effect="non-scaling-stroke" cx="690" cy="261" r="4"/><rect vector-effect="non-scaling-stroke" x="708" y="251" width="226" height="20" rx="10"/><rect vector-effect="non-scaling-stroke" x="720" y="258" width="10" height="8" rx="1.5"/><path vector-effect="non-scaling-stroke" d="M722 258v-3a3 3 0 0 1 6 0v3"/><path vector-effect="non-scaling-stroke" d="M740 261h70"/><path vector-effect="non-scaling-stroke" d="M660 302h270M660 302"/><line vector-effect="non-scaling-stroke" x1="660" y1="430" x2="900" y2="430"/><line vector-effect="non-scaling-stroke" x1="660" y1="452" x2="840" y2="452"/><rect vector-effect="non-scaling-stroke" x="660" y="472" width="96" height="28" rx="14"/><path vector-effect="non-scaling-stroke" d="M690 486h36"/><rect vector-effect="non-scaling-stroke" x="660" y="526" width="86" height="102" rx="6"/><circle vector-effect="non-scaling-stroke" cx="678" cy="546" r="7"/><path vector-effect="non-scaling-stroke" d="M672 580h56M672 596h40"/><rect vector-effect="non-scaling-stroke" x="752" y="526" width="86" height="102" rx="6"/><circle vector-effect="non-scaling-stroke" cx="770" cy="546" r="7"/><path vector-effect="non-scaling-stroke" d="M764 580h56M764 596h40"/><rect vector-effect="non-scaling-stroke" x="844" y="526" width="86" height="102" rx="6"/><circle vector-effect="non-scaling-stroke" cx="862" cy="546" r="7"/><path vector-effect="non-scaling-stroke" d="M856 580h56M856 596h40"/><circle vector-effect="non-scaling-stroke" cx="950" cy="240" r="22"/><path vector-effect="non-scaling-stroke" d="M940 240l7 7 13-14"/><path vector-effect="non-scaling-stroke" d="M590 445h20M600 435v20"/><path vector-effect="non-scaling-stroke" d="M226 238V216H248M952 216H974V238M974 652V674H952M248 674H226V652"/><rect vector-effect="non-scaling-stroke" x="250" y="664" width="70" height="22" rx="3"/><path vector-effect="non-scaling-stroke" d="M260 675h24.5M288.5 675h14"/><rect vector-effect="non-scaling-stroke" x="640" y="664" width="70" height="22" rx="3"/><path vector-effect="non-scaling-stroke" d="M650 675h24.5M678.5 675h14"/></g>
-<g stroke="var(--primary,#4E6A0B)" stroke-width="1.5"><rect vector-effect="non-scaling-stroke" x="660" y="302" width="270" height="104" rx="6" fill="url(#h-gratis)"/></g>
+<defs>
+<pattern id="sgp-dots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="15" cy="15" r="1" fill="currentColor" stroke="none"/></pattern>
+<pattern id="sgp-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line vector-effect="non-scaling-stroke" x1="0" y1="0" x2="0" y2="9"/></pattern>
+<mask id="sgp-m-grid"><rect x="-200" y="-200" width="1600" height="1300" fill="#fff" stroke="none"/><g fill="#000" stroke="none"><rect x="176" y="236" width="338" height="428" rx="20"/><rect x="140" y="340" width="48" height="140" rx="12"/><rect x="576" y="206" width="452" height="502" rx="22"/><circle cx="1000" cy="340" r="54"/></g></mask>
+<mask id="sgp-m-pro"><rect x="-200" y="-200" width="1600" height="1300" fill="#fff" stroke="none"/><circle cx="1000" cy="340" r="50" fill="#000" stroke="none"/></mask>
+<mask id="sgp-m-shadow"><rect x="-200" y="-200" width="1600" height="1300" fill="#fff" stroke="none"/><g fill="#000" stroke="none"><rect x="590" y="220" width="410" height="460" rx="14"/><circle cx="1000" cy="340" r="50"/></g></mask>
+</defs>
+<g transform="translate(600 450) scale(1.06) translate(-600 -450)">
+<rect vector-effect="non-scaling-stroke" x="-200" y="-200" width="1600" height="1300" fill="url(#sgp-dots)" stroke="none" opacity="0.07" mask="url(#sgp-m-grid)"/>
+<g stroke-opacity="0.3"><path vector-effect="non-scaling-stroke" d="M132 238V208H162M1038 208H1068V238M1068 662V692H1038M162 692H132V662"/></g>
+<g stroke-opacity="0.5">
+<rect vector-effect="non-scaling-stroke" x="190" y="250" width="310" height="400" rx="12" stroke-dasharray="8 6"/>
+<line vector-effect="non-scaling-stroke" x1="190" y1="288" x2="500" y2="288" stroke-dasharray="8 6"/>
+<circle vector-effect="non-scaling-stroke" cx="210" cy="269" r="3.5"/><circle vector-effect="non-scaling-stroke" cx="224" cy="269" r="3.5"/><circle vector-effect="non-scaling-stroke" cx="238" cy="269" r="3.5"/>
+<rect vector-effect="non-scaling-stroke" x="254" y="259" width="230" height="20" rx="10" stroke-opacity="0.7"/>
+<path vector-effect="non-scaling-stroke" d="M271 263.5l6.5 11h-13zM271 267.5v3"/>
+<path vector-effect="non-scaling-stroke" d="M286 269h30M322 269h52M380 269h18M404 269h46"/>
+<rect vector-effect="non-scaling-stroke" x="204" y="298" width="282" height="20" rx="4"/>
+<path vector-effect="non-scaling-stroke" d="M216 302.5l1.8 3.8 4.2.6-3 2.9.7 4.2-3.7-2-3.7 2 .7-4.2-3-2.9 4.2-.6z"/>
+<path vector-effect="non-scaling-stroke" d="M232 308h62M300 308h40"/><path vector-effect="non-scaling-stroke" d="M472 304l8 8M480 304l-8 8"/>
+<rect vector-effect="non-scaling-stroke" x="206" y="332" width="278" height="110" rx="4" stroke-opacity="0.7"/>
+<path vector-effect="non-scaling-stroke" d="M206 332L484 442M484 332L206 442"/>
+<g stroke-opacity="0.9"><rect vector-effect="non-scaling-stroke" x="202" y="328" width="8" height="8" rx="1"/><rect vector-effect="non-scaling-stroke" x="480" y="328" width="8" height="8" rx="1"/><rect vector-effect="non-scaling-stroke" x="202" y="438" width="8" height="8" rx="1"/><rect vector-effect="non-scaling-stroke" x="480" y="438" width="8" height="8" rx="1"/></g>
+<path vector-effect="non-scaling-stroke" d="M206 464h220M206 480h226M206 496h170"/>
+<rect vector-effect="non-scaling-stroke" x="206" y="516" width="86" height="72" rx="5" stroke-opacity="0.7"/>
+<rect vector-effect="non-scaling-stroke" x="302" y="516" width="86" height="72" rx="5" stroke-opacity="0.7"/>
+<rect vector-effect="non-scaling-stroke" x="398" y="516" width="86" height="72" rx="5" stroke-opacity="0.7"/>
+<circle vector-effect="non-scaling-stroke" cx="226" cy="538" r="9"/><circle vector-effect="non-scaling-stroke" cx="322" cy="538" r="9"/><circle vector-effect="non-scaling-stroke" cx="418" cy="538" r="9"/>
+<path vector-effect="non-scaling-stroke" d="M218 560h56M218 574h40M314 560h56M314 574h40M410 560h56M410 574h40"/>
+<line vector-effect="non-scaling-stroke" x1="190" y1="606" x2="500" y2="606" stroke-dasharray="8 6"/>
+<path vector-effect="non-scaling-stroke" d="M206 627h54M268 627h30"/>
+<rect vector-effect="non-scaling-stroke" x="384" y="617" width="102" height="20" rx="10"/>
+<path vector-effect="non-scaling-stroke" d="M397 623h8v8h-8zM416 627h56"/>
+</g>
+<line vector-effect="non-scaling-stroke" x1="191" y1="288" x2="262" y2="288" stroke-width="1.5" stroke-opacity="0.7"/>
+<g stroke-opacity="0.75"><path vector-effect="non-scaling-stroke" d="M472 476Q474 492 490 494Q474 496 472 512Q470 496 454 494Q470 492 472 476Z"/><path vector-effect="non-scaling-stroke" d="M446 460Q447 467 453 468Q447 469 446 476Q445 469 439 468Q445 467 446 460Z"/></g>
+<g stroke-opacity="0.55">
+<rect vector-effect="non-scaling-stroke" x="150" y="350" width="28" height="120" rx="8"/>
+<path vector-effect="non-scaling-stroke" d="M158 366h12M164 360v12"/>
+<path vector-effect="non-scaling-stroke" d="M158 390h5v5h-5zM165 390h5v5h-5zM158 397h5v5h-5zM165 397h5v5h-5z"/>
+<path vector-effect="non-scaling-stroke" d="M158 420h12M158 428h12M158 436h12"/>
+<path vector-effect="non-scaling-stroke" d="M158 450h12M164 450v12"/>
+</g>
+<g stroke-opacity="0.3"><path vector-effect="non-scaling-stroke" d="M590 196h176M824 196h176M590 189v14M1000 189v14"/><path vector-effect="non-scaling-stroke" d="M782 196h26" stroke-opacity="0.8"/></g>
+<g stroke-opacity="0.45"><path vector-effect="non-scaling-stroke" d="M514 450h56" stroke-dasharray="3 5"/><path vector-effect="non-scaling-stroke" d="M564 444l7 6-7 6"/></g>
+<rect vector-effect="non-scaling-stroke" x="604" y="234" width="410" height="460" rx="14" fill="url(#sgp-hatch)" stroke="none" opacity="0.16" mask="url(#sgp-m-shadow)"/>
+<g stroke-opacity="0.9">
+<rect vector-effect="non-scaling-stroke" x="590" y="220" width="410" height="460" rx="14" stroke-width="1.5" mask="url(#sgp-m-pro)"/>
+<path vector-effect="non-scaling-stroke" d="M590 262V234a14 14 0 0 1 14-14h382a14 14 0 0 1 14 14v28z" fill="color-mix(in oklab, currentColor 5%, transparent)" stroke="none"/>
+<line vector-effect="non-scaling-stroke" x1="590" y1="262" x2="1000" y2="262"/>
+<circle vector-effect="non-scaling-stroke" cx="612" cy="241" r="4.5"/><circle vector-effect="non-scaling-stroke" cx="627" cy="241" r="4.5"/><circle vector-effect="non-scaling-stroke" cx="642" cy="241" r="4.5"/>
+<rect vector-effect="non-scaling-stroke" x="662" y="230" width="238" height="22" rx="7"/>
+<rect vector-effect="non-scaling-stroke" x="674" y="240" width="10" height="8" rx="1.5"/><path vector-effect="non-scaling-stroke" d="M676 240v-3a3 3 0 0 1 6 0v3"/>
+<path vector-effect="non-scaling-stroke" d="M694 241h54" stroke-opacity="0.6"/>
+<path vector-effect="non-scaling-stroke" d="M924 241a6 6 0 1 1-1.8-4.3M923 233v4h-4" stroke-opacity="0.6"/>
+<circle vector-effect="non-scaling-stroke" cx="616" cy="286" r="8"/><path vector-effect="non-scaling-stroke" d="M612 290a6 6 0 0 1 8-8" stroke-width="1.5"/>
+<path vector-effect="non-scaling-stroke" d="M632 286h34" stroke-width="2"/>
+<path vector-effect="non-scaling-stroke" d="M772 286h24M808 286h30M850 286h22" stroke-opacity="0.6"/>
+<rect vector-effect="non-scaling-stroke" x="892" y="274" width="88" height="24" rx="7"/><path vector-effect="non-scaling-stroke" d="M906 286h46"/>
+<rect vector-effect="non-scaling-stroke" x="610" y="326" width="74" height="18" rx="6" stroke-opacity="0.6"/><circle vector-effect="non-scaling-stroke" cx="620" cy="335" r="2.5"/><path vector-effect="non-scaling-stroke" d="M628 335h46" stroke-opacity="0.6"/>
+<path vector-effect="non-scaling-stroke" d="M610 368h172M610 392h128" stroke-width="2"/>
+<path vector-effect="non-scaling-stroke" d="M610 418h160M610 432h118" stroke-opacity="0.6"/>
+<path vector-effect="non-scaling-stroke" d="M714 461h44" stroke-opacity="0.6"/><path vector-effect="non-scaling-stroke" d="M714 469h44" stroke-opacity="0.25"/>
+<path vector-effect="non-scaling-stroke" d="M878 452l-38-20v-42l38 20zM878 452l38-20v-42l-38 20zM840 390l38-20 38 20" stroke-width="1.5"/>
+<path vector-effect="non-scaling-stroke" d="M878 410l38-20v42l-38 20z" fill="color-mix(in oklab, currentColor 9%, transparent)" stroke="none"/>
+<path vector-effect="non-scaling-stroke" d="M859 380l38 20M897 380l-38 20" stroke-opacity="0.35"/>
+<path vector-effect="non-scaling-stroke" d="M824 462h104" stroke-opacity="0.6"/><path vector-effect="non-scaling-stroke" d="M834 470h18M862 470h34M906 470h12" stroke-opacity="0.3"/>
+<line vector-effect="non-scaling-stroke" x1="610" y1="494" x2="980" y2="494" stroke-opacity="0.5"/>
+<g stroke-opacity="0.6"><rect vector-effect="non-scaling-stroke" x="610" y="512" width="242" height="148" rx="8"/><rect vector-effect="non-scaling-stroke" x="864" y="512" width="116" height="148" rx="8"/></g>
+<path vector-effect="non-scaling-stroke" d="M626 532h44" stroke-width="1.5"/><path vector-effect="non-scaling-stroke" d="M626 546h28" stroke-opacity="0.5"/>
+<path vector-effect="non-scaling-stroke" d="M774 528h20M802 528h20M774 528v12h20v-12M802 528v12h20v-12" stroke-opacity="0.5"/>
+<path vector-effect="non-scaling-stroke" d="M626 582h210M626 608h210" stroke-opacity="0.2"/><path vector-effect="non-scaling-stroke" d="M626 634h210" stroke-opacity="0.5"/>
+<path vector-effect="non-scaling-stroke" d="M626 626l30-8 28 6 30-22 28 8 30-30 34-16v62H626z" fill="color-mix(in oklab, currentColor 6%, transparent)" stroke="none"/>
+<path vector-effect="non-scaling-stroke" d="M626 626l30-8 28 6 30-22 28 8 30-30 34-16" stroke-width="1.5"/>
+<circle vector-effect="non-scaling-stroke" cx="806" cy="564" r="4"/><circle vector-effect="non-scaling-stroke" cx="806" cy="564" r="9" stroke-opacity="0.3"/>
+<path vector-effect="non-scaling-stroke" d="M656 634v4M714 634v4M772 634v4M836 634v4" stroke-opacity="0.5"/>
+<rect vector-effect="non-scaling-stroke" x="878" y="526" width="26" height="26" rx="6" stroke-opacity="0.6"/><path vector-effect="non-scaling-stroke" d="M893 531l-7 9h6l-2 7 7-9h-6z"/>
+<path vector-effect="non-scaling-stroke" d="M878 574h62" stroke-width="1.5"/><path vector-effect="non-scaling-stroke" d="M878 590h86M878 602h70M878 614h56" stroke-opacity="0.55"/>
+<rect vector-effect="non-scaling-stroke" x="878" y="630" width="88" height="20" rx="6" stroke-opacity="0.6"/><path vector-effect="non-scaling-stroke" d="M890 640h40" stroke-opacity="0.6"/>
+</g>
+<g stroke="var(--primary,#4E6A0B)" stroke-width="1.5">
+<rect vector-effect="non-scaling-stroke" x="610" y="448" width="92" height="28" rx="8" fill="color-mix(in oklab, var(--primary,#4E6A0B) 8%, transparent)"/>
+<path vector-effect="non-scaling-stroke" d="M624 462h40M676 462h12M683 457l5 5-5 5"/>
+<rect vector-effect="non-scaling-stroke" x="808" y="326" width="136" height="152" rx="10" fill="color-mix(in oklab, currentColor 4%, transparent)"/>
+</g>
+<circle vector-effect="non-scaling-stroke" cx="1000" cy="340" r="44" stroke-opacity="0.35" stroke-dasharray="2 6"/>
+<circle vector-effect="non-scaling-stroke" cx="1000" cy="340" r="36" stroke-width="1.5" stroke-opacity="0.9"/>
+<path vector-effect="non-scaling-stroke" d="M980.2 359.8A28 28 0 1 1 1019.8 359.8" stroke="var(--pop,#6A45F0)" stroke-width="2"/>
+<path vector-effect="non-scaling-stroke" d="M988 340l8 8 15-16" stroke-width="1.5" stroke-opacity="0.9"/>
+</g>
 </svg>
