@@ -206,7 +206,7 @@ function Build({ c }: { c: ProcessVisualCopy['build'] }) {
             ))}
           </div>
           <div className="flex flex-col gap-3 p-4">
-            <motion.div {...block(0)} className="flex h-20 flex-col justify-end gap-1.5 rounded-xl bg-moss p-3">
+            <motion.div {...block(0)} className="flex h-20 flex-col justify-end gap-1.5 rounded-[8px] bg-moss p-3">
               <span className="block h-2.5 w-3/4 rounded-full bg-lime" />
               <span className="block h-1.5 w-1/2 rounded-full bg-paper/50" />
             </motion.div>
@@ -216,7 +216,7 @@ function Build({ c }: { c: ProcessVisualCopy['build'] }) {
             </motion.div>
             <div className="grid grid-cols-3 gap-2">
               {[0, 1, 2].map((k) => (
-                <motion.span key={k} {...block(2 + k * 0.5)} className="block aspect-square rounded-lg bg-muted/60" />
+                <motion.span key={k} {...block(2 + k * 0.5)} className="block aspect-square rounded-[6px] bg-muted/60" />
               ))}
             </div>
             <motion.span {...block(4)} className="block h-6 w-24 self-start rounded-full bg-primary" />
