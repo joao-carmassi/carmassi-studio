@@ -9,7 +9,7 @@
 // the client name, since our visitors pick by problem, not by brand logo; and a one-shot media reveal on entry.
 // Rhythm for any count: full, half, half, repeat (9 cases = 3 rows of full + pair).
 import type { CollectionEntry } from 'astro:content';
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import { ArrowUpRight } from 'lucide-react';
 import SectionHeader from '@/components/site/SectionHeader.astro';
 import ModelBadge from './ModelBadge';
@@ -58,7 +58,7 @@ const shots = (c: CollectionEntry<'cases'>) => (c.data.screens.length ? c.data.s
               <div data-hl-media class="absolute inset-0">
                 <div data-hl-inner class="absolute inset-0">
                   {imgs.map((src, k) => (
-                    <Image
+                    <Picture formats={['avif', 'webp']}
                       src={src}
                       alt={k === 0 ? (c.data.screens[0]?.alt ?? c.data.coverAlt) : ''}
                       widths={full ? [640, 960, 1440] : [480, 720, 1080]}
@@ -81,7 +81,7 @@ const shots = (c: CollectionEntry<'cases'>) => (c.data.screens.length ? c.data.s
               <div data-hl-card aria-hidden="true" class="hl-card pointer-events-none absolute top-0 left-0 hidden w-[clamp(13rem,21vw,19rem)] flex-col items-center gap-1.5">
                 <span class="hl-card-label type-small rounded-full bg-graphite/85 px-2.5 py-1 whitespace-nowrap">{copy.view} {c.data.client}</span>
                 <div class="hl-card-media relative aspect-[3/4] w-full overflow-hidden bg-graphite">
-                  <Image src={preview} alt="" widths={[320, 480, 640]} sizes="19rem" loading="lazy" decoding="async" class="hl-card-img size-full object-cover object-top" />
+                  <Picture formats={['avif', 'webp']} src={preview} alt="" widths={[320, 480, 640]} sizes="19rem" loading="lazy" decoding="async" class="hl-card-img size-full object-cover object-top" />
                 </div>
               </div>
              </div>

@@ -48,14 +48,17 @@ const lines = given ?? split(title);
 const steps = ['md:ml-0', 'md:ml-[1.4em] lg:ml-[2.67em]', 'md:ml-[0.9em] lg:ml-[1.67em]'];
 
 // Art direction (portrait still under md) per theme; <Picture> has no media sources, so getImage + a hand-written <picture>.
-const opts = { format: 'webp', quality: 80 } as const;
+const webp = { format: 'webp', quality: 80 } as const;
+const avif = { format: 'avif', quality: 60 } as const;
 const backdrops = await Promise.all(
   [
     [bgLight, bgLightMobile, 'logo-light'],
     [bgDark, bgDarkMobile, 'logo-dark'],
   ].map(async ([desk, mob, cls]) => ({
-    desk: await getImage({ src: desk as ImageMetadata, widths: [960, 1440, 1920, 2880], ...opts }),
-    mob: await getImage({ src: mob as ImageMetadata, widths: [375, 750], ...opts }),
+    desk: await getImage({ src: desk as ImageMetadata, widths: [960, 1440, 1920, 2880], ...webp }),
+    mob: await getImage({ src: mob as ImageMetadata, widths: [375, 750], ...webp }),
+    deskAvif: await getImage({ src: desk as ImageMetadata, widths: [960, 1440, 1920, 2880], ...avif }),
+    mobAvif: await getImage({ src: mob as ImageMetadata, widths: [375, 750], ...avif }),
     cls: cls as string,
   })),
 );
@@ -73,9 +76,11 @@ const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
        fetched, so light (the default theme) downloads one backdrop; in dark the eager light one still loads. -->
   <div aria-hidden="true" data-sh-bg class="absolute inset-0 -z-10">
     {
-      backdrops.map(({ desk, mob, cls }, i) => (
+      backdrops.map(({ desk, mob, deskAvif, mobAvif, cls }, i) => (
         <picture>
+          <source media="(max-width: 767px)" srcset={mobAvif.srcSet.attribute} sizes="100vw" type="image/avif" />
           <source media="(max-width: 767px)" srcset={mob.srcSet.attribute} sizes="100vw" type="image/webp" />
+          <source srcset={deskAvif.srcSet.attribute} sizes="100vw" type="image/avif" />
           <img
             src={desk.src}
             srcset={desk.srcSet.attribute}

@@ -6,7 +6,8 @@
 // - full-bleed portrait (110% tall, parallax), "located" pill with a spinning globe on the left edge,
 //   arrow + H1 + lead + CTAs right of the face, giant name marquee (18 s per loop, flips with scroll direction);
 // - magnetic CTAs with the rising fill circle.
-// No liquid glass. Portrait = founder photo cut out with rembg (birefnet-portrait) + edge colour decontamination, src/assets/sobre-hero/founder.webp.
+// No liquid glass. Portrait (AVIF, WebP fallback) = founder photo cut out with rembg (birefnet-portrait) + edge colour decontamination, src/assets/sobre-hero/founder.webp.
+import { Picture } from 'astro:assets';
 import { ArrowDownRight } from 'lucide-react';
 import portrait from '@/assets/sobre-hero/founder.webp';
 import WhatsappIcon from '@/components/site/WhatsappIcon';
@@ -59,11 +60,13 @@ const words = greetings.filter((g) => g !== c.greeting);
   <!-- Portrait: 110% tall, starts 10% above the top, moves down on scroll (Locomotive data-scroll-speed -3 on the reference). -->
   <div data-ah-in class="absolute inset-0 -z-10">
     <div data-ah-portrait class="absolute inset-x-0 -top-[10%] h-[110%]">
-      <img
-        src={portrait.src}
+      <Picture
+        src={portrait}
+        formats={['avif', 'webp']}
+        widths={[560, 840, 1122]}
+        sizes="(min-width: 1024px) 40vw, 80vw"
         alt={c.portraitAlt}
-        width={portrait.width}
-        height={portrait.height}
+        loading="eager"
         fetchpriority="high"
         class="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-cover max-lg:h-[92%] lg:h-[84%]"
       />

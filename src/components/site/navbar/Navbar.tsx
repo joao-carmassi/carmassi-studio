@@ -33,6 +33,8 @@ export type NavbarProps = {
     line: string
     href: string
   }[]
+  /** Featured case thumb, optimised in the layout (AVIF first, WebP fallback). */
+  featuredImage: { avif: string; webp: string }
   languages: {
     lang: string
     short: string
@@ -338,6 +340,7 @@ export default function Navbar({
   whatsappHref,
   items,
   services,
+  featuredImage,
   languages,
   t,
 }: NavbarProps) {
@@ -557,12 +560,15 @@ export default function Navbar({
                 <div className="mt-auto pt-12">
                   <div data-reveal>
                     <article className="relative flex gap-4 rounded-md bg-muted p-2">
-                      <img
-                        src={featuredCase.image.src}
-                        alt=""
-                        loading="lazy"
-                        className="size-[104px] shrink-0 rounded-[3px] object-cover object-top sm:size-[120px]"
-                      />
+                      <picture className="shrink-0">
+                        <source srcSet={featuredImage.avif} type="image/avif" />
+                        <img
+                          src={featuredImage.webp}
+                          alt=""
+                          loading="lazy"
+                          className="size-[104px] shrink-0 rounded-[3px] object-cover object-top sm:size-[120px]"
+                        />
+                      </picture>
                       <div className="flex min-w-0 flex-col pt-[18px] pr-2">
                         <p className="type-small text-muted-foreground">
                           {s.featured.label}

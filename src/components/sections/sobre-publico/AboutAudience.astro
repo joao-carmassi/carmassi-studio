@@ -7,7 +7,7 @@
 // top 80%; paragraph lines blur 2 -> 0 + opacity, 0.5 s, 0.1 s stagger, once at top 80%; images reveal top-down
 // (clip inset bottom 100% -> 0, 1.5 s inOut); from 768 px a two-layer scroll parallax (frame drifts up, the 1.1x image
 // inside drifts down). Images = sites the studio built (the reference shows team photos).
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import type { Lang } from '@/i18n/routes';
 import refugio from '@/assets/cases/refugio-da-pedra/tela-1.jpg';
 import forno from '@/assets/cases/forno-boemio/tela-1.jpg';
@@ -30,12 +30,12 @@ const img = 'ap-inner size-full object-cover';
       <div class="flex flex-col gap-5 md:col-span-6 md:gap-16">
         <p class="ap-text type-lead text-foreground md:ml-[calc(100%/6)]" data-ap-text>{c.paras[0]}</p>
         <div class={`${frame} aspect-[684/466]`}>
-          <Image src={refugio} alt={c.alts[0]} widths={[400, 700, 1000]} sizes="(min-width: 768px) 50vw, 100vw" class={img} />
+          <Picture formats={['avif', 'webp']} src={refugio} alt={c.alts[0]} widths={[400, 700, 1000]} sizes="(min-width: 768px) 50vw, 100vw" class={img} />
         </div>
       </div>
       <div class="flex flex-col gap-7 md:col-span-5 md:col-start-8 md:gap-20 md:pt-3">
         <div class={`${frame} aspect-[570/329]`}>
-          <Image src={forno} alt={c.alts[1]} widths={[400, 700, 1000]} sizes="(min-width: 768px) 42vw, 100vw" class={img} />
+          <Picture formats={['avif', 'webp']} src={forno} alt={c.alts[1]} widths={[400, 700, 1000]} sizes="(min-width: 768px) 42vw, 100vw" class={img} />
         </div>
         <p class="ap-text type-lead text-foreground md:ml-[20%]" data-ap-text>{c.paras[1]}</p>
       </div>

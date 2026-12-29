@@ -1,7 +1,8 @@
 ---
 // Root layout: owns <html>/<head> (SEO, fonts, favicons, theme script), the navbar and the contact
 // section that doubles as the footer. Pages own <main>.
-import { Font } from 'astro:assets';
+import { Font, getImage } from 'astro:assets';
+import { featuredCase } from '@/components/site/navbar/strings';
 import { SEO, type SEOProps } from 'astro-seo';
 import '@/styles/global.css';
 import Navbar, { type NavKey } from '@/components/site/navbar/Navbar';
@@ -31,8 +32,12 @@ const { lang, alternates = routeAlternates('home'), nav = null, contact = true, 
 const t = useTranslations(lang);
 const serviceKeys = Object.keys(serviceSlugs) as ServiceKey[];
 
+const thumb = { src: featuredCase.image, width: 240, height: 240, fit: 'cover', position: 'top' } as const;
+const featuredImage = { avif: (await getImage({ ...thumb, format: 'avif' })).src, webp: (await getImage({ ...thumb, format: 'webp' })).src };
+
 const navbar = {
   current: nav,
+  featuredImage,
   homeHref: path('home', lang),
   ctaHref: contactAnchor,
   whatsappHref: whatsappUrl(lang),

@@ -1,7 +1,6 @@
 // Copy shared by the svc-* sections that is not in the shared ui json (draft, to review with the client).
 // badge: the bold line of the hero foot column that names the problem the service fixes ("Resolve" + problem).
 import type { CollectionEntry } from 'astro:content';
-import { getImage } from 'astro:assets';
 import type { Lang } from '@/i18n/routes';
 import { getCases } from '@/components/sections/cases/case-meta';
 
@@ -15,11 +14,4 @@ export const svcCopy = {
 export const relatedCases = async (lang: Lang, service: CollectionEntry<'services'>) => {
   const all = await getCases(lang);
   return service.data.relatedCases.flatMap((k) => all.filter((c) => c.data.translationKey === k));
-};
-
-/** Optimised cover URLs of the related cases, cycled to `n` entries (rails / rows without their own image). */
-export const relatedImages = async (lang: Lang, service: CollectionEntry<'services'>, n: number, width = 1000) => {
-  const cases = await relatedCases(lang, service);
-  const imgs = await Promise.all(cases.map(async (c) => ({ src: (await getImage({ src: c.data.cover, width })).src, alt: c.data.coverAlt })));
-  return Array.from({ length: n }, (_, i) => imgs[i % imgs.length]);
 };

@@ -2,7 +2,7 @@
 // /cases index (Clay "Work", clay.global/work): H1 left, a small vertical filter list with counts top-right, then big
 // covers in Clay's rhythm (wide left · pair · wide right · pair) with client, one line and service tags under each.
 // Hover: cover scales to 1.029, a second screen fades in over it, a "Ver case" label follows the pointer.
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import SectionHeader from '@/components/site/SectionHeader.astro';
 import { Badge } from '@/components/ui/badge';
 import { caseHref, caseLine, getCases, isModel } from '@/components/sections/cases/case-meta';
@@ -75,16 +75,16 @@ const grounds = ['bg-moss', 'bg-graphite-2'];
                       <div data-parallax class:list={['absolute inset-0', wide && 'scale-110']}>
                         {wide ? (
                           <>
-                            <Image src={c.data.cover} alt={c.data.coverAlt} widths={[640, 960, 1280, 1600]} sizes="(min-width: 1024px) 80vw, 100vw" loading={i < 2 ? 'eager' : 'lazy'} class="absolute inset-0 h-full w-full object-cover object-top" />
+                            <Picture formats={['avif', 'webp']} src={c.data.cover} alt={c.data.coverAlt} widths={[640, 960, 1280, 1600]} sizes="(min-width: 1024px) 80vw, 100vw" loading={i < 2 ? 'eager' : 'lazy'} class="absolute inset-0 h-full w-full object-cover object-top" />
                             {second && (
-                              <Image src={second.src} alt="" widths={[640, 960, 1280, 1600]} sizes="(min-width: 1024px) 80vw, 100vw" class="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-opacity duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100" />
+                              <Picture formats={['avif', 'webp']} src={second.src} alt="" widths={[640, 960, 1280, 1600]} sizes="(min-width: 1024px) 80vw, 100vw" class="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-opacity duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100" />
                             )}
                           </>
                         ) : (
                           <div class="absolute top-[16%] left-[10%] w-[160%] overflow-hidden rounded-[6px] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]">
-                            <Image src={c.data.cover} alt={c.data.coverAlt} widths={[640, 960, 1280]} sizes="(min-width: 1024px) 70vw, 150vw" loading={i < 2 ? 'eager' : 'lazy'} class="block w-full" />
+                            <Picture formats={['avif', 'webp']} src={c.data.cover} alt={c.data.coverAlt} widths={[640, 960, 1280]} sizes="(min-width: 1024px) 70vw, 150vw" loading={i < 2 ? 'eager' : 'lazy'} class="block w-full" />
                             {second && (
-                              <Image src={second.src} alt="" widths={[640, 960, 1280]} sizes="(min-width: 1024px) 70vw, 150vw" class="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-opacity duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100" />
+                              <Picture formats={['avif', 'webp']} src={second.src} alt="" widths={[640, 960, 1280]} sizes="(min-width: 1024px) 70vw, 150vw" class="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-opacity duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100" />
                             )}
                           </div>
                         )}
