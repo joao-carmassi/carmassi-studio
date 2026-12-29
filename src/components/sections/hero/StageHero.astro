@@ -165,6 +165,12 @@ const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
   for (const hero of document.querySelectorAll<HTMLElement>('[data-stage-hero]')) {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
     const lines = hero.querySelectorAll<HTMLElement>('[data-sh-line]');
+    // Under md the lines wrap, so scrambled glyphs (other widths) re-wrap every frame and the page jumps: rise in instead.
+    if (!matchMedia('(min-width: 768px)').matches) {
+      gsap.fromTo(lines, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', delay: 0.15, stagger: 0.12, clearProps: 'transform' });
+      gsap.fromTo(hero.querySelectorAll('[data-sh-in]'), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', delay: 0.5, stagger: 0.12, clearProps: 'transform' });
+      continue;
+    }
     lines.forEach((line, i) => {
       const text = line.textContent ?? '';
       // Each line starts as scrambled glyphs and resolves left to right; the lines follow each other.
