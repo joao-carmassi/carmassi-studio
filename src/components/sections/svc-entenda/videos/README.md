@@ -1,16 +1,23 @@
 # svc-entenda videos
 
 One looping video per topic of "O que você recebe" (`SvcEntenda.astro`), built from [remocn](https://remocn.dev)
-scenes and played live in the browser by `@remotion/player` (no MP4 files).
+scenes, pre-rendered by `npm run videos` to `public/videos/<kind>-<lang>.mp4` + `.webp` poster and played as plain
+`<video>` (no Remotion code in the browser).
 
 ## Files
 
 - `theme.ts`: brand tokens for compositions (`color`, `font`, `fps` 30, `width` 1280 x `height` 720) and `brandFont`.
 - `types.ts`: the `VideoModule` contract below.
-- `registry.ts`: topic kind (from `../copy.ts` `kinds`) to a lazy `import('./<kind>')`, rendered by `VideoPanel` in a
-  16:9 stage. Every kind needs an entry (a missing one is a type error).
-- `VideoPanel.tsx`: the island (`client:visible`). Loads the module, plays in a loop only while 30% of it is on
-  screen, pauses off screen, shows `still` paused under `prefers-reduced-motion`. No controls, no click to play.
+- `registry.ts`: topic kind (from `../copy.ts` `kinds`) to a lazy `import('./<kind>')`, read by `render-root.tsx`.
+  Every kind needs an entry (a missing one is a type error).
+- `render-root.tsx`: the Remotion entry of the render (one composition `<kind>-<lang>` each, on the graphite stage,
+  with the site's woff2 fonts copied from `.astro/fonts`).
+- `scripts/render-videos.mjs` (`npm run videos`, also `prebuild`): renders H.264 CRF 29, no audio, faststart, plus the
+  `still` frame as the poster. It skips a kind whose hash (module + its remocn scenes + theme/types/render-root +
+  `src/lib/remocn`) matches `public/videos/manifest.json` and whose files exist, without loading Remotion, so CI
+  never renders. `--force` re-renders all. Commit the outputs after a change.
+- `VideoPanel.tsx`: the island (`client:visible`). A muted `<video>` that loops only while 30% of it is on screen,
+  pauses off screen, and never plays under `prefers-reduced-motion` (the poster stays). No controls.
 - `<kind>.tsx`: one video module per topic. Example: `speed.tsx` (web, "Rápido no celular").
 
 ## Contract
@@ -26,7 +33,7 @@ interface VideoModule<L> {
 }
 ```
 
-Then add one line to `registry.ts`: `<kind>: () => import('./<kind>'),`. Nothing else to wire.
+Then add one line to `registry.ts`: `<kind>: () => import('./<kind>'),` and run `npm run videos`.
 
 Rules for a composition:
 
@@ -43,12 +50,13 @@ Rules for a composition:
    Bricolage 500/800, body Inter 400/500/600 (only these weights are loaded); no italics. Mark edits with `// carmassi:`.
 4. Texts: every string the scene shows comes from `labels` (pass the scene's text props, or custom `children`);
    replace hard-coded English inside the scene when it has no prop for it.
-5. Composition is 1280 x 720; the panel scales it to the column (about 960 px wide at 1440, 360 px at 375), so keep
+5. Composition is 1280 x 720; the video scales to the column (about 960 px wide at 1440, 360 px at 375), so keep
    the key text large (headline at least ~56 px in composition pixels).
 6. Deterministic: frame-driven only (`useCurrentFrame`, `interpolate`, `spring`), no timers, `Date` or `Math.random`.
-7. Check: `npx astro check` 0 errors, `npm run build` passes, the page plays with no console errors.
+7. Check: `npx astro check` 0 errors, `npm run videos` then `npm run build` pass, the page plays with no console
+   errors.
 
 ## License
 
 Remotion is free for individuals and companies of up to 3 people (Carmassi Studio qualifies); a bigger team needs a
-company license (remotion.pro). Noted in `VideoPanel.tsx`.
+company license (remotion.pro). Noted in `VideoPanel.tsx`. Remotion is a devDependency (render only).

@@ -1,7 +1,7 @@
 // Brand tokens for the svc-entenda videos (.ylp/brand.md "Lima sobre grafite"). Compositions draw on the graphite
 // stage of the section (pass `background: 'transparent'` to remocn scenes), so the colours are the stage/dark ones.
-// Fonts are the site's own (Astro fonts: --font-bricolage, --font-inter): the Player renders in the page DOM, so the
-// CSS variables resolve and no Google Fonts are fetched at runtime.
+// Fonts are the site's own (Astro fonts: --font-bricolage, --font-inter): render-root.tsx loads the same woff2 files and
+// sets those CSS variables, so no Google Fonts are fetched.
 
 export const fps = 30;
 /** Composition size: 16:9, the remocn scenes' native 1280 x 720 stage; the panel is `aspect-video`. */

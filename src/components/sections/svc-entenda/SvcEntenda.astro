@@ -1,14 +1,13 @@
 ---
-// "O que você recebe" (round 6 + content map decision A), clone of Attio's "Your team, amplified" block (attio.com home): a hairline frame with
-// a sticky topic nav on the left 1/4 (scroll-spy: active item in ink + 2 px lime bar on the frame edge, the others
-// muted) and one block per deliverable on the right: a two-tone statement (H2 in ink + deliverable text muted, ~24 px),
-// a big graphite mock-UI panel that animates on entry, then the rest of the topic text. Below 1024 px the nav becomes
-// a sticky, side-scrolling tab strip under the navbar, like Attio's.
+// "O que você recebe" (round 6 + content map decision A), after Attio's "Your team, amplified" block (attio.com home): a hairline frame
+// with one block per deliverable at full frame width: a two-tone statement (H2 in ink + deliverable text muted, ~24 px),
+// a big graphite mock-UI panel that animates on entry, then the rest of the topic text. No topic nav: the sticky
+// side list / tab strip was removed on request (round 7).
 // Topics = the service body's "recebe" part (lib/guia.ts), one H2 per deliverable; its text before the first H2
 // ("O que é…") is the section intro. H3s become sub-blocks in a hairline grid under
-// the panel (Attio's two sub-cards under each mockup), not nav items: the nav keeps one item per H2 like Attio's.
+// the panel (Attio's two sub-cards under each mockup).
 // All topic text is server HTML (SEO); only the panels are islands: each topic's kind plays its remocn video
-// (videos/registry.ts, VideoPanel, @remotion/player) in a 16:9 stage.
+// (pre-rendered MP4 + poster in public/videos via npm run videos, played by VideoPanel) in a 16:9 stage.
 import type { CollectionEntry } from 'astro:content';
 import SectionHeader from '@/components/site/SectionHeader.astro';
 import type { Lang } from '@/i18n/routes';
@@ -41,7 +40,7 @@ const blocks = topics.map((t, i) => {
 
 {
   blocks.length > 0 && (
-    <section id="svc-entenda" aria-labelledby="svc-entenda-title" class="section-y" data-en>
+    <section id="svc-entenda" aria-labelledby="svc-entenda-title" class="section-y">
       <SectionHeader width="wide" id="svc-entenda-title" title={h.title} intro={keywordH2[0]} />
       {sectionIntro && (
         <div class="wide-container mb-(--gap-intro-body) -mt-[calc(var(--gap-intro-body)-var(--gap-title-intro))]">
@@ -50,62 +49,34 @@ const blocks = topics.map((t, i) => {
       )}
       <!-- Top/bottom hairlines run the full screen width; the verticals stay on the wide container. -->
       <div class="border-y border-border lg:wide-container">
-        <div class="lg:grid lg:grid-cols-[1fr_3fr] lg:border-x lg:border-border">
-          <nav aria-label={h.nav} class="en-nav sticky z-30 border-b border-border bg-background lg:border-r lg:border-b-0 lg:pt-20 xl:pt-28">
-            <div class="relative lg:hidden">
-              <div class="en-strip overflow-x-auto" data-en-strip>
-                <ol class="flex w-max min-w-full gap-px bg-border">
-                  {blocks.map((b, i) => (
-                    <li class="flex-1">
-                      <a href={`#${b.id}`} data-en-link={b.id} aria-current={i === 0 ? 'location' : undefined} class="en-tab type-small flex h-full items-center justify-center bg-background px-5 py-4 whitespace-nowrap">
-                        <span class="max-w-60 truncate">{b.title}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-              <span aria-hidden="true" data-en-fade class="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-background to-transparent transition-opacity duration-200" />
-            </div>
-            <ol class="hidden lg:flex lg:flex-col lg:gap-2 lg:pr-6 lg:pl-[calc(100%/6)]">
-              {blocks.map((b, i) => (
-                <li>
-                  <a href={`#${b.id}`} data-en-link={b.id} aria-current={i === 0 ? 'location' : undefined} class="en-item type-body relative block py-1">
-                    <span aria-hidden="true" class="en-bar absolute inset-y-0 -left-[calc(20%+1px)] w-0.5 bg-primary" />
-                    {b.title}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-          <div>
-            {blocks.map((b) => (
-              <article class="border-b border-border last:border-b-0" data-en-topic={b.id}>
-                <div class="px-(--gutter) pt-16 pb-11 lg:px-[calc(100%/18)] lg:pt-20 lg:pb-14 xl:pt-28 xl:pb-20">
-                  <div class="type-sub max-w-[560px] text-balance">
-                    <h2 id={b.id} class="en-h2 inline">{b.title}</h2>
-                    {b.lead && <p class="inline text-muted-foreground">{` ${b.lead}`}</p>}
-                  </div>
+        <div class="lg:border-x lg:border-border">
+          {blocks.map((b) => (
+            <article class="border-b border-border last:border-b-0">
+              <div class="px-(--gutter) pt-16 pb-11 lg:px-14 lg:pt-20 lg:pb-14 xl:pt-28 xl:pb-20">
+                <div class="type-sub max-w-[560px] text-balance">
+                  <h2 id={b.id} class="en-h2 inline">{b.title}</h2>
+                  {b.lead && <p class="inline text-muted-foreground">{` ${b.lead}`}</p>}
                 </div>
-                {b.kind && (
-                  <div aria-hidden="true" class="stage relative aspect-video overflow-hidden border-t border-border select-none">
-                    <VideoPanel client:visible kind={b.kind} lang={lang} />
-                  </div>
-                )}
-                {b.intro && (
-                  <div class="border-t border-border px-(--gutter) py-10 lg:px-[calc(100%/18)] lg:py-14">
-                    <div class="en-prose type-body max-w-[68ch] text-muted-foreground" set:html={b.intro} />
-                  </div>
-                )}
-                {b.subs.length > 0 && (
-                  <div class:list={['grid border-t border-border', b.subs.length === 2 ? 'md:grid-cols-2' : 'xl:grid-cols-3']}>
-                    {b.subs.map((html) => (
-                      <div class="en-sub en-prose type-body border-b border-border px-(--gutter) py-8 text-muted-foreground md:py-11 lg:px-8" set:html={html} />
-                    ))}
-                  </div>
-                )}
-              </article>
-            ))}
-          </div>
+              </div>
+              {b.kind && (
+                <div aria-hidden="true" class="stage relative aspect-video overflow-hidden border-t border-border select-none">
+                  <VideoPanel client:visible kind={b.kind} lang={lang} />
+                </div>
+              )}
+              {b.intro && (
+                <div class="border-t border-border px-(--gutter) py-10 lg:px-14 lg:py-14">
+                  <div class="en-prose type-body max-w-[68ch] text-muted-foreground" set:html={b.intro} />
+                </div>
+              )}
+              {b.subs.length > 0 && (
+                <div class:list={['grid border-t border-border', b.subs.length === 2 ? 'md:grid-cols-2' : 'xl:grid-cols-3']}>
+                  {b.subs.map((html) => (
+                    <div class="en-sub en-prose type-body border-b border-border px-(--gutter) py-8 text-muted-foreground md:py-11 lg:px-14" set:html={html} />
+                  ))}
+                </div>
+              )}
+            </article>
+          ))}
         </div>
       </div>
     </section>
@@ -115,58 +86,8 @@ const blocks = topics.map((t, i) => {
 <style>
   @reference "../../../styles/global.css";
 
-  [data-en] {
-    --en-top: calc(var(--nav-top) + var(--nav-h) + 8px);
-  }
-  .en-nav {
-    top: var(--en-top);
-  }
-  @media (width >= 64rem) {
-    [data-en] {
-      --en-top: calc(var(--nav-top) + var(--nav-h));
-    }
-    .en-nav {
-      align-self: start;
-      height: calc(100svh - var(--en-top));
-    }
-  }
-  .en-strip {
-    scrollbar-width: none;
-  }
-  .en-strip::-webkit-scrollbar {
-    display: none;
-  }
-  /* Attio: active in ink, the rest muted; tabs get a hover fill, the side list only the pointer. */
-  .en-item,
-  .en-tab {
-    color: color-mix(in oklab, var(--muted-foreground), transparent 35%);
-    transition:
-      color 0.2s ease-out,
-      background-color 0.2s ease-out;
-  }
-  .en-item[aria-current],
-  .en-tab[aria-current] {
-    color: var(--foreground);
-  }
-  .en-tab[aria-current] {
-    background-color: color-mix(in oklab, var(--foreground), var(--background) 95%);
-  }
-  .en-tab:hover {
-    color: var(--foreground);
-    background-color: color-mix(in oklab, var(--foreground), var(--background) 97%);
-  }
-  .en-bar {
-    opacity: 0;
-    transition: opacity 0.2s ease-out;
-  }
-  .en-item[aria-current] .en-bar {
-    opacity: 1;
-  }
   .en-h2::after {
     content: '.';
-  }
-  .en-h2 {
-    scroll-margin-top: calc(var(--en-top) + 88px);
   }
   /* Topic text: readable column, ink for emphasis, lime links; lists in the body intro become a hairline grid. */
   .en-prose > :global(* + *) {
@@ -179,7 +100,6 @@ const blocks = topics.map((t, i) => {
   .en-prose :global(h3) {
     @apply type-sub;
     color: var(--foreground);
-    scroll-margin-top: calc(var(--en-top) + 88px);
   }
   .en-prose :global(h3 + *) {
     margin-top: 0.75rem;
@@ -262,31 +182,3 @@ const blocks = topics.map((t, i) => {
   }
 </style>
 
-<script>
-  // Scroll-spy: the topic crossing 40% of the viewport is the current one (Attio switches as each block comes in).
-  document.querySelectorAll<HTMLElement>('[data-en]').forEach((root) => {
-    const links = [...root.querySelectorAll<HTMLAnchorElement>('[data-en-link]')];
-    const strip = root.querySelector<HTMLElement>('[data-en-strip]');
-    const fade = root.querySelector<HTMLElement>('[data-en-fade]');
-    const setCurrent = (id: string) =>
-      links.forEach((a) => {
-        const on = a.dataset.enLink === id;
-        if (on) a.setAttribute('aria-current', 'location');
-        else a.removeAttribute('aria-current');
-        // Keep the active tab in view in the mobile strip, without moving the page.
-        if (on && strip?.offsetParent && strip.contains(a)) {
-          const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-          strip.scrollTo({ left: a.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
-        }
-      });
-    const spy = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && setCurrent((e.target as HTMLElement).dataset.enTopic!)), {
-      rootMargin: '-40% 0px -59% 0px',
-    });
-    root.querySelectorAll('[data-en-topic]').forEach((t) => spy.observe(t));
-    if (strip && fade) {
-      const edge = () => (fade.style.opacity = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2 ? '0' : '1');
-      strip.addEventListener('scroll', edge, { passive: true });
-      edge();
-    }
-  });
-</script>

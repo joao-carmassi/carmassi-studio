@@ -1,4 +1,4 @@
-// svc-entenda copy: section title and nav label per language, and the video kind of each topic.
+// svc-entenda copy: section title per language, and the video kind of each topic.
 // draft: every string here is a first draft (round 6), to review with the person.
 import type { Lang } from '@/i18n/routes';
 
@@ -17,7 +17,7 @@ export const kinds = {
 export type VisualKind = (typeof kinds)[ServiceKey][number];
 
 export const header = {
-  pt: { title: 'O que você recebe.', nav: 'Entregas' },
-  en: { title: 'What you get.', nav: 'Deliverables' },
-  es: { title: 'Lo que recibes.', nav: 'Entregas' },
-} satisfies Record<Lang, { title: string; nav: string }>;
+  pt: { title: 'O que você recebe.' },
+  en: { title: 'What you get.' },
+  es: { title: 'Lo que recibes.' },
+} satisfies Record<Lang, { title: string }>;

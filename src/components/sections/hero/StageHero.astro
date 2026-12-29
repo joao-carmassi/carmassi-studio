@@ -3,12 +3,17 @@
 // candidate 3): full-bleed dark stage over a moving grain gradient, a big 3-line statement whose lines step in and out
 // from a centred block, and a foot row of three short two-line columns (bold + muted) with a down arrow at the right.
 // Person's notes: no fluid-glass bubble (on the reference the bubble is a lens showing the Japanese text, so that goes
-// with it); the backdrop is a React Bits background under test, chosen with ?bg= (HeroBackground).
+// with it); the backdrop is a still of the React Bits Grainient it used to run live (src/assets/hero/hero-bg-*.webp,
+// shot at 1440x900 and 375x812 @2x per theme), so the hero ships no WebGL or React.
 // Added: lead + the two CTAs under the statement (the brief needs them), and a load scramble on each line (GSAP ScrambleText).
 import { buttonVariants } from '@/components/ui/button';
 import WhatsappIcon from '@/components/site/WhatsappIcon';
 import { cn } from '@/lib/utils';
-import HeroBackground from './HeroBackground';
+import { getImage } from 'astro:assets';
+import bgLight from '@/assets/hero/hero-bg-light.webp';
+import bgDark from '@/assets/hero/hero-bg-dark.webp';
+import bgLightMobile from '@/assets/hero/hero-bg-light-mobile.webp';
+import bgDarkMobile from '@/assets/hero/hero-bg-dark-mobile.webp';
 
 interface Props {
   id: string;
@@ -42,6 +47,19 @@ const lines = given ?? split(title);
 // Steps measured on the reference at 1440 (88 px type): lines start 0, +2.67em and +1.67em from the block's left edge.
 const steps = ['md:ml-0', 'md:ml-[1.4em] lg:ml-[2.67em]', 'md:ml-[0.9em] lg:ml-[1.67em]'];
 
+// Art direction (portrait still under md) per theme; <Picture> has no media sources, so getImage + a hand-written <picture>.
+const opts = { format: 'webp', quality: 80 } as const;
+const backdrops = await Promise.all(
+  [
+    [bgLight, bgLightMobile, 'logo-light'],
+    [bgDark, bgDarkMobile, 'logo-dark'],
+  ].map(async ([desk, mob, cls]) => ({
+    desk: await getImage({ src: desk as ImageMetadata, widths: [960, 1440, 1920, 2880], ...opts }),
+    mob: await getImage({ src: mob as ImageMetadata, widths: [375, 750], ...opts }),
+    cls: cls as string,
+  })),
+);
+
 const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
 ---
 
@@ -51,10 +69,28 @@ const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
   data-stage-hero
   class="relative isolate flex min-h-[max(calc(100svh-9rem),36rem)] flex-col overflow-clip bg-background text-foreground"
 >
-  <!-- Static frame first (no JS, reduced data, before the canvas paints); the React Bits canvas covers it once loaded. -->
-  <div aria-hidden="true" class="sh-fallback absolute inset-0 -z-20"></div>
+  <!-- Theme swap is CSS only (logo-light / logo-dark). The dark one is lazy: a display:none lazy image is never
+       fetched, so light (the default theme) downloads one backdrop; in dark the eager light one still loads. -->
   <div aria-hidden="true" data-sh-bg class="absolute inset-0 -z-10">
-    <HeroBackground client:only="react" />
+    {
+      backdrops.map(({ desk, mob, cls }, i) => (
+        <picture>
+          <source media="(max-width: 767px)" srcset={mob.srcSet.attribute} sizes="100vw" type="image/webp" />
+          <img
+            src={desk.src}
+            srcset={desk.srcSet.attribute}
+            sizes="100vw"
+            alt=""
+            width={desk.attributes.width}
+            height={desk.attributes.height}
+            loading={i ? 'lazy' : 'eager'}
+            fetchpriority={i ? 'auto' : 'high'}
+            decoding="async"
+            class:list={[cls, 'absolute inset-0 size-full object-cover']}
+          />
+        </picture>
+      ))
+    }
   </div>
   <!-- Keeps the statement readable over the saturated parts of any backdrop (paper wash in light, graphite in dark). -->
   <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_55%_at_50%_48%,rgb(255_255_255/0.6),transparent_75%)] dark:bg-[radial-gradient(60%_55%_at_50%_48%,rgb(10_12_9/0.55),transparent_75%),linear-gradient(to_top,rgb(10_12_9/0.7),transparent_30%)]"></div>
@@ -98,16 +134,6 @@ const ctaBase = 'h-14 w-full rounded-full px-7 text-base sm:w-auto';
 <noscript><style is:inline>[data-sh-line], [data-sh-in] { opacity: 1 !important; }</style></noscript>
 
 <style>
-  /* Before the canvas paints: plain page background, then the canvas fades in (no static frame popping). */
-  .sh-fallback {
-    background: var(--background);
-  }
-  [data-sh-bg] :global(canvas) {
-    animation: sh-bg-in 1.4s ease-out both;
-  }
-  @keyframes sh-bg-in {
-    from { opacity: 0; }
-  }
   /* Start states in CSS so nothing shows before the script animates it in (no show-hide-show flash). */
   @media (prefers-reduced-motion: no-preference) {
     [data-sh-line],

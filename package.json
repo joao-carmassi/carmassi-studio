@@ -8,6 +8,8 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "videos": "node scripts/render-videos.mjs",
+    "prebuild": "npm run videos",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
@@ -21,8 +23,6 @@
     "@astrojs/rss": "4.0.20",
     "@astrojs/sitemap": "3.7.8",
     "@gsap/react": "2.1.2",
-    "@remotion/paths": "4.0.551",
-    "@remotion/player": "4.0.551",
     "@tailwindcss/vite": "^4",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -39,7 +39,6 @@
     "radix-ui": "1.9.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "remotion": "4.0.551",
     "schema-dts": "2.1.0",
     "serialize-javascript": "7.1.5",
     "shadcn": "4.24.1",
@@ -49,6 +48,9 @@
   "devDependencies": {
     "@astrojs/check": "^0.9",
     "@eslint/js": "^10",
+    "@remotion/bundler": "4.0.551",
+    "@remotion/paths": "4.0.551",
+    "@remotion/renderer": "4.0.551",
     "@types/node": "26.6.12",
     "@types/serialize-javascript": "5.0.4",
     "eslint": "^10",
@@ -58,6 +60,7 @@
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "remotion": "4.0.551",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8"
   }

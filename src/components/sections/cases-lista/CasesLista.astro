@@ -30,7 +30,7 @@ const grounds = ['bg-moss', 'bg-graphite-2'];
 
 <section id="cases-lista" aria-labelledby="cases-lista-title" data-cases-list class="pt-[calc(var(--nav-top)+var(--nav-h)+var(--section-y))] pb-(--section-y)">
   <SectionHeader width="wide" id="cases-lista-title" as="h1" title={copy.listTitle} intro={copy.listLead} class="md:items-start! [&_h1]:max-w-[14ch]">
-    <ul slot="aside" aria-label={copy.filterLabel} class="flex flex-wrap gap-x-5 gap-y-1 md:flex-col md:pt-3">
+    <ul slot="aside" aria-label={copy.filterLabel} class="flex flex-wrap gap-x-2 gap-y-1 md:flex-col md:pt-3">
       {
         filters.map((f) => (
           <li>
@@ -38,9 +38,9 @@ const grounds = ['bg-moss', 'bg-graphite-2'];
               type="button"
               data-filter={f.value}
               aria-pressed={f.value === 'all' ? 'true' : 'false'}
-              class="type-lead group relative inline-flex items-start gap-1 text-muted-foreground transition-colors hover:text-foreground aria-pressed:text-foreground"
+              class="type-lead group relative inline-flex items-start gap-1 pl-4 text-muted-foreground transition-colors hover:text-foreground aria-pressed:text-foreground"
             >
-              <span aria-hidden="true" class="absolute top-0 -left-4 text-pop opacity-0 transition-opacity group-aria-pressed:opacity-100">•</span>
+              <span aria-hidden="true" class="absolute top-0 left-0 text-pop opacity-0 transition-opacity group-aria-pressed:opacity-100">•</span>
               {f.label}
               <sup class="type-small tabular-nums">{f.count}</sup>
             </button>
@@ -128,38 +128,56 @@ const grounds = ['bg-moss', 'bg-graphite-2'];
 <script>
   import gsap from 'gsap';
   import { Flip } from 'gsap/Flip';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
   import { followCursor, reduced } from '@/components/sections/case-hero/motion';
   import { shapes } from './layout';
 
   gsap.registerPlugin(Flip);
   const root = document.querySelector<HTMLElement>('[data-cases-list]');
-  if (root) {
+  const grid = root?.querySelector<HTMLElement>('[data-cases-grid]');
+  if (root && grid) {
     const items = Array.from(root.querySelectorAll<HTMLElement>('[data-cases-grid] > li'));
     // The label sits just right of the pointer, like Clay's "View case study".
     const cursor = root.querySelector<HTMLElement>('[data-list-cursor]');
     if (cursor) cursor.style.translate = '14px 14px';
     followCursor(cursor, root.querySelectorAll<HTMLElement>('[data-media]'));
 
+    const reveals = new Map<HTMLElement, gsap.core.Tween>();
     if (!reduced()) {
       items.forEach((li) => {
         const media = li.querySelector('[data-media]');
         const layer = li.querySelector('[data-parallax]');
-        gsap.from(media, { y: 80, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: li, start: 'top 92%', once: true } });
+        reveals.set(li, gsap.from(media, { y: 80, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: li, start: 'top 92%', once: true } }));
         // Covers drift a little slower than the page (Clay's parallax-like offset).
         if (layer) gsap.fromTo(layer, { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: li, start: 'top bottom', end: 'bottom top', scrub: true } });
       });
     }
 
     const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    // Covers of filtered-out cases never load while display:none; fetch them as soon as the pointer/focus nears the filters.
+    const preload = () => grid.querySelectorAll('img').forEach((img) => (img.loading = 'eager'));
+    buttons[0]?.parentElement?.parentElement?.addEventListener('pointerenter', preload, { once: true });
+    buttons[0]?.parentElement?.parentElement?.addEventListener('focusin', preload, { once: true });
     buttons.forEach((b) =>
       b.addEventListener('click', () => {
         const value = b.dataset.filter!;
+        preload();
+        const oldH = grid.offsetHeight;
         buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
         const state = reduced() ? null : Flip.getState(items);
         items.forEach((li) => (li.hidden = value !== 'all' && !li.dataset.service?.split(' ').includes(value)));
         const visible = items.filter((li) => !li.hidden);
         shapes(visible.length).forEach((s, i) => (visible[i].dataset.shape = s));
-        if (state) Flip.from(state, { duration: 0.7, ease: 'expo.out', absolute: true, onEnter: (els) => gsap.fromTo(els, { opacity: 0 }, { opacity: 1, duration: 0.5 }) });
+        // Covers now on screen skip their scroll reveal, so they are not left at opacity 0 or popped in after the Flip.
+        visible.forEach((li) => li.getBoundingClientRect().top < innerHeight && reveals.get(li)?.progress(1));
+        const done = () => {
+          grid.style.minHeight = '';
+          ScrollTrigger.refresh();
+        };
+        if (!state) return done();
+        // Flip's absolute:true pulls every item out of flow; hold the grid at its taller height so the page never collapses.
+        grid.style.minHeight = `${Math.max(oldH, grid.offsetHeight)}px`;
+        Flip.from(state, { duration: 0.7, ease: 'expo.out', absolute: true, onComplete: done, onEnter: (els) => gsap.fromTo(els, { opacity: 0 }, { opacity: 1, duration: 0.5 }) });
       }),
     );
   }
